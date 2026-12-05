@@ -1,0 +1,10 @@
+Scope,Baseline,MatchedFuncs,SpearmanRho,ExactMatch%,MAD
+overall,lizard,75917,0.880295,90.9%,0.3066
+overall,radon,11827,0.425162,48.5%,1.2598
+c,lizard,4233,0.97203,92.8%,0.1476
+cpp,lizard,20598,0.906525,93.6%,0.2411
+go,lizard,5777,0.948482,97.3%,0.0639
+java,lizard,17804,0.768557,83.2%,0.7604
+javascript,lizard,3321,0.888776,91.7%,0.1376
+python,lizard,15513,0.947656,94.8%,0.0776
+typescript,lizard,8671,0.845653,88.2%,0.2438

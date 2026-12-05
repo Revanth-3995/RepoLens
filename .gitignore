@@ -1,0 +1,28 @@
+# Python / build
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# RepoLens outputs & benchmark clones
+.repolens/
+.eval_venvs/
+.eval_graphs*/
+corpus/repos/
+bench_out*/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+
+# OS / Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

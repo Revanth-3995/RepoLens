@@ -1,0 +1,90 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "repolens"
+version = "0.1.0"
+description = "Deterministic, offline polyglot codebase knowledge-graph indexer and instrumentation suite"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+dependencies = [
+    "typer>=0.15.0",
+    "pyyaml>=6.0.2",
+    "pathspec>=0.12.1",
+    "tree-sitter>=0.24.0,<0.26.0",
+    "tree-sitter-python>=0.23.6",
+    "tree-sitter-javascript>=0.23.1",
+    "tree-sitter-typescript>=0.23.2",
+    "tree-sitter-java>=0.23.5",
+    "tree-sitter-go>=0.23.4",
+    "tree-sitter-c>=0.23.4",
+    "tree-sitter-cpp>=0.23.4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.9.0",
+    "mypy>=1.14.0",
+    "types-PyYAML>=6.0.12",
+    "pre-commit>=4.0.0",
+]
+eval = [
+    "psutil>=6.0.0",
+    "networkx>=3.4.0",
+    "matplotlib>=3.10.0",
+    "scipy>=1.14.0",
+    "lizard>=1.17.13",
+    "radon>=6.0.1",
+]
+
+[project.scripts]
+repolens = "repolens.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/repolens"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/repolens/adapters/queries" = "repolens/adapters/queries"
+"src/repolens/metrics/decision_points.yaml" = "repolens/metrics/decision_points.yaml"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests"]
+extend-exclude = ["tests/fixtures", "corpus/repos"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B", "SIM"]
+ignore = ["B008"]
+
+[tool.mypy]
+python_version = "3.11"
+mypy_path = "src"
+strict = true
+warn_unused_configs = true
+disallow_any_generics = true
+disallow_untyped_defs = true
+no_implicit_optional = true
+show_error_codes = true
+packages = ["repolens"]
+
+[[tool.mypy.overrides]]
+module = [
+    "tree_sitter",
+    "tree_sitter.*",
+    "tree_sitter_python",
+    "tree_sitter_javascript",
+    "tree_sitter_typescript",
+    "tree_sitter_java",
+    "tree_sitter_go",
+    "tree_sitter_c",
+    "tree_sitter_cpp",
+]
+ignore_missing_imports = true

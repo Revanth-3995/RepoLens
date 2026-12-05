@@ -1,0 +1,5 @@
+Workload,StepsOrFiles,FullMs,IncrementalMs,Speedup,HashIdentical
+synth:0pct_noop,0,8201.837,7508.515,1.09x,True
+synth:1_file,1,8378.751,6790.149,1.23x,True
+synth:1pct,1,7857.782,6776.695,1.16x,True
+synth:10pct,9,8876.666,7740.958,1.15x,True

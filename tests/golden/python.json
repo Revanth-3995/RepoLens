@@ -1,0 +1,86 @@
+{
+  "symbols": [
+    {
+      "file": "pkg/base.py",
+      "kind": "class",
+      "qualified_name": "pkg.base.BaseEntity",
+      "docstring": "Base entity docstring."
+    },
+    {
+      "file": "pkg/base.py",
+      "kind": "function",
+      "qualified_name": "pkg.base.BaseEntity.save"
+    },
+    {
+      "file": "pkg/base.py",
+      "kind": "function",
+      "qualified_name": "pkg.base.log_event"
+    },
+    {
+      "file": "pkg/app.py",
+      "kind": "function",
+      "qualified_name": "pkg.app.trace"
+    },
+    {
+      "file": "pkg/app.py",
+      "kind": "class",
+      "qualified_name": "pkg.app.User",
+      "docstring": "User model."
+    },
+    {
+      "file": "pkg/app.py",
+      "kind": "function",
+      "qualified_name": "pkg.app.User.greet"
+    },
+    {
+      "file": "pkg/app.py",
+      "kind": "function",
+      "qualified_name": "pkg.app.main"
+    }
+  ],
+  "imports": [
+    {
+      "src_module": "pkg.app",
+      "target_name": "json",
+      "status": "unresolved",
+      "dst_kind": "external"
+    },
+    {
+      "src_module": "pkg.app",
+      "target_name": "base",
+      "status": "resolved",
+      "dst_qname": "pkg.base"
+    },
+    {
+      "src_module": "pkg.app",
+      "target_name": "importlib",
+      "status": "unresolved",
+      "dst_kind": "external"
+    },
+    {
+      "src_module": "pkg.app",
+      "target_name": "importlib.import_module",
+      "status": "dynamic",
+      "dst_kind": null
+    }
+  ],
+  "inheritances": [
+    {
+      "src_qname": "pkg.app.User",
+      "kind": "inherits",
+      "status": "resolved",
+      "dst_qname": "pkg.base.BaseEntity"
+    }
+  ],
+  "calls": [
+    {"src_qname": "pkg.base.BaseEntity.save", "target_name": "log_event"},
+    {"src_qname": "pkg.base.log_event", "target_name": "print"},
+    {"src_qname": "pkg.app.User.greet", "target_name": "log_event"},
+    {"src_qname": "pkg.app.User.greet", "target_name": "json.dumps"},
+    {"src_qname": "pkg.app.main", "target_name": "User"},
+    {"src_qname": "pkg.app.main", "target_name": "u.greet"},
+    {"src_qname": "pkg.app.main", "target_name": "importlib.import_module"},
+    {"src_qname": "pkg.app.main", "target_name": "print"},
+    {"src_qname": "pkg.app", "target_name": "main"}
+  ]
+}

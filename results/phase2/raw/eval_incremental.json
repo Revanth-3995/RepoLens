@@ -1,0 +1,138 @@
+{
+  "git_history_results": [],
+  "metadata": {
+    "corpus_lock_sha256": "1bfbd2e16225fdb2529582bd88272d241956120c2d518e1fbc9f6b4dd715e692",
+    "cpu_count": 12,
+    "git_commit": null,
+    "git_dirty": false,
+    "machine": "AMD64",
+    "os": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.13.3",
+    "ram_bytes": 16890978304,
+    "repolens_version": "0.1.0",
+    "seed": 20260101,
+    "timestamp_utc": "2026-12-05T09:59:03.767580+00:00",
+    "tools": {
+      "aider_chat": {
+        "available": false,
+        "binary_path": null,
+        "note": "aider-chat not installed",
+        "version": "unavailable"
+      },
+      "aider_style": {
+        "available": true,
+        "binary_path": null,
+        "note": "",
+        "version": "networkx-3.7 (reimplemented)"
+      },
+      "ctags": {
+        "available": true,
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\AppData\\Local\\Microsoft\\WinGet\\Packages\\UniversalCtags.Ctags_Microsoft.Winget.Source_8wekyb3d8bbwe\\ctags.exe",
+        "note": "",
+        "version": "Universal Ctags 6.1.0(v6.1.0), Copyright (C) 2015-2023 Universal Ctags Team"
+      },
+      "lizard": {
+        "available": true,
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\Desktop\\Repolens\\.venv\\Scripts\\lizard.EXE",
+        "note": "",
+        "version": "1.26.1"
+      },
+      "pycg": {
+        "available": true,
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\Desktop\\Repolens\\.eval_venvs\\pycg\\Scripts\\python.exe",
+        "note": "",
+        "version": "pycg==0.0.8 (C:\\Users\\REVANTH VISHNU REDDY\\Desktop\\Repolens\\.eval_venvs\\pycg\\Scripts\\python.exe)"
+      },
+      "radon": {
+        "available": true,
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\Desktop\\Repolens\\.venv\\Scripts\\radon.EXE",
+        "note": "",
+        "version": "6.0.1"
+      },
+      "ripgrep": {
+        "available": true,
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BurntSushi.ripgrep.MSVC_Microsoft.Winget.Source_8wekyb3d8bbwe\\ripgrep-16.0.0-x86_64-pc-windows-msvc\\rg.exe",
+        "note": "",
+        "version": "ripgrep 16.0.0 (rev 669cb4c755)"
+      },
+      "scip-clang": {
+        "available": false,
+        "binary_path": null,
+        "note": "optional; skipped without penalty",
+        "version": "unavailable"
+      },
+      "scip-go": {
+        "available": false,
+        "binary_path": null,
+        "note": "optional; skipped without penalty",
+        "version": "unavailable"
+      },
+      "scip-java": {
+        "available": false,
+        "binary_path": null,
+        "note": "optional; skipped without penalty",
+        "version": "unavailable"
+      },
+      "scip-python": {
+        "available": false,
+        "binary_path": null,
+        "note": "optional; skipped without penalty",
+        "version": "unavailable"
+      },
+      "scip-typescript": {
+        "available": false,
+        "binary_path": null,
+        "note": "optional; skipped without penalty",
+        "version": "unavailable"
+      },
+      "tree_sitter_tags": {
+        "available": true,
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\Desktop\\Repolens\\.venv\\Scripts\\python.exe",
+        "note": "",
+        "version": "bundled-tree-sitter"
+      }
+    }
+  },
+  "synthetic_results": [
+    {
+      "baseline_cold_ms": 10890.107,
+      "cache_hits": 91,
+      "cache_misses": 0,
+      "full_wall_ms": 8201.837,
+      "hash_match": true,
+      "incr_wall_ms": 7508.515,
+      "scenario": "0pct_noop",
+      "touched_files": 0
+    },
+    {
+      "baseline_cold_ms": 10890.107,
+      "cache_hits": 90,
+      "cache_misses": 1,
+      "full_wall_ms": 8378.751,
+      "hash_match": true,
+      "incr_wall_ms": 6790.149,
+      "scenario": "1_file",
+      "touched_files": 1
+    },
+    {
+      "baseline_cold_ms": 10890.107,
+      "cache_hits": 90,
+      "cache_misses": 1,
+      "full_wall_ms": 7857.782,
+      "hash_match": true,
+      "incr_wall_ms": 6776.695,
+      "scenario": "1pct",
+      "touched_files": 1
+    },
+    {
+      "baseline_cold_ms": 10890.107,
+      "cache_hits": 82,
+      "cache_misses": 9,
+      "full_wall_ms": 8876.666,
+      "hash_match": true,
+      "incr_wall_ms": 7740.958,
+      "scenario": "10pct",
+      "touched_files": 9
+    }
+  ]
+}

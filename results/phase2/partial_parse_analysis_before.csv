@@ -1,0 +1,1097 @@
+repo,language,file,line,error_kind,snippet
+cjson,c,cJSON.c,158,"ERROR(missing=False,parent=parenthesized_declarator)",CJSON_CDECL
+cjson,c,cJSON.c,159,"ERROR(missing=False,parent=parenthesized_declarator)",CJSON_CDECL
+cjson,c,cJSON.c,160,"ERROR(missing=False,parent=parenthesized_declarator)",CJSON_CDECL
+cjson,c,cJSON.c,165,"ERROR(missing=False,parent=pointer_declarator)",CJSON_CDECL
+cjson,c,cJSON.c,169,"ERROR(missing=False,parent=function_definition)",CJSON_CDECL
+cjson,c,cJSON.c,173,"ERROR(missing=False,parent=pointer_declarator)",CJSON_CDECL
+cjson,c,cJSON.c,3158,";(missing=True,parent=expression_statement)",
+cjson,c,cJSON.c,3175,";(missing=True,parent=expression_statement)",
+cjson,c,cJSON.h,128,"ERROR(missing=False,parent=parenthesized_declarator)",CJSON_CDECL
+cjson,c,cJSON.h,129,"ERROR(missing=False,parent=parenthesized_declarator)",CJSON_CDECL
+cjson,c,cJSON.h,302,"#endif(missing=True,parent=preproc_ifdef)",
+cjson,c,cJSON_Utils.h,84,"#endif(missing=True,parent=preproc_ifdef)",
+cjson,c,fuzzing/afl.c,172,"#endif(missing=True,parent=preproc_if)",
+cjson,c,fuzzing/cjson_read_fuzzer.c,74,"#endif(missing=True,parent=preproc_ifdef)",
+cjson,c,test.c,259,";(missing=True,parent=declaration)",
+cjson,c,tests/cjson_add.c,31,"ERROR(missing=False,parent=pointer_declarator)",CJSON_CDECL
+cjson,c,tests/cjson_add.c,38,"ERROR(missing=False,parent=function_definition)",CJSON_CDECL
+cjson,c,tests/cjson_add.c,425,";(missing=True,parent=declaration)",
+cjson,c,tests/compare_tests.c,185,";(missing=True,parent=expression_statement)",
+cjson,c,tests/compare_tests.c,189,";(missing=True,parent=expression_statement)",
+cjson,c,tests/compare_tests.c,192,";(missing=True,parent=declaration)",
+cjson,c,tests/json_patch_tests.c,189,";(missing=True,parent=expression_statement)",
+cjson,c,tests/json_patch_tests.c,206,";(missing=True,parent=expression_statement)",
+cjson,c,tests/json_patch_tests.c,223,";(missing=True,parent=expression_statement)",
+cjson,c,tests/minify_tests.c,161,";(missing=True,parent=declaration)",
+cjson,c,tests/misc_tests.c,53,";(missing=True,parent=expression_statement)",
+cjson,c,tests/misc_tests.c,510,"ERROR(missing=False,parent=pointer_declarator)",CJSON_CDECL
+cjson,c,tests/misc_tests.c,718,";(missing=True,parent=expression_statement)",
+cjson,c,tests/misc_tests.c,802,";(missing=True,parent=declaration)",
+cjson,c,tests/parse_array.c,156,";(missing=True,parent=declaration)",
+cjson,c,tests/parse_examples.c,280,";(missing=True,parent=declaration)",
+cjson,c,tests/parse_hex4.c,67,";(missing=True,parent=declaration)",
+cjson,c,tests/parse_number.c,118,";(missing=True,parent=declaration)",
+cjson,c,tests/parse_object.c,165,";(missing=True,parent=declaration)",
+cjson,c,tests/parse_string.c,122,";(missing=True,parent=declaration)",
+cjson,c,tests/parse_value.c,99,";(missing=True,parent=declaration)",
+cjson,c,tests/parse_with_opts.c,100,";(missing=True,parent=declaration)",
+cjson,c,tests/print_array.c,90,";(missing=True,parent=declaration)",
+cjson,c,tests/print_number.c,112,";(missing=True,parent=declaration)",
+cjson,c,tests/print_object.c,91,";(missing=True,parent=declaration)",
+cjson,c,tests/print_string.c,68,";(missing=True,parent=declaration)",
+cjson,c,tests/print_value.c,93,";(missing=True,parent=declaration)",
+cjson,c,tests/readme_examples.c,43,"ERROR(missing=False,parent=string_literal)",}
+cjson,c,tests/readme_examples.c,194,";(missing=True,parent=expression_statement)",
+cjson,c,tests/readme_examples.c,243,"ERROR(missing=False,parent=string_literal)",}
+cjson,c,tests/readme_examples.c,249,";(missing=True,parent=declaration)",
+cjson,c,tests/unity/extras/fixture/src/unity_fixture_internals.h,47,"#endif(missing=True,parent=preproc_ifdef)",
+cjson,c,tests/unity/src/unity.c,97,"ERROR(missing=False,parent=preproc_ifdef)",else if (*pch == 27 && *(pch + 1) == '[')
+cjson,c,tests/unity/src/unity.c,108,";(missing=True,parent=compound_statement)",
+cjson,c,tests/unity/src/unity.c,630,"ERROR(missing=False,parent=type_descriptor)",UNITY_INT8
+cjson,c,tests/unity/src/unity.c,631,"ERROR(missing=False,parent=type_descriptor)",UNITY_INT8
+cjson,c,tests/unity/src/unity.c,634,"ERROR(missing=False,parent=type_descriptor)",UNITY_INT16
+cjson,c,tests/unity/src/unity.c,635,"ERROR(missing=False,parent=type_descriptor)",UNITY_INT16
+cjson,c,tests/unity/src/unity.c,639,"ERROR(missing=False,parent=type_descriptor)",UNITY_INT64
+cjson,c,tests/unity/src/unity.c,640,"ERROR(missing=False,parent=type_descriptor)",UNITY_INT64
+cjson,c,tests/unity/src/unity.c,644,"ERROR(missing=False,parent=type_descriptor)",UNITY_INT32
+cjson,c,tests/unity/src/unity.c,645,"ERROR(missing=False,parent=type_descriptor)",UNITY_INT32
+cjson,c,tests/unity/src/unity.h,39,"ERROR(missing=False,parent=function_definition)",void
+cjson,c,tests/unity/src/unity.h,40,"ERROR(missing=False,parent=function_definition)",void
+cjson,c,tests/unity/src/unity.h,41,"ERROR(missing=False,parent=function_definition)",void
+cjson,c,tests/unity/src/unity.h,42,"ERROR(missing=False,parent=function_definition)",int
+cjson,c,tests/unity/src/unity.h,500,"#endif(missing=True,parent=preproc_ifdef)",
+cjson,c,tests/unity/src/unity_internals.h,530,"ERROR(missing=False,parent=parameter_declaration)",UNITY_FLOAT
+cjson,c,tests/unity/src/unity_internals.h,531,"ERROR(missing=False,parent=parameter_declaration)",UNITY_FLOAT
+cjson,c,tests/unity/src/unity_internals.h,550,"ERROR(missing=False,parent=parameter_declaration)",UNITY_DOUBLE
+cjson,c,tests/unity/src/unity_internals.h,551,"ERROR(missing=False,parent=parameter_declaration)",UNITY_DOUBLE
+sds,c,sds.c,648,"ERROR(missing=False,parent=argument_list)",*
+sds,c,sds.c,662,"ERROR(missing=False,parent=argument_list)",long
+sds,c,sds.c,677,"ERROR(missing=False,parent=argument_list)",int
+sds,c,sds.c,679,"ERROR(missing=False,parent=argument_list)",long long
+sds,c,sds.c,1151,";(missing=True,parent=expression_statement)",
+sds,c,sds.c,1158,"ERROR(missing=False,parent=assignment_expression)",x
+sds,c,sds.c,1166,"ERROR(missing=False,parent=assignment_expression)",x
+sds,c,sds.c,1169,";(missing=True,parent=expression_statement)",
+sds,c,sds.c,1174,";(missing=True,parent=expression_statement)",
+sds,c,sds.c,1179,";(missing=True,parent=expression_statement)",
+fmt,cpp,include/fmt/args.h,20,"ERROR(missing=False,parent=function_definition)",detail
+fmt,cpp,include/fmt/args.h,48,"ERROR(missing=False,parent=function_definition)",typed_node(const Arg& arg) :
+fmt,cpp,include/fmt/args.h,51,"ERROR(missing=False,parent=declaration)","typed_node(const basic_string_view<Char>& arg)\n        :"
+fmt,cpp,include/fmt/args.h,52,"ERROR(missing=False,parent=declaration)","{}\n  }"
+fmt,cpp,include/fmt/args.h,74,"ERROR(missing=False,parent=template_function)",template
+fmt,cpp,include/fmt/args.h,74,"ERROR(missing=False,parent=function_definition)",class dynamic_format_arg_store
+fmt,cpp,include/fmt/args.h,76,"ERROR(missing=False,parent=qualified_identifier)",Context
+fmt,cpp,include/fmt/args.h,106,"ERROR(missing=False,parent=declaration)",class
+fmt,cpp,include/fmt/args.h,131,"identifier(missing=True,parent=parenthesized_declarator)",
+fmt,cpp,include/fmt/args.h,154,"ERROR(missing=False,parent=compound_statement)",if FMT_CONSTEXPR20 (need_copy<T>::value)
+fmt,cpp,include/fmt/chrono.h,27,";(missing=True,parent=preproc_ifdef)",
+fmt,cpp,include/fmt/chrono.h,43,"ERROR(missing=False,parent=parameter_list)",!
+fmt,cpp,include/fmt/chrono.h,44,"ERROR(missing=False,parent=optional_parameter_declaration)",=
+fmt,cpp,include/fmt/chrono.h,55,"ERROR(missing=False,parent=if_statement)",FMT_CONSTEXPR20
+fmt,cpp,include/fmt/chrono.h,71,"ERROR(missing=False,parent=parameter_list)",!
+fmt,cpp,include/fmt/chrono.h,72,"ERROR(missing=False,parent=qualified_identifier)",is_signed !=
+fmt,cpp,include/fmt/chrono.h,82,"ERROR(missing=False,parent=if_statement)",FMT_CONSTEXPR20
+fmt,cpp,include/fmt/chrono.h,127,"ERROR(missing=False,parent=parameter_list)",!
+fmt,cpp,include/fmt/chrono.h,190,"ERROR(missing=False,parent=if_statement)",FMT_CONSTEXPR20
+fmt,cpp,include/fmt/chrono.h,207,"ERROR(missing=False,parent=if_statement)",FMT_CONSTEXPR20
+fmt,cpp,include/fmt/color.h,13,"ERROR(missing=False,parent=preproc_ifdef)","FMT_BEGIN_NAMESPACE\nFMT_BEGIN_EXPORT\n\nenum class color : uint32_t {\n  alice_blue = 0xF0F8FF,               // rgb(24"
+fmt,cpp,include/fmt/compile.h,21,"ERROR(missing=False,parent=init_declarator)",class compiled_string
+fmt,cpp,include/fmt/compile.h,65,"ERROR(missing=False,parent=function_definition)",detail
+fmt,cpp,include/fmt/compile.h,473,";(missing=True,parent=preproc_ifdef)",
+fmt,cpp,include/fmt/compile.h,480,"ERROR(missing=False,parent=function_definition)",FMT_CONSTEXPR_STRING auto
+fmt,cpp,include/fmt/compile.h,497,"ERROR(missing=False,parent=function_definition)",FMT_CONSTEXPR_STRING auto
+fmt,cpp,include/fmt/compile.h,576,"::(missing=True,parent=qualified_identifier)",
+fmt,cpp,include/fmt/compile.h,604,";(missing=True,parent=declaration)",
+fmt,c,include/fmt/core.h,248,";(missing=True,parent=preproc_ifdef)",
+fmt,c,include/fmt/core.h,251,";(missing=True,parent=expression_statement)",
+fmt,c,include/fmt/core.h,255,"ERROR(missing=False,parent=macro_type_specifier)",: 4702
+fmt,c,include/fmt/core.h,255,";(missing=True,parent=declaration)",
+fmt,c,include/fmt/core.h,334,"ERROR(missing=False,parent=declaration)",<bool B
+fmt,c,include/fmt/core.h,334,"ERROR(missing=False,parent=init_declarator)",T
+fmt,c,include/fmt/core.h,335,"ERROR(missing=False,parent=binary_expression)",using
+fmt,c,include/fmt/core.h,335,";(missing=True,parent=declaration)",
+fmt,c,include/fmt/core.h,335,"ERROR(missing=False,parent=labeled_statement)",:
+fmt,c,include/fmt/core.h,335,"ERROR(missing=False,parent=binary_expression)",::
+fmt,cpp,include/fmt/enum.h,13,"ERROR(missing=False,parent=preproc_ifdef)",#if FMT_HAS_INCLUDE(<version>)
+fmt,cpp,include/fmt/enum.h,32,";(missing=True,parent=expression_statement)",
+fmt,cpp,include/fmt/enum.h,36,"ERROR(missing=False,parent=declaration)",struct
+fmt,cpp,include/fmt/enum.h,49,"ERROR(missing=False,parent=declaration)",auto
+fmt,cpp,include/fmt/enum.h,51,"ERROR(missing=False,parent=declaration)",struct
+fmt,cpp,include/fmt/enum.h,61,"ERROR(missing=False,parent=declaration)",auto
+fmt,cpp,include/fmt/enum.h,67,"ERROR(missing=False,parent=return_statement)","!std::meta::annotations_of_with_type(^^U, ^^A)."
+fmt,cpp,include/fmt/enum.h,110,"ERROR(missing=False,parent=argument_list)",^^
+fmt,cpp,include/fmt/enum.h,124,"ERROR(missing=False,parent=argument_list)",^^
+fmt,cpp,include/fmt/enum.h,140,"ERROR(missing=False,parent=argument_list)",^^
+fmt,c,include/fmt/fmt-c.h,8,"ERROR(missing=False,parent=translation_unit)","#ifndef FMT_C_H_\n#define FMT_C_H_\n\n#include <stdbool.h>  // bool\n#include <stddef.h>   // size_t\n#include <stdio.h>"
+fmt,cpp,include/fmt/format-inl.h,85,"ERROR(missing=False,parent=function_definition)",zmij
+fmt,cpp,include/fmt/format-inl.h,115,"ERROR(missing=False,parent=binary_expression)",":  //\n               """
+fmt,cpp,include/fmt/format-inl.h,116,"ERROR(missing=False,parent=binary_expression)","r""(false_value) : ""r""(true_value),\n               ""r"
+fmt,cpp,include/fmt/format-inl.h,117,"ERROR(missing=False,parent=argument_list)",""""
+fmt,cpp,include/fmt/format-inl.h,263,"ERROR(missing=False,parent=declaration)",uint64_t
+fmt,cpp,include/fmt/format-inl.h,319,"ERROR(missing=False,parent=concatenated_string)",:
+fmt,cpp,include/fmt/format-inl.h,629,"ERROR(missing=False,parent=init_declarator)",zeros
+fmt,cpp,include/fmt/format-inl.h,673,"ERROR(missing=False,parent=field_declaration)",uint64_t
+fmt,cpp,include/fmt/format-inl.h,723,"ERROR(missing=False,parent=declaration)",data
+fmt,cpp,include/fmt/format-inl.h,731,"ERROR(missing=False,parent=concatenated_string)",:
+fmt,c,include/fmt/format.h,44,"ERROR(missing=False,parent=binary_expression)",(
+fmt,c,include/fmt/format.h,44,"ERROR(missing=False,parent=binary_expression)",>)
+fmt,c,include/fmt/format.h,66,"ERROR(missing=False,parent=binary_expression)",(
+fmt,c,include/fmt/format.h,66,"ERROR(missing=False,parent=binary_expression)",>)
+fmt,c,include/fmt/format.h,142,"ERROR(missing=False,parent=compound_statement)",template <typename T> struct iterator_traits<fmt::basic_appender<T>>
+fmt,c,include/fmt/format.h,146,"ERROR(missing=False,parent=binary_expression)",*
+fmt,c,include/fmt/format.h,146,"ERROR(missing=False,parent=binary_expression)",*
+fmt,c,include/fmt/format.h,170,"ERROR(missing=False,parent=binary_expression)",(
+fmt,c,include/fmt/format.h,170,"ERROR(missing=False,parent=binary_expression)",.h
+fmt,c,include/fmt/format.h,170,"ERROR(missing=False,parent=binary_expression)",")\n#  define FMT_USE_FLOAT128"
+fmt,cpp,include/fmt/os.h,19,"ERROR(missing=False,parent=preproc_ifdef)",#  if FMT_HAS_INCLUDE(<xlocale.h>)
+fmt,cpp,include/fmt/os.h,26,"ERROR(missing=False,parent=preproc_ifdef)","#  if FMT_HAS_INCLUDE(""winapifamily.h"")"
+fmt,cpp,include/fmt/os.h,29,"ERROR(missing=False,parent=binary_expression)",(
+fmt,cpp,include/fmt/os.h,29,"ERROR(missing=False,parent=binary_expression)",fcntl.
+fmt,cpp,include/fmt/os.h,29,"ERROR(missing=False,parent=binary_expression)",>)
+fmt,cpp,include/fmt/os.h,98,"ERROR(missing=False,parent=template_function)",template
+fmt,cpp,include/fmt/os.h,98,"ERROR(missing=False,parent=function_definition)",class basic_cstring_view
+fmt,cpp,include/fmt/os.h,104,"ERROR(missing=False,parent=labeled_statement)",basic_cstring_view(const Char* s) :
+fmt,cpp,include/fmt/os.h,106,";(missing=True,parent=declaration)",
+fmt,cpp,include/fmt/os.h,117,"ERROR(missing=False,parent=declaration)",std::error_category
+fmt,cpp,include/fmt/ostream.h,45,"ERROR(missing=False,parent=function_definition)",detail
+fmt,cpp,include/fmt/ostream.h,59,"identifier(missing=True,parent=template_instantiation)",
+fmt,cpp,include/fmt/ostream.h,89,"ERROR(missing=False,parent=declaration)","template <typename Char>\nstruct basic_ostream_formatter : formatter<basic_string_view<Char>, Char> {\n  void"
+fmt,cpp,include/fmt/ostream.h,91,"identifier(missing=True,parent=delete_expression)",
+fmt,cpp,include/fmt/ostream.h,104,"ERROR(missing=False,parent=preproc_ifdef)",}
+fmt,cpp,include/fmt/ostream.h,168,"ERROR(missing=False,parent=if_statement)",FMT_CONSTEXPR20
+fmt,cpp,include/fmt/ostream.h,181,";(missing=True,parent=declaration)",
+fmt,cpp,include/fmt/printf.h,21,"ERROR(missing=False,parent=template_function)",template
+fmt,cpp,include/fmt/printf.h,21,"ERROR(missing=False,parent=function_definition)",class basic_printf_context
+fmt,cpp,include/fmt/printf.h,53,"ERROR(missing=False,parent=template_parameter_list)",T*
+fmt,cpp,include/fmt/printf.h,94,"ERROR(missing=False,parent=parameter_list)",!
+fmt,cpp,include/fmt/printf.h,108,"ERROR(missing=False,parent=parameter_list)",!
+fmt,cpp,include/fmt/printf.h,132,"ERROR(missing=False,parent=binary_expression)",bool>(
+fmt,cpp,include/fmt/printf.h,132,"ERROR(missing=False,parent=expression_statement)",)
+fmt,cpp,include/fmt/printf.h,139,"ERROR(missing=False,parent=if_statement)",FMT_CONSTEXPR20
+fmt,cpp,include/fmt/printf.h,157,"ERROR(missing=False,parent=parameter_list)",!
+fmt,cpp,include/fmt/printf.h,183,"ERROR(missing=False,parent=parameter_list)",!
+fmt,cpp,include/fmt/ranges.h,21,"ERROR(missing=False,parent=argument_list)",clang::
+fmt,cpp,include/fmt/ranges.h,26,"ERROR(missing=False,parent=preproc_ifdef)","FMT_PRAGMA_CLANG(diagnostic error """
+fmt,cpp,include/fmt/ranges.h,26,"""(missing=True,parent=string_literal)",
+fmt,cpp,include/fmt/ranges.h,31,"ERROR(missing=False,parent=concatenated_string)",{
+fmt,cpp,include/fmt/ranges.h,31,"ERROR(missing=False,parent=expression_statement)",}
+fmt,cpp,include/fmt/ranges.h,125,"ERROR(missing=False,parent=decltype)",", 0"
+fmt,cpp,include/fmt/ranges.h,191,"ERROR(missing=False,parent=function_definition)",void
+fmt,cpp,include/fmt/ranges.h,199,"ERROR(missing=False,parent=function_definition)",void
+fmt,cpp,include/fmt/ranges.h,266,"ERROR(missing=False,parent=function_definition)",void
+fmt,cpp,include/fmt/ranges.h,289,"ERROR(missing=False,parent=preproc_ifdef)","FMT_EXPORT\ntemplate <typename T> struct is_tuple_like"
+fmt,cpp,include/fmt/std.h,29,"ERROR(missing=False,parent=binary_expression)",(
+fmt,cpp,include/fmt/std.h,29,"ERROR(missing=False,parent=binary_expression)",>)
+fmt,cpp,include/fmt/std.h,33,"ERROR(missing=False,parent=preproc_if)",#    if FMT_HAS_INCLUDE(<variant>)
+fmt,cpp,include/fmt/std.h,36,"ERROR(missing=False,parent=preproc_ifdef)",#    if FMT_HAS_INCLUDE(<optional>)
+fmt,cpp,include/fmt/std.h,42,"ERROR(missing=False,parent=binary_expression)",(
+fmt,cpp,include/fmt/std.h,42,"ERROR(missing=False,parent=binary_expression)",">)\n#    include"
+fmt,cpp,include/fmt/std.h,44,"ERROR(missing=False,parent=binary_expression)","#  endif\n#  if"
+fmt,cpp,include/fmt/std.h,45,"ERROR(missing=False,parent=binary_expression)",(
+fmt,cpp,include/fmt/std.h,45,"ERROR(missing=False,parent=binary_expression)",">)\n#    include"
+fmt,cpp,include/fmt/std.h,47,"ERROR(missing=False,parent=binary_expression)","#  endif\n#endif  // FMT_MODULE\n\n#if"
+fmt,cpp,include/fmt/xchar.h,24,"ERROR(missing=False,parent=function_definition)",detail
+fmt,cpp,include/fmt/xchar.h,63,"type_identifier(missing=True,parent=compound_literal_expression)",
+fmt,cpp,include/fmt/xchar.h,73,"ERROR(missing=False,parent=declaration)",using
+fmt,cpp,include/fmt/xchar.h,98,"ERROR(missing=False,parent=function_definition)",FMT_ALWAYS_INLINE basic_fstring(const S& s) :
+fmt,cpp,include/fmt/xchar.h,105,"ERROR(missing=False,parent=function_definition)",basic_fstring(const S&) :
+fmt,cpp,include/fmt/xchar.h,107,"ERROR(missing=False,parent=declaration)",int
+fmt,cpp,include/fmt/xchar.h,113,"ERROR(missing=False,parent=function_definition)",operator
+fmt,cpp,include/fmt/xchar.h,157,"ERROR(missing=False,parent=reference_declarator)",!
+fmt,cpp,include/fmt/xchar.h,178,"ERROR(missing=False,parent=parameter_list)",!
+fmt,cpp,include/fmt/xchar.h,202,"ERROR(missing=False,parent=parameter_list)",!
+fmt,cpp,src/fmt-c.cc,46,"ERROR(missing=False,parent=initializer_list)",auto
+fmt,cpp,src/fmt-c.cc,48,"}(missing=True,parent=initializer_list)",
+fmt,cpp,src/fmt-c.cc,54,"ERROR(missing=False,parent=translation_unit)",}
+fmt,cpp,src/fmt-c.cc,64,"}(missing=True,parent=initializer_list)",
+fmt,cpp,src/fmt-c.cc,69,"ERROR(missing=False,parent=translation_unit)",}
+fmt,cpp,src/fmt.cc,72,"ERROR(missing=False,parent=binary_expression)",(
+fmt,cpp,src/fmt.cc,72,"ERROR(missing=False,parent=binary_expression)",">)\n#  include"
+fmt,cpp,src/fmt.cc,74,"ERROR(missing=False,parent=binary_expression)",#  include <
+fmt,cpp,src/fmt.cc,75,"ERROR(missing=False,parent=binary_expression)","#endif\n\n#if"
+fmt,cpp,src/fmt.cc,77,"ERROR(missing=False,parent=binary_expression)",(
+fmt,cpp,src/fmt.cc,77,"ERROR(missing=False,parent=binary_expression)",cxxabi.
+fmt,cpp,src/fmt.cc,77,"ERROR(missing=False,parent=binary_expression)",")\n#  include <cxxabi."
+fmt,cpp,src/fmt.cc,79,"ERROR(missing=False,parent=binary_expression)","#endif\n#if"
+fmt,cpp,src/fmt.cc,94,"ERROR(missing=False,parent=translation_unit)",#if __has_include(<winapifamily.h>)
+fmt,cpp,src/fmt.cc,97,"ERROR(missing=False,parent=binary_expression)",(
+fmt,cpp,src/format.cc,10,";(missing=True,parent=expression_statement)",
+fmt,cpp,src/format.cc,57,"ERROR(missing=False,parent=template_instantiation)",void
+fmt,cpp,src/format.cc,66,"ERROR(missing=False,parent=template_instantiation)",void
+fmt,cpp,src/format.cc,69,";(missing=True,parent=expression_statement)",
+fmt,cpp,src/os.cc,132,";(missing=True,parent=expression_statement)",
+fmt,cpp,src/os.cc,136,"ERROR(missing=False,parent=function_definition)",std::error_category
+fmt,cpp,src/os.cc,150,"}(missing=True,parent=initializer_list)",
+fmt,cpp,src/os.cc,162,"ERROR(missing=False,parent=preproc_ifdef)",}
+fmt,cpp,src/os.cc,399,"}(missing=True,parent=initializer_list)",
+fmt,cpp,src/os.cc,402,"ERROR(missing=False,parent=preproc_if)",}
+fmt,cpp,src/os.cc,404,";(missing=True,parent=expression_statement)",
+fmt,cpp,test/args-test.cc,39,"ERROR(missing=False,parent=translation_unit)","FMT_BEGIN_NAMESPACE\ntemplate <>"
+fmt,cpp,test/args-test.cc,70,"ERROR(missing=False,parent=translation_unit)","FMT_BEGIN_NAMESPACE\ntemplate <>"
+fmt,cpp,test/args-test.cc,157,"ERROR(missing=False,parent=translation_unit)","FMT_BEGIN_NAMESPACE\ntemplate <>"
+fmt,cpp,test/chrono-test.cc,388,"ERROR(missing=False,parent=parameter_list)",!
+fmt,cpp,test/compile-test.cc,33,"ERROR(missing=False,parent=translation_unit)","FMT_BEGIN_NAMESPACE\ntemplate <>"
+fmt,cpp,test/compile-test.cc,49,"ERROR(missing=False,parent=preproc_if)","FMT_BEGIN_NAMESPACE\ntemplate <>"
+fmt,cpp,test/compile-test.cc,267,"ERROR(missing=False,parent=init_declarator)",size
+fmt,cpp,test/compile-test.cc,269,"ERROR(missing=False,parent=declaration)",size_t
+fmt,cpp,test/compile-test.cc,272,"ERROR(missing=False,parent=declaration)",size_t
+fmt,cpp,test/compile-test.cc,275,"ERROR(missing=False,parent=declaration)",size_t
+fmt,cpp,test/compile-test.cc,278,"ERROR(missing=False,parent=declaration)",size_t
+fmt,cpp,test/compile-test.cc,281,"ERROR(missing=False,parent=declaration)",size_t
+fmt,cpp,test/compile-test.cc,284,"ERROR(missing=False,parent=declaration)",size_t
+fmt,cpp,test/compile-test.cc,287,"ERROR(missing=False,parent=declaration)",size_t
+fmt,cpp,test/core-test.cc,139,"type_identifier(missing=True,parent=parameter_declaration)",
+fmt,cpp,test/core-test.cc,302,"ERROR(missing=False,parent=translation_unit)","FMT_BEGIN_NAMESPACE\ntemplate <typename Char> struct formatter<test_struct, Char>"
+fmt,cpp,test/core-test.cc,316,"ERROR(missing=False,parent=declaration)",struct
+fmt,cpp,test/core-test.cc,327,"type_identifier(missing=True,parent=parameter_declaration)",
+fmt,cpp,test/core-test.cc,328,"type_identifier(missing=True,parent=parameter_declaration)",
+fmt,cpp,test/core-test.cc,347,"ERROR(missing=False,parent=translation_unit)","VISIT_TYPE(signed char, int)"
+fmt,cpp,test/core-test.cc,348,"ERROR(missing=False,parent=translation_unit)","VISIT_TYPE(unsigned char, unsigned)"
+fmt,cpp,test/core-test.cc,349,"ERROR(missing=False,parent=translation_unit)","VISIT_TYPE(short, int)"
+fmt,cpp,test/core-test.cc,350,"ERROR(missing=False,parent=translation_unit)","VISIT_TYPE(unsigned short, unsigned)"
+fmt,cpp,test/core-test.cc,353,"ERROR(missing=False,parent=preproc_if)","VISIT_TYPE(long, int)"
+fmt,cpp,test/enum-test.cc,24,"ERROR(missing=False,parent=enum_specifier)",[[=
+fmt,cpp,test/enum-test.cc,24,"ERROR(missing=False,parent=declaration)",]]
+fmt,cpp,test/enum-test.cc,26,"ERROR(missing=False,parent=enum_specifier)",[[=
+fmt,cpp,test/enum-test.cc,26,"ERROR(missing=False,parent=declaration)",]]
+fmt,cpp,test/enum-test.cc,27,"ERROR(missing=False,parent=enum_specifier)",[[=
+fmt,cpp,test/enum-test.cc,27,"ERROR(missing=False,parent=declaration)",]]
+fmt,cpp,test/enum-test.cc,27,"ERROR(missing=False,parent=init_declarator)",: unsigned char
+fmt,cpp,test/enum-test.cc,28,"ERROR(missing=False,parent=enum_specifier)",[[=
+fmt,cpp,test/enum-test.cc,28,"ERROR(missing=False,parent=declaration)",]]
+fmt,cpp,test/enum-test.cc,28,"ERROR(missing=False,parent=init_declarator)",: char
+fmt,cpp,test/format-impl-test.cc,20,"ERROR(missing=False,parent=translation_unit)","FMT_BEGIN_NAMESPACE\ntemplate <> struct formatter<detail::bigint>"
+fmt,cpp,test/format-impl-test.cc,351,"ERROR(missing=False,parent=function_definition)",detail
+fmt,cpp,test/format-test.cc,30,"ERROR(missing=False,parent=translation_unit)","#if FMT_CPLUSPLUS > 201703L && FMT_HAS_INCLUDE(<version>)\n#  include <version>\n#endif"
+fmt,cpp,test/format-test.cc,560,"ERROR(missing=False,parent=using_declaration)",typename
+fmt,cpp,test/format-test.cc,1988,"ERROR(missing=False,parent=preproc_ifdef)","FMT_BEGIN_NAMESPACE\ntemplate <>"
+fmt,cpp,test/format-test.cc,2023,"ERROR(missing=False,parent=preproc_ifdef)","FMT_BEGIN_NAMESPACE\ntemplate <>"
+fmt,cpp,test/format-test.cc,2037,"ERROR(missing=False,parent=translation_unit)","FMT_BEGIN_NAMESPACE\ntemplate <>"
+fmt,cpp,test/format-test.cc,2164,"ERROR(missing=False,parent=translation_unit)","FMT_BEGIN_NAMESPACE\ntemplate <>"
+fmt,cpp,test/format-test.cc,2221,"ERROR(missing=False,parent=translation_unit)","FMT_BEGIN_NAMESPACE\ntemplate <>"
+fmt,cpp,test/format-test.cc,2320,";(missing=True,parent=expression_statement)",
+fmt,cpp,test/format-test.cc,2347,"identifier(missing=True,parent=delete_expression)",
+fmt,cpp,test/format-test.cc,2353,"ERROR(missing=False,parent=function_definition)","template <>\nstruct formatter<adl_test::fmt::detail::foo> :"
+fmt,cpp,test/gtest-extra-test.cc,43,"ERROR(missing=False,parent=function_definition)",void
+fmt,cpp,test/gtest-extra-test.cc,45,"ERROR(missing=False,parent=function_definition)",void
+fmt,cpp,test/gtest-extra-test.cc,205,"ERROR(missing=False,parent=compound_statement)","EXPECT_THROW_MSG(throw runtime_error(""""), runtime_error, """");"
+fmt,cpp,test/gtest-extra-test.cc,207,"ERROR(missing=False,parent=argument_list)",1
+fmt,cpp,test/gtest-extra-test.cc,208,"ERROR(missing=False,parent=compound_statement)","EXPECT_NONFATAL_FAILURE(\n      EXPECT_THROW_MSG(throw runtime_error(""a""), runtime_error, ""b""), """");\n}\n\n// Tests that"
+fmt,cpp,test/gtest-extra-test.cc,279,"ERROR(missing=False,parent=field_expression)",\
+fmt,cpp,test/gtest-extra-test.cc,279,";(missing=True,parent=expression_statement)",
+fmt,cpp,test/gtest-extra-test.cc,279,"ERROR(missing=False,parent=declaration)","throws a different type."");"
+fmt,cpp,test/gtest/gmock-gtest-all.cc,113,";(missing=True,parent=expression_statement)",
+fmt,cpp,test/gtest/gmock-gtest-all.cc,127,"ERROR(missing=False,parent=function_definition)",: public TestPartResultReporterInterface
+fmt,cpp,test/gtest/gmock-gtest-all.cc,133,"identifier(missing=True,parent=declaration)",
+fmt,cpp,test/gtest/gmock-gtest-all.cc,139,"ERROR(missing=False,parent=compound_statement)","explicit ScopedFakeTestPartResultReporter(TestPartResultArray* result);\n\n  // Same as above, but you can choose the in"
+fmt,cpp,test/gtest/gmock-gtest-all.cc,175,"ERROR(missing=False,parent=argument_list)",const
+fmt,cpp,test/gtest/gmock-gtest-all.cc,176,"ERROR(missing=False,parent=argument_list)",type
+fmt,cpp,test/gtest/gmock-gtest-all.cc,176,"ERROR(missing=False,parent=qualified_identifier)",std
+fmt,cpp,test/gtest/gmock-gtest-all.cc,177,"ERROR(missing=False,parent=compound_statement)",~SingleFailureChecker()
+fmt,cpp,test/gtest/gmock-gtest-all.cc,214,";(missing=True,parent=expression_statement)",
+fmt,cpp,test/gtest/gmock-gtest-all.cc,453,";(missing=True,parent=expression_statement)",
+fmt,cpp,test/gtest/gmock/gmock.h,391,"::(missing=True,parent=qualified_identifier)",
+fmt,cpp,test/gtest/gmock/gmock.h,397,"::(missing=True,parent=qualified_identifier)",
+fmt,cpp,test/gtest/gmock/gmock.h,438,"ERROR(missing=False,parent=declaration_list)","GMOCK_DECLARE_KIND_(bool, kBool)"
+fmt,cpp,test/gtest/gmock/gmock.h,441,"ERROR(missing=False,parent=declaration_list)","GMOCK_DECLARE_KIND_(char, kInteger)"
+fmt,cpp,test/gtest/gmock/gmock.h,442,"ERROR(missing=False,parent=declaration_list)","GMOCK_DECLARE_KIND_(signed char, kInteger)"
+fmt,cpp,test/gtest/gmock/gmock.h,443,"ERROR(missing=False,parent=declaration_list)","GMOCK_DECLARE_KIND_(unsigned char, kInteger)"
+fmt,cpp,test/gtest/gmock/gmock.h,445,"ERROR(missing=False,parent=declaration_list)","GMOCK_DECLARE_KIND_(unsigned short, kInteger)"
+fmt,cpp,test/gtest/gmock/gmock.h,446,"ERROR(missing=False,parent=declaration_list)","GMOCK_DECLARE_KIND_(int, kInteger)"
+fmt,cpp,test/gtest/gmock/gmock.h,447,"ERROR(missing=False,parent=declaration_list)","GMOCK_DECLARE_KIND_(unsigned int, kInteger)"
+fmt,cpp,test/gtest/gmock/gmock.h,449,"ERROR(missing=False,parent=declaration_list)","GMOCK_DECLARE_KIND_(unsigned long, kInteger)"
+fmt,cpp,test/gtest/gtest/gtest-spi.h,42,";(missing=True,parent=expression_statement)",
+fmt,cpp,test/gtest/gtest/gtest-spi.h,56,"ERROR(missing=False,parent=function_definition)",: public TestPartResultReporterInterface
+fmt,cpp,test/gtest/gtest/gtest-spi.h,62,"identifier(missing=True,parent=declaration)",
+fmt,cpp,test/gtest/gtest/gtest-spi.h,68,"ERROR(missing=False,parent=compound_statement)","explicit ScopedFakeTestPartResultReporter(TestPartResultArray* result);\n\n  // Same as above, but you can choose the in"
+fmt,cpp,test/gtest/gtest/gtest-spi.h,104,"ERROR(missing=False,parent=argument_list)",const
+fmt,cpp,test/gtest/gtest/gtest-spi.h,105,"ERROR(missing=False,parent=argument_list)",type
+fmt,cpp,test/gtest/gtest/gtest-spi.h,105,"ERROR(missing=False,parent=qualified_identifier)",std
+fmt,cpp,test/gtest/gtest/gtest-spi.h,106,"ERROR(missing=False,parent=compound_statement)",~SingleFailureChecker()
+fmt,cpp,test/gtest/gtest/gtest-spi.h,143,";(missing=True,parent=expression_statement)",
+fmt,cpp,test/gtest/gtest/gtest.h,52,"ERROR(missing=False,parent=translation_unit)","#ifndef GOOGLETEST_INCLUDE_GTEST_GTEST_H_\n#define GOOGLETEST_INCLUDE_GTEST_GTEST_H_\n\n#include <cstddef>\n#include <li"
+fmt,cpp,test/mock-allocator.h,36,"type_identifier(missing=True,parent=parameter_declaration)",
+fmt,cpp,test/mock-allocator.h,37,"type_identifier(missing=True,parent=parameter_declaration)",
+fmt,cpp,test/module-test.cc,19,"ERROR(missing=False,parent=translation_unit)","#if defined(__cpp_impl_reflection) && __has_include(<meta>)\n#  include <meta>  // to instantiate the formatter for anno"
+fmt,cpp,test/module-test.cc,24,"ERROR(missing=False,parent=binary_expression)",(
+fmt,cpp,test/module-test.cc,24,"ERROR(missing=False,parent=binary_expression)",fcntl.
+fmt,cpp,test/module-test.cc,24,"ERROR(missing=False,parent=binary_expression)",>)
+fmt,cpp,test/module-test.cc,227,"ERROR(missing=False,parent=compound_statement)",EXPECT_THROW(throw fmt::format_error(
+fmt,cpp,test/module-test.cc,227,"ERROR(missing=False,parent=comma_expression)",)
+fmt,cpp,test/module-test.cc,227,"ERROR(missing=False,parent=expression_statement)",)
+fmt,cpp,test/module-test.cc,228,"ERROR(missing=False,parent=compound_statement)","EXPECT_THROW(throw fmt::vsystem_error(0, ""{}"", store),"
+fmt,cpp,test/module-test.cc,228,"ERROR(missing=False,parent=compound_statement)",)
+fmt,cpp,test/module-test.cc,229,"ERROR(missing=False,parent=compound_statement)","EXPECT_THROW(throw fmt::system_error(0, ""{}"", 42),"
+fmt,cpp,test/ostream-test.cc,71,";(missing=True,parent=expression_statement)",
+fmt,cpp,test/ostream-test.cc,136,"type_identifier(missing=True,parent=parameter_declaration)",
+fmt,cpp,test/ostream-test.cc,136,"type_identifier(missing=True,parent=parameter_declaration)",
+fmt,cpp,test/ostream-test.cc,194,"ERROR(missing=False,parent=argument_list)",template)
+fmt,cpp,test/ostream-test.cc,198,"ERROR(missing=False,parent=argument_list)",TEST(ostream_test
+fmt,cpp,test/ostream-test.cc,198,";(missing=True,parent=expression_statement)",
+fmt,cpp,test/printf-test.cc,402,"ERROR(missing=False,parent=translation_unit)","SPECIALIZE_MAKE_SIGNED(char, signed char)"
+fmt,cpp,test/printf-test.cc,403,"ERROR(missing=False,parent=translation_unit)","SPECIALIZE_MAKE_SIGNED(unsigned char, signed char)"
+fmt,cpp,test/printf-test.cc,404,"ERROR(missing=False,parent=translation_unit)","SPECIALIZE_MAKE_SIGNED(unsigned short, short)"
+fmt,cpp,test/printf-test.cc,405,"ERROR(missing=False,parent=translation_unit)","SPECIALIZE_MAKE_SIGNED(unsigned, int)"
+fmt,cpp,test/printf-test.cc,406,"ERROR(missing=False,parent=translation_unit)","SPECIALIZE_MAKE_SIGNED(unsigned long, long)"
+fmt,cpp,test/printf-test.cc,407,"ERROR(missing=False,parent=translation_unit)","SPECIALIZE_MAKE_SIGNED(unsigned long long, long long)"
+fmt,cpp,test/printf-test.cc,575,";(missing=True,parent=expression_statement)",
+fmt,cpp,test/ranges-test.cc,20,"ERROR(missing=False,parent=translation_unit)","#if FMT_CPLUSPLUS > 201703L && FMT_HAS_INCLUDE(<ranges>)\n#  include <ranges>\n#endif"
+fmt,cpp,test/ranges-test.cc,97,"ERROR(missing=False,parent=translation_unit)","FMT_BEGIN_NAMESPACE\ntemplate <>"
+fmt,cpp,test/ranges-test.cc,234,"ERROR(missing=False,parent=translation_unit)","FMT_BEGIN_NAMESPACE\ntemplate <>"
+fmt,cpp,test/ranges-test.cc,270,"ERROR(missing=False,parent=translation_unit)","FMT_PRAGMA_CLANG(diagnostic ignored ""-Wmismatched-tags"")\n\nnamespace std"
+fmt,cpp,test/ranges-test.cc,334,"ERROR(missing=False,parent=translation_unit)","FMT_BEGIN_NAMESPACE\ntemplate <>"
+fmt,cpp,test/scan.h,16,"ERROR(missing=False,parent=function_definition)",detail
+fmt,cpp,test/scan.h,156,"ERROR(missing=False,parent=abstract_function_declarator)",!= 0
+fmt,cpp,test/scan.h,157,"ERROR(missing=False,parent=parameter_list)",!FMT_USE_FALLBACK_FILE
+fmt,cpp,test/scan.h,162,"ERROR(missing=False,parent=parameter_declaration)",(F::_p) != 0 && !
+fmt,cpp,test/scan.h,214,";(missing=True,parent=field_declaration)",
+fmt,cpp,test/scan.h,274,";(missing=True,parent=field_declaration)",
+fmt,cpp,test/scan.h,276,"ERROR(missing=False,parent=parameter_list)",&
+fmt,cpp,test/scan.h,276,";(missing=True,parent=field_declaration)",
+fmt,cpp,test/scan.h,278,"ERROR(missing=False,parent=parameter_list)",&
+fmt,cpp,test/scan.h,278,";(missing=True,parent=field_declaration)",
+fmt,cpp,test/std-test.cc,520,"ERROR(missing=False,parent=preproc_if)","FMT_PRAGMA_CLANG(diagnostic ignored ""-Wbit-int-extension"")"
+fmt,cpp,test/xchar-test.cc,236,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/doctest.h,1,"ERROR(missing=False,parent=root)",// =============================================================\n// == DO NOT MODIFY THIS FILE BY HAND - IT IS AUTO GENE
+doctest,cpp,doctest/parts/doctest_fwd.h,46,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/doctest_fwd.h,81,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/private/assert/data.cpp,4,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/assert/data.cpp,40,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/assert/expression.cpp,3,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/assert/expression.cpp,18,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/assert/handler.cpp,6,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/assert/handler.cpp,63,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/assert/handler.h,6,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/private/assert/handler.h,26,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/private/assert/message.cpp,6,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/assert/message.cpp,55,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/assert/result.cpp,6,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/assert/result.cpp,87,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/assert/type.cpp,6,"ERROR(missing=False,parent=function_definition)",doctest
+doctest,cpp,doctest/parts/private/assert/type.cpp,9,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/assert/type.cpp,17,";(missing=True,parent=declaration)",
+doctest,cpp,doctest/parts/private/assert/type.cpp,19,";(missing=True,parent=declaration)",
+doctest,cpp,doctest/parts/private/assert/type.cpp,49,"ERROR(missing=False,parent=compound_statement)",DOCTEST_CLANG_SUPPRESS_WARNING_POP\n    DOCTEST_GCC_SUPPRESS_WARNING_POP\n    DOCTEST_MSVC_SUPPRESS_WARNING_POP
+doctest,cpp,doctest/parts/private/assert/type.cpp,66,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/atomic.h,6,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/private/atomic.h,49,"ERROR(missing=False,parent=function_definition)",operator++()
+doctest,cpp,doctest/parts/private/atomic.h,53,"ERROR(missing=False,parent=function_definition)",operator++(int)
+doctest,cpp,doctest/parts/private/atomic.h,57,"ERROR(missing=False,parent=function_definition)",DOCTEST_NOEXCEPT
+doctest,cpp,doctest/parts/private/atomic.h,61,"ERROR(missing=False,parent=function_definition)",DOCTEST_NOEXCEPT
+doctest,cpp,doctest/parts/private/atomic.h,65,"ERROR(missing=False,parent=function_definition)",DOCTEST_NOEXCEPT
+doctest,cpp,doctest/parts/private/atomic.h,69,"ERROR(missing=False,parent=function_definition)",DOCTEST_NOEXCEPT
+doctest,cpp,doctest/parts/private/atomic.h,78,"ERROR(missing=False,parent=function_definition)",DOCTEST_NOEXCEPT
+doctest,cpp,doctest/parts/private/atomic.h,83,"ERROR(missing=False,parent=function_definition)",DOCTEST_NOEXCEPT
+doctest,cpp,doctest/parts/private/atomic.h,104,"ERROR(missing=False,parent=reference_declarator)",myAtomic()
+doctest,cpp,doctest/parts/private/color.cpp,4,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/color.cpp,19,";(missing=True,parent=declaration)",
+doctest,cpp,doctest/parts/private/color.cpp,19,"ERROR(missing=False,parent=declaration_list)","DOCTEST_BRANCH_ON_DISABLED({}, ;)"
+doctest,cpp,doctest/parts/private/color.cpp,31,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/color.cpp,41,";(missing=True,parent=declaration)",
+doctest,cpp,doctest/parts/private/color.cpp,59,"ERROR(missing=False,parent=declaration)","<< ""\033"" << col"
+doctest,cpp,doctest/parts/private/color.cpp,104,";(missing=True,parent=declaration_list)",
+doctest,cpp,doctest/parts/private/color.cpp,109,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/context.cpp,18,"ERROR(missing=False,parent=function_definition)",doctest
+doctest,cpp,doctest/parts/private/context.cpp,645,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/context.cpp,652,"ERROR(missing=False,parent=declaration)",#ifndef
+doctest,cpp,doctest/parts/private/context.cpp,652,";(missing=True,parent=declaration)",
+doctest,cpp,doctest/parts/private/context.cpp,705,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/context/options.cpp,6,"ERROR(missing=False,parent=function_definition)",doctest
+doctest,cpp,doctest/parts/private/context/options.cpp,14,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/context_scope.cpp,5,"ERROR(missing=False,parent=translation_unit)",DOCTEST_SUPPRESS_PRIVATE_WARNINGS_PUSH\n\nnamespace doctest {\n\nDOCTEST_DEFINE_INTERFACE(IContextScope)\n\n#ifndef DOCTEST_CO
+doctest,cpp,doctest/parts/private/context_scope.h,6,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/private/context_scope.h,12,"::(missing=True,parent=qualified_identifier)",
+doctest,cpp,doctest/parts/private/context_scope.h,18,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/private/context_state.cpp,4,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/context_state.cpp,12,"ERROR(missing=False,parent=declaration)",bool
+doctest,cpp,doctest/parts/private/context_state.cpp,72,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/context_state.h,9,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/private/context_state.h,21,"ERROR(missing=False,parent=field_declaration)",decltype(filters)
+doctest,cpp,doctest/parts/private/context_state.h,45,"ERROR(missing=False,parent=declaration)",bool
+doctest,cpp,doctest/parts/private/context_state.h,52,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/private/debugger.cpp,3,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/debugger.cpp,81,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/exception_translator.cpp,4,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/exception_translator.cpp,11,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/exception_translator.cpp,32,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/exception_translator.cpp,45,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/private/exception_translator.cpp,56,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/exception_translator.h,6,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/private/exception_translator.h,21,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/private/exceptions.cpp,4,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/exceptions.cpp,23,"ERROR(missing=False,parent=function_definition)",void
+doctest,cpp,doctest/parts/private/exceptions.cpp,36,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/exceptions.h,8,"ERROR(missing=False,parent=function_definition)",doctest
+doctest,cpp,doctest/parts/private/exceptions.h,12,"ERROR(missing=False,parent=function_definition)",void
+doctest,cpp,doctest/parts/private/exceptions.h,36,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/private/filters.cpp,6,"ERROR(missing=False,parent=function_definition)",doctest
+doctest,cpp,doctest/parts/private/filters.cpp,55,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/filters.h,6,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/private/filters.h,25,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/private/main.cpp,3,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/main.cpp,5,"ERROR(missing=False,parent=translation_unit)",#ifdef DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN\nDOCTEST_MSVC_SUPPRESS_WARNING_WITH_PUSH(4007) // 'function' : must be 'attribu
+doctest,cpp,doctest/parts/private/matchers/approx.cpp,5,"ERROR(missing=False,parent=function_definition)",doctest
+doctest,cpp,doctest/parts/private/matchers/approx.cpp,82,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/matchers/contains.cpp,5,"ERROR(missing=False,parent=function_definition)",doctest
+doctest,cpp,doctest/parts/private/matchers/contains.cpp,36,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/matchers/is_nan.cpp,5,"ERROR(missing=False,parent=function_definition)",doctest
+doctest,cpp,doctest/parts/private/matchers/is_nan.cpp,7,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/matchers/is_nan.cpp,12,"ERROR(missing=False,parent=compound_statement)",DOCTEST_MSVC_SUPPRESS_WARNING_POP\ntemplate struct DOCTEST_INTERFACE_DEF IsNaN<float>
+doctest,cpp,doctest/parts/private/matchers/is_nan.cpp,36,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/path.cpp,3,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/path.cpp,11,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/path.cpp,13,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/path.cpp,47,";(missing=True,parent=declaration)",
+doctest,cpp,doctest/parts/private/path.cpp,51,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/prelude.h,10,";(missing=True,parent=declaration)",
+doctest,cpp,doctest/parts/private/prelude.h,107,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/private/prelude.h,140,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/private/reporter.cpp,8,"ERROR(missing=False,parent=function_definition)",doctest
+doctest,cpp,doctest/parts/private/reporter.cpp,11,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/reporter.cpp,47,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/reporter.cpp,77,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/reporter.h,7,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/private/reporter.h,29,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/private/reporters/common.cpp,4,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/reporters/common.cpp,59,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/reporters/common.h,6,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/private/reporters/common.h,22,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/private/reporters/console.cpp,6,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/reporters/console.cpp,113,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/reporters/console.cpp,134,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/reporters/console.cpp,139,"ERROR(missing=False,parent=binary_expression)",""" -"""
+doctest,cpp,doctest/parts/private/reporters/console.cpp,141,"ERROR(missing=False,parent=binary_expression)",""" -"""
+doctest,cpp,doctest/parts/private/reporters/console.cpp,143,"ERROR(missing=False,parent=binary_expression)",""" -"""
+doctest,cpp,doctest/parts/private/reporters/console.cpp,145,"ERROR(missing=False,parent=binary_expression)",""" -"""
+doctest,cpp,doctest/parts/private/reporters/console.cpp,147,"ERROR(missing=False,parent=binary_expression)",""" -"""
+doctest,cpp,doctest/parts/private/reporters/console.cpp,149,"ERROR(missing=False,parent=binary_expression)",""" -"""
+doctest,cpp,doctest/parts/private/reporters/console.cpp,154,"ERROR(missing=False,parent=binary_expression)",""" -"""
+doctest,cpp,doctest/parts/private/reporters/console.h,7,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/private/reporters/console.h,34,";(missing=True,parent=declaration)",
+doctest,cpp,doctest/parts/private/reporters/console.h,103,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/private/reporters/debug_output_window.cpp,5,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/reporters/debug_output_window.cpp,18,"::(missing=True,parent=qualified_identifier)",
+doctest,cpp,doctest/parts/private/reporters/debug_output_window.cpp,36,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/reporters/debug_output_window.cpp,37,"ERROR(missing=False,parent=preproc_ifdef)","DOCTEST_DEBUG_OUTPUT_REPORTER_OVERRIDE(test_run_end, const TestRunStats &, in)\nDOCTEST_DEBUG_OUTPUT_REPORTER_OVERRIDE(te"
+doctest,cpp,doctest/parts/private/reporters/debug_output_window.cpp,43,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/reporters/debug_output_window.cpp,44,"ERROR(missing=False,parent=preproc_ifdef)","DOCTEST_DEBUG_OUTPUT_REPORTER_OVERRIDE(log_assert, const AssertData &, in)\nDOCTEST_DEBUG_OUTPUT_REPORTER_OVERRIDE(log_me"
+doctest,cpp,doctest/parts/private/reporters/debug_output_window.cpp,55,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/reporters/debug_output_window.h,8,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/private/reporters/debug_output_window.h,17,"ERROR(missing=False,parent=bitfield_clause)",:ostringstream
+doctest,cpp,doctest/parts/private/reporters/debug_output_window.h,40,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/private/reporters/junit.cpp,5,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/reporters/junit.cpp,140,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/reporters/junit.cpp,147,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/reporters/junit.cpp,158,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/reporters/junit.cpp,185,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/reporters/junit.cpp,190,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/reporters/junit.cpp,200,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/reporters/junit.cpp,215,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/reporters/junit.cpp,249,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/reporters/junit.h,8,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/private/reporters/junit.h,21,";(missing=True,parent=field_declaration)",
+doctest,cpp,doctest/parts/private/reporters/junit.h,106,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/private/reporters/xml.cpp,4,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/reporters/xml.cpp,141,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/reporters/xml.cpp,149,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/reporters/xml.cpp,166,"ERROR(missing=False,parent=field_expression)",xml
+doctest,cpp,doctest/parts/private/reporters/xml.cpp,170,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/reporters/xml.cpp,179,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/reporters/xml.cpp,187,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/reporters/xml.cpp,215,"ERROR(missing=False,parent=field_expression)",xml
+doctest,cpp,doctest/parts/private/reporters/xml.cpp,229,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/reporters/xml.cpp,240,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/reporters/xml.h,8,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/private/reporters/xml.h,19,";(missing=True,parent=declaration)",
+doctest,cpp,doctest/parts/private/reporters/xml.h,65,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/private/signals.cpp,5,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/signals.cpp,30,"ERROR(missing=False,parent=function_definition)",CALLBACK
+doctest,cpp,doctest/parts/private/signals.cpp,33,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/signals.cpp,36,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/signals.cpp,76,"ERROR(missing=False,parent=lambda_expression)",DOCTEST_NOEXCEPT
+doctest,cpp,doctest/parts/private/signals.cpp,87,"ERROR(missing=False,parent=lambda_expression)",DOCTEST_NOEXCEPT
+doctest,cpp,doctest/parts/private/signals.cpp,141,"ERROR(missing=False,parent=argument_list)",int
+doctest,cpp,doctest/parts/private/signals.cpp,228,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/signals.h,7,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/private/signals.h,30,"ERROR(missing=False,parent=field_declaration)",CALLBACK
+doctest,cpp,doctest/parts/private/signals.h,46,"ERROR(missing=False,parent=parenthesized_declarator)",DOCTEST_CDECL
+doctest,cpp,doctest/parts/private/signals.h,87,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/private/string.cpp,6,"ERROR(missing=False,parent=function_definition)",doctest
+doctest,cpp,doctest/parts/private/string.cpp,9,"ERROR(missing=False,parent=function_definition)",oss
+doctest,cpp,doctest/parts/private/string.cpp,15,"}(missing=True,parent=initializer_list)",
+doctest,cpp,doctest/parts/private/string.cpp,199,"ERROR(missing=False,parent=call_expression)",->operator[]
+doctest,cpp,doctest/parts/private/string.cpp,209,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/string.cpp,217,"ERROR(missing=False,parent=qualified_identifier)",String
+doctest,cpp,doctest/parts/private/string.cpp,323,"ERROR(missing=False,parent=call_expression)",->operator<<
+doctest,cpp,doctest/parts/private/string.cpp,399,"ERROR(missing=False,parent=translation_unit)",}
+doctest,cpp,doctest/parts/private/string.cpp,401,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/subcase.cpp,8,"ERROR(missing=False,parent=function_definition)",doctest
+doctest,cpp,doctest/parts/private/subcase.cpp,47,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/subcase.cpp,48,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/subcase.cpp,49,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/subcase.cpp,58,"ERROR(missing=False,parent=call_expression)",#else\n        if
+doctest,cpp,doctest/parts/private/subcase.cpp,60,"ERROR(missing=False,parent=binary_expression)",#endif
+doctest,cpp,doctest/parts/private/subcase.cpp,61,")(missing=True,parent=condition_clause)",
+doctest,cpp,doctest/parts/private/subcase.cpp,72,"#endif(missing=True,parent=preproc_if)",
+doctest,cpp,doctest/parts/private/subcase.cpp,77,"ERROR(missing=False,parent=function_definition)",DOCTEST_GCC_SUPPRESS_WARNING_POP\nDOCTEST_MSVC_SUPPRESS_WARNING_POP
+doctest,cpp,doctest/parts/private/subcase.cpp,80,"ERROR(missing=False,parent=qualified_identifier)",operator
+doctest,cpp,doctest/parts/private/test_case.cpp,4,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/test_case.cpp,42,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/test_case.cpp,56,"ERROR(missing=False,parent=function_definition)",TestCase
+doctest,cpp,doctest/parts/private/test_case.cpp,91,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/test_case.h,6,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/private/test_case.h,21,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/private/test_suite.cpp,3,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/test_suite.cpp,34,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/timer.cpp,4,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/timer.cpp,55,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/timer.h,6,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/private/timer.h,40,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/private/traversal.cpp,7,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/traversal.cpp,14,"ERROR(missing=False,parent=function_definition)",DecisionPoint
+doctest,cpp,doctest/parts/private/traversal.cpp,112,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/traversal.h,7,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/private/traversal.h,52,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/private/xml.cpp,5,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/xml.cpp,162,"ERROR(missing=False,parent=function_definition)",DOCTEST_NOEXCEPT
+doctest,cpp,doctest/parts/private/xml.cpp,166,"ERROR(missing=False,parent=function_definition)",DOCTEST_NOEXCEPT
+doctest,cpp,doctest/parts/private/xml.cpp,301,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/private/xml.h,6,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/private/xml.h,41,";(missing=True,parent=declaration)",
+doctest,cpp,doctest/parts/private/xml.h,42,";(missing=True,parent=field_declaration)",
+doctest,cpp,doctest/parts/private/xml.h,120,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/public/assert/comparator.h,6,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/public/assert/comparator.h,19,"ERROR(missing=False,parent=field_declaration)",int
+doctest,cpp,doctest/parts/public/assert/comparator.h,20,"ERROR(missing=False,parent=field_declaration)",int
+doctest,cpp,doctest/parts/public/assert/comparator.h,21,"ERROR(missing=False,parent=field_declaration)",int
+doctest,cpp,doctest/parts/public/assert/comparator.h,47,"ERROR(missing=False,parent=argument_list)",==)
+doctest,cpp,doctest/parts/public/assert/comparator.h,48,"ERROR(missing=False,parent=unary_expression)",=)
+doctest,cpp,doctest/parts/public/assert/comparator.h,49,"ERROR(missing=False,parent=argument_list)",<)
+doctest,cpp,doctest/parts/public/assert/comparator.h,50,"ERROR(missing=False,parent=argument_list)",>)
+doctest,cpp,doctest/parts/public/assert/comparator.h,51,"ERROR(missing=False,parent=binary_expression)",","
+doctest,cpp,doctest/parts/public/assert/comparator.h,51,"ERROR(missing=False,parent=binary_expression)",)
+doctest,cpp,doctest/parts/public/assert/data.h,9,"ERROR(missing=False,parent=function_definition)",doctest
+doctest,cpp,doctest/parts/public/assert/data.h,38,"ERROR(missing=False,parent=labeled_statement)",:\n        StringContains(const String &str)
+doctest,cpp,doctest/parts/public/assert/data.h,40,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/public/assert/data.h,58,"ERROR(missing=False,parent=compound_statement)","AssertData(\n        assertType::Enum at,\n        const char *file,\n        int line,\n        const char *expr,\n        c"
+doctest,cpp,doctest/parts/public/assert/data.h,70,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/public/assert/expression.h,1,"ERROR(missing=False,parent=root)","#ifndef DOCTEST_PARTS_PUBLIC_ASSERT_EXPRESSION\n#define DOCTEST_PARTS_PUBLIC_ASSERT_EXPRESSION\n\n#include ""doctest/parts/p"
+doctest,cpp,doctest/parts/public/assert/handler.h,10,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/public/assert/handler.h,17,"ERROR(missing=False,parent=declaration)",void
+doctest,cpp,doctest/parts/public/assert/handler.h,19,"ERROR(missing=False,parent=declaration)",bool
+doctest,cpp,doctest/parts/public/assert/handler.h,22,"ERROR(missing=False,parent=preproc_def)",DOCTEST_ASSERT_OUT_OF_TESTS(decomp)                                                                            \\n    do 
+doctest,cpp,doctest/parts/public/assert/handler.h,50,"ERROR(missing=False,parent=function_definition)",bool
+doctest,cpp,doctest/parts/public/assert/handler.h,55,"ERROR(missing=False,parent=parameter_list)",lhs
+doctest,cpp,doctest/parts/public/assert/handler.h,56,"ERROR(missing=False,parent=parameter_list)",rhs
+doctest,cpp,doctest/parts/public/assert/handler.h,70,"ERROR(missing=False,parent=function_definition)",bool
+doctest,cpp,doctest/parts/public/assert/handler.h,71,"ERROR(missing=False,parent=parameter_list)",val
+doctest,cpp,doctest/parts/public/assert/handler.h,91,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/public/assert/message.h,9,"ERROR(missing=False,parent=function_definition)",doctest
+doctest,cpp,doctest/parts/public/assert/message.h,21,"ERROR(missing=False,parent=function_definition)",: public MessageData
+doctest,cpp,doctest/parts/public/assert/message.h,25,"ERROR(missing=False,parent=compound_statement)","MessageBuilder(const char *file, int line, assertType::Enum severity)"
+doctest,cpp,doctest/parts/public/assert/message.h,30,"identifier(missing=True,parent=delete_expression)",
+doctest,cpp,doctest/parts/public/assert/message.h,31,"identifier(missing=True,parent=delete_expression)",
+doctest,cpp,doctest/parts/public/assert/message.h,33,"ERROR(missing=False,parent=compound_statement)",~MessageBuilder() noexcept(false)
+doctest,cpp,doctest/parts/public/assert/message.h,36,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/public/assert/message.h,45,"ERROR(missing=False,parent=function_definition)",template <typename T>\n    MessageBuilder
+doctest,cpp,doctest/parts/public/assert/message.h,47,"ERROR(missing=False,parent=call_expression)","->operator,"
+doctest,cpp,doctest/parts/public/assert/message.h,56,"ERROR(missing=False,parent=call_expression)","->operator,"
+doctest,cpp,doctest/parts/public/assert/result.h,1,"ERROR(missing=False,parent=root)","#ifndef DOCTEST_PARTS_PUBLIC_ASSERT_RESULT\n#define DOCTEST_PARTS_PUBLIC_ASSERT_RESULT\n\n#include ""doctest/parts/public/as"
+doctest,cpp,doctest/parts/public/assert/type.h,8,"ERROR(missing=False,parent=function_definition)",doctest
+doctest,cpp,doctest/parts/public/assert/type.h,99,"ERROR(missing=False,parent=declaration)",char
+doctest,cpp,doctest/parts/public/assert/type.h,100,"ERROR(missing=False,parent=declaration)",char
+doctest,cpp,doctest/parts/public/assert/type.h,104,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/public/color.h,9,"ERROR(missing=False,parent=function_definition)",doctest
+doctest,cpp,doctest/parts/public/color.h,29,"ERROR(missing=False,parent=declaration)",std::ostream
+doctest,cpp,doctest/parts/public/color.h,33,";(missing=True,parent=preproc_ifdef)",
+doctest,c,doctest/parts/public/config.h,175,";(missing=True,parent=preproc_if)",
+doctest,c,doctest/parts/public/config.h,176,"ERROR(missing=False,parent=binary_expression)",(
+doctest,c,doctest/parts/public/config.h,176,"ERROR(missing=False,parent=binary_expression)",>)\n#include
+doctest,c,doctest/parts/public/config.h,178,"ERROR(missing=False,parent=binary_expression)",#else\n#include <
+doctest,c,doctest/parts/public/config.h,180,"ERROR(missing=False,parent=binary_expression)",#endif
+doctest,c,doctest/parts/public/config.h,206,"#endif(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/public/context.h,8,"ERROR(missing=False,parent=function_definition)",doctest
+doctest,cpp,doctest/parts/public/context.h,10,"ERROR(missing=False,parent=declaration)",bool
+doctest,cpp,doctest/parts/public/context.h,28,"identifier(missing=True,parent=delete_expression)",
+doctest,cpp,doctest/parts/public/context.h,29,"ERROR(missing=False,parent=delete_expression)",;
+doctest,cpp,doctest/parts/public/context.h,53,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/public/context/options.h,8,"ERROR(missing=False,parent=function_definition)",doctest
+doctest,cpp,doctest/parts/public/context/options.h,61,"::(missing=True,parent=qualified_identifier)",
+doctest,cpp,doctest/parts/public/context/options.h,65,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/public/context_scope.h,9,"ERROR(missing=False,parent=function_definition)",doctest
+doctest,cpp,doctest/parts/public/context_scope.h,12,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/public/context_scope.h,21,"ERROR(missing=False,parent=function_definition)",: public IContextScope
+doctest,cpp,doctest/parts/public/context_scope.h,24,"identifier(missing=True,parent=delete_expression)",
+doctest,cpp,doctest/parts/public/context_scope.h,25,"identifier(missing=True,parent=delete_expression)",
+doctest,cpp,doctest/parts/public/context_scope.h,31,"ERROR(missing=False,parent=compound_statement)",ContextScopeBase(ContextScopeBase &&other) noexcept
+doctest,cpp,doctest/parts/public/context_scope.h,76,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/public/debugger.h,18,"ERROR(missing=False,parent=template_type)",#include
+doctest,cpp,doctest/parts/public/debugger.h,19,";(missing=True,parent=declaration)",
+doctest,cpp,doctest/parts/public/debugger.h,38,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/public/debugger.h,39,"ERROR(missing=False,parent=function_definition)",DebugBreak();\nDOCTEST_GCC_SUPPRESS_WARNING_POP\n#define DOCTEST_BREAK_INTO_DEBUGGER() ::DebugBreak()\n#else // linux\n#defi
+doctest,cpp,doctest/parts/public/debugger.h,51,"ERROR(missing=False,parent=declaration)",bool
+doctest,cpp,doctest/parts/public/debugger.h,57,"#endif(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/public/decorators.h,1,"ERROR(missing=False,parent=root)","#ifndef DOCTEST_PARTS_PUBLIC_DECORATORS\n#define DOCTEST_PARTS_PUBLIC_DECORATORS\n\n#include ""doctest/parts/public/test_cas"
+doctest,cpp,doctest/parts/public/exception_translator.h,8,"ERROR(missing=False,parent=function_definition)",doctest
+doctest,cpp,doctest/parts/public/exception_translator.h,14,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/public/exception_translator.h,41,"ERROR(missing=False,parent=declaration)",void
+doctest,cpp,doctest/parts/public/exception_translator.h,51,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/public/exception_translator.h,69,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/public/exceptions.h,7,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/public/exceptions.h,16,"ERROR(missing=False,parent=declaration)",bool
+doctest,cpp,doctest/parts/public/exceptions.h,19,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/public/exceptions.h,21,"ERROR(missing=False,parent=declaration)",void
+doctest,cpp,doctest/parts/public/exceptions.h,28,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/public/generator.h,7,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/public/generator.h,13,"ERROR(missing=False,parent=declaration)",size_t
+doctest,cpp,doctest/parts/public/generator.h,26,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/public/macros.h,1,"ERROR(missing=False,parent=root)","#ifndef DOCTEST_PARTS_PUBLIC_MACROS\n#define DOCTEST_PARTS_PUBLIC_MACROS\n\n#include ""doctest/parts/public/utility.h""\n\nDOCT"
+doctest,cpp,doctest/parts/public/matchers/approx.h,8,"ERROR(missing=False,parent=function_definition)",doctest
+doctest,cpp,doctest/parts/public/matchers/approx.h,11,"ERROR(missing=False,parent=compound_statement)",Approx(double value)
+doctest,cpp,doctest/parts/public/matchers/approx.h,19,"ERROR(missing=False,parent=pointer_declarator)",=
+doctest,cpp,doctest/parts/public/matchers/approx.h,46,"ERROR(missing=False,parent=declaration)",friend bool
+doctest,cpp,doctest/parts/public/matchers/approx.h,47,"ERROR(missing=False,parent=declaration)",friend bool
+doctest,cpp,doctest/parts/public/matchers/approx.h,48,"ERROR(missing=False,parent=declaration)",friend bool
+doctest,cpp,doctest/parts/public/matchers/approx.h,49,"ERROR(missing=False,parent=declaration)",friend bool
+doctest,cpp,doctest/parts/public/matchers/approx.h,50,"ERROR(missing=False,parent=declaration)",friend bool
+doctest,cpp,doctest/parts/public/matchers/approx.h,51,"ERROR(missing=False,parent=declaration)",friend bool
+doctest,cpp,doctest/parts/public/matchers/approx.h,52,"ERROR(missing=False,parent=declaration)",friend bool
+doctest,cpp,doctest/parts/public/matchers/contains.h,8,"ERROR(missing=False,parent=function_definition)",doctest
+doctest,cpp,doctest/parts/public/matchers/contains.h,19,"ERROR(missing=False,parent=declaration)",String
+doctest,cpp,doctest/parts/public/matchers/contains.h,21,"ERROR(missing=False,parent=declaration)",bool
+doctest,cpp,doctest/parts/public/matchers/contains.h,22,"ERROR(missing=False,parent=declaration)",bool
+doctest,cpp,doctest/parts/public/matchers/contains.h,23,"ERROR(missing=False,parent=declaration)",bool
+doctest,cpp,doctest/parts/public/matchers/contains.h,24,"ERROR(missing=False,parent=declaration)",bool
+doctest,cpp,doctest/parts/public/matchers/contains.h,28,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/public/matchers/is_nan.h,1,"ERROR(missing=False,parent=translation_unit)","#ifndef DOCTEST_PARTS_PUBLIC_MATCHERS_IS_NAN\n#define DOCTEST_PARTS_PUBLIC_MATCHERS_IS_NAN\n\n#include ""doctest/parts/publi"
+doctest,cpp,doctest/parts/public/path.h,8,"ERROR(missing=False,parent=function_definition)",doctest
+doctest,cpp,doctest/parts/public/path.h,10,"ERROR(missing=False,parent=declaration)",char
+doctest,cpp,doctest/parts/public/path.h,14,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/public/reporter.h,14,"ERROR(missing=False,parent=function_definition)",doctest
+doctest,cpp,doctest/parts/public/reporter.h,100,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/public/reporter.h,113,"ERROR(missing=False,parent=declaration)",void
+doctest,cpp,doctest/parts/public/reporter.h,129,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/public/std/fwd.h,6,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/public/std/fwd.h,9,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/public/std/fwd.h,13,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/public/std/fwd.h,19,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/public/std/fwd.h,49,";(missing=True,parent=preproc_else)",
+doctest,cpp,doctest/parts/public/std/fwd.h,57,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/public/std/type_traits.h,6,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/public/std/type_traits.h,10,"ERROR(missing=False,parent=template_type)",#include
+doctest,cpp,doctest/parts/public/std/type_traits.h,11,";(missing=True,parent=declaration)",
+doctest,cpp,doctest/parts/public/std/type_traits.h,30,"ERROR(missing=False,parent=field_declaration)",bool
+doctest,cpp,doctest/parts/public/std/type_traits.h,34,"ERROR(missing=False,parent=field_declaration)",bool
+doctest,cpp,doctest/parts/public/std/type_traits.h,77,"ERROR(missing=False,parent=field_declaration)",bool
+doctest,cpp,doctest/parts/public/std/type_traits.h,107,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/public/std/utility.h,8,"ERROR(missing=False,parent=function_definition)",doctest
+doctest,cpp,doctest/parts/public/std/utility.h,16,"ERROR(missing=False,parent=function_definition)",T
+doctest,cpp,doctest/parts/public/std/utility.h,16,"ERROR(missing=False,parent=function_definition)",DOCTEST_NOEXCEPT
+doctest,cpp,doctest/parts/public/std/utility.h,22,"ERROR(missing=False,parent=function_definition)",T
+doctest,cpp,doctest/parts/public/std/utility.h,22,"ERROR(missing=False,parent=function_definition)",DOCTEST_NOEXCEPT
+doctest,cpp,doctest/parts/public/std/utility.h,32,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/public/string.h,11,"ERROR(missing=False,parent=function_definition)",doctest
+doctest,cpp,doctest/parts/public/string.h,55,"ERROR(missing=False,parent=init_declarator)",len
+doctest,cpp,doctest/parts/public/string.h,56,"ERROR(missing=False,parent=init_declarator)",last
+doctest,cpp,doctest/parts/public/string.h,84,"ERROR(missing=False,parent=init_declarator)",npos
+doctest,cpp,doctest/parts/public/string.h,86,"ERROR(missing=False,parent=compound_statement)",String() noexcept
+doctest,cpp,doctest/parts/public/string.h,87,"ERROR(missing=False,parent=compound_statement)",~String()
+doctest,cpp,doctest/parts/public/string.h,89,"ERROR(missing=False,parent=compound_statement)",String(const char *in)
+doctest,cpp,doctest/parts/public/string.h,90,"ERROR(missing=False,parent=compound_statement)","String(const char *in, size_type in_size)"
+doctest,cpp,doctest/parts/public/string.h,92,"ERROR(missing=False,parent=compound_statement)","String(std::istream &in, size_type in_size)"
+doctest,cpp,doctest/parts/public/string.h,98,"ERROR(missing=False,parent=compound_statement)",String(const String &other)
+doctest,cpp,doctest/parts/public/subcase.h,8,"ERROR(missing=False,parent=function_definition)",doctest
+doctest,cpp,doctest/parts/public/subcase.h,25,"ERROR(missing=False,parent=compound_statement)","Subcase(const String &name, const char *file, int line)"
+doctest,cpp,doctest/parts/public/subcase.h,28,"identifier(missing=True,parent=delete_expression)",
+doctest,cpp,doctest/parts/public/subcase.h,29,"ERROR(missing=False,parent=delete_expression)",;
+doctest,cpp,doctest/parts/public/subcase.h,42,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/public/test_case.h,9,"ERROR(missing=False,parent=function_definition)",doctest
+doctest,cpp,doctest/parts/public/test_case.h,31,"ERROR(missing=False,parent=function_definition)",TestCase : public
+doctest,cpp,doctest/parts/public/test_case.h,39,"ERROR(missing=False,parent=compound_statement)","TestCase(\n        funcType test,\n        const char *file,\n        unsigned line,\n        const TestSuite &test_suite,\n "
+doctest,cpp,doctest/parts/public/test_case.h,48,"ERROR(missing=False,parent=compound_statement)",TestCase(const TestCase &other) noexcept
+doctest,cpp,doctest/parts/public/test_case.h,51,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/public/test_case.h,55,"ERROR(missing=False,parent=declaration)",TestCase
+doctest,cpp,doctest/parts/public/test_case.h,55,"identifier(missing=True,parent=delete_expression)",
+doctest,cpp,doctest/parts/public/test_case.h,71,"ERROR(missing=False,parent=declaration)",int
+doctest,cpp,doctest/parts/public/test_case.h,78,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/public/test_suite.h,6,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/public/test_suite.h,34,"ERROR(missing=False,parent=declaration)",int
+doctest,cpp,doctest/parts/public/test_suite.h,43,"ERROR(missing=False,parent=declaration)",doctest::detail::TestSuite
+doctest,cpp,doctest/parts/public/test_suite.h,49,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/public/test_suite.h,55,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/public/utility.h,6,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,doctest/parts/public/utility.h,41,";(missing=True,parent=expression_statement)",
+doctest,cpp,doctest/parts/public/utility.h,42,"ERROR(missing=False,parent=function_definition)",int
+doctest,cpp,doctest/parts/public/utility.h,45,";(missing=True,parent=declaration_list)",
+doctest,cpp,doctest/parts/public/utility.h,54,";(missing=True,parent=preproc_ifdef)",
+doctest,c,doctest/parts/public/warnings.h,80,";(missing=True,parent=expression_statement)",
+doctest,c,doctest/parts/public/warnings.h,81,";(missing=True,parent=expression_statement)",
+doctest,c,doctest/parts/public/warnings.h,82,";(missing=True,parent=expression_statement)",
+doctest,c,doctest/parts/public/warnings.h,84,";(missing=True,parent=expression_statement)",
+doctest,c,doctest/parts/public/warnings.h,85,";(missing=True,parent=expression_statement)",
+doctest,c,doctest/parts/public/warnings.h,86,";(missing=True,parent=expression_statement)",
+doctest,c,doctest/parts/public/warnings.h,87,";(missing=True,parent=expression_statement)",
+doctest,c,doctest/parts/public/warnings.h,88,";(missing=True,parent=expression_statement)",
+doctest,c,doctest/parts/public/warnings.h,89,";(missing=True,parent=expression_statement)",
+doctest,c,doctest/parts/public/warnings.h,90,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/alternative_macros.cpp,3,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/alternative_macros.cpp,8,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/alternative_macros.cpp,9,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/alternative_macros.cpp,10,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/assert_returns_disabled.cpp,5,"ERROR(missing=False,parent=template_type)",#include
+doctest,cpp,examples/all_features/assert_returns_disabled.cpp,6,";(missing=True,parent=declaration)",
+doctest,cpp,examples/all_features/assert_returns_disabled.cpp,15,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/assert_returns_disabled.cpp,39,"ERROR(missing=False,parent=argument_list)",", int"
+doctest,cpp,examples/all_features/assert_returns_disabled.cpp,49,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/assertion_macros.cpp,6,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/assertion_macros.cpp,11,";(missing=True,parent=declaration)",
+doctest,cpp,examples/all_features/assertion_macros.cpp,27,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/assertion_macros.cpp,33,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/assertion_macros.cpp,36,"ERROR(missing=False,parent=argument_list)",", int"
+doctest,cpp,examples/all_features/assertion_macros.cpp,37,"ERROR(missing=False,parent=argument_list)",", char"
+doctest,cpp,examples/all_features/assertion_macros.cpp,38,"ERROR(missing=False,parent=argument_list)",", int"
+doctest,cpp,examples/all_features/assertion_macros.cpp,43,"ERROR(missing=False,parent=argument_list)",", bool"
+doctest,cpp,examples/all_features/assertion_macros.cpp,44,"ERROR(missing=False,parent=argument_list)",", int"
+doctest,cpp,examples/all_features/assertion_macros.cpp,45,"ERROR(missing=False,parent=argument_list)",", int"
+doctest,cpp,examples/all_features/asserts_used_outside_of_tests.cpp,9,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/asserts_used_outside_of_tests.cpp,14,";(missing=True,parent=declaration)",
+doctest,cpp,examples/all_features/asserts_used_outside_of_tests.cpp,17,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/concurrency.cpp,5,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,examples/all_features/concurrency.cpp,12,";(missing=True,parent=declaration)",
+doctest,cpp,examples/all_features/concurrency.cpp,14,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/concurrency.cpp,27,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/concurrency.cpp,32,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/concurrency.cpp,41,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/coverage_maxout.cpp,5,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/coverage_maxout.cpp,9,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/coverage_maxout.cpp,17,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/coverage_maxout.cpp,118,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/coverage_maxout.cpp,119,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/coverage_maxout.cpp,123,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/coverage_maxout.cpp,127,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/double_stringification.cpp,4,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/double_stringification.cpp,8,"ERROR(missing=False,parent=function_definition)",App
+doctest,cpp,examples/all_features/double_stringification.cpp,15,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/enums.cpp,5,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/enums.cpp,55,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/enums.cpp,76,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/generators.cpp,6,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/generators.cpp,17,";(missing=True,parent=declaration)",
+doctest,cpp,examples/all_features/generators.cpp,23,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/generators.cpp,34,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/generators.cpp,46,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/generators.cpp,54,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/generators.cpp,61,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/generators.cpp,73,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/generators.cpp,79,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/generators.cpp,89,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/header.h,8,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/header.h,19,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/header.h,20,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/header.h,32,"ERROR(missing=False,parent=argument_list)","char) {\n    FAIL("""");\n}\n\nTEST_CASE_TEMPLATE_DEFINE(""template 2"", T, header_test)"
+doctest,cpp,examples/all_features/header.h,40,"ERROR(missing=False,parent=argument_list)",TEST_CASE_TEMPLATE_INVOKE(header_test
+doctest,cpp,examples/all_features/header.h,44,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/header.h,47,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/header.h,64,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/logging.cpp,5,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/logging.cpp,9,";(missing=True,parent=declaration)",
+doctest,cpp,examples/all_features/logging.cpp,32,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/logging.cpp,49,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/logging.cpp,68,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/logging.cpp,73,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/logging.cpp,78,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/main.cpp,38,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/main.cpp,43,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/no_failures.cpp,3,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/no_failures.cpp,5,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/no_failures.cpp,9,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/no_failures.cpp,10,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/no_failures.cpp,15,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/reporters_and_listeners.cpp,3,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/reporters_and_listeners.cpp,8,";(missing=True,parent=declaration)",
+doctest,cpp,examples/all_features/reporters_and_listeners.cpp,10,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/reporters_and_listeners.cpp,11,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/reporters_and_listeners.cpp,13,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/reporters_and_listeners.cpp,14,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/reporters_and_listeners.cpp,15,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/reporters_and_listeners.cpp,16,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/stringification.cpp,41,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/stringification.cpp,56,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/stringification.cpp,89,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/stringification.cpp,100,";(missing=True,parent=declaration)",
+doctest,cpp,examples/all_features/stringification.cpp,194,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/stringification.cpp,266,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/stringification.cpp,279,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/stringification.cpp,307,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/subcases.cpp,5,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/subcases.cpp,12,";(missing=True,parent=declaration)",
+doctest,cpp,examples/all_features/subcases.cpp,14,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/subcases.cpp,16,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/subcases.cpp,20,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/subcases.cpp,22,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/subcases.cpp,25,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/subcases.cpp,30,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/subcases.cpp,32,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/subcases.cpp,35,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/templated_test_cases.cpp,3,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/templated_test_cases.cpp,13,"ERROR(missing=False,parent=argument_list)",char
+doctest,cpp,examples/all_features/templated_test_cases.cpp,13,"ERROR(missing=False,parent=argument_list)",int) {\n    T var = T();\n    --var;\n    CHECK(var == -1);\n}
+doctest,cpp,examples/all_features/templated_test_cases.cpp,20,")(missing=True,parent=argument_list)",
+doctest,cpp,examples/all_features/templated_test_cases.cpp,22,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/templated_test_cases.cpp,31,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/templated_test_cases.cpp,36,"ERROR(missing=False,parent=translation_unit)","TEST_CASE_TEMPLATE_INVOKE(test_id, signed char, short, int)"
+doctest,cpp,examples/all_features/templated_test_cases.cpp,37,"ERROR(missing=False,parent=translation_unit)","TEST_CASE_TEMPLATE_INVOKE(test_id, double, double)"
+doctest,cpp,examples/all_features/templated_test_cases.cpp,55,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/templated_test_cases.cpp,70,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/test_cases_and_suites.cpp,5,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/test_cases_and_suites.cpp,10,"ERROR(missing=False,parent=function_definition)",int
+doctest,cpp,examples/all_features/test_cases_and_suites.cpp,21,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/test_cases_and_suites.cpp,23,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/test_cases_and_suites.cpp,29,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/test_cases_and_suites.cpp,30,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/test_cases_and_suites.cpp,34,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/test_cases_and_suites.cpp,41,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/test_cases_and_suites.cpp,47,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/all_features/test_cases_and_suites.cpp,52,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/combining_the_same_tests_built_differently_in_multiple_shared_objects/default.cpp,6,"ERROR(missing=False,parent=function_definition)",void
+doctest,c,examples/combining_the_same_tests_built_differently_in_multiple_shared_objects/foo.h,5,";(missing=True,parent=expression_statement)",
+doctest,c,examples/combining_the_same_tests_built_differently_in_multiple_shared_objects/foo.h,6,";(missing=True,parent=expression_statement)",
+doctest,c,examples/combining_the_same_tests_built_differently_in_multiple_shared_objects/foo.h,25,";(missing=True,parent=expression_statement)",
+doctest,c,examples/combining_the_same_tests_built_differently_in_multiple_shared_objects/foo.h,33,";(missing=True,parent=expression_statement)",
+doctest,c,examples/combining_the_same_tests_built_differently_in_multiple_shared_objects/foo.h,40,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/combining_the_same_tests_built_differently_in_multiple_shared_objects/main.cpp,4,"ERROR(missing=False,parent=declaration)",void
+doctest,cpp,examples/combining_the_same_tests_built_differently_in_multiple_shared_objects/main.cpp,5,"ERROR(missing=False,parent=declaration)",void
+doctest,cpp,examples/combining_the_same_tests_built_differently_in_multiple_shared_objects/main.cpp,7,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/combining_the_same_tests_built_differently_in_multiple_shared_objects/return42.cpp,7,"ERROR(missing=False,parent=function_definition)",void
+doctest,cpp,examples/combining_the_same_tests_built_differently_in_multiple_shared_objects/test_runner.cpp,5,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/exe_with_static_libs/lib_1_src1.cpp,2,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/exe_with_static_libs/lib_1_src1.cpp,6,";(missing=True,parent=declaration)",
+doctest,cpp,examples/exe_with_static_libs/lib_1_src2.cpp,2,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/exe_with_static_libs/lib_1_src2.cpp,6,";(missing=True,parent=declaration)",
+doctest,cpp,examples/exe_with_static_libs/lib_2_src.cpp,2,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/exe_with_static_libs/lib_2_src.cpp,6,";(missing=True,parent=declaration)",
+doctest,cpp,examples/exe_with_static_libs/main.cpp,4,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/executable_dll_and_plugin/dll.cpp,4,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/executable_dll_and_plugin/dll.cpp,8,";(missing=True,parent=declaration)",
+doctest,cpp,examples/executable_dll_and_plugin/dll.cpp,13,"ERROR(missing=False,parent=declaration)",void
+doctest,cpp,examples/executable_dll_and_plugin/dll.cpp,14,"ERROR(missing=False,parent=function_definition)",void
+doctest,cpp,examples/executable_dll_and_plugin/implementation.cpp,5,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/executable_dll_and_plugin/implementation.cpp,9,";(missing=True,parent=declaration)",
+doctest,cpp,examples/executable_dll_and_plugin/implementation_2.cpp,4,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/executable_dll_and_plugin/implementation_2.cpp,8,";(missing=True,parent=declaration)",
+doctest,cpp,examples/executable_dll_and_plugin/main.cpp,4,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/executable_dll_and_plugin/main.cpp,6,"ERROR(missing=False,parent=translation_unit)","DOCTEST_MAKE_STD_HEADERS_CLEAN_FROM_WARNINGS_ON_WALL_END\n\ntemplate <typename T>\nstatic int conditional_throw(bool in, co"
+doctest,cpp,examples/executable_dll_and_plugin/main.cpp,17,"ERROR(missing=False,parent=translation_unit)","}\n\nTEST_CASE(""executable"") {\n    std::cout << ""I am a test from the executable!"" << std::endl"
+doctest,cpp,examples/executable_dll_and_plugin/main.cpp,22,"ERROR(missing=False,parent=translation_unit)",}
+doctest,cpp,examples/executable_dll_and_plugin/main.cpp,27,";(missing=True,parent=declaration)",
+doctest,cpp,examples/executable_dll_and_plugin/main.cpp,29,";(missing=True,parent=preproc_ifdef)",
+doctest,cpp,examples/executable_dll_and_plugin/main.cpp,51,"ERROR(missing=False,parent=declaration)",void
+doctest,cpp,examples/executable_dll_and_plugin/plugin.cpp,4,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/executable_dll_and_plugin/plugin.cpp,9,";(missing=True,parent=declaration)",
+doctest,cpp,examples/executable_dll_and_plugin/plugin.cpp,10,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/executable_dll_and_plugin/plugin.cpp,11,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/installed_doctest_cmake/dll/dll.cpp,18,";(missing=True,parent=expression_statement)",
+doctest,c,examples/installed_doctest_cmake/dll/dll.h,6,"ERROR(missing=False,parent=declaration)",void
+doctest,cpp,examples/installed_doctest_cmake/dll/main.cpp,25,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/installed_doctest_cmake/executable/main.cpp,23,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/mpi/mpi.cpp,14,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/mpi/mpi.cpp,27,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/mpi/mpi.cpp,35,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/mpi/mpi.cpp,37,";(missing=True,parent=expression_statement)",
+doctest,cpp,examples/mpi/mpi.cpp,40,";(missing=True,parent=expression_statement)",
+doctest,cpp,scripts/hello_world.cpp,8,";(missing=True,parent=expression_statement)",
+doctest,cpp,scripts/how_stuff_works/how_subcases_work.cpp,80,";(missing=True,parent=expression_statement)",
+doctest,cpp,scripts/how_stuff_works/how_subcases_work.cpp,86,";(missing=True,parent=expression_statement)",
+doctest,cpp,scripts/how_stuff_works/how_subcases_work.cpp,92,";(missing=True,parent=expression_statement)",
+doctest,cpp,scripts/how_stuff_works/how_subcases_work.cpp,98,";(missing=True,parent=expression_statement)",
+doctest,cpp,scripts/how_stuff_works/testing_crash_scenarios.cpp,4,";(missing=True,parent=expression_statement)",
+doctest,cpp,scripts/how_stuff_works/testing_crash_scenarios.cpp,14,";(missing=True,parent=declaration)",
+doctest,cpp,scripts/how_stuff_works/testing_crash_scenarios.cpp,15,";(missing=True,parent=expression_statement)",
+doctest,cpp,scripts/how_stuff_works/testing_crash_scenarios.cpp,17,";(missing=True,parent=expression_statement)",
+doctest,cpp,scripts/how_stuff_works/testing_crash_scenarios.cpp,18,";(missing=True,parent=expression_statement)",
+doctest,cpp,scripts/how_stuff_works/testing_crash_scenarios.cpp,19,";(missing=True,parent=expression_statement)",
+doctest,cpp,scripts/how_stuff_works/testing_crash_scenarios.cpp,22,";(missing=True,parent=expression_statement)",
+doctest,cpp,scripts/how_stuff_works/testing_crash_scenarios.cpp,26,";(missing=True,parent=expression_statement)",
+doctest,cpp,scripts/playground/test.cpp,3,";(missing=True,parent=expression_statement)",
+doctest,cpp,scripts/playground/test.cpp,6,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/common/utils/callback.h,41,"ERROR(missing=False,parent=template_argument_list)",R
+doctest,cpp,tests/common/utils/callback.h,53,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/common/utils/callback.h,111,";(missing=True,parent=declaration_list)",
+doctest,cpp,tests/common/utils/text.h,28,"::(missing=True,parent=qualified_identifier)",
+doctest,cpp,tests/common/utils/text.h,90,";(missing=True,parent=declaration_list)",
+doctest,cpp,tests/doctest/assert/test_expression.cpp,33,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/assert/test_expression.cpp,70,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/assert/test_expression.cpp,71,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/assert/test_expression.cpp,75,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/assert/test_expression.cpp,79,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/assert/test_expression.cpp,83,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/assert/test_expression.cpp,87,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/assert/test_expression.cpp,91,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/assert/test_expression.cpp,96,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/assert/test_expression.cpp,101,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/assert/test_message.cpp,4,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/assert/test_type.cpp,3,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/assert/test_type.cpp,67,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/matchers/test_approx.cpp,38,"ERROR(missing=False,parent=argument_list)","float, double, long double) {\n    const auto m = Approx(T(1)).epsilon(T(2)).scale(T(3));\n\n    CHECK(m.m_value == Approx("
+doctest,cpp,tests/doctest/matchers/test_approx.cpp,46,"ERROR(missing=False,parent=argument_list)","float, double, long"
+doctest,cpp,tests/doctest/matchers/test_approx.cpp,46,"ERROR(missing=False,parent=compound_literal_expression)",)
+doctest,cpp,tests/doctest/matchers/test_approx.cpp,47,"ERROR(missing=False,parent=initializer_list)","const auto m = Approx(100.0).epsilon(0.01).scale(3);\n    CAPTURE(bounds::determine(m)); // [98.97, 101.04]\n\n    // clang"
+doctest,cpp,tests/doctest/matchers/test_approx.cpp,128,"ERROR(missing=False,parent=initializer_list)",CHECK_FALSE(too_small >= m);\n        CHECK      (small     >= m);\n        CHECK      (center    >= m);\n        CHECK    
+doctest,cpp,tests/doctest/matchers/test_approx.cpp,138,"ERROR(missing=False,parent=initializer_list)",;
+doctest,cpp,tests/doctest/matchers/test_approx.cpp,143,"ERROR(missing=False,parent=binary_expression)","TEST_CASE(""Comparison with finite floating-point values"""
+doctest,cpp,tests/doctest/matchers/test_approx.cpp,143,"ERROR(missing=False,parent=assignment_expression)",{\n    const auto epsilon
+doctest,cpp,tests/doctest/matchers/test_approx.cpp,144,")(missing=True,parent=argument_list)",
+doctest,cpp,tests/doctest/matchers/test_approx.cpp,148,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/matchers/test_contains.cpp,4,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/matchers/test_contains.cpp,11,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/matchers/test_is_nan.cpp,6,"ERROR(missing=False,parent=translation_unit)","TEST_CASE_TEMPLATE(""Stringification"", F, float, double, long double) {\n    constexpr auto inf = std::numeric_limits<F>::"
+doctest,cpp,tests/doctest/test_color.ansi.cpp,28,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_color.ansi.cpp,29,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_color.ansi.cpp,47,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_color.none.cpp,19,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_color.win32.cpp,39,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_color.win32.cpp,40,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_color.win32.cpp,41,"ERROR(missing=False,parent=declaration_list)",DOCTEST_MSVC_SUPPRESS_WARNING_WITH_PUSH(4273)\nHANDLE
+doctest,cpp,tests/doctest/test_color.win32.cpp,42,"ERROR(missing=False,parent=parameter_declaration)",DWORD
+doctest,cpp,tests/doctest/test_color.win32.cpp,47,"ERROR(missing=False,parent=function_definition)",WINAPI
+doctest,cpp,tests/doctest/test_color.win32.cpp,48,"ERROR(missing=False,parent=parameter_declaration)",HANDLE
+doctest,cpp,tests/doctest/test_color.win32.cpp,48,"::(missing=True,parent=qualified_identifier)",
+doctest,cpp,tests/doctest/test_color.win32.cpp,53,"ERROR(missing=False,parent=function_definition)",WINAPI
+doctest,cpp,tests/doctest/test_color.win32.cpp,53,"ERROR(missing=False,parent=parameter_declaration)",HANDLE
+doctest,cpp,tests/doctest/test_color.win32.cpp,53,"ERROR(missing=False,parent=parameter_declaration)",WORD
+doctest,cpp,tests/doctest/test_debugger.cpp,3,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_debugger.cpp,6,"ERROR(missing=False,parent=binary_expression)",#include
+doctest,cpp,tests/doctest/test_debugger.cpp,7,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_debugger.cpp,17,"ERROR(missing=False,parent=function_definition)",debugger
+doctest,cpp,tests/doctest/test_debugger.cpp,21,"ERROR(missing=False,parent=function_definition)",WINAPI
+doctest,cpp,tests/doctest/test_debugger.cpp,47,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_debugger.cpp,53,";(missing=True,parent=preproc_elif)",
+doctest,cpp,tests/doctest/test_debugger.cpp,67,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_debugger.cpp,73,";(missing=True,parent=preproc_if)",
+doctest,cpp,tests/doctest/test_debugger.cpp,80,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_exception_translator.cpp,45,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_exception_translator.cpp,46,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_exception_translator.cpp,58,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_exception_translator.cpp,70,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_filters.cpp,9,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_filters.cpp,13,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_filters.cpp,19,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_filters.cpp,20,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_filters.cpp,33,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_filters.cpp,46,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_filters.cpp,47,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_filters.cpp,57,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_filters.cpp,67,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_filters.cpp,78,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_path.cpp,26,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_path.cpp,30,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_path.cpp,41,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_path.cpp,53,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_platform.cpp,40,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_platform.cpp,58,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_string.cpp,2,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_string.cpp,30,"ERROR(missing=False,parent=function_definition)",bool
+doctest,cpp,tests/doctest/test_string.cpp,69,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_string.cpp,70,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_string.cpp,79,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_string.cpp,80,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_string.cpp,89,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_string.cpp,99,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_string.cpp,100,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_string.cpp,109,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_traversal.cpp,10,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_traversal.cpp,58,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_traversal.cpp,74,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_traversal.cpp,93,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_xml.cpp,24,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_xml.cpp,31,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_xml.cpp,42,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_xml.cpp,43,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_xml.cpp,56,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_xml.cpp,69,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_xml.cpp,81,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_xml.cpp,94,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_xml.cpp,95,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/doctest/test_xml.cpp,109,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/regression/test.443/namespace1.cpp,3,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/regression/test.443/namespace1.cpp,8,"ERROR(missing=False,parent=function_definition)",user1
+doctest,cpp,tests/regression/test.443/namespace1.cpp,16,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/regression/test.443/namespace1.cpp,17,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/regression/test.443/namespace1.cpp,23,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/regression/test.443/namespace2.cpp,3,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/regression/test.443/namespace2.cpp,8,"ERROR(missing=False,parent=function_definition)",user2
+doctest,cpp,tests/regression/test.443/namespace2.cpp,19,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/regression/test.443/namespace3.cpp,3,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/regression/test.443/namespace3.cpp,8,"ERROR(missing=False,parent=function_definition)",user3
+doctest,cpp,tests/regression/test.443/namespace3.cpp,19,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/regression/test.443/namespace4.cpp,3,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/regression/test.443/namespace4.cpp,8,"ERROR(missing=False,parent=function_definition)",user4
+doctest,cpp,tests/regression/test.443/namespace4.cpp,30,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/regression/test.443/namespace5.cpp,3,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/regression/test.443/namespace5.cpp,8,"ERROR(missing=False,parent=function_definition)",user6
+doctest,cpp,tests/regression/test.443/namespace5.cpp,30,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/regression/test.443/namespace6.cpp,3,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/regression/test.443/namespace6.cpp,8,"ERROR(missing=False,parent=function_definition)",user6
+doctest,cpp,tests/regression/test.443/namespace6.cpp,30,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/regression/test.443/namespace7.cpp,3,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/regression/test.443/namespace7.cpp,8,"ERROR(missing=False,parent=function_definition)",user6
+doctest,cpp,tests/regression/test.443/namespace7.cpp,27,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/regression/test.443/namespace7.cpp,28,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/regression/test.443/namespace7.cpp,34,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/regression/test.443/namespace8.cpp,3,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/regression/test.443/namespace8.cpp,8,"ERROR(missing=False,parent=function_definition)",user6
+doctest,cpp,tests/regression/test.443/namespace8.cpp,27,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/regression/test.443/namespace8.cpp,28,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/regression/test.443/namespace8.cpp,34,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/regression/test.443/namespace9.cpp,3,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/regression/test.443/namespace9.cpp,8,"ERROR(missing=False,parent=function_definition)",user9a
+doctest,cpp,tests/regression/test.443/namespace9.cpp,16,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/regression/test.443/namespace9.cpp,17,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/regression/test.443/namespace9.cpp,30,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/regression/test.443/namespace9.cpp,31,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/regression/test.443/namespace9.cpp,37,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/regression/test.630.cpp,5,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/regression/test.630.cpp,25,"ERROR(missing=False,parent=function_definition)",MoveOnly
+doctest,cpp,tests/regression/test.630.cpp,31,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/regression/test.651.cpp,5,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/regression/test.651.cpp,25,"ERROR(missing=False,parent=function_definition)",struct
+doctest,cpp,tests/regression/test.651.cpp,36,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/regression/test.651.cpp,37,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/regression/test.651.cpp,45,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/regression/test.782.cpp,4,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/regression/test.782.cpp,10,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/regression/test.782.cpp,11,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/regression/test.782.cpp,12,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/regression/test.786.cpp,4,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/regression/test.786.cpp,16,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/regression/test.786.cpp,17,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/regression/test.786.cpp,31,"ERROR(missing=False,parent=declaration)",p
+doctest,cpp,tests/regression/test.873.cpp,8,";(missing=True,parent=declaration)",
+doctest,cpp,tests/regression/test.873.cpp,9,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/regression/test.873.cpp,10,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/regression/test.873.cpp,11,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/regression/test.873.cpp,27,";(missing=True,parent=declaration_list)",
+doctest,cpp,tests/regression/test.915.cpp,15,";(missing=True,parent=expression_statement)",
+doctest,cpp,tests/regression/test.915.cpp,17,";(missing=True,parent=expression_statement)",
+zod,typescript,packages/zod/src/v4/classic/schemas.ts,35,"ERROR(missing=False,parent=type_parameters)",out
+zod,typescript,packages/zod/src/v4/classic/schemas.ts,36,"ERROR(missing=False,parent=type_parameters)",out
+zod,typescript,packages/zod/src/v4/classic/schemas.ts,37,"ERROR(missing=False,parent=type_parameters)",out
+zod,typescript,packages/zod/src/v4/classic/schemas.ts,170,"ERROR(missing=False,parent=type_parameters)",out
+zod,typescript,packages/zod/src/v4/classic/schemas.ts,1580,"ERROR(missing=False,parent=type_parameters)",out
+zod,typescript,packages/zod/src/v4/classic/schemas.ts,1581,"ERROR(missing=False,parent=type_parameters)",out
+zod,typescript,packages/zod/src/v4/classic/schemas.ts,2093,"ERROR(missing=False,parent=type_parameter)",T
+zod,typescript,packages/zod/src/v4/core/checks.ts,28,"ERROR(missing=False,parent=type_parameter)",T
+zod,typescript,packages/zod/src/v4/core/schemas.ts,183,"ERROR(missing=False,parent=type_parameter)",O
+zod,typescript,packages/zod/src/v4/core/schemas.ts,183,"ERROR(missing=False,parent=type_parameter)",I
+zod,typescript,packages/zod/src/v4/core/schemas.ts,2076,"ERROR(missing=False,parent=type_parameters)",out
+zod,typescript,packages/zod/src/v4/core/schemas.ts,2077,"ERROR(missing=False,parent=type_parameters)",out
+zod,typescript,packages/zod/src/v4/core/schemas.ts,2092,"ERROR(missing=False,parent=type_parameters)",out
+zod,typescript,packages/zod/src/v4/core/schemas.ts,2093,"ERROR(missing=False,parent=type_parameters)",out
+zod,typescript,packages/zod/src/v4/core/schemas.ts,3711,"ERROR(missing=False,parent=type_parameter)",T
+zod,typescript,packages/zod/src/v4/mini/schemas.ts,10,"ERROR(missing=False,parent=type_parameters)",out
+zod,typescript,packages/zod/src/v4/mini/schemas.ts,11,"ERROR(missing=False,parent=type_parameters)",out
+zod,typescript,packages/zod/src/v4/mini/schemas.ts,12,"ERROR(missing=False,parent=type_parameters)",out
+zod,typescript,packages/zod/src/v4/mini/schemas.ts,42,"ERROR(missing=False,parent=type_parameters)",out
+zod,typescript,packages/zod/src/v4/mini/schemas.ts,907,"ERROR(missing=False,parent=type_parameters)",out
+zod,typescript,packages/zod/src/v4/mini/schemas.ts,908,"ERROR(missing=False,parent=type_parameters)",out

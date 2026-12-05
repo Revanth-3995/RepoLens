@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\caption{End-to-End Runtime, Peak RSS Memory, and Storage Efficiency vs Baselines}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Tool} & \textbf{ReposMeasured} & \textbf{MedianWallMs} & \textbf{MedianPeakRSS\_MB} & \textbf{MedianKBPerKLOC} \\
+\midrule
+repolens\_p1 & 42 & 1356.2 & 74.2 & 221.5 \\
+repolens\_p2 & 42 & 2262.0 & 83.4 & 402.6 \\
+aider\_style & 42 & 1204.6 & - & - \\
+ctags & 42 & 168.3 & 7.8 & - \\
+lizard & 42 & 1066.1 & 31.0 & - \\
+pycg & 2 & 24292.1 & 70.3 & - \\
+radon & 7 & 667.2 & 36.2 & - \\
+ripgrep & 42 & 57.0 & 6.9 & - \\
+tree\_sitter\_tags & 42 & 742.7 & 34.9 & - \\
+\bottomrule
+\end{tabular}
+\end{table}

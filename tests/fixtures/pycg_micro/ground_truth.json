@@ -1,0 +1,86 @@
+{
+  "arguments": [
+    [
+      "arguments.caller",
+      "arguments.apply"
+    ],
+    [
+      "arguments.apply",
+      "arguments.target"
+    ]
+  ],
+  "assignments": [
+    [
+      "assignments.caller",
+      "assignments.impl"
+    ]
+  ],
+  "builtins": [],
+  "classes": [
+    [
+      "classes.caller",
+      "classes.Box"
+    ],
+    [
+      "classes.caller",
+      "classes.Box.get"
+    ]
+  ],
+  "decorators": [
+    [
+      "decorators.caller",
+      "decorators.work"
+    ]
+  ],
+  "dicts": [
+    [
+      "dicts.caller",
+      "dicts.on_a"
+    ]
+  ],
+  "direct_calls": [
+    [
+      "direct_calls.caller",
+      "direct_calls.callee"
+    ]
+  ],
+  "imports": [
+    [
+      "imports.caller",
+      "direct_calls.callee"
+    ]
+  ],
+  "inheritance": [
+    [
+      "inheritance.Child.run",
+      "inheritance.Base.run"
+    ]
+  ],
+  "lambdas": [],
+  "mro": [
+    [
+      "mro.C.use",
+      "mro.A.ping"
+    ]
+  ],
+  "nested_functions": [
+    [
+      "nested_functions.outer",
+      "nested_functions.outer.inner"
+    ]
+  ],
+  "returns": [
+    [
+      "returns.make_maker",
+      "returns.Maker"
+    ],
+    [
+      "returns.caller",
+      "returns.make_maker"
+    ],
+    [
+      "returns.caller",
+      "returns.Maker.build"
+    ]
+  ]
+}

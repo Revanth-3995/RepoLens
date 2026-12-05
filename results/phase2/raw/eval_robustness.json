@@ -1,0 +1,309 @@
+{
+  "curve_summary": {
+    "10pct_by_kind": {
+      "mean_pagerank_rho": 0.999926,
+      "min_pagerank_rho": 0.999916
+    },
+    "10pct_by_status": {
+      "mean_pagerank_rho": 0.99985,
+      "min_pagerank_rho": 0.999706
+    },
+    "10pct_random": {
+      "mean_pagerank_rho": 0.989433,
+      "min_pagerank_rho": 0.979118
+    },
+    "25pct_by_kind": {
+      "mean_pagerank_rho": 0.986144,
+      "min_pagerank_rho": 0.972415
+    },
+    "25pct_by_status": {
+      "mean_pagerank_rho": 0.999412,
+      "min_pagerank_rho": 0.998908
+    },
+    "25pct_random": {
+      "mean_pagerank_rho": 0.989358,
+      "min_pagerank_rho": 0.978967
+    },
+    "50pct_by_kind": {
+      "mean_pagerank_rho": 0.974862,
+      "min_pagerank_rho": 0.951205
+    },
+    "50pct_by_status": {
+      "mean_pagerank_rho": 0.98814,
+      "min_pagerank_rho": 0.979138
+    },
+    "50pct_random": {
+      "mean_pagerank_rho": 0.95838,
+      "min_pagerank_rho": 0.955934
+    }
+  },
+  "degradation_rows": [
+    {
+      "drop_pct": 0.1,
+      "mode": "random",
+      "pagerank_spearman_rho": 0.979118,
+      "repo": "click",
+      "surviving_edges": 13317,
+      "total_edges": 14532
+    },
+    {
+      "drop_pct": 0.1,
+      "mode": "by_kind",
+      "pagerank_spearman_rho": 0.999936,
+      "repo": "click",
+      "surviving_edges": 13317,
+      "total_edges": 14532
+    },
+    {
+      "drop_pct": 0.1,
+      "mode": "by_status",
+      "pagerank_spearman_rho": 0.999994,
+      "repo": "click",
+      "surviving_edges": 13317,
+      "total_edges": 14532
+    },
+    {
+      "drop_pct": 0.25,
+      "mode": "random",
+      "pagerank_spearman_rho": 0.978967,
+      "repo": "click",
+      "surviving_edges": 11496,
+      "total_edges": 14532
+    },
+    {
+      "drop_pct": 0.25,
+      "mode": "by_kind",
+      "pagerank_spearman_rho": 0.972415,
+      "repo": "click",
+      "surviving_edges": 11495,
+      "total_edges": 14532
+    },
+    {
+      "drop_pct": 0.25,
+      "mode": "by_status",
+      "pagerank_spearman_rho": 0.999916,
+      "repo": "click",
+      "surviving_edges": 11495,
+      "total_edges": 14532
+    },
+    {
+      "drop_pct": 0.5,
+      "mode": "random",
+      "pagerank_spearman_rho": 0.955934,
+      "repo": "click",
+      "surviving_edges": 8459,
+      "total_edges": 14532
+    },
+    {
+      "drop_pct": 0.5,
+      "mode": "by_kind",
+      "pagerank_spearman_rho": 0.951205,
+      "repo": "click",
+      "surviving_edges": 8459,
+      "total_edges": 14532
+    },
+    {
+      "drop_pct": 0.5,
+      "mode": "by_status",
+      "pagerank_spearman_rho": 0.979138,
+      "repo": "click",
+      "surviving_edges": 8460,
+      "total_edges": 14532
+    },
+    {
+      "drop_pct": 0.1,
+      "mode": "random",
+      "pagerank_spearman_rho": 0.999748,
+      "repo": "pytest-dev",
+      "surviving_edges": 3821,
+      "total_edges": 4119
+    },
+    {
+      "drop_pct": 0.1,
+      "mode": "by_kind",
+      "pagerank_spearman_rho": 0.999916,
+      "repo": "pytest-dev",
+      "surviving_edges": 3821,
+      "total_edges": 4119
+    },
+    {
+      "drop_pct": 0.1,
+      "mode": "by_status",
+      "pagerank_spearman_rho": 0.999706,
+      "repo": "pytest-dev",
+      "surviving_edges": 3822,
+      "total_edges": 4119
+    },
+    {
+      "drop_pct": 0.25,
+      "mode": "random",
+      "pagerank_spearman_rho": 0.999748,
+      "repo": "pytest-dev",
+      "surviving_edges": 3375,
+      "total_edges": 4119
+    },
+    {
+      "drop_pct": 0.25,
+      "mode": "by_kind",
+      "pagerank_spearman_rho": 0.999874,
+      "repo": "pytest-dev",
+      "surviving_edges": 3374,
+      "total_edges": 4119
+    },
+    {
+      "drop_pct": 0.25,
+      "mode": "by_status",
+      "pagerank_spearman_rho": 0.998908,
+      "repo": "pytest-dev",
+      "surviving_edges": 3375,
+      "total_edges": 4119
+    },
+    {
+      "drop_pct": 0.5,
+      "mode": "random",
+      "pagerank_spearman_rho": 0.960826,
+      "repo": "pytest-dev",
+      "surviving_edges": 2630,
+      "total_edges": 4119
+    },
+    {
+      "drop_pct": 0.5,
+      "mode": "by_kind",
+      "pagerank_spearman_rho": 0.998519,
+      "repo": "pytest-dev",
+      "surviving_edges": 2631,
+      "total_edges": 4119
+    },
+    {
+      "drop_pct": 0.5,
+      "mode": "by_status",
+      "pagerank_spearman_rho": 0.997143,
+      "repo": "pytest-dev",
+      "surviving_edges": 2630,
+      "total_edges": 4119
+    }
+  ],
+  "metadata": {
+    "corpus_lock_sha256": "1bfbd2e16225fdb2529582bd88272d241956120c2d518e1fbc9f6b4dd715e692",
+    "cpu_count": 12,
+    "git_commit": null,
+    "git_dirty": false,
+    "machine": "AMD64",
+    "os": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.13.3",
+    "ram_bytes": 16890978304,
+    "repolens_version": "0.1.0",
+    "seed": 20260101,
+    "timestamp_utc": "2026-12-05T08:27:15.481993+00:00",
+    "tools": {
+      "aider_chat": {
+        "available": false,
+        "binary_path": null,
+        "note": "aider-chat not installed",
+        "version": "unavailable"
+      },
+      "aider_style": {
+        "available": true,
+        "binary_path": null,
+        "note": "",
+        "version": "networkx-3.7 (reimplemented)"
+      },
+      "ctags": {
+        "available": true,
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\AppData\\Local\\Microsoft\\WinGet\\Packages\\UniversalCtags.Ctags_Microsoft.Winget.Source_8wekyb3d8bbwe\\ctags.exe",
+        "note": "",
+        "version": "Universal Ctags 6.1.0(v6.1.0), Copyright (C) 2015-2023 Universal Ctags Team"
+      },
+      "lizard": {
+        "available": true,
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\Desktop\\Repolens\\.venv\\Scripts\\lizard.EXE",
+        "note": "",
+        "version": "1.26.1"
+      },
+      "pycg": {
+        "available": true,
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\Desktop\\Repolens\\.eval_venvs\\pycg\\Scripts\\python.exe",
+        "note": "",
+        "version": "pycg==0.0.8 (C:\\Users\\REVANTH VISHNU REDDY\\Desktop\\Repolens\\.eval_venvs\\pycg\\Scripts\\python.exe)"
+      },
+      "radon": {
+        "available": true,
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\Desktop\\Repolens\\.venv\\Scripts\\radon.EXE",
+        "note": "",
+        "version": "6.0.1"
+      },
+      "ripgrep": {
+        "available": true,
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BurntSushi.ripgrep.MSVC_Microsoft.Winget.Source_8wekyb3d8bbwe\\ripgrep-16.0.0-x86_64-pc-windows-msvc\\rg.exe",
+        "note": "",
+        "version": "ripgrep 16.0.0 (rev 669cb4c755)"
+      },
+      "scip-clang": {
+        "available": false,
+        "binary_path": null,
+        "note": "optional; skipped without penalty",
+        "version": "unavailable"
+      },
+      "scip-go": {
+        "available": false,
+        "binary_path": null,
+        "note": "optional; skipped without penalty",
+        "version": "unavailable"
+      },
+      "scip-java": {
+        "available": false,
+        "binary_path": null,
+        "note": "optional; skipped without penalty",
+        "version": "unavailable"
+      },
+      "scip-python": {
+        "available": false,
+        "binary_path": null,
+        "note": "optional; skipped without penalty",
+        "version": "unavailable"
+      },
+      "scip-typescript": {
+        "available": false,
+        "binary_path": null,
+        "note": "optional; skipped without penalty",
+        "version": "unavailable"
+      },
+      "tree_sitter_tags": {
+        "available": true,
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\Desktop\\Repolens\\.venv\\Scripts\\python.exe",
+        "note": "",
+        "version": "bundled-tree-sitter"
+      }
+    }
+  },
+  "partial_parse_phase1_causes": {
+    "c:attribute_or_export_macro": {
+      "count": 3
+    },
+    "c:macro_invocation_at_decl": {
+      "count": 20
+    },
+    "c:other_syntax_or_macro": {
+      "count": 3
+    },
+    "c:preprocessor_conditional": {
+      "count": 6
+    },
+    "cpp:attribute_or_export_macro": {
+      "count": 4
+    },
+    "cpp:macro_invocation_at_decl": {
+      "count": 100
+    },
+    "cpp:other_syntax_or_macro": {
+      "count": 50
+    },
+    "cpp:preprocessor_conditional": {
+      "count": 45
+    },
+    "typescript:grammar_limitation_ts_variance": {
+      "count": 4
+    }
+  },
+  "stage": "dev"
+}

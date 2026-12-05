@@ -1,0 +1,14 @@
+Tool,Available,Version,Notes
+ripgrep,True,ripgrep 16.0.0 (rev 669cb4c755),-
+ctags,True,"Universal Ctags 6.1.0(v6.1.0), Copyright (C) 2015-2023 Universal Ctags Team",-
+tree_sitter_tags,True,bundled-tree-sitter,-
+lizard,True,1.26.1,-
+radon,True,6.0.1,-
+aider_style,True,networkx-3.7 (reimplemented),-
+aider_chat,False,unavailable,aider-chat not installed
+pycg,True,pycg==0.0.8 (C:\Users\REVANTH VISHNU REDDY\Desktop\Repolens\.eval_venvs\pycg\Scripts\python.exe),-
+scip-python,False,unavailable,optional; skipped without penalty
+scip-typescript,False,unavailable,optional; skipped without penalty
+scip-java,False,unavailable,optional; skipped without penalty
+scip-go,False,unavailable,optional; skipped without penalty
+scip-clang,False,unavailable,optional; skipped without penalty

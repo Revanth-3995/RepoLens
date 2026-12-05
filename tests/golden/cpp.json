@@ -1,0 +1,20 @@
+{
+  "symbols": [
+    {"file": "include/base.hpp", "kind": "class", "qualified_name": "include/base::core::BaseNode"},
+    {"file": "include/base.hpp", "kind": "function", "qualified_name": "include/base::core::BaseNode::tick()"},
+    {"file": "src/worker.cpp", "kind": "class", "qualified_name": "src/worker::core::Worker"},
+    {"file": "src/worker.cpp", "kind": "function", "qualified_name": "src/worker::core::Worker::run(int)"},
+    {"file": "src/worker.cpp", "kind": "function", "qualified_name": "src/worker::core::Worker::run(int,int)"}
+  ],
+  "imports": [
+    {"src_module": "src/worker", "target_name": "iostream", "status": "unresolved", "dst_kind": "external"},
+    {"src_module": "src/worker", "target_name": "base.hpp", "status": "resolved", "dst_qname": "include/base"}
+  ],
+  "inheritances": [
+    {"src_qname": "src/worker::core::Worker", "kind": "inherits", "status": "resolved", "dst_qname": "include/base::core::BaseNode"}
+  ],
+  "calls": [
+    {"src_qname": "src/worker::core::Worker::run(int)", "target_name": "tick"},
+    {"src_qname": "src/worker::core::Worker::run(int)", "target_name": "run"}
+  ]
+}

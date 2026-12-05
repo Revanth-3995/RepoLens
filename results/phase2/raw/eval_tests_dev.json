@@ -1,0 +1,316 @@
+{
+  "by_language_status": {
+    "c": {
+      "resolved": 754
+    },
+    "cpp": {
+      "resolved": 1999
+    },
+    "go": {
+      "resolved": 888
+    },
+    "java": {
+      "resolved": 8515
+    },
+    "javascript": {
+      "resolved": 799
+    },
+    "python": {
+      "resolved": 2727
+    },
+    "typescript": {
+      "resolved": 22631
+    }
+  },
+  "gold_scores": null,
+  "kind": "tests",
+  "metadata": {
+    "corpus_lock_sha256": "1bfbd2e16225fdb2529582bd88272d241956120c2d518e1fbc9f6b4dd715e692",
+    "cpu_count": 12,
+    "git_commit": null,
+    "git_dirty": false,
+    "machine": "AMD64",
+    "os": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.13.3",
+    "ram_bytes": 16890978304,
+    "repolens_version": "0.1.0",
+    "seed": 20260101,
+    "timestamp_utc": "2026-12-05T08:09:52.955633+00:00",
+    "tools": {
+      "aider_chat": {
+        "available": false,
+        "binary_path": null,
+        "note": "aider-chat not installed",
+        "version": "unavailable"
+      },
+      "aider_style": {
+        "available": true,
+        "binary_path": null,
+        "note": "",
+        "version": "networkx-3.7 (reimplemented)"
+      },
+      "ctags": {
+        "available": true,
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\AppData\\Local\\Microsoft\\WinGet\\Packages\\UniversalCtags.Ctags_Microsoft.Winget.Source_8wekyb3d8bbwe\\ctags.exe",
+        "note": "",
+        "version": "Universal Ctags 6.1.0(v6.1.0), Copyright (C) 2015-2023 Universal Ctags Team"
+      },
+      "lizard": {
+        "available": true,
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\Desktop\\Repolens\\.venv\\Scripts\\lizard.EXE",
+        "note": "",
+        "version": "1.26.1"
+      },
+      "pycg": {
+        "available": true,
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\Desktop\\Repolens\\.eval_venvs\\pycg\\Scripts\\python.exe",
+        "note": "",
+        "version": "pycg==0.0.8 (C:\\Users\\REVANTH VISHNU REDDY\\Desktop\\Repolens\\.eval_venvs\\pycg\\Scripts\\python.exe)"
+      },
+      "radon": {
+        "available": true,
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\Desktop\\Repolens\\.venv\\Scripts\\radon.EXE",
+        "note": "",
+        "version": "6.0.1"
+      },
+      "ripgrep": {
+        "available": true,
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BurntSushi.ripgrep.MSVC_Microsoft.Winget.Source_8wekyb3d8bbwe\\ripgrep-16.0.0-x86_64-pc-windows-msvc\\rg.exe",
+        "note": "",
+        "version": "ripgrep 16.0.0 (rev 669cb4c755)"
+      },
+      "scip-clang": {
+        "available": false,
+        "binary_path": null,
+        "note": "optional; skipped without penalty",
+        "version": "unavailable"
+      },
+      "scip-go": {
+        "available": false,
+        "binary_path": null,
+        "note": "optional; skipped without penalty",
+        "version": "unavailable"
+      },
+      "scip-java": {
+        "available": false,
+        "binary_path": null,
+        "note": "optional; skipped without penalty",
+        "version": "unavailable"
+      },
+      "scip-python": {
+        "available": false,
+        "binary_path": null,
+        "note": "optional; skipped without penalty",
+        "version": "unavailable"
+      },
+      "scip-typescript": {
+        "available": false,
+        "binary_path": null,
+        "note": "optional; skipped without penalty",
+        "version": "unavailable"
+      },
+      "tree_sitter_tags": {
+        "available": true,
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\Desktop\\Repolens\\.venv\\Scripts\\python.exe",
+        "note": "",
+        "version": "bundled-tree-sitter"
+      }
+    }
+  },
+  "method_counts": {
+    "tests_by_call": 7654,
+    "tests_by_import": 9331,
+    "tests_by_name": 21328
+  },
+  "per_repo": [
+    {
+      "extra_edges": {
+        "references": 2040,
+        "tests": 2113
+      },
+      "language": "python",
+      "repo": "click",
+      "status_counts": {
+        "resolved": 2113
+      }
+    },
+    {
+      "extra_edges": {
+        "references": 236,
+        "tests": 614
+      },
+      "language": "python",
+      "repo": "pytest-dev",
+      "status_counts": {
+        "resolved": 614
+      }
+    },
+    {
+      "extra_edges": {
+        "references": 1077,
+        "tests": 96
+      },
+      "language": "javascript",
+      "repo": "express",
+      "status_counts": {
+        "resolved": 96
+      }
+    },
+    {
+      "extra_edges": {
+        "implements": 1,
+        "references": 173,
+        "tests": 114
+      },
+      "language": "javascript",
+      "repo": "yargs",
+      "status_counts": {
+        "resolved": 114
+      }
+    },
+    {
+      "extra_edges": {
+        "references": 1581,
+        "tests": 589
+      },
+      "language": "javascript",
+      "repo": "sinon",
+      "status_counts": {
+        "resolved": 589
+      }
+    },
+    {
+      "extra_edges": {
+        "implements": 8,
+        "references": 4204,
+        "tests": 16366
+      },
+      "language": "typescript",
+      "repo": "hono",
+      "status_counts": {
+        "resolved": 16366
+      }
+    },
+    {
+      "extra_edges": {
+        "references": 133,
+        "tests": 65
+      },
+      "language": "typescript",
+      "repo": "zustand",
+      "status_counts": {
+        "resolved": 65
+      }
+    },
+    {
+      "extra_edges": {
+        "references": 929,
+        "tests": 6200
+      },
+      "language": "typescript",
+      "repo": "date-fns",
+      "status_counts": {
+        "resolved": 6200
+      }
+    },
+    {
+      "extra_edges": {
+        "implements": 466,
+        "references": 287,
+        "tests": 2440
+      },
+      "language": "java",
+      "repo": "picocli",
+      "status_counts": {
+        "resolved": 2440
+      }
+    },
+    {
+      "extra_edges": {
+        "implements": 123,
+        "references": 626,
+        "tests": 6075
+      },
+      "language": "java",
+      "repo": "retrofit",
+      "status_counts": {
+        "resolved": 6075
+      }
+    },
+    {
+      "extra_edges": {
+        "implements": 4,
+        "tests": 679
+      },
+      "language": "go",
+      "repo": "chi",
+      "status_counts": {
+        "resolved": 679
+      }
+    },
+    {
+      "extra_edges": {
+        "implements": 11,
+        "tests": 209
+      },
+      "language": "go",
+      "repo": "viper",
+      "status_counts": {
+        "resolved": 209
+      }
+    },
+    {
+      "extra_edges": {
+        "references": 2,
+        "tests": 738
+      },
+      "language": "c",
+      "repo": "jansson",
+      "status_counts": {
+        "resolved": 738
+      }
+    },
+    {
+      "extra_edges": {
+        "references": 7,
+        "tests": 16
+      },
+      "language": "c",
+      "repo": "llhttp",
+      "status_counts": {
+        "resolved": 16
+      }
+    },
+    {
+      "extra_edges": {
+        "references": 1,
+        "tests": 311
+      },
+      "language": "cpp",
+      "repo": "doctest",
+      "status_counts": {
+        "resolved": 311
+      }
+    },
+    {
+      "extra_edges": {
+        "references": 4,
+        "tests": 1688
+      },
+      "language": "cpp",
+      "repo": "yaml-cpp",
+      "status_counts": {
+        "resolved": 1688
+      }
+    }
+  ],
+  "provider_comparison": {
+    "naive_name": {},
+    "native": {
+      "resolved": 38313
+    }
+  },
+  "reason_counts": {},
+  "repos_evaluated": 16,
+  "stage": "dev"
+}

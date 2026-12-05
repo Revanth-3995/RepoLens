@@ -1,0 +1,684 @@
+{
+  "by_language_status": {
+    "c": {
+      "resolved": 941,
+      "unresolved": 1553
+    },
+    "cpp": {
+      "dynamic": 1,
+      "resolved": 1889,
+      "unresolved": 5413
+    },
+    "go": {
+      "ambiguous": 243,
+      "resolved": 50,
+      "unresolved": 1793
+    },
+    "java": {
+      "ambiguous": 3,
+      "resolved": 2268,
+      "unresolved": 9558
+    },
+    "javascript": {
+      "dynamic": 26,
+      "resolved": 1058,
+      "unresolved": 2148
+    },
+    "python": {
+      "ambiguous": 40,
+      "dynamic": 257,
+      "resolved": 4241,
+      "unresolved": 4841
+    },
+    "typescript": {
+      "dynamic": 174,
+      "resolved": 7029,
+      "unresolved": 2132
+    }
+  },
+  "gold_scores": null,
+  "kind": "imports",
+  "metadata": {
+    "corpus_lock_sha256": "1bfbd2e16225fdb2529582bd88272d241956120c2d518e1fbc9f6b4dd715e692",
+    "cpu_count": 12,
+    "git_commit": null,
+    "git_dirty": false,
+    "machine": "AMD64",
+    "os": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.13.3",
+    "ram_bytes": 16890978304,
+    "repolens_version": "0.1.0",
+    "seed": 20260101,
+    "timestamp_utc": "2026-12-05T09:16:12.474301+00:00",
+    "tools": {
+      "aider_chat": {
+        "available": false,
+        "binary_path": null,
+        "note": "aider-chat not installed",
+        "version": "unavailable"
+      },
+      "aider_style": {
+        "available": true,
+        "binary_path": null,
+        "note": "",
+        "version": "networkx-3.7 (reimplemented)"
+      },
+      "ctags": {
+        "available": true,
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\AppData\\Local\\Microsoft\\WinGet\\Packages\\UniversalCtags.Ctags_Microsoft.Winget.Source_8wekyb3d8bbwe\\ctags.exe",
+        "note": "",
+        "version": "Universal Ctags 6.1.0(v6.1.0), Copyright (C) 2015-2023 Universal Ctags Team"
+      },
+      "lizard": {
+        "available": true,
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\Desktop\\Repolens\\.venv\\Scripts\\lizard.EXE",
+        "note": "",
+        "version": "1.26.1"
+      },
+      "pycg": {
+        "available": true,
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\Desktop\\Repolens\\.eval_venvs\\pycg\\Scripts\\python.exe",
+        "note": "",
+        "version": "pycg==0.0.8 (C:\\Users\\REVANTH VISHNU REDDY\\Desktop\\Repolens\\.eval_venvs\\pycg\\Scripts\\python.exe)"
+      },
+      "radon": {
+        "available": true,
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\Desktop\\Repolens\\.venv\\Scripts\\radon.EXE",
+        "note": "",
+        "version": "6.0.1"
+      },
+      "ripgrep": {
+        "available": true,
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BurntSushi.ripgrep.MSVC_Microsoft.Winget.Source_8wekyb3d8bbwe\\ripgrep-16.0.0-x86_64-pc-windows-msvc\\rg.exe",
+        "note": "",
+        "version": "ripgrep 16.0.0 (rev 669cb4c755)"
+      },
+      "scip-clang": {
+        "available": false,
+        "binary_path": null,
+        "note": "optional; skipped without penalty",
+        "version": "unavailable"
+      },
+      "scip-go": {
+        "available": false,
+        "binary_path": null,
+        "note": "optional; skipped without penalty",
+        "version": "unavailable"
+      },
+      "scip-java": {
+        "available": false,
+        "binary_path": null,
+        "note": "optional; skipped without penalty",
+        "version": "unavailable"
+      },
+      "scip-python": {
+        "available": false,
+        "binary_path": null,
+        "note": "optional; skipped without penalty",
+        "version": "unavailable"
+      },
+      "scip-typescript": {
+        "available": false,
+        "binary_path": null,
+        "note": "optional; skipped without penalty",
+        "version": "unavailable"
+      },
+      "tree_sitter_tags": {
+        "available": true,
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\Desktop\\Repolens\\.venv\\Scripts\\python.exe",
+        "note": "",
+        "version": "bundled-tree-sitter"
+      }
+    }
+  },
+  "method_counts": {
+    "import_binding": 44636,
+    "same_header_decl": 1022
+  },
+  "per_repo": [
+    {
+      "extra_edges": {
+        "references": 2040,
+        "tests": 2113
+      },
+      "language": "python",
+      "repo": "click",
+      "status_counts": {
+        "dynamic": 1,
+        "resolved": 331,
+        "unresolved": 354
+      }
+    },
+    {
+      "extra_edges": {
+        "references": 985,
+        "tests": 1644
+      },
+      "language": "python",
+      "repo": "httpx",
+      "status_counts": {
+        "resolved": 124,
+        "unresolved": 216
+      }
+    },
+    {
+      "extra_edges": {
+        "references": 1004,
+        "tests": 3792
+      },
+      "language": "python",
+      "repo": "rich",
+      "status_counts": {
+        "ambiguous": 2,
+        "dynamic": 2,
+        "resolved": 772,
+        "unresolved": 463
+      }
+    },
+    {
+      "extra_edges": {
+        "references": 5367,
+        "tests": 48526
+      },
+      "language": "python",
+      "repo": "fastapi",
+      "status_counts": {
+        "ambiguous": 1,
+        "dynamic": 176,
+        "resolved": 1911,
+        "unresolved": 2365
+      }
+    },
+    {
+      "extra_edges": {
+        "references": 236,
+        "tests": 614
+      },
+      "language": "python",
+      "repo": "pytest-dev",
+      "status_counts": {
+        "resolved": 115,
+        "unresolved": 152
+      }
+    },
+    {
+      "extra_edges": {
+        "references": 1548,
+        "tests": 22502
+      },
+      "language": "python",
+      "repo": "typer",
+      "status_counts": {
+        "dynamic": 77,
+        "resolved": 857,
+        "unresolved": 1127
+      }
+    },
+    {
+      "extra_edges": {
+        "references": 610,
+        "tests": 980
+      },
+      "language": "python",
+      "repo": "attrs",
+      "status_counts": {
+        "ambiguous": 37,
+        "dynamic": 1,
+        "resolved": 131,
+        "unresolved": 164
+      }
+    },
+    {
+      "extra_edges": {
+        "references": 246,
+        "tests": 151
+      },
+      "language": "javascript",
+      "repo": "commander",
+      "status_counts": {
+        "resolved": 142,
+        "unresolved": 307
+      }
+    },
+    {
+      "extra_edges": {
+        "references": 1077,
+        "tests": 96
+      },
+      "language": "javascript",
+      "repo": "express",
+      "status_counts": {
+        "dynamic": 3,
+        "resolved": 160,
+        "unresolved": 245
+      }
+    },
+    {
+      "extra_edges": {
+        "references": 8
+      },
+      "language": "javascript",
+      "repo": "chalk",
+      "status_counts": {
+        "resolved": 11,
+        "unresolved": 30
+      }
+    },
+    {
+      "extra_edges": {
+        "references": 1209,
+        "tests": 1183
+      },
+      "language": "javascript",
+      "repo": "axios",
+      "status_counts": {
+        "dynamic": 8,
+        "resolved": 398,
+        "unresolved": 489
+      }
+    },
+    {
+      "extra_edges": {
+        "implements": 1,
+        "references": 173,
+        "tests": 114
+      },
+      "language": "javascript",
+      "repo": "yargs",
+      "status_counts": {
+        "resolved": 102,
+        "unresolved": 106
+      }
+    },
+    {
+      "extra_edges": {
+        "references": 483,
+        "tests": 6
+      },
+      "language": "javascript",
+      "repo": "koa",
+      "status_counts": {
+        "dynamic": 12,
+        "resolved": 83,
+        "unresolved": 302
+      }
+    },
+    {
+      "extra_edges": {
+        "references": 1581,
+        "tests": 589
+      },
+      "language": "javascript",
+      "repo": "sinon",
+      "status_counts": {
+        "dynamic": 3,
+        "resolved": 162,
+        "unresolved": 669
+      }
+    },
+    {
+      "extra_edges": {
+        "implements": 1,
+        "references": 7538,
+        "tests": 459
+      },
+      "language": "typescript",
+      "repo": "zod",
+      "status_counts": {
+        "dynamic": 14,
+        "resolved": 674,
+        "unresolved": 787
+      }
+    },
+    {
+      "extra_edges": {
+        "implements": 8,
+        "references": 4204,
+        "tests": 16366
+      },
+      "language": "typescript",
+      "repo": "hono",
+      "status_counts": {
+        "dynamic": 9,
+        "resolved": 1188,
+        "unresolved": 238
+      }
+    },
+    {
+      "extra_edges": {
+        "implements": 2,
+        "references": 153,
+        "tests": 136
+      },
+      "language": "typescript",
+      "repo": "immer",
+      "status_counts": {
+        "resolved": 73,
+        "unresolved": 52
+      }
+    },
+    {
+      "extra_edges": {
+        "references": 133,
+        "tests": 65
+      },
+      "language": "typescript",
+      "repo": "zustand",
+      "status_counts": {
+        "dynamic": 7,
+        "resolved": 40,
+        "unresolved": 123
+      }
+    },
+    {
+      "extra_edges": {
+        "references": 1641,
+        "tests": 517
+      },
+      "language": "typescript",
+      "repo": "ky",
+      "status_counts": {
+        "dynamic": 4,
+        "resolved": 186,
+        "unresolved": 121
+      }
+    },
+    {
+      "extra_edges": {
+        "references": 929,
+        "tests": 6200
+      },
+      "language": "typescript",
+      "repo": "date-fns",
+      "status_counts": {
+        "dynamic": 140,
+        "resolved": 4868,
+        "unresolved": 811
+      }
+    },
+    {
+      "extra_edges": {
+        "implements": 132,
+        "tests": 12459
+      },
+      "language": "java",
+      "repo": "gson",
+      "status_counts": {
+        "resolved": 1148,
+        "unresolved": 1682
+      }
+    },
+    {
+      "extra_edges": {
+        "implements": 6,
+        "tests": 928
+      },
+      "language": "java",
+      "repo": "javapoet",
+      "status_counts": {
+        "resolved": 35,
+        "unresolved": 509
+      }
+    },
+    {
+      "extra_edges": {
+        "implements": 19,
+        "tests": 866
+      },
+      "language": "java",
+      "repo": "spark",
+      "status_counts": {
+        "ambiguous": 1,
+        "resolved": 307,
+        "unresolved": 724
+      }
+    },
+    {
+      "extra_edges": {
+        "implements": 466,
+        "references": 287,
+        "tests": 2440
+      },
+      "language": "java",
+      "repo": "picocli",
+      "status_counts": {
+        "ambiguous": 2,
+        "resolved": 117,
+        "unresolved": 3794
+      }
+    },
+    {
+      "extra_edges": {
+        "implements": 11,
+        "tests": 5
+      },
+      "language": "java",
+      "repo": "moshi",
+      "status_counts": {
+        "resolved": 32,
+        "unresolved": 507
+      }
+    },
+    {
+      "extra_edges": {
+        "implements": 123,
+        "references": 626,
+        "tests": 6075
+      },
+      "language": "java",
+      "repo": "retrofit",
+      "status_counts": {
+        "resolved": 629,
+        "unresolved": 2342
+      }
+    },
+    {
+      "extra_edges": {
+        "tests": 719
+      },
+      "language": "go",
+      "repo": "cobra",
+      "status_counts": {
+        "ambiguous": 12,
+        "unresolved": 178
+      }
+    },
+    {
+      "extra_edges": {
+        "implements": 4,
+        "tests": 679
+      },
+      "language": "go",
+      "repo": "chi",
+      "status_counts": {
+        "ambiguous": 56,
+        "resolved": 3,
+        "unresolved": 330
+      }
+    },
+    {
+      "extra_edges": {
+        "implements": 21,
+        "tests": 1207
+      },
+      "language": "go",
+      "repo": "gin",
+      "status_counts": {
+        "ambiguous": 18,
+        "resolved": 10,
+        "unresolved": 489
+      }
+    },
+    {
+      "extra_edges": {
+        "implements": 3,
+        "tests": 650
+      },
+      "language": "go",
+      "repo": "testify",
+      "status_counts": {
+        "ambiguous": 21,
+        "resolved": 4,
+        "unresolved": 221
+      }
+    },
+    {
+      "extra_edges": {
+        "implements": 33,
+        "tests": 1545
+      },
+      "language": "go",
+      "repo": "zap",
+      "status_counts": {
+        "ambiguous": 132,
+        "resolved": 29,
+        "unresolved": 456
+      }
+    },
+    {
+      "extra_edges": {
+        "implements": 11,
+        "tests": 209
+      },
+      "language": "go",
+      "repo": "viper",
+      "status_counts": {
+        "ambiguous": 4,
+        "resolved": 4,
+        "unresolved": 119
+      }
+    },
+    {
+      "extra_edges": {
+        "tests": 65
+      },
+      "language": "c",
+      "repo": "cjson",
+      "status_counts": {
+        "resolved": 90,
+        "unresolved": 98
+      }
+    },
+    {
+      "extra_edges": {},
+      "language": "c",
+      "repo": "sds",
+      "status_counts": {
+        "resolved": 3,
+        "unresolved": 11
+      }
+    },
+    {
+      "extra_edges": {
+        "references": 2,
+        "tests": 738
+      },
+      "language": "c",
+      "repo": "jansson",
+      "status_counts": {
+        "resolved": 85,
+        "unresolved": 144
+      }
+    },
+    {
+      "extra_edges": {
+        "references": 7,
+        "tests": 16
+      },
+      "language": "c",
+      "repo": "llhttp",
+      "status_counts": {
+        "resolved": 15,
+        "unresolved": 62
+      }
+    },
+    {
+      "extra_edges": {
+        "references": 2,
+        "tests": 3322
+      },
+      "language": "c",
+      "repo": "libuv",
+      "status_counts": {
+        "resolved": 748,
+        "unresolved": 1238
+      }
+    },
+    {
+      "extra_edges": {
+        "references": 10,
+        "tests": 1137
+      },
+      "language": "cpp",
+      "repo": "fmt",
+      "status_counts": {
+        "resolved": 172,
+        "unresolved": 637
+      }
+    },
+    {
+      "extra_edges": {
+        "references": 1,
+        "tests": 311
+      },
+      "language": "cpp",
+      "repo": "doctest",
+      "status_counts": {
+        "resolved": 308,
+        "unresolved": 219
+      }
+    },
+    {
+      "extra_edges": {
+        "references": 224,
+        "tests": 177
+      },
+      "language": "cpp",
+      "repo": "nlohmann-json",
+      "status_counts": {
+        "dynamic": 1,
+        "resolved": 494,
+        "unresolved": 2962
+      }
+    },
+    {
+      "extra_edges": {
+        "tests": 289
+      },
+      "language": "cpp",
+      "repo": "spdlog",
+      "status_counts": {
+        "resolved": 439,
+        "unresolved": 429
+      }
+    },
+    {
+      "extra_edges": {
+        "references": 4,
+        "tests": 1688
+      },
+      "language": "cpp",
+      "repo": "yaml-cpp",
+      "status_counts": {
+        "resolved": 476,
+        "unresolved": 1166
+      }
+    }
+  ],
+  "provider_comparison": {
+    "naive_name": {},
+    "native": {
+      "ambiguous": 286,
+      "dynamic": 458,
+      "resolved": 17476,
+      "unresolved": 27438
+    }
+  },
+  "reason_counts": {
+    "BUILTIN_OR_STDLIB": 14916,
+    "DYNAMIC_IMPORT": 458,
+    "EXTERNAL_PACKAGE": 12522
+  },
+  "repos_evaluated": 42,
+  "stage": "all"
+}

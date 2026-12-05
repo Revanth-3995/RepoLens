@@ -1,0 +1,410 @@
+{
+  "by_language_status": {
+    "c": {
+      "ambiguous": 55,
+      "dynamic": 17,
+      "resolved": 3079,
+      "unresolved": 3155
+    },
+    "cpp": {
+      "ambiguous": 10176,
+      "dynamic": 53,
+      "resolved": 14679,
+      "unresolved": 31352
+    },
+    "go": {
+      "ambiguous": 1412,
+      "dynamic": 14,
+      "resolved": 2006,
+      "unresolved": 3084
+    },
+    "java": {
+      "ambiguous": 12872,
+      "dynamic": 1453,
+      "resolved": 14373,
+      "unresolved": 49706
+    },
+    "javascript": {
+      "ambiguous": 655,
+      "dynamic": 370,
+      "resolved": 5397,
+      "unresolved": 30696
+    },
+    "python": {
+      "ambiguous": 1824,
+      "dynamic": 62,
+      "resolved": 3267,
+      "unresolved": 3842
+    },
+    "typescript": {
+      "ambiguous": 8557,
+      "dynamic": 300,
+      "resolved": 18613,
+      "unresolved": 54034
+    }
+  },
+  "gold_scores": null,
+  "kind": "calls",
+  "metadata": {
+    "corpus_lock_sha256": "1bfbd2e16225fdb2529582bd88272d241956120c2d518e1fbc9f6b4dd715e692",
+    "cpu_count": 12,
+    "git_commit": null,
+    "git_dirty": false,
+    "machine": "AMD64",
+    "os": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.13.3",
+    "ram_bytes": 16890978304,
+    "repolens_version": "0.1.0",
+    "seed": 20260101,
+    "timestamp_utc": "2026-12-05T08:08:35.625940+00:00",
+    "tools": {
+      "aider_chat": {
+        "available": false,
+        "binary_path": null,
+        "note": "aider-chat not installed",
+        "version": "unavailable"
+      },
+      "aider_style": {
+        "available": true,
+        "binary_path": null,
+        "note": "",
+        "version": "networkx-3.7 (reimplemented)"
+      },
+      "ctags": {
+        "available": true,
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\AppData\\Local\\Microsoft\\WinGet\\Packages\\UniversalCtags.Ctags_Microsoft.Winget.Source_8wekyb3d8bbwe\\ctags.exe",
+        "note": "",
+        "version": "Universal Ctags 6.1.0(v6.1.0), Copyright (C) 2015-2023 Universal Ctags Team"
+      },
+      "lizard": {
+        "available": true,
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\Desktop\\Repolens\\.venv\\Scripts\\lizard.EXE",
+        "note": "",
+        "version": "1.26.1"
+      },
+      "pycg": {
+        "available": true,
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\Desktop\\Repolens\\.eval_venvs\\pycg\\Scripts\\python.exe",
+        "note": "",
+        "version": "pycg==0.0.8 (C:\\Users\\REVANTH VISHNU REDDY\\Desktop\\Repolens\\.eval_venvs\\pycg\\Scripts\\python.exe)"
+      },
+      "radon": {
+        "available": true,
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\Desktop\\Repolens\\.venv\\Scripts\\radon.EXE",
+        "note": "",
+        "version": "6.0.1"
+      },
+      "ripgrep": {
+        "available": true,
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BurntSushi.ripgrep.MSVC_Microsoft.Winget.Source_8wekyb3d8bbwe\\ripgrep-16.0.0-x86_64-pc-windows-msvc\\rg.exe",
+        "note": "",
+        "version": "ripgrep 16.0.0 (rev 669cb4c755)"
+      },
+      "scip-clang": {
+        "available": false,
+        "binary_path": null,
+        "note": "optional; skipped without penalty",
+        "version": "unavailable"
+      },
+      "scip-go": {
+        "available": false,
+        "binary_path": null,
+        "note": "optional; skipped without penalty",
+        "version": "unavailable"
+      },
+      "scip-java": {
+        "available": false,
+        "binary_path": null,
+        "note": "optional; skipped without penalty",
+        "version": "unavailable"
+      },
+      "scip-python": {
+        "available": false,
+        "binary_path": null,
+        "note": "optional; skipped without penalty",
+        "version": "unavailable"
+      },
+      "scip-typescript": {
+        "available": false,
+        "binary_path": null,
+        "note": "optional; skipped without penalty",
+        "version": "unavailable"
+      },
+      "tree_sitter_tags": {
+        "available": true,
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\Desktop\\Repolens\\.venv\\Scripts\\python.exe",
+        "note": "",
+        "version": "bundled-tree-sitter"
+      }
+    }
+  },
+  "method_counts": {
+    "constructor": 3377,
+    "global_unique_name": 54424,
+    "import_binding": 41761,
+    "inherited_member": 2630,
+    "local_binding": 15359,
+    "qualified_name": 4725,
+    "raw_unresolved": 145276,
+    "same_header_decl": 3056,
+    "same_package": 517,
+    "self_this_member": 3978
+  },
+  "per_repo": [
+    {
+      "extra_edges": {
+        "references": 2040,
+        "tests": 2113
+      },
+      "language": "python",
+      "repo": "click",
+      "status_counts": {
+        "ambiguous": 1581,
+        "dynamic": 38,
+        "resolved": 2487,
+        "unresolved": 3054
+      }
+    },
+    {
+      "extra_edges": {
+        "references": 236,
+        "tests": 614
+      },
+      "language": "python",
+      "repo": "pytest-dev",
+      "status_counts": {
+        "ambiguous": 243,
+        "dynamic": 24,
+        "resolved": 780,
+        "unresolved": 788
+      }
+    },
+    {
+      "extra_edges": {
+        "references": 1077,
+        "tests": 96
+      },
+      "language": "javascript",
+      "repo": "express",
+      "status_counts": {
+        "ambiguous": 18,
+        "dynamic": 46,
+        "resolved": 468,
+        "unresolved": 11540
+      }
+    },
+    {
+      "extra_edges": {
+        "implements": 1,
+        "references": 173,
+        "tests": 114
+      },
+      "language": "javascript",
+      "repo": "yargs",
+      "status_counts": {
+        "ambiguous": 34,
+        "dynamic": 125,
+        "resolved": 1197,
+        "unresolved": 8510
+      }
+    },
+    {
+      "extra_edges": {
+        "references": 1581,
+        "tests": 589
+      },
+      "language": "javascript",
+      "repo": "sinon",
+      "status_counts": {
+        "ambiguous": 603,
+        "dynamic": 199,
+        "resolved": 3732,
+        "unresolved": 10646
+      }
+    },
+    {
+      "extra_edges": {
+        "implements": 8,
+        "references": 4204,
+        "tests": 16366
+      },
+      "language": "typescript",
+      "repo": "hono",
+      "status_counts": {
+        "ambiguous": 8356,
+        "dynamic": 53,
+        "resolved": 8667,
+        "unresolved": 29060
+      }
+    },
+    {
+      "extra_edges": {
+        "references": 133,
+        "tests": 65
+      },
+      "language": "typescript",
+      "repo": "zustand",
+      "status_counts": {
+        "ambiguous": 80,
+        "dynamic": 10,
+        "resolved": 780,
+        "unresolved": 4094
+      }
+    },
+    {
+      "extra_edges": {
+        "references": 929,
+        "tests": 6200
+      },
+      "language": "typescript",
+      "repo": "date-fns",
+      "status_counts": {
+        "ambiguous": 121,
+        "dynamic": 237,
+        "resolved": 9166,
+        "unresolved": 20880
+      }
+    },
+    {
+      "extra_edges": {
+        "implements": 466,
+        "references": 287,
+        "tests": 2440
+      },
+      "language": "java",
+      "repo": "picocli",
+      "status_counts": {
+        "ambiguous": 5865,
+        "dynamic": 762,
+        "resolved": 10740,
+        "unresolved": 32527
+      }
+    },
+    {
+      "extra_edges": {
+        "implements": 123,
+        "references": 626,
+        "tests": 6075
+      },
+      "language": "java",
+      "repo": "retrofit",
+      "status_counts": {
+        "ambiguous": 7007,
+        "dynamic": 691,
+        "resolved": 3633,
+        "unresolved": 17179
+      }
+    },
+    {
+      "extra_edges": {
+        "implements": 4,
+        "tests": 679
+      },
+      "language": "go",
+      "repo": "chi",
+      "status_counts": {
+        "ambiguous": 668,
+        "dynamic": 9,
+        "resolved": 1582,
+        "unresolved": 1877
+      }
+    },
+    {
+      "extra_edges": {
+        "implements": 11,
+        "tests": 209
+      },
+      "language": "go",
+      "repo": "viper",
+      "status_counts": {
+        "ambiguous": 744,
+        "dynamic": 5,
+        "resolved": 424,
+        "unresolved": 1207
+      }
+    },
+    {
+      "extra_edges": {
+        "references": 2,
+        "tests": 738
+      },
+      "language": "c",
+      "repo": "jansson",
+      "status_counts": {
+        "ambiguous": 22,
+        "dynamic": 9,
+        "resolved": 2506,
+        "unresolved": 2204
+      }
+    },
+    {
+      "extra_edges": {
+        "references": 7,
+        "tests": 16
+      },
+      "language": "c",
+      "repo": "llhttp",
+      "status_counts": {
+        "ambiguous": 33,
+        "dynamic": 8,
+        "resolved": 573,
+        "unresolved": 951
+      }
+    },
+    {
+      "extra_edges": {
+        "references": 1,
+        "tests": 311
+      },
+      "language": "cpp",
+      "repo": "doctest",
+      "status_counts": {
+        "ambiguous": 689,
+        "resolved": 1562,
+        "unresolved": 5120
+      }
+    },
+    {
+      "extra_edges": {
+        "references": 4,
+        "tests": 1688
+      },
+      "language": "cpp",
+      "repo": "yaml-cpp",
+      "status_counts": {
+        "ambiguous": 9487,
+        "dynamic": 53,
+        "resolved": 13117,
+        "unresolved": 26232
+      }
+    }
+  ],
+  "provider_comparison": {
+    "naive_name": {
+      "ambiguous": 43698,
+      "resolved": 47971,
+      "unresolved": 183434
+    },
+    "native": {
+      "ambiguous": 35551,
+      "dynamic": 2269,
+      "resolved": 61414,
+      "unresolved": 175869
+    }
+  },
+  "reason_counts": {
+    "BUILTIN_OR_STDLIB": 24210,
+    "DYNAMIC_IMPORT": 166,
+    "EVAL_OR_EXEC": 9,
+    "EXTERNAL_PACKAGE": 27722,
+    "FUNCTION_POINTER_OR_CALLBACK": 420,
+    "MACRO": 19033,
+    "NO_CANDIDATE": 93893,
+    "PARSE_PARTIAL": 7307,
+    "REFLECTION": 286,
+    "TEMPLATE_OR_GENERIC": 3704,
+    "THIS_REBINDING": 1388
+  },
+  "repos_evaluated": 16,
+  "stage": "dev"
+}

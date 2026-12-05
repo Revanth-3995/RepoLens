@@ -1,0 +1,385 @@
+{
+  "categories": [
+    "arguments",
+    "assignments",
+    "builtins",
+    "classes",
+    "decorators",
+    "dicts",
+    "direct_calls",
+    "imports",
+    "inheritance",
+    "lambdas",
+    "mro",
+    "nested_functions",
+    "returns"
+  ],
+  "micro_dir": "C:\\Users\\REVANTH VISHNU REDDY\\Desktop\\Repolens\\tests\\fixtures\\pycg_micro",
+  "overall": {
+    "naive_name": {
+      "f1": 0.75,
+      "fn": 6.0,
+      "fp": 0.0,
+      "precision": 1.0,
+      "recall": 0.6,
+      "tp": 9.0
+    },
+    "native": {
+      "f1": 0.928571,
+      "fn": 2.0,
+      "fp": 0.0,
+      "precision": 1.0,
+      "recall": 0.866667,
+      "tp": 13.0
+    },
+    "pycg": {
+      "f1": 0.785714,
+      "fn": 4.0,
+      "fp": 2.0,
+      "precision": 0.846154,
+      "recall": 0.733333,
+      "tp": 11.0
+    }
+  },
+  "per_category": {
+    "arguments": {
+      "naive_name": {
+        "f1": 0.666667,
+        "fn": 1.0,
+        "fp": 0.0,
+        "precision": 1.0,
+        "recall": 0.5,
+        "tp": 1.0
+      },
+      "native": {
+        "f1": 0.666667,
+        "fn": 1.0,
+        "fp": 0.0,
+        "precision": 1.0,
+        "recall": 0.5,
+        "tp": 1.0
+      },
+      "pycg": {
+        "f1": 1.0,
+        "fn": 0.0,
+        "fp": 0.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 2.0
+      }
+    },
+    "assignments": {
+      "naive_name": {
+        "f1": 0.0,
+        "fn": 1.0,
+        "fp": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "tp": 0.0
+      },
+      "native": {
+        "f1": 1.0,
+        "fn": 0.0,
+        "fp": 0.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 1.0
+      },
+      "pycg": {
+        "f1": 1.0,
+        "fn": 0.0,
+        "fp": 0.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 1.0
+      }
+    },
+    "builtins": {
+      "naive_name": {
+        "f1": 0.0,
+        "fn": 0.0,
+        "fp": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "tp": 0.0
+      },
+      "native": {
+        "f1": 0.0,
+        "fn": 0.0,
+        "fp": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "tp": 0.0
+      },
+      "pycg": {
+        "f1": 0.0,
+        "fn": 0.0,
+        "fp": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "tp": 0.0
+      }
+    },
+    "classes": {
+      "naive_name": {
+        "f1": 0.666667,
+        "fn": 1.0,
+        "fp": 0.0,
+        "precision": 1.0,
+        "recall": 0.5,
+        "tp": 1.0
+      },
+      "native": {
+        "f1": 1.0,
+        "fn": 0.0,
+        "fp": 0.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 2.0
+      },
+      "pycg": {
+        "f1": 0.666667,
+        "fn": 1.0,
+        "fp": 0.0,
+        "precision": 1.0,
+        "recall": 0.5,
+        "tp": 1.0
+      }
+    },
+    "decorators": {
+      "naive_name": {
+        "f1": 1.0,
+        "fn": 0.0,
+        "fp": 0.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 1.0
+      },
+      "native": {
+        "f1": 1.0,
+        "fn": 0.0,
+        "fp": 0.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 1.0
+      },
+      "pycg": {
+        "f1": 0.666667,
+        "fn": 0.0,
+        "fp": 1.0,
+        "precision": 0.5,
+        "recall": 1.0,
+        "tp": 1.0
+      }
+    },
+    "dicts": {
+      "naive_name": {
+        "f1": 0.0,
+        "fn": 1.0,
+        "fp": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "tp": 0.0
+      },
+      "native": {
+        "f1": 0.0,
+        "fn": 1.0,
+        "fp": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "tp": 0.0
+      },
+      "pycg": {
+        "f1": 0.0,
+        "fn": 1.0,
+        "fp": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "tp": 0.0
+      }
+    },
+    "direct_calls": {
+      "naive_name": {
+        "f1": 1.0,
+        "fn": 0.0,
+        "fp": 0.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 1.0
+      },
+      "native": {
+        "f1": 1.0,
+        "fn": 0.0,
+        "fp": 0.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 1.0
+      },
+      "pycg": {
+        "f1": 1.0,
+        "fn": 0.0,
+        "fp": 0.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 1.0
+      }
+    },
+    "imports": {
+      "naive_name": {
+        "f1": 1.0,
+        "fn": 0.0,
+        "fp": 0.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 1.0
+      },
+      "native": {
+        "f1": 1.0,
+        "fn": 0.0,
+        "fp": 0.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 1.0
+      },
+      "pycg": {
+        "f1": 1.0,
+        "fn": 0.0,
+        "fp": 0.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 1.0
+      }
+    },
+    "inheritance": {
+      "naive_name": {
+        "f1": 0.0,
+        "fn": 1.0,
+        "fp": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "tp": 0.0
+      },
+      "native": {
+        "f1": 1.0,
+        "fn": 0.0,
+        "fp": 0.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 1.0
+      },
+      "pycg": {
+        "f1": 0.0,
+        "fn": 1.0,
+        "fp": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "tp": 0.0
+      }
+    },
+    "lambdas": {
+      "naive_name": {
+        "f1": 0.0,
+        "fn": 0.0,
+        "fp": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "tp": 0.0
+      },
+      "native": {
+        "f1": 0.0,
+        "fn": 0.0,
+        "fp": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "tp": 0.0
+      },
+      "pycg": {
+        "f1": 0.0,
+        "fn": 0.0,
+        "fp": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "tp": 0.0
+      }
+    },
+    "mro": {
+      "naive_name": {
+        "f1": 1.0,
+        "fn": 0.0,
+        "fp": 0.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 1.0
+      },
+      "native": {
+        "f1": 1.0,
+        "fn": 0.0,
+        "fp": 0.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 1.0
+      },
+      "pycg": {
+        "f1": 1.0,
+        "fn": 0.0,
+        "fp": 0.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 1.0
+      }
+    },
+    "nested_functions": {
+      "naive_name": {
+        "f1": 1.0,
+        "fn": 0.0,
+        "fp": 0.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 1.0
+      },
+      "native": {
+        "f1": 1.0,
+        "fn": 0.0,
+        "fp": 0.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 1.0
+      },
+      "pycg": {
+        "f1": 1.0,
+        "fn": 0.0,
+        "fp": 0.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 1.0
+      }
+    },
+    "returns": {
+      "naive_name": {
+        "f1": 0.8,
+        "fn": 1.0,
+        "fp": 0.0,
+        "precision": 1.0,
+        "recall": 0.666667,
+        "tp": 2.0
+      },
+      "native": {
+        "f1": 1.0,
+        "fn": 0.0,
+        "fp": 0.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 3.0
+      },
+      "pycg": {
+        "f1": 0.8,
+        "fn": 1.0,
+        "fp": 0.0,
+        "precision": 1.0,
+        "recall": 0.666667,
+        "tp": 2.0
+      }
+    }
+  },
+  "pycg_available": true
+}

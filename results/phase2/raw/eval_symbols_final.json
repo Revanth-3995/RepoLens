@@ -1,0 +1,1531 @@
+{
+  "metadata": {
+    "corpus_lock_sha256": "1bfbd2e16225fdb2529582bd88272d241956120c2d518e1fbc9f6b4dd715e692",
+    "cpu_count": 12,
+    "git_commit": null,
+    "git_dirty": false,
+    "machine": "AMD64",
+    "os": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.13.3",
+    "ram_bytes": 16890978304,
+    "repolens_version": "0.1.0",
+    "seed": 20260101,
+    "timestamp_utc": "2026-12-05T09:06:50.159630+00:00",
+    "tools": {
+      "aider_chat": {
+        "available": false,
+        "binary_path": null,
+        "note": "aider-chat not installed",
+        "version": "unavailable"
+      },
+      "aider_style": {
+        "available": true,
+        "binary_path": null,
+        "note": "",
+        "version": "networkx-3.7 (reimplemented)"
+      },
+      "ctags": {
+        "available": true,
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\AppData\\Local\\Microsoft\\WinGet\\Packages\\UniversalCtags.Ctags_Microsoft.Winget.Source_8wekyb3d8bbwe\\ctags.exe",
+        "note": "",
+        "version": "Universal Ctags 6.1.0(v6.1.0), Copyright (C) 2015-2023 Universal Ctags Team"
+      },
+      "lizard": {
+        "available": true,
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\Desktop\\Repolens\\.venv\\Scripts\\lizard.EXE",
+        "note": "",
+        "version": "1.26.1"
+      },
+      "pycg": {
+        "available": true,
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\Desktop\\Repolens\\.eval_venvs\\pycg\\Scripts\\python.exe",
+        "note": "",
+        "version": "pycg==0.0.8 (C:\\Users\\REVANTH VISHNU REDDY\\Desktop\\Repolens\\.eval_venvs\\pycg\\Scripts\\python.exe)"
+      },
+      "radon": {
+        "available": true,
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\Desktop\\Repolens\\.venv\\Scripts\\radon.EXE",
+        "note": "",
+        "version": "6.0.1"
+      },
+      "ripgrep": {
+        "available": true,
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BurntSushi.ripgrep.MSVC_Microsoft.Winget.Source_8wekyb3d8bbwe\\ripgrep-16.0.0-x86_64-pc-windows-msvc\\rg.exe",
+        "note": "",
+        "version": "ripgrep 16.0.0 (rev 669cb4c755)"
+      },
+      "scip-clang": {
+        "available": false,
+        "binary_path": null,
+        "note": "optional; skipped without penalty",
+        "version": "unavailable"
+      },
+      "scip-go": {
+        "available": false,
+        "binary_path": null,
+        "note": "optional; skipped without penalty",
+        "version": "unavailable"
+      },
+      "scip-java": {
+        "available": false,
+        "binary_path": null,
+        "note": "optional; skipped without penalty",
+        "version": "unavailable"
+      },
+      "scip-python": {
+        "available": false,
+        "binary_path": null,
+        "note": "optional; skipped without penalty",
+        "version": "unavailable"
+      },
+      "scip-typescript": {
+        "available": false,
+        "binary_path": null,
+        "note": "optional; skipped without penalty",
+        "version": "unavailable"
+      },
+      "tree_sitter_tags": {
+        "available": true,
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\Desktop\\Repolens\\.venv\\Scripts\\python.exe",
+        "note": "",
+        "version": "bundled-tree-sitter"
+      }
+    }
+  },
+  "per_repo": [
+    {
+      "language": "python",
+      "repo": "click",
+      "tools": {
+        "ctags": {
+          "available": true,
+          "baseline_count": 2094,
+          "baseline_coverage_of_repolens": 1.0,
+          "matched_count": 2093,
+          "repolens_count": 2093,
+          "repolens_coverage_of_baseline": 0.999522
+        },
+        "ripgrep": {
+          "available": true,
+          "baseline_count": 2107,
+          "baseline_coverage_of_repolens": 1.0,
+          "matched_count": 2093,
+          "repolens_count": 2093,
+          "repolens_coverage_of_baseline": 0.993355
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "baseline_count": 2093,
+          "baseline_coverage_of_repolens": 1.0,
+          "matched_count": 2093,
+          "repolens_count": 2093,
+          "repolens_coverage_of_baseline": 1.0
+        }
+      }
+    },
+    {
+      "language": "python",
+      "repo": "httpx",
+      "tools": {
+        "ctags": {
+          "available": true,
+          "baseline_count": 1241,
+          "baseline_coverage_of_repolens": 1.0,
+          "matched_count": 1241,
+          "repolens_count": 1241,
+          "repolens_coverage_of_baseline": 1.0
+        },
+        "ripgrep": {
+          "available": true,
+          "baseline_count": 1241,
+          "baseline_coverage_of_repolens": 1.0,
+          "matched_count": 1241,
+          "repolens_count": 1241,
+          "repolens_coverage_of_baseline": 1.0
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "baseline_count": 1241,
+          "baseline_coverage_of_repolens": 1.0,
+          "matched_count": 1241,
+          "repolens_count": 1241,
+          "repolens_coverage_of_baseline": 1.0
+        }
+      }
+    },
+    {
+      "language": "python",
+      "repo": "rich",
+      "tools": {
+        "ctags": {
+          "available": true,
+          "baseline_count": 2096,
+          "baseline_coverage_of_repolens": 1.0,
+          "matched_count": 2096,
+          "repolens_count": 2096,
+          "repolens_coverage_of_baseline": 1.0
+        },
+        "ripgrep": {
+          "available": true,
+          "baseline_count": 2103,
+          "baseline_coverage_of_repolens": 1.0,
+          "matched_count": 2096,
+          "repolens_count": 2096,
+          "repolens_coverage_of_baseline": 0.996671
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "baseline_count": 2096,
+          "baseline_coverage_of_repolens": 1.0,
+          "matched_count": 2096,
+          "repolens_count": 2096,
+          "repolens_coverage_of_baseline": 1.0
+        }
+      }
+    },
+    {
+      "language": "python",
+      "repo": "fastapi",
+      "tools": {
+        "ctags": {
+          "available": true,
+          "baseline_count": 7443,
+          "baseline_coverage_of_repolens": 1.0,
+          "matched_count": 7439,
+          "repolens_count": 7439,
+          "repolens_coverage_of_baseline": 0.999463
+        },
+        "ripgrep": {
+          "available": true,
+          "baseline_count": 7483,
+          "baseline_coverage_of_repolens": 0.997715,
+          "matched_count": 7422,
+          "repolens_count": 7439,
+          "repolens_coverage_of_baseline": 0.991848
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "baseline_count": 7435,
+          "baseline_coverage_of_repolens": 0.999462,
+          "matched_count": 7435,
+          "repolens_count": 7439,
+          "repolens_coverage_of_baseline": 1.0
+        }
+      }
+    },
+    {
+      "language": "python",
+      "repo": "pytest-dev",
+      "tools": {
+        "ctags": {
+          "available": true,
+          "baseline_count": 1005,
+          "baseline_coverage_of_repolens": 1.0,
+          "matched_count": 1005,
+          "repolens_count": 1005,
+          "repolens_coverage_of_baseline": 1.0
+        },
+        "ripgrep": {
+          "available": true,
+          "baseline_count": 1010,
+          "baseline_coverage_of_repolens": 1.0,
+          "matched_count": 1005,
+          "repolens_count": 1005,
+          "repolens_coverage_of_baseline": 0.99505
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "baseline_count": 1005,
+          "baseline_coverage_of_repolens": 1.0,
+          "matched_count": 1005,
+          "repolens_count": 1005,
+          "repolens_coverage_of_baseline": 1.0
+        }
+      }
+    },
+    {
+      "language": "python",
+      "repo": "typer",
+      "tools": {
+        "ctags": {
+          "available": true,
+          "baseline_count": 2529,
+          "baseline_coverage_of_repolens": 1.0,
+          "matched_count": 2527,
+          "repolens_count": 2527,
+          "repolens_coverage_of_baseline": 0.999209
+        },
+        "ripgrep": {
+          "available": true,
+          "baseline_count": 2607,
+          "baseline_coverage_of_repolens": 0.994856,
+          "matched_count": 2514,
+          "repolens_count": 2527,
+          "repolens_coverage_of_baseline": 0.964327
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "baseline_count": 2527,
+          "baseline_coverage_of_repolens": 1.0,
+          "matched_count": 2527,
+          "repolens_count": 2527,
+          "repolens_coverage_of_baseline": 1.0
+        }
+      }
+    },
+    {
+      "language": "python",
+      "repo": "attrs",
+      "tools": {
+        "ctags": {
+          "available": true,
+          "baseline_count": 1833,
+          "baseline_coverage_of_repolens": 0.94582,
+          "matched_count": 1833,
+          "repolens_count": 1938,
+          "repolens_coverage_of_baseline": 1.0
+        },
+        "ripgrep": {
+          "available": true,
+          "baseline_count": 1948,
+          "baseline_coverage_of_repolens": 1.0,
+          "matched_count": 1938,
+          "repolens_count": 1938,
+          "repolens_coverage_of_baseline": 0.994867
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "baseline_count": 1938,
+          "baseline_coverage_of_repolens": 1.0,
+          "matched_count": 1938,
+          "repolens_count": 1938,
+          "repolens_coverage_of_baseline": 1.0
+        }
+      }
+    },
+    {
+      "language": "javascript",
+      "repo": "commander",
+      "tools": {
+        "ctags": {
+          "available": true,
+          "baseline_count": 308,
+          "baseline_coverage_of_repolens": 0.824242,
+          "matched_count": 272,
+          "repolens_count": 330,
+          "repolens_coverage_of_baseline": 0.883117
+        },
+        "ripgrep": {
+          "available": true,
+          "baseline_count": 125,
+          "baseline_coverage_of_repolens": 0.351515,
+          "matched_count": 116,
+          "repolens_count": 330,
+          "repolens_coverage_of_baseline": 0.928
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "baseline_count": 313,
+          "baseline_coverage_of_repolens": 0.948485,
+          "matched_count": 313,
+          "repolens_count": 330,
+          "repolens_coverage_of_baseline": 1.0
+        }
+      }
+    },
+    {
+      "language": "javascript",
+      "repo": "express",
+      "tools": {
+        "ctags": {
+          "available": true,
+          "baseline_count": 3189,
+          "baseline_coverage_of_repolens": 0.992248,
+          "matched_count": 128,
+          "repolens_count": 129,
+          "repolens_coverage_of_baseline": 0.040138
+        },
+        "ripgrep": {
+          "available": true,
+          "baseline_count": 125,
+          "baseline_coverage_of_repolens": 0.968992,
+          "matched_count": 125,
+          "repolens_count": 129,
+          "repolens_coverage_of_baseline": 1.0
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "baseline_count": 125,
+          "baseline_coverage_of_repolens": 0.968992,
+          "matched_count": 125,
+          "repolens_count": 129,
+          "repolens_coverage_of_baseline": 1.0
+        }
+      }
+    },
+    {
+      "language": "javascript",
+      "repo": "chalk",
+      "tools": {
+        "ctags": {
+          "available": true,
+          "baseline_count": 30,
+          "baseline_coverage_of_repolens": 0.909091,
+          "matched_count": 30,
+          "repolens_count": 33,
+          "repolens_coverage_of_baseline": 1.0
+        },
+        "ripgrep": {
+          "available": true,
+          "baseline_count": 13,
+          "baseline_coverage_of_repolens": 0.272727,
+          "matched_count": 9,
+          "repolens_count": 33,
+          "repolens_coverage_of_baseline": 0.692308
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "baseline_count": 17,
+          "baseline_coverage_of_repolens": 0.515152,
+          "matched_count": 17,
+          "repolens_count": 33,
+          "repolens_coverage_of_baseline": 1.0
+        }
+      }
+    },
+    {
+      "language": "javascript",
+      "repo": "axios",
+      "tools": {
+        "ctags": {
+          "available": true,
+          "baseline_count": 1652,
+          "baseline_coverage_of_repolens": 0.771984,
+          "matched_count": 992,
+          "repolens_count": 1285,
+          "repolens_coverage_of_baseline": 0.600484
+        },
+        "ripgrep": {
+          "available": true,
+          "baseline_count": 456,
+          "baseline_coverage_of_repolens": 0.270817,
+          "matched_count": 348,
+          "repolens_count": 1285,
+          "repolens_coverage_of_baseline": 0.763158
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "baseline_count": 859,
+          "baseline_coverage_of_repolens": 0.668482,
+          "matched_count": 859,
+          "repolens_count": 1285,
+          "repolens_coverage_of_baseline": 1.0
+        }
+      }
+    },
+    {
+      "language": "javascript",
+      "repo": "yargs",
+      "tools": {
+        "ctags": {
+          "available": true,
+          "baseline_count": 364,
+          "baseline_coverage_of_repolens": 0.558747,
+          "matched_count": 214,
+          "repolens_count": 383,
+          "repolens_coverage_of_baseline": 0.587912
+        },
+        "ripgrep": {
+          "available": true,
+          "baseline_count": 164,
+          "baseline_coverage_of_repolens": 0.389034,
+          "matched_count": 149,
+          "repolens_count": 383,
+          "repolens_coverage_of_baseline": 0.908537
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "baseline_count": 355,
+          "baseline_coverage_of_repolens": 0.926893,
+          "matched_count": 355,
+          "repolens_count": 383,
+          "repolens_coverage_of_baseline": 1.0
+        }
+      }
+    },
+    {
+      "language": "javascript",
+      "repo": "koa",
+      "tools": {
+        "ctags": {
+          "available": true,
+          "baseline_count": 153,
+          "baseline_coverage_of_repolens": 0.643564,
+          "matched_count": 130,
+          "repolens_count": 202,
+          "repolens_coverage_of_baseline": 0.849673
+        },
+        "ripgrep": {
+          "available": true,
+          "baseline_count": 73,
+          "baseline_coverage_of_repolens": 0.361386,
+          "matched_count": 73,
+          "repolens_count": 202,
+          "repolens_coverage_of_baseline": 1.0
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "baseline_count": 187,
+          "baseline_coverage_of_repolens": 0.925743,
+          "matched_count": 187,
+          "repolens_count": 202,
+          "repolens_coverage_of_baseline": 1.0
+        }
+      }
+    },
+    {
+      "language": "javascript",
+      "repo": "sinon",
+      "tools": {
+        "ctags": {
+          "available": true,
+          "baseline_count": 2882,
+          "baseline_coverage_of_repolens": 0.826984,
+          "matched_count": 521,
+          "repolens_count": 630,
+          "repolens_coverage_of_baseline": 0.180777
+        },
+        "ripgrep": {
+          "available": true,
+          "baseline_count": 228,
+          "baseline_coverage_of_repolens": 0.357143,
+          "matched_count": 225,
+          "repolens_count": 630,
+          "repolens_coverage_of_baseline": 0.986842
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "baseline_count": 538,
+          "baseline_coverage_of_repolens": 0.853968,
+          "matched_count": 538,
+          "repolens_count": 630,
+          "repolens_coverage_of_baseline": 1.0
+        }
+      }
+    },
+    {
+      "language": "typescript",
+      "repo": "zod",
+      "tools": {
+        "ctags": {
+          "available": true,
+          "baseline_count": 2158,
+          "baseline_coverage_of_repolens": 0.572412,
+          "matched_count": 1913,
+          "repolens_count": 3342,
+          "repolens_coverage_of_baseline": 0.886469
+        },
+        "ripgrep": {
+          "available": true,
+          "baseline_count": 2911,
+          "baseline_coverage_of_repolens": 0.547876,
+          "matched_count": 1831,
+          "repolens_count": 3342,
+          "repolens_coverage_of_baseline": 0.628993
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "baseline_count": 2740,
+          "baseline_coverage_of_repolens": 0.819868,
+          "matched_count": 2740,
+          "repolens_count": 3342,
+          "repolens_coverage_of_baseline": 1.0
+        }
+      }
+    },
+    {
+      "language": "typescript",
+      "repo": "hono",
+      "tools": {
+        "ctags": {
+          "available": true,
+          "baseline_count": 568,
+          "baseline_coverage_of_repolens": 0.238458,
+          "matched_count": 501,
+          "repolens_count": 2101,
+          "repolens_coverage_of_baseline": 0.882042
+        },
+        "ripgrep": {
+          "available": true,
+          "baseline_count": 1371,
+          "baseline_coverage_of_repolens": 0.18515,
+          "matched_count": 389,
+          "repolens_count": 2101,
+          "repolens_coverage_of_baseline": 0.283735
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "baseline_count": 677,
+          "baseline_coverage_of_repolens": 0.322228,
+          "matched_count": 677,
+          "repolens_count": 2101,
+          "repolens_coverage_of_baseline": 1.0
+        }
+      }
+    },
+    {
+      "language": "typescript",
+      "repo": "immer",
+      "tools": {
+        "ctags": {
+          "available": true,
+          "baseline_count": 322,
+          "baseline_coverage_of_repolens": 0.645012,
+          "matched_count": 278,
+          "repolens_count": 431,
+          "repolens_coverage_of_baseline": 0.863354
+        },
+        "ripgrep": {
+          "available": true,
+          "baseline_count": 316,
+          "baseline_coverage_of_repolens": 0.50348,
+          "matched_count": 217,
+          "repolens_count": 431,
+          "repolens_coverage_of_baseline": 0.686709
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "baseline_count": 310,
+          "baseline_coverage_of_repolens": 0.719258,
+          "matched_count": 310,
+          "repolens_count": 431,
+          "repolens_coverage_of_baseline": 1.0
+        }
+      }
+    },
+    {
+      "language": "typescript",
+      "repo": "zustand",
+      "tools": {
+        "ctags": {
+          "available": true,
+          "baseline_count": 49,
+          "baseline_coverage_of_repolens": 0.16996,
+          "matched_count": 43,
+          "repolens_count": 253,
+          "repolens_coverage_of_baseline": 0.877551
+        },
+        "ripgrep": {
+          "available": true,
+          "baseline_count": 232,
+          "baseline_coverage_of_repolens": 0.395257,
+          "matched_count": 100,
+          "repolens_count": 253,
+          "repolens_coverage_of_baseline": 0.431034
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "baseline_count": 118,
+          "baseline_coverage_of_repolens": 0.466403,
+          "matched_count": 118,
+          "repolens_count": 253,
+          "repolens_coverage_of_baseline": 1.0
+        }
+      }
+    },
+    {
+      "language": "typescript",
+      "repo": "ky",
+      "tools": {
+        "ctags": {
+          "available": true,
+          "baseline_count": 69,
+          "baseline_coverage_of_repolens": 0.071974,
+          "matched_count": 66,
+          "repolens_count": 917,
+          "repolens_coverage_of_baseline": 0.956522
+        },
+        "ripgrep": {
+          "available": true,
+          "baseline_count": 122,
+          "baseline_coverage_of_repolens": 0.049073,
+          "matched_count": 45,
+          "repolens_count": 917,
+          "repolens_coverage_of_baseline": 0.368852
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "baseline_count": 692,
+          "baseline_coverage_of_repolens": 0.754635,
+          "matched_count": 692,
+          "repolens_count": 917,
+          "repolens_coverage_of_baseline": 1.0
+        }
+      }
+    },
+    {
+      "language": "typescript",
+      "repo": "date-fns",
+      "tools": {
+        "ctags": {
+          "available": true,
+          "baseline_count": 1136,
+          "baseline_coverage_of_repolens": 0.75206,
+          "matched_count": 1095,
+          "repolens_count": 1456,
+          "repolens_coverage_of_baseline": 0.963908
+        },
+        "ripgrep": {
+          "available": true,
+          "baseline_count": 1200,
+          "baseline_coverage_of_repolens": 0.688874,
+          "matched_count": 1003,
+          "repolens_count": 1456,
+          "repolens_coverage_of_baseline": 0.835833
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "baseline_count": 1128,
+          "baseline_coverage_of_repolens": 0.774725,
+          "matched_count": 1128,
+          "repolens_count": 1456,
+          "repolens_coverage_of_baseline": 1.0
+        }
+      }
+    },
+    {
+      "language": "java",
+      "repo": "gson",
+      "tools": {
+        "ctags": {
+          "available": true,
+          "baseline_count": 4046,
+          "baseline_coverage_of_repolens": 0.908352,
+          "matched_count": 4024,
+          "repolens_count": 4430,
+          "repolens_coverage_of_baseline": 0.994563
+        },
+        "ripgrep": {
+          "available": true,
+          "baseline_count": 61,
+          "baseline_coverage_of_repolens": 0.014673,
+          "matched_count": 65,
+          "repolens_count": 4430,
+          "repolens_coverage_of_baseline": 1.065574
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "baseline_count": 4397,
+          "baseline_coverage_of_repolens": 0.992551,
+          "matched_count": 4397,
+          "repolens_count": 4430,
+          "repolens_coverage_of_baseline": 1.0
+        }
+      }
+    },
+    {
+      "language": "java",
+      "repo": "javapoet",
+      "tools": {
+        "ctags": {
+          "available": true,
+          "baseline_count": 936,
+          "baseline_coverage_of_repolens": 0.970339,
+          "matched_count": 916,
+          "repolens_count": 944,
+          "repolens_coverage_of_baseline": 0.978632
+        },
+        "ripgrep": {
+          "available": true,
+          "baseline_count": 11,
+          "baseline_coverage_of_repolens": 0.012712,
+          "matched_count": 12,
+          "repolens_count": 944,
+          "repolens_coverage_of_baseline": 1.090909
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "baseline_count": 944,
+          "baseline_coverage_of_repolens": 1.0,
+          "matched_count": 944,
+          "repolens_count": 944,
+          "repolens_coverage_of_baseline": 1.0
+        }
+      }
+    },
+    {
+      "language": "java",
+      "repo": "spark",
+      "tools": {
+        "ctags": {
+          "available": true,
+          "baseline_count": 1552,
+          "baseline_coverage_of_repolens": 0.989151,
+          "matched_count": 1550,
+          "repolens_count": 1567,
+          "repolens_coverage_of_baseline": 0.998711
+        },
+        "ripgrep": {
+          "available": true,
+          "baseline_count": 8,
+          "baseline_coverage_of_repolens": 0.005105,
+          "matched_count": 8,
+          "repolens_count": 1567,
+          "repolens_coverage_of_baseline": 1.0
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "baseline_count": 1567,
+          "baseline_coverage_of_repolens": 1.0,
+          "matched_count": 1567,
+          "repolens_count": 1567,
+          "repolens_coverage_of_baseline": 1.0
+        }
+      }
+    },
+    {
+      "language": "java",
+      "repo": "picocli",
+      "tools": {
+        "ctags": {
+          "available": true,
+          "baseline_count": 8438,
+          "baseline_coverage_of_repolens": 0.759042,
+          "matched_count": 6023,
+          "repolens_count": 7935,
+          "repolens_coverage_of_baseline": 0.713795
+        },
+        "ripgrep": {
+          "available": true,
+          "baseline_count": 1669,
+          "baseline_coverage_of_repolens": 0.205545,
+          "matched_count": 1631,
+          "repolens_count": 7935,
+          "repolens_coverage_of_baseline": 0.977232
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "baseline_count": 7820,
+          "baseline_coverage_of_repolens": 0.985507,
+          "matched_count": 7820,
+          "repolens_count": 7935,
+          "repolens_coverage_of_baseline": 1.0
+        }
+      }
+    },
+    {
+      "language": "java",
+      "repo": "moshi",
+      "tools": {
+        "ctags": {
+          "available": true,
+          "baseline_count": 1077,
+          "baseline_coverage_of_repolens": 0.903361,
+          "matched_count": 1075,
+          "repolens_count": 1190,
+          "repolens_coverage_of_baseline": 0.998143
+        },
+        "ripgrep": {
+          "available": true,
+          "baseline_count": 9,
+          "baseline_coverage_of_repolens": 0.007563,
+          "matched_count": 9,
+          "repolens_count": 1190,
+          "repolens_coverage_of_baseline": 1.0
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "baseline_count": 1181,
+          "baseline_coverage_of_repolens": 0.992437,
+          "matched_count": 1181,
+          "repolens_count": 1190,
+          "repolens_coverage_of_baseline": 1.0
+        }
+      }
+    },
+    {
+      "language": "java",
+      "repo": "retrofit",
+      "tools": {
+        "ctags": {
+          "available": true,
+          "baseline_count": 5928,
+          "baseline_coverage_of_repolens": 0.834728,
+          "matched_count": 3889,
+          "repolens_count": 4659,
+          "repolens_coverage_of_baseline": 0.656039
+        },
+        "ripgrep": {
+          "available": true,
+          "baseline_count": 362,
+          "baseline_coverage_of_repolens": 0.077699,
+          "matched_count": 362,
+          "repolens_count": 4659,
+          "repolens_coverage_of_baseline": 1.0
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "baseline_count": 4531,
+          "baseline_coverage_of_repolens": 0.984117,
+          "matched_count": 4585,
+          "repolens_count": 4659,
+          "repolens_coverage_of_baseline": 1.011918
+        }
+      }
+    },
+    {
+      "language": "go",
+      "repo": "cobra",
+      "tools": {
+        "ctags": {
+          "available": true,
+          "baseline_count": 708,
+          "baseline_coverage_of_repolens": 0.980583,
+          "matched_count": 606,
+          "repolens_count": 618,
+          "repolens_coverage_of_baseline": 0.855932
+        },
+        "ripgrep": {
+          "available": true,
+          "baseline_count": 629,
+          "baseline_coverage_of_repolens": 0.998382,
+          "matched_count": 617,
+          "repolens_count": 618,
+          "repolens_coverage_of_baseline": 0.980922
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "baseline_count": 595,
+          "baseline_coverage_of_repolens": 0.962783,
+          "matched_count": 595,
+          "repolens_count": 618,
+          "repolens_coverage_of_baseline": 1.0
+        }
+      }
+    },
+    {
+      "language": "go",
+      "repo": "chi",
+      "tools": {
+        "ctags": {
+          "available": true,
+          "baseline_count": 583,
+          "baseline_coverage_of_repolens": 0.912548,
+          "matched_count": 480,
+          "repolens_count": 526,
+          "repolens_coverage_of_baseline": 0.823328
+        },
+        "ripgrep": {
+          "available": true,
+          "baseline_count": 491,
+          "baseline_coverage_of_repolens": 0.935361,
+          "matched_count": 492,
+          "repolens_count": 526,
+          "repolens_coverage_of_baseline": 1.002037
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "baseline_count": 428,
+          "baseline_coverage_of_repolens": 0.815589,
+          "matched_count": 429,
+          "repolens_count": 526,
+          "repolens_coverage_of_baseline": 1.002336
+        }
+      }
+    },
+    {
+      "language": "go",
+      "repo": "gin",
+      "tools": {
+        "ctags": {
+          "available": true,
+          "baseline_count": 1745,
+          "baseline_coverage_of_repolens": 0.925856,
+          "matched_count": 1461,
+          "repolens_count": 1578,
+          "repolens_coverage_of_baseline": 0.837249
+        },
+        "ripgrep": {
+          "available": true,
+          "baseline_count": 1528,
+          "baseline_coverage_of_repolens": 0.965146,
+          "matched_count": 1523,
+          "repolens_count": 1578,
+          "repolens_coverage_of_baseline": 0.996728
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "baseline_count": 1317,
+          "baseline_coverage_of_repolens": 0.834601,
+          "matched_count": 1317,
+          "repolens_count": 1578,
+          "repolens_coverage_of_baseline": 1.0
+        }
+      }
+    },
+    {
+      "language": "go",
+      "repo": "testify",
+      "tools": {
+        "ctags": {
+          "available": true,
+          "baseline_count": 1853,
+          "baseline_coverage_of_repolens": 0.949856,
+          "matched_count": 1648,
+          "repolens_count": 1735,
+          "repolens_coverage_of_baseline": 0.889369
+        },
+        "ripgrep": {
+          "available": true,
+          "baseline_count": 1714,
+          "baseline_coverage_of_repolens": 0.98098,
+          "matched_count": 1702,
+          "repolens_count": 1735,
+          "repolens_coverage_of_baseline": 0.992999
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "baseline_count": 1534,
+          "baseline_coverage_of_repolens": 0.88415,
+          "matched_count": 1534,
+          "repolens_count": 1735,
+          "repolens_coverage_of_baseline": 1.0
+        }
+      }
+    },
+    {
+      "language": "go",
+      "repo": "zap",
+      "tools": {
+        "ctags": {
+          "available": true,
+          "baseline_count": 1422,
+          "baseline_coverage_of_repolens": 0.886067,
+          "matched_count": 1221,
+          "repolens_count": 1378,
+          "repolens_coverage_of_baseline": 0.85865
+        },
+        "ripgrep": {
+          "available": true,
+          "baseline_count": 1299,
+          "baseline_coverage_of_repolens": 0.941945,
+          "matched_count": 1298,
+          "repolens_count": 1378,
+          "repolens_coverage_of_baseline": 0.99923
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "baseline_count": 1113,
+          "baseline_coverage_of_repolens": 0.808418,
+          "matched_count": 1114,
+          "repolens_count": 1378,
+          "repolens_coverage_of_baseline": 1.000898
+        }
+      }
+    },
+    {
+      "language": "go",
+      "repo": "viper",
+      "tools": {
+        "ctags": {
+          "available": true,
+          "baseline_count": 465,
+          "baseline_coverage_of_repolens": 0.905908,
+          "matched_count": 414,
+          "repolens_count": 457,
+          "repolens_coverage_of_baseline": 0.890323
+        },
+        "ripgrep": {
+          "available": true,
+          "baseline_count": 437,
+          "baseline_coverage_of_repolens": 0.956236,
+          "matched_count": 437,
+          "repolens_count": 457,
+          "repolens_coverage_of_baseline": 1.0
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "baseline_count": 379,
+          "baseline_coverage_of_repolens": 0.829322,
+          "matched_count": 379,
+          "repolens_count": 457,
+          "repolens_coverage_of_baseline": 1.0
+        }
+      }
+    },
+    {
+      "language": "c",
+      "repo": "cjson",
+      "tools": {
+        "ctags": {
+          "available": true,
+          "baseline_count": 557,
+          "baseline_coverage_of_repolens": 0.77044,
+          "matched_count": 490,
+          "repolens_count": 636,
+          "repolens_coverage_of_baseline": 0.879713
+        },
+        "ripgrep": {
+          "available": true,
+          "baseline_count": 28,
+          "baseline_coverage_of_repolens": 0.031447,
+          "matched_count": 20,
+          "repolens_count": 636,
+          "repolens_coverage_of_baseline": 0.714286
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "baseline_count": 499,
+          "baseline_coverage_of_repolens": 0.737421,
+          "matched_count": 469,
+          "repolens_count": 636,
+          "repolens_coverage_of_baseline": 0.93988
+        }
+      }
+    },
+    {
+      "language": "c",
+      "repo": "sds",
+      "tools": {
+        "ctags": {
+          "available": true,
+          "baseline_count": 74,
+          "baseline_coverage_of_repolens": 0.629213,
+          "matched_count": 56,
+          "repolens_count": 89,
+          "repolens_coverage_of_baseline": 0.756757
+        },
+        "ripgrep": {
+          "available": true,
+          "baseline_count": 5,
+          "baseline_coverage_of_repolens": 0.0,
+          "matched_count": 0,
+          "repolens_count": 89,
+          "repolens_coverage_of_baseline": 0.0
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "baseline_count": 61,
+          "baseline_coverage_of_repolens": 0.629213,
+          "matched_count": 56,
+          "repolens_count": 89,
+          "repolens_coverage_of_baseline": 0.918033
+        }
+      }
+    },
+    {
+      "language": "c",
+      "repo": "jansson",
+      "tools": {
+        "ctags": {
+          "available": true,
+          "baseline_count": 607,
+          "baseline_coverage_of_repolens": 0.855513,
+          "matched_count": 450,
+          "repolens_count": 526,
+          "repolens_coverage_of_baseline": 0.741351
+        },
+        "ripgrep": {
+          "available": true,
+          "baseline_count": 45,
+          "baseline_coverage_of_repolens": 0.036122,
+          "matched_count": 19,
+          "repolens_count": 526,
+          "repolens_coverage_of_baseline": 0.422222
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "baseline_count": 488,
+          "baseline_coverage_of_repolens": 0.861217,
+          "matched_count": 453,
+          "repolens_count": 526,
+          "repolens_coverage_of_baseline": 0.928279
+        }
+      }
+    },
+    {
+      "language": "c",
+      "repo": "llhttp",
+      "tools": {
+        "ctags": {
+          "available": true,
+          "baseline_count": 225,
+          "baseline_coverage_of_repolens": 0.715909,
+          "matched_count": 189,
+          "repolens_count": 264,
+          "repolens_coverage_of_baseline": 0.84
+        },
+        "ripgrep": {
+          "available": true,
+          "baseline_count": 37,
+          "baseline_coverage_of_repolens": 0.094697,
+          "matched_count": 25,
+          "repolens_count": 264,
+          "repolens_coverage_of_baseline": 0.675676
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "baseline_count": 211,
+          "baseline_coverage_of_repolens": 0.795455,
+          "matched_count": 210,
+          "repolens_count": 264,
+          "repolens_coverage_of_baseline": 0.995261
+        }
+      }
+    },
+    {
+      "language": "c",
+      "repo": "libuv",
+      "tools": {
+        "ctags": {
+          "available": true,
+          "baseline_count": 5044,
+          "baseline_coverage_of_repolens": 0.847634,
+          "matched_count": 3260,
+          "repolens_count": 3846,
+          "repolens_coverage_of_baseline": 0.646312
+        },
+        "ripgrep": {
+          "available": true,
+          "baseline_count": 1082,
+          "baseline_coverage_of_repolens": 0.031721,
+          "matched_count": 122,
+          "repolens_count": 3846,
+          "repolens_coverage_of_baseline": 0.112754
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "baseline_count": 5535,
+          "baseline_coverage_of_repolens": 0.843474,
+          "matched_count": 3244,
+          "repolens_count": 3846,
+          "repolens_coverage_of_baseline": 0.586089
+        }
+      }
+    },
+    {
+      "language": "cpp",
+      "repo": "fmt",
+      "tools": {
+        "ctags": {
+          "available": true,
+          "baseline_count": 7312,
+          "baseline_coverage_of_repolens": 0.78922,
+          "matched_count": 4905,
+          "repolens_count": 6215,
+          "repolens_coverage_of_baseline": 0.670815
+        },
+        "ripgrep": {
+          "available": true,
+          "baseline_count": 1127,
+          "baseline_coverage_of_repolens": 0.14819,
+          "matched_count": 921,
+          "repolens_count": 6215,
+          "repolens_coverage_of_baseline": 0.817214
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "baseline_count": 6232,
+          "baseline_coverage_of_repolens": 0.933548,
+          "matched_count": 5802,
+          "repolens_count": 6215,
+          "repolens_coverage_of_baseline": 0.931001
+        }
+      }
+    },
+    {
+      "language": "cpp",
+      "repo": "doctest",
+      "tools": {
+        "ctags": {
+          "available": true,
+          "baseline_count": 1740,
+          "baseline_coverage_of_repolens": 0.373426,
+          "matched_count": 593,
+          "repolens_count": 1588,
+          "repolens_coverage_of_baseline": 0.340805
+        },
+        "ripgrep": {
+          "available": true,
+          "baseline_count": 355,
+          "baseline_coverage_of_repolens": 0.139798,
+          "matched_count": 222,
+          "repolens_count": 1588,
+          "repolens_coverage_of_baseline": 0.625352
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "baseline_count": 1432,
+          "baseline_coverage_of_repolens": 0.748741,
+          "matched_count": 1189,
+          "repolens_count": 1588,
+          "repolens_coverage_of_baseline": 0.830307
+        }
+      }
+    },
+    {
+      "language": "cpp",
+      "repo": "nlohmann-json",
+      "tools": {
+        "ctags": {
+          "available": true,
+          "baseline_count": 10545,
+          "baseline_coverage_of_repolens": 0.797736,
+          "matched_count": 6413,
+          "repolens_count": 8039,
+          "repolens_coverage_of_baseline": 0.608156
+        },
+        "ripgrep": {
+          "available": true,
+          "baseline_count": 1656,
+          "baseline_coverage_of_repolens": 0.164821,
+          "matched_count": 1325,
+          "repolens_count": 8039,
+          "repolens_coverage_of_baseline": 0.800121
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "baseline_count": 8012,
+          "baseline_coverage_of_repolens": 0.915661,
+          "matched_count": 7361,
+          "repolens_count": 8039,
+          "repolens_coverage_of_baseline": 0.918747
+        }
+      }
+    },
+    {
+      "language": "cpp",
+      "repo": "spdlog",
+      "tools": {
+        "ctags": {
+          "available": true,
+          "baseline_count": 3432,
+          "baseline_coverage_of_repolens": 0.692234,
+          "matched_count": 2175,
+          "repolens_count": 3142,
+          "repolens_coverage_of_baseline": 0.633741
+        },
+        "ripgrep": {
+          "available": true,
+          "baseline_count": 410,
+          "baseline_coverage_of_repolens": 0.109166,
+          "matched_count": 343,
+          "repolens_count": 3142,
+          "repolens_coverage_of_baseline": 0.836585
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "baseline_count": 2825,
+          "baseline_coverage_of_repolens": 0.821451,
+          "matched_count": 2581,
+          "repolens_count": 3142,
+          "repolens_coverage_of_baseline": 0.913628
+        }
+      }
+    },
+    {
+      "language": "cpp",
+      "repo": "yaml-cpp",
+      "tools": {
+        "ctags": {
+          "available": true,
+          "baseline_count": 11703,
+          "baseline_coverage_of_repolens": 0.80267,
+          "matched_count": 8477,
+          "repolens_count": 10561,
+          "repolens_coverage_of_baseline": 0.724344
+        },
+        "ripgrep": {
+          "available": true,
+          "baseline_count": 1886,
+          "baseline_coverage_of_repolens": 0.169113,
+          "matched_count": 1786,
+          "repolens_count": 10561,
+          "repolens_coverage_of_baseline": 0.946978
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "baseline_count": 10762,
+          "baseline_coverage_of_repolens": 0.934949,
+          "matched_count": 9874,
+          "repolens_count": 10561,
+          "repolens_coverage_of_baseline": 0.917487
+        }
+      }
+    }
+  ],
+  "repos_evaluated": 42,
+  "stage": "all",
+  "summary_by_language_tool": {
+    "c:ctags": {
+      "baseline_coverage_of_repolens": 0.829136,
+      "matched": 4445,
+      "other": 6507,
+      "repolens_coverage_of_baseline": 0.68311,
+      "rl": 5361
+    },
+    "c:ripgrep": {
+      "baseline_coverage_of_repolens": 0.034695,
+      "matched": 186,
+      "other": 1197,
+      "repolens_coverage_of_baseline": 0.155388,
+      "rl": 5361
+    },
+    "c:tree_sitter_tags": {
+      "baseline_coverage_of_repolens": 0.826711,
+      "matched": 4432,
+      "other": 6794,
+      "repolens_coverage_of_baseline": 0.65234,
+      "rl": 5361
+    },
+    "cpp:ctags": {
+      "baseline_coverage_of_repolens": 0.763683,
+      "matched": 22563,
+      "other": 34732,
+      "repolens_coverage_of_baseline": 0.649631,
+      "rl": 29545
+    },
+    "cpp:ripgrep": {
+      "baseline_coverage_of_repolens": 0.155593,
+      "matched": 4597,
+      "other": 5434,
+      "repolens_coverage_of_baseline": 0.84597,
+      "rl": 29545
+    },
+    "cpp:tree_sitter_tags": {
+      "baseline_coverage_of_repolens": 0.907328,
+      "matched": 26807,
+      "other": 29263,
+      "repolens_coverage_of_baseline": 0.916071,
+      "rl": 29545
+    },
+    "go:ctags": {
+      "baseline_coverage_of_repolens": 0.926573,
+      "matched": 5830,
+      "other": 6776,
+      "repolens_coverage_of_baseline": 0.86039,
+      "rl": 6292
+    },
+    "go:ripgrep": {
+      "baseline_coverage_of_repolens": 0.964558,
+      "matched": 6069,
+      "other": 6098,
+      "repolens_coverage_of_baseline": 0.995244,
+      "rl": 6292
+    },
+    "go:tree_sitter_tags": {
+      "baseline_coverage_of_repolens": 0.853147,
+      "matched": 5368,
+      "other": 5366,
+      "repolens_coverage_of_baseline": 1.000373,
+      "rl": 6292
+    },
+    "java:ctags": {
+      "baseline_coverage_of_repolens": 0.843281,
+      "matched": 17477,
+      "other": 21977,
+      "repolens_coverage_of_baseline": 0.79524,
+      "rl": 20725
+    },
+    "java:ripgrep": {
+      "baseline_coverage_of_repolens": 0.1007,
+      "matched": 2087,
+      "other": 2120,
+      "repolens_coverage_of_baseline": 0.984434,
+      "rl": 20725
+    },
+    "java:tree_sitter_tags": {
+      "baseline_coverage_of_repolens": 0.988854,
+      "matched": 20494,
+      "other": 20440,
+      "repolens_coverage_of_baseline": 1.002642,
+      "rl": 20725
+    },
+    "javascript:ctags": {
+      "baseline_coverage_of_repolens": 0.764372,
+      "matched": 2287,
+      "other": 8578,
+      "repolens_coverage_of_baseline": 0.266612,
+      "rl": 2992
+    },
+    "javascript:ripgrep": {
+      "baseline_coverage_of_repolens": 0.349265,
+      "matched": 1045,
+      "other": 1184,
+      "repolens_coverage_of_baseline": 0.882601,
+      "rl": 2992
+    },
+    "javascript:tree_sitter_tags": {
+      "baseline_coverage_of_repolens": 0.800134,
+      "matched": 2394,
+      "other": 2394,
+      "repolens_coverage_of_baseline": 1.0,
+      "rl": 2992
+    },
+    "python:ctags": {
+      "baseline_coverage_of_repolens": 0.994274,
+      "matched": 18234,
+      "other": 18241,
+      "repolens_coverage_of_baseline": 0.999616,
+      "rl": 18339
+    },
+    "python:ripgrep": {
+      "baseline_coverage_of_repolens": 0.998364,
+      "matched": 18309,
+      "other": 18499,
+      "repolens_coverage_of_baseline": 0.989729,
+      "rl": 18339
+    },
+    "python:tree_sitter_tags": {
+      "baseline_coverage_of_repolens": 0.999782,
+      "matched": 18335,
+      "other": 18335,
+      "repolens_coverage_of_baseline": 1.0,
+      "rl": 18339
+    },
+    "typescript:ctags": {
+      "baseline_coverage_of_repolens": 0.458353,
+      "matched": 3896,
+      "other": 4302,
+      "repolens_coverage_of_baseline": 0.905625,
+      "rl": 8500
+    },
+    "typescript:ripgrep": {
+      "baseline_coverage_of_repolens": 0.421765,
+      "matched": 3585,
+      "other": 6152,
+      "repolens_coverage_of_baseline": 0.582737,
+      "rl": 8500
+    },
+    "typescript:tree_sitter_tags": {
+      "baseline_coverage_of_repolens": 0.666471,
+      "matched": 5665,
+      "other": 5665,
+      "repolens_coverage_of_baseline": 1.0,
+      "rl": 8500
+    }
+  },
+  "summary_tools": {
+    "ctags": {
+      "baseline_coverage_of_repolens": 0.814482,
+      "matched": 74732,
+      "other": 101113,
+      "repolens_coverage_of_baseline": 0.739094,
+      "rl": 91754
+    },
+    "ripgrep": {
+      "baseline_coverage_of_repolens": 0.391024,
+      "matched": 35878,
+      "other": 40684,
+      "repolens_coverage_of_baseline": 0.88187,
+      "rl": 91754
+    },
+    "tree_sitter_tags": {
+      "baseline_coverage_of_repolens": 0.909988,
+      "matched": 83495,
+      "other": 88257,
+      "repolens_coverage_of_baseline": 0.946044,
+      "rl": 91754
+    }
+  }
+}

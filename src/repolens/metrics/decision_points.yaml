@@ -1,0 +1,212 @@
+# Per-language tree-sitter AST node types contributing to cyclomatic complexity.
+# Rule: cyclomatic = total_decision_points + 1.
+# Lambda/nested function bodies are excluded from the enclosing function's counts.
+# Optional chaining (?.) is NOT counted as a decision point.
+
+python:
+  branch_nodes:
+    - if_statement
+    - elif_clause
+    - for_statement
+    - while_statement
+    - except_clause
+    - match_statement
+    - case_clause
+  ternary_nodes:
+    - conditional_expression
+  comprehension_if_nodes:
+    - if_clause
+  boolean_ops:
+    - "and"
+    - "or"
+  nesting_nodes:
+    - if_statement
+    - for_statement
+    - while_statement
+    - try_statement
+    - with_statement
+    - match_statement
+  return_nodes:
+    - return_statement
+    - yield
+  call_nodes:
+    - call
+  lambda_boundary_nodes:
+    - lambda
+    - function_definition
+
+javascript:
+  branch_nodes:
+    - if_statement
+    - for_statement
+    - for_in_statement
+    - while_statement
+    - do_statement
+    - switch_case
+    - catch_clause
+  ternary_nodes:
+    - ternary_expression
+  boolean_ops:
+    - "&&"
+    - "||"
+  nesting_nodes:
+    - if_statement
+    - for_statement
+    - for_in_statement
+    - while_statement
+    - do_statement
+    - switch_statement
+    - try_statement
+  return_nodes:
+    - return_statement
+  call_nodes:
+    - call_expression
+    - new_expression
+  lambda_boundary_nodes:
+    - arrow_function
+    - function_expression
+    - function_declaration
+
+typescript:
+  branch_nodes:
+    - if_statement
+    - for_statement
+    - for_in_statement
+    - while_statement
+    - do_statement
+    - switch_case
+    - catch_clause
+  ternary_nodes:
+    - ternary_expression
+  boolean_ops:
+    - "&&"
+    - "||"
+  nesting_nodes:
+    - if_statement
+    - for_statement
+    - for_in_statement
+    - while_statement
+    - do_statement
+    - switch_statement
+    - try_statement
+  return_nodes:
+    - return_statement
+  call_nodes:
+    - call_expression
+    - new_expression
+  lambda_boundary_nodes:
+    - arrow_function
+    - function_expression
+    - function_declaration
+
+java:
+  branch_nodes:
+    - if_statement
+    - for_statement
+    - enhanced_for_statement
+    - while_statement
+    - do_statement
+    - switch_block_statement_group
+    - switch_rule
+    - catch_clause
+  ternary_nodes:
+    - ternary_expression
+  boolean_ops:
+    - "&&"
+    - "||"
+  nesting_nodes:
+    - if_statement
+    - for_statement
+    - enhanced_for_statement
+    - while_statement
+    - do_statement
+    - switch_expression
+    - try_statement
+  return_nodes:
+    - return_statement
+  call_nodes:
+    - method_invocation
+    - object_creation_expression
+  lambda_boundary_nodes:
+    - lambda_expression
+    - method_declaration
+
+go:
+  branch_nodes:
+    - if_statement
+    - for_statement
+    - expression_case
+    - type_case
+    - communication_case
+  ternary_nodes: []
+  boolean_ops:
+    - "&&"
+    - "||"
+  nesting_nodes:
+    - if_statement
+    - for_statement
+    - expression_switch_statement
+    - type_switch_statement
+    - select_statement
+  return_nodes:
+    - return_statement
+  call_nodes:
+    - call_expression
+  lambda_boundary_nodes:
+    - func_literal
+    - function_declaration
+
+c:
+  branch_nodes:
+    - if_statement
+    - for_statement
+    - while_statement
+    - do_statement
+    - case_statement
+  ternary_nodes:
+    - conditional_expression
+  boolean_ops:
+    - "&&"
+    - "||"
+  nesting_nodes:
+    - if_statement
+    - for_statement
+    - while_statement
+    - do_statement
+    - switch_statement
+  return_nodes:
+    - return_statement
+  call_nodes:
+    - call_expression
+  lambda_boundary_nodes:
+    - function_definition
+
+cpp:
+  branch_nodes:
+    - if_statement
+    - for_statement
+    - for_range_loop
+    - while_statement
+    - do_statement
+    - case_statement
+    - catch_clause
+  ternary_nodes:
+    - conditional_expression
+  boolean_ops:
+    - "&&"
+    - "||"
+  nesting_nodes:
+    - if_statement
+    - for_statement
+    - for_range_loop
+    - while_statement
+    - do_statement
+    - switch_statement
+    - try_statement
+  return_nodes:
+    - return_statement
+  call_nodes:
+    - call_expression
+  lambda_boundary_nodes:
+    - lambda_expression
+    - function_definition

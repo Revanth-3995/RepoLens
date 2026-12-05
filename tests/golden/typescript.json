@@ -1,0 +1,24 @@
+{
+  "symbols": [
+    {"file": "src/types.ts", "kind": "class", "qualified_name": "src/types.Greeter"},
+    {"file": "src/types.ts", "kind": "class", "qualified_name": "src/types.Role"},
+    {"file": "src/types.ts", "kind": "class", "qualified_name": "src/types.BaseGreeter"},
+    {"file": "src/types.ts", "kind": "function", "qualified_name": "src/types.BaseGreeter.format"},
+    {"file": "src/main.tsx", "kind": "class", "qualified_name": "src/main.UserGreeter"},
+    {"file": "src/main.tsx", "kind": "function", "qualified_name": "src/main.UserGreeter.greet"},
+    {"file": "src/main.tsx", "kind": "function", "qualified_name": "src/main.run"}
+  ],
+  "imports": [
+    {"src_module": "src/main", "target_name": "./types", "status": "resolved", "dst_qname": "src/types"}
+  ],
+  "inheritances": [
+    {"src_qname": "src/main.UserGreeter", "kind": "inherits", "status": "resolved", "dst_qname": "src/types.BaseGreeter"},
+    {"src_qname": "src/main.UserGreeter", "kind": "implements", "status": "resolved", "dst_qname": "src/types.Greeter"}
+  ],
+  "calls": [
+    {"src_qname": "src/types.BaseGreeter.format", "target_name": "s.trim"},
+    {"src_qname": "src/main.UserGreeter.greet", "target_name": "this.format"},
+    {"src_qname": "src/main.run", "target_name": "UserGreeter"},
+    {"src_qname": "src/main.run", "target_name": "g.greet"}
+  ]
+}

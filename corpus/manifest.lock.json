@@ -1,0 +1,338 @@
+{
+  "attrs": {
+    "commit": "024bf0140284fa1c8134d3b0e2d950438c54ee4a",
+    "eval_role": "heldout",
+    "licence": "MIT",
+    "ml_split": "unassigned",
+    "primary_language": "python",
+    "url": "https://github.com/python-attrs/attrs.git"
+  },
+  "axios": {
+    "commit": "1ac7a189c416c7ce37a3d876e3c04c20dcc79627",
+    "eval_role": "heldout",
+    "licence": "MIT",
+    "ml_split": "unassigned",
+    "primary_language": "javascript",
+    "url": "https://github.com/axios/axios.git"
+  },
+  "chalk": {
+    "commit": "72110019e147683f60e13fa0ff5c14a0c27cd9fe",
+    "eval_role": "heldout",
+    "licence": "MIT",
+    "ml_split": "unassigned",
+    "primary_language": "javascript",
+    "url": "https://github.com/chalk/chalk.git"
+  },
+  "chi": {
+    "commit": "c64ed7d6635f33a8b2feaff7dcfa55677023ac7d",
+    "eval_role": "dev",
+    "licence": "MIT",
+    "ml_split": "unassigned",
+    "primary_language": "go",
+    "url": "https://github.com/go-chi/chi.git"
+  },
+  "cjson": {
+    "commit": "6d9f2443ab071f86e5d9b43025a40929ec41c46c",
+    "eval_role": "heldout",
+    "licence": "MIT",
+    "ml_split": "unassigned",
+    "primary_language": "c",
+    "url": "https://github.com/DaveGamble/cJSON.git"
+  },
+  "click": {
+    "commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+    "eval_role": "dev",
+    "licence": "BSD-3-Clause",
+    "ml_split": "unassigned",
+    "primary_language": "python",
+    "url": "https://github.com/pallets/click.git"
+  },
+  "cobra": {
+    "commit": "adbc8813901bba65827259daa8e22ff94ec1f30e",
+    "eval_role": "heldout",
+    "licence": "Apache-2.0",
+    "ml_split": "unassigned",
+    "primary_language": "go",
+    "url": "https://github.com/spf13/cobra.git"
+  },
+  "commander": {
+    "commit": "a5a7dc084d4d2b7932e85ca049c5204e50a2c721",
+    "eval_role": "heldout",
+    "licence": "MIT",
+    "ml_split": "unassigned",
+    "primary_language": "javascript",
+    "url": "https://github.com/tj/commander.js.git"
+  },
+  "date-fns": {
+    "commit": "a9739fb3e5384a810e90d7376446f6d84ecc5029",
+    "eval_role": "dev",
+    "licence": "unverified",
+    "ml_split": "unassigned",
+    "primary_language": "typescript",
+    "url": "https://github.com/date-fns/date-fns.git"
+  },
+  "doctest": {
+    "commit": "d44d4f6e66232d716af82f00a063759e9d0e50d6",
+    "eval_role": "dev",
+    "licence": "MIT",
+    "ml_split": "unassigned",
+    "primary_language": "cpp",
+    "url": "https://github.com/doctest/doctest.git"
+  },
+  "express": {
+    "commit": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+    "eval_role": "dev",
+    "licence": "MIT",
+    "ml_split": "unassigned",
+    "primary_language": "javascript",
+    "url": "https://github.com/expressjs/express.git"
+  },
+  "fastapi": {
+    "commit": "0ff563d328525a8e963d2ecc50e0e63ad737af06",
+    "eval_role": "heldout",
+    "licence": "MIT",
+    "ml_split": "unassigned",
+    "primary_language": "python",
+    "url": "https://github.com/fastapi/fastapi.git"
+  },
+  "fmt": {
+    "commit": "7914b746bb826c605291868bee77d9c53b115b4e",
+    "eval_role": "heldout",
+    "licence": "MIT",
+    "ml_split": "unassigned",
+    "primary_language": "cpp",
+    "url": "https://github.com/fmtlib/fmt.git"
+  },
+  "gin": {
+    "commit": "eb4d4b52e5a0cf794e915ac2a62f0b0e3c631fa8",
+    "eval_role": "heldout",
+    "licence": "MIT",
+    "ml_split": "unassigned",
+    "primary_language": "go",
+    "url": "https://github.com/gin-gonic/gin.git"
+  },
+  "gson": {
+    "commit": "33f760fa9e8de65ea0baebd017bb16074025f9b5",
+    "eval_role": "heldout",
+    "licence": "Apache-2.0",
+    "ml_split": "unassigned",
+    "primary_language": "java",
+    "url": "https://github.com/google/gson.git"
+  },
+  "hono": {
+    "commit": "717dc17cb80bff270ddc557614fe3c3e1b916a1f",
+    "eval_role": "dev",
+    "licence": "MIT",
+    "ml_split": "unassigned",
+    "primary_language": "typescript",
+    "url": "https://github.com/honojs/hono.git"
+  },
+  "httpx": {
+    "commit": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+    "eval_role": "heldout",
+    "licence": "BSD-3-Clause",
+    "ml_split": "unassigned",
+    "primary_language": "python",
+    "url": "https://github.com/encode/httpx.git"
+  },
+  "immer": {
+    "commit": "b80ac34777bbab332d0aa3ded8dc81dc246c1eb9",
+    "eval_role": "heldout",
+    "licence": "MIT",
+    "ml_split": "unassigned",
+    "primary_language": "typescript",
+    "url": "https://github.com/immerjs/immer.git"
+  },
+  "jansson": {
+    "commit": "02f54e27014e8c6d908bf66d4bf15a51e32c4bd2",
+    "eval_role": "dev",
+    "licence": "MIT",
+    "ml_split": "unassigned",
+    "primary_language": "c",
+    "url": "https://github.com/akheron/jansson.git"
+  },
+  "javapoet": {
+    "commit": "b9017a9503b76e11b4ad4c1a9f050e2d29112cb0",
+    "eval_role": "heldout",
+    "licence": "Apache-2.0",
+    "ml_split": "unassigned",
+    "primary_language": "java",
+    "url": "https://github.com/square/javapoet.git"
+  },
+  "koa": {
+    "commit": "2862e789fc20232aa7ee30a4c99a71862cc8f580",
+    "eval_role": "heldout",
+    "licence": "MIT",
+    "ml_split": "unassigned",
+    "primary_language": "javascript",
+    "url": "https://github.com/koajs/koa.git"
+  },
+  "ky": {
+    "commit": "3541888878c4d303a8bc2ad61815f4e048f55a5d",
+    "eval_role": "heldout",
+    "licence": "MIT",
+    "ml_split": "unassigned",
+    "primary_language": "typescript",
+    "url": "https://github.com/sindresorhus/ky.git"
+  },
+  "libuv": {
+    "commit": "38a2ba80088ef38d968cfbf05455adcedd35919f",
+    "eval_role": "heldout",
+    "licence": "MIT",
+    "ml_split": "unassigned",
+    "primary_language": "c",
+    "url": "https://github.com/libuv/libuv.git"
+  },
+  "llhttp": {
+    "commit": "2c4ac104bc4364883eef38c3ce0141be10409e4d",
+    "eval_role": "dev",
+    "licence": "MIT",
+    "ml_split": "unassigned",
+    "primary_language": "c",
+    "url": "https://github.com/nodejs/llhttp.git"
+  },
+  "moshi": {
+    "commit": "aa414fc545d0f3ba1423c3a413d992c91db8457c",
+    "eval_role": "heldout",
+    "licence": "Apache-2.0",
+    "ml_split": "unassigned",
+    "primary_language": "java",
+    "url": "https://github.com/square/moshi.git"
+  },
+  "nlohmann-json": {
+    "commit": "322063822f66533bb81ef8e938fd07e5f6394917",
+    "eval_role": "heldout",
+    "licence": "unverified",
+    "ml_split": "unassigned",
+    "primary_language": "cpp",
+    "url": "https://github.com/nlohmann/json.git"
+  },
+  "picocli": {
+    "commit": "10509c0af89aa3254ca14ba90d9b3b7168e57994",
+    "eval_role": "dev",
+    "licence": "Apache-2.0",
+    "ml_split": "unassigned",
+    "primary_language": "java",
+    "url": "https://github.com/remkop/picocli.git"
+  },
+  "pytest-dev": {
+    "commit": "38e558f33f11065c7437d4cf420e675cd1b62660",
+    "eval_role": "dev",
+    "licence": "MIT",
+    "ml_split": "unassigned",
+    "primary_language": "python",
+    "url": "https://github.com/pytest-dev/pluggy.git"
+  },
+  "retrofit": {
+    "commit": "6687f771fb795822061b247d556b82ec71768708",
+    "eval_role": "dev",
+    "licence": "Apache-2.0",
+    "ml_split": "unassigned",
+    "primary_language": "java",
+    "url": "https://github.com/square/retrofit.git"
+  },
+  "rich": {
+    "commit": "3a109ccdffe5b2d0e30684a304fbd388e99ce57b",
+    "eval_role": "heldout",
+    "licence": "MIT",
+    "ml_split": "unassigned",
+    "primary_language": "python",
+    "url": "https://github.com/Textualize/rich.git"
+  },
+  "sds": {
+    "commit": "5347739b1581fcba74fd5cab1fc21d2aef317d71",
+    "eval_role": "heldout",
+    "licence": "BSD-2-Clause",
+    "ml_split": "unassigned",
+    "primary_language": "c",
+    "url": "https://github.com/antirez/sds.git"
+  },
+  "sinon": {
+    "commit": "c7b9529e6b2da7cb34d6109429b63b1b3b756583",
+    "eval_role": "dev",
+    "licence": "BSD-3-Clause",
+    "ml_split": "unassigned",
+    "primary_language": "javascript",
+    "url": "https://github.com/sinonjs/sinon.git"
+  },
+  "spark": {
+    "commit": "1973e402f5d4c1442ad34a1d38ed0758079f7773",
+    "eval_role": "heldout",
+    "licence": "Apache-2.0",
+    "ml_split": "unassigned",
+    "primary_language": "java",
+    "url": "https://github.com/perwendel/spark.git"
+  },
+  "spdlog": {
+    "commit": "71ab85cdcde1de4c4ab824305ec8cbde8f30c483",
+    "eval_role": "heldout",
+    "licence": "MIT",
+    "ml_split": "unassigned",
+    "primary_language": "cpp",
+    "url": "https://github.com/gabime/spdlog.git"
+  },
+  "testify": {
+    "commit": "87a7b9d57689f6579db2da795ab8deeab29cb724",
+    "eval_role": "heldout",
+    "licence": "MIT",
+    "ml_split": "unassigned",
+    "primary_language": "go",
+    "url": "https://github.com/stretchr/testify.git"
+  },
+  "typer": {
+    "commit": "ee53314c1a832640a440b857f74d3f886ca521d5",
+    "eval_role": "heldout",
+    "licence": "MIT",
+    "ml_split": "unassigned",
+    "primary_language": "python",
+    "url": "https://github.com/fastapi/typer.git"
+  },
+  "viper": {
+    "commit": "528f7416c4b56a4948673984b190bf8713f0c3c4",
+    "eval_role": "dev",
+    "licence": "MIT",
+    "ml_split": "unassigned",
+    "primary_language": "go",
+    "url": "https://github.com/spf13/viper.git"
+  },
+  "yaml-cpp": {
+    "commit": "ea41c141deaf479761657fc0beb7802eeaec5847",
+    "eval_role": "dev",
+    "licence": "MIT",
+    "ml_split": "unassigned",
+    "primary_language": "cpp",
+    "url": "https://github.com/jbeder/yaml-cpp.git"
+  },
+  "yargs": {
+    "commit": "86424913adfd1684328923da360ee6722dbfb38f",
+    "eval_role": "dev",
+    "licence": "MIT",
+    "ml_split": "unassigned",
+    "primary_language": "javascript",
+    "url": "https://github.com/yargs/yargs.git"
+  },
+  "zap": {
+    "commit": "4892335e05f14bce8a98a69a577fcf3844a42623",
+    "eval_role": "heldout",
+    "licence": "MIT",
+    "ml_split": "unassigned",
+    "primary_language": "go",
+    "url": "https://github.com/uber-go/zap.git"
+  },
+  "zod": {
+    "commit": "9758cb66f47e82328f80ca59974dad0707f9ed48",
+    "eval_role": "heldout",
+    "licence": "MIT",
+    "ml_split": "unassigned",
+    "primary_language": "typescript",
+    "url": "https://github.com/colinhacks/zod.git"
+  },
+  "zustand": {
+    "commit": "e76346b36c1e29e4de747996748fda3b22cda6d9",
+    "eval_role": "dev",
+    "licence": "MIT",
+    "ml_split": "unassigned",
+    "primary_language": "typescript",
+    "url": "https://github.com/pmndrs/zustand.git"
+  }
+}

@@ -1,0 +1,62 @@
+repo,language,src_qname,target_name,status,method,reason,dst_qname,candidate_count,file,line
+click,python,tests.test_utils.test_open_file.test_open_file.cli,f.read,resolved,global_unique_name,,click.testing.EchoingStdin.read,1,d8a5bce153f281067108cdeaa2673a2a,16
+click,python,tests.test_options.test_show_envvar_auto_prefix,click.option,resolved,global_unique_name,,click.decorators.option,1,d2b0f3539cd6b8faf7039c38385b26b0,999
+click,python,click.core.Command.get_short_help_str,_make_default_short_help,resolved,import_binding,,click.utils._make_default_short_help,1,05163429696eab6719250211e1a37f85,1273
+click,python,tests.test_termui.test_progressbar_update.cli,range,unresolved,raw_unresolved,BUILTIN_OR_STDLIB,,0,63f71575d61df4647d5a0d8e1e0ced8e,323
+click,python,tests.test_termui.test_progressbar_format_progress_line_with_show_func,progress.format_pct,resolved,qualified_name,,click._termui_impl.ProgressBar.format_pct,1,63f71575d61df4647d5a0d8e1e0ced8e,227
+click,python,tests.test_termui.test_tempfile_pager_handles_ansi.cli,click.echo_via_pager,resolved,global_unique_name,,click.termui.echo_via_pager,1,63f71575d61df4647d5a0d8e1e0ced8e,1248
+click,python,tests.test_termui,pytest.mark.skipif,unresolved,import_binding,EXTERNAL_PACKAGE,,0,63f71575d61df4647d5a0d8e1e0ced8e,424
+click,python,tests.test_termui,pytest.param,unresolved,import_binding,EXTERNAL_PACKAGE,,0,63f71575d61df4647d5a0d8e1e0ced8e,1064
+express,javascript,test/Router,router.get,unresolved,raw_unresolved,NO_CANDIDATE,,0,1c5716d0bea1c5fe4a2bc06465bc7b95,101
+express,javascript,test/res.location.testRequestedRedirect,"request(app)
+        // Encode uri because old supertest does not and is required
+        // to test older node versions. New supertest doesn't re-encode
+        // so this works in both.
+        .get('/?q=' + encodeURIComponent(inputUrl))
+        .expect('') // No body.
+        .expect(200)
+        .expect",unresolved,raw_unresolved,NO_CANDIDATE,,0,a125da681aee7e82d8f05d3cdf381668,142
+express,javascript,test/acceptance/web-service,"request(app)
+        .get('/api/users?api-key=foo')
+        .expect('Content-Type', 'application/json; charset=utf-8')
+        .expect",unresolved,raw_unresolved,NO_CANDIDATE,,0,3b392ec24adcb46d22b57bfec7aae37e,25
+express,javascript,test/app.router,express,unresolved,raw_unresolved,NO_CANDIDATE,,0,d2ec526c2655ca9cdd1967c168fbbde1,659
+express,javascript,test/app.render,it,unresolved,raw_unresolved,NO_CANDIDATE,,0,99bb7e79bf2eb06406998504918cf19b,495
+express,javascript,test/express.json,Buffer.from,unresolved,raw_unresolved,BUILTIN_OR_STDLIB,,0,6ddce16c772b47aa37ba811894d4614c,657
+express,javascript,test/app.render,app.set,unresolved,raw_unresolved,NO_CANDIDATE,,0,99bb7e79bf2eb06406998504918cf19b,432
+hono,typescript,adapters/aws-lambda/test/index.test,c.json,ambiguous,global_unique_name,,,2,fddf9b4b2b49741bc92df5bed78bb06c,180
+hono,typescript,benchmarks/utils/src/get-path,bench,unresolved,import_binding,EXTERNAL_PACKAGE,,0,fc902dad88a95ef165960807a93c7dae,8
+hono,typescript,src/helper/streaming/sse.SSEStreamingApi.writeSSE,/[\r\n]/.test,unresolved,raw_unresolved,NO_CANDIDATE,,0,b4322905180d0b9e9fdc1a042b7a0a13,29
+hono,typescript,src/validator/validator.test,describe,unresolved,raw_unresolved,NO_CANDIDATE,,0,f9e1181528d5d100db59127d562b4f2f,910
+hono,typescript,src/jsx/index.test,Promise,unresolved,raw_unresolved,BUILTIN_OR_STDLIB,,0,9aad0afd81f9c75bec64c66bdb1ce350,1610
+hono,typescript,src/helper/ssg/ssg.test,expect,unresolved,raw_unresolved,NO_CANDIDATE,,0,621a587cdfb33d566fe55f62a390c542,1234
+hono,typescript,src/middleware/trailing-slash/index.test.hasExtension,path.split,unresolved,raw_unresolved,NO_CANDIDATE,,0,54328292f18dadaa295c60b32cf9e4cc,259
+picocli,java,picocli.AbbreviationMatcherTest.testCaseInsensitiveAbbrevSubcommands(),commandLine.execute,ambiguous,global_unique_name,,,13,2743c6edf5ec750a37f00baf1806eece,289
+picocli,java,"picocli.annotation.processing.tests.AnnotatedCommandSourceGenerator.printOptionAnnotation(PrintWriter,OptionSpec,String)",importer.getImportedName,resolved,qualified_name,,picocli.annotation.processing.tests.TypeImporter.getImportedName(String),1,5615a51ac7b9f20956877f6b8c8f4d76,686
+picocli,java,picocli.CommandLineTest.testGnuLongOptionsWithVariousSeparators(),CommandLine.populateCommand,unresolved,raw_unresolved,NO_CANDIDATE,,0,975e5e5a9802d11234a15ac77a98afe3,1161
+picocli,java,picocli.InteractiveArgTest.testInteractivePositionalReadsFromStdIn(),result.matchedArgs,unresolved,raw_unresolved,NO_CANDIDATE,,0,fd3d3eb1934ed6848ccd475369595776,660
+picocli,java,picocli.ModelUsageMessageSpecTest.testUsageHelp_width_default80(),UsageMessageSpec,unresolved,import_binding,EXTERNAL_PACKAGE,,0,aa1c71965a0e813c79863848757d9137,176
+picocli,java,docs/apidocs/script-dir/external/jquery/jquery,rneedsContext.test,unresolved,raw_unresolved,NO_CANDIDATE,,0,d4c2bc73464ac6e5234b7c9d0907830b,2913
+picocli,java,picocli.AtFileTest.testShowAtFileInUsageHelpResourceBundleWithSystemProps(),System.setProperty,unresolved,raw_unresolved,BUILTIN_OR_STDLIB,,0,b36e740dfd2101bfcd3f8914bd0b3a5f,677
+chi,go,chi.bigMux,ctx.Value,resolved,global_unique_name,,chi.(endpoints).Value,1,db0ee09bc5689c54b0b3166252f1806a,1041
+chi,go,chi.TestMuxComplicatedNotFound,testRequest,resolved,local_binding,,chi.testRequest,1,db0ee09bc5689c54b0b3166252f1806a,559
+chi,go,middleware.TestStripSlashesWithNilContext,t.Fatal,unresolved,raw_unresolved,NO_CANDIDATE,,0,d9a7ba3d9d477f8189fa91b9b3b427a9,228
+chi,go,middleware.TestThrottleTriggerGatewayTimeout,assertEqual,resolved,same_package,,middleware.assertEqual,1,ba239d6adf5a622843509672889d5d9c,137
+chi,go,middleware.AllowContentEncoding,next.ServeHTTP,ambiguous,global_unique_name,,,4,8b9a3c8b86345af26b98974ca48de371,20
+chi,go,chi.TestMuxBig,testRequest,resolved,local_binding,,chi.testRequest,1,db0ee09bc5689c54b0b3166252f1806a,921
+chi,go,_examples/custom-method.main,w.Write,ambiguous,global_unique_name,,,4,8fe979585fe76a531fbb7fb9665361d1,21
+jansson,c,src/value.string_create,jsonp_free,resolved,same_header_decl,,src/jansson_private.jsonp_free,1,123c38079e51a2c523b813778bd84f6b,725
+jansson,c,test/suites/api/test_object.test_update,fail,unresolved,raw_unresolved,PARSE_PARTIAL,,0,ffa35043117f2a19e52b6718bafd668a,50
+jansson,c,test/suites/api/test_fixed_size.test_keylen,json_false,resolved,global_unique_name,,src/value.json_false,1,328cde935e78fad38c25c64eae69c5d8,71
+jansson,c,test/suites/api/test_pack.run_tests,json_pack_ex,resolved,global_unique_name,,src/pack_unpack.json_pack_ex,1,5eefb9b40c29272dafc4a6fa844eedbb,528
+jansson,c,test/suites/api/test_copy.test_deep_copy_max_depth,json_array,resolved,global_unique_name,,src/value.json_array,1,389d1c2d08d4a274a5280acfd83deea3,372
+jansson,c,test/suites/api/test_loadb.run_tests,fail,unresolved,raw_unresolved,NO_CANDIDATE,,0,ffb8f08dd2f8e290d1205a5ff1a5abd2,31
+jansson,c,src/value.json_object_iter_next,json_is_object,unresolved,raw_unresolved,PARSE_PARTIAL,,0,123c38079e51a2c523b813778bd84f6b,311
+doctest,cpp,doctest/doctest::detail::doctest::XmlReporter::subcase_start(SubcaseSignature),"xml.startElement(""SubCase"")
+        .writeAttribute",unresolved,raw_unresolved,PARSE_PARTIAL,,0,68c04486f7e0d9e283507910c828ec97,7756
+doctest,cpp,tests/doctest/test_path,doctest::String,ambiguous,global_unique_name,,,2,c33f20fd2ed5974468a92e1a07228cf6,48
+doctest,cpp,examples/all_features/assertion_macros,comp,resolved,local_binding,,"examples/all_features/assertion_macros::comp(int,int)",1,0d7c29e490640f805d1e2e5f25327123,229
+doctest,cpp,"examples/combining_the_same_tests_built_differently_in_multiple_shared_objects/main::main(int,char)",return42_cpp_force_link,resolved,global_unique_name,,examples/combining_the_same_tests_built_differently_in_multiple_shared_objects/return42::return42_cpp_force_link(),1,58496b7184d95a67a034218cf7465e24,14
+doctest,cpp,tests/doctest/assert/test_expression,DECOMPOSE,unresolved,raw_unresolved,MACRO,,0,39e4d23d91f57b3e02e164b3181d7996,167
+doctest,cpp,doctest/parts/private/assert/type::doctest::assertString(assertType::Enum),DOCTEST_GENERATE_ASSERT_TYPE_CASES,unresolved,raw_unresolved,MACRO,,0,e6105ebfe92074cabf55f8308e5e67b5,40
+doctest,cpp,tests/doctest/matchers/test_approx,std::numeric_limits<double>::infinity,unresolved,raw_unresolved,BUILTIN_OR_STDLIB,,0,54da81503f1a5b3260b67b19792e50af,316

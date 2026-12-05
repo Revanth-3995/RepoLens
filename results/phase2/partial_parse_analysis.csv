@@ -1,0 +1,236 @@
+repo,language,file,cause,partial_before,partial_after,symbols_before,symbols_after,symbols_recovered,calls_before,calls_after,calls_recovered,sample_snippet
+cjson,c,cJSON.c,attribute_or_export_macro,1,1,117,117,0,326,326,0,CJSON_CDECL
+cjson,c,cJSON.h,attribute_or_export_macro,1,1,80,80,0,0,0,0,CJSON_CDECL
+cjson,c,cJSON_Utils.h,preprocessor_conditional,1,1,14,14,0,0,0,0,
+cjson,c,fuzzing/afl.c,preprocessor_conditional,1,1,2,2,0,23,23,0,
+cjson,c,fuzzing/cjson_read_fuzzer.c,preprocessor_conditional,1,1,1,1,0,10,10,0,
+cjson,c,test.c,macro_invocation_at_decl,1,0,3,4,1,96,96,0,
+cjson,c,tests/cjson_add.c,attribute_or_export_macro,1,0,33,34,1,220,220,0,CJSON_CDECL
+cjson,c,tests/compare_tests.c,macro_invocation_at_decl,1,1,11,12,1,127,127,0,
+cjson,c,tests/json_patch_tests.c,macro_invocation_at_decl,1,1,7,7,0,74,74,0,
+cjson,c,tests/minify_tests.c,macro_invocation_at_decl,1,0,7,8,1,43,43,0,
+cjson,c,tests/misc_tests.c,macro_invocation_at_decl,1,1,31,32,1,570,570,0,
+cjson,c,tests/parse_array.c,macro_invocation_at_decl,1,0,7,8,1,65,65,0,
+cjson,c,tests/parse_examples.c,macro_invocation_at_decl,1,0,17,18,1,77,77,0,
+cjson,c,tests/parse_hex4.c,macro_invocation_at_decl,1,0,2,3,1,44,44,0,
+cjson,c,tests/parse_number.c,macro_invocation_at_decl,1,0,9,10,1,51,51,0,
+cjson,c,tests/parse_object.c,macro_invocation_at_decl,1,0,8,9,1,61,61,0,
+cjson,c,tests/parse_string.c,macro_invocation_at_decl,1,0,9,10,1,47,47,0,
+cjson,c,tests/parse_value.c,macro_invocation_at_decl,1,0,9,10,1,36,36,0,
+cjson,c,tests/parse_with_opts.c,macro_invocation_at_decl,1,0,6,7,1,53,53,0,
+cjson,c,tests/print_array.c,macro_invocation_at_decl,1,0,4,5,1,23,23,0,
+cjson,c,tests/print_number.c,macro_invocation_at_decl,1,0,7,8,1,33,33,0,
+cjson,c,tests/print_object.c,macro_invocation_at_decl,1,0,4,5,1,23,23,0,
+cjson,c,tests/print_string.c,macro_invocation_at_decl,1,0,4,5,1,12,12,0,
+cjson,c,tests/print_value.c,macro_invocation_at_decl,1,0,8,9,1,25,25,0,
+cjson,c,tests/readme_examples.c,other_syntax_or_macro,1,1,6,7,1,54,54,0,}
+cjson,c,tests/unity/extras/fixture/src/unity_fixture_internals.h,preprocessor_conditional,1,1,10,10,0,0,0,0,
+cjson,c,tests/unity/src/unity.c,preprocessor_conditional,1,1,44,44,0,284,284,0,else if (*pch == 27 && *(pch + 1) == '[')
+cjson,c,tests/unity/src/unity.h,other_syntax_or_macro,1,1,8,8,0,0,0,0,void
+cjson,c,tests/unity/src/unity_internals.h,macro_invocation_at_decl,1,1,36,36,0,0,0,0,UNITY_FLOAT
+sds,c,sds.c,other_syntax_or_macro,1,1,45,45,0,332,332,0,*
+fmt,cpp,include/fmt/args.h,other_syntax_or_macro,1,1,21,21,0,47,48,1,detail
+fmt,cpp,include/fmt/chrono.h,preprocessor_conditional,1,1,339,339,0,799,799,0,
+fmt,cpp,include/fmt/color.h,preprocessor_conditional,1,1,59,59,0,138,138,0,"FMT_BEGIN_NAMESPACE\nFMT_BEGIN_EXPORT\n\nenum class color"
+fmt,cpp,include/fmt/compile.h,other_syntax_or_macro,1,1,61,61,0,144,144,0,class compiled_string
+fmt,cpp,include/fmt/core.h,macro_invocation_at_decl,1,1,383,389,6,501,479,-22,
+fmt,cpp,include/fmt/enum.h,preprocessor_conditional,1,1,17,17,0,75,75,0,#if FMT_HAS_INCLUDE(<version>)
+fmt,c,include/fmt/fmt-c.h,preprocessor_conditional,1,1,12,12,0,0,0,0,"#ifndef FMT_C_H_\n#define FMT_C_H_\n\n#include <stdbool.h"
+fmt,cpp,include/fmt/format-inl.h,other_syntax_or_macro,1,1,156,157,1,771,771,0,zmij
+fmt,cpp,include/fmt/format.h,preprocessor_conditional,1,1,485,485,0,1545,1545,0,"#ifndef FMT_FORMAT_H_\n#define FMT_FORMAT_H_\n\n#ifndef _"
+fmt,cpp,include/fmt/os.h,preprocessor_conditional,1,1,45,55,10,28,25,-3,#  if FMT_HAS_INCLUDE(<xlocale.h>)
+fmt,cpp,include/fmt/ostream.h,other_syntax_or_macro,1,1,12,14,2,45,45,0,detail
+fmt,cpp,include/fmt/printf.h,other_syntax_or_macro,1,1,64,64,0,200,200,0,template
+fmt,cpp,include/fmt/ranges.h,other_syntax_or_macro,1,1,93,95,2,208,205,-3,clang::
+fmt,cpp,include/fmt/std.h,other_syntax_or_macro,1,1,84,84,0,287,287,0,(
+fmt,cpp,include/fmt/xchar.h,other_syntax_or_macro,1,1,47,46,-1,141,141,0,detail
+fmt,cpp,src/fmt-c.cc,other_syntax_or_macro,1,1,5,5,0,9,9,0,auto
+fmt,cpp,src/fmt.cc,other_syntax_or_macro,1,1,0,0,0,1,1,0,(
+fmt,cpp,src/format.cc,macro_invocation_at_decl,1,0,3,3,0,3,3,0,
+fmt,cpp,src/os.cc,macro_invocation_at_decl,1,1,37,37,0,162,162,0,
+fmt,cpp,test/args-test.cc,attribute_or_export_macro,1,0,29,29,0,113,113,0,"FMT_BEGIN_NAMESPACE\ntemplate <>"
+fmt,cpp,test/chrono-test.cc,other_syntax_or_macro,1,1,58,58,0,1294,1294,0,!
+fmt,cpp,test/compile-test.cc,attribute_or_export_macro,1,0,56,56,0,570,570,0,"FMT_BEGIN_NAMESPACE\ntemplate <>"
+fmt,cpp,test/core-test.cc,macro_invocation_at_decl,1,1,129,133,4,445,445,0,
+fmt,cpp,test/enum-test.cc,other_syntax_or_macro,1,1,23,23,0,210,210,0,[[=
+fmt,cpp,test/format-impl-test.cc,attribute_or_export_macro,1,0,48,49,1,298,298,0,"FMT_BEGIN_NAMESPACE\ntemplate <> struct formatter<detail::b"
+fmt,cpp,test/format-test.cc,preprocessor_conditional,1,1,261,262,1,2621,2621,0,"#if FMT_CPLUSPLUS > 201703L && FMT_HAS_INCLUDE(<version>)\n"
+fmt,cpp,test/gtest-extra-test.cc,other_syntax_or_macro,1,1,22,22,0,219,219,0,void
+fmt,cpp,test/gtest/gmock-gtest-all.cc,macro_invocation_at_decl,1,1,828,828,0,3397,3397,0,
+fmt,cpp,test/gtest/gmock/gmock.h,other_syntax_or_macro,1,1,936,936,0,1405,1405,0,
+fmt,cpp,test/gtest/gtest/gtest-spi.h,macro_invocation_at_decl,1,1,3,3,0,5,5,0,
+fmt,cpp,test/gtest/gtest/gtest.h,preprocessor_conditional,1,1,973,973,0,937,937,0,"#ifndef GOOGLETEST_INCLUDE_GTEST_GTEST_H_\n#define GOOGLETE"
+fmt,cpp,test/mock-allocator.h,macro_invocation_at_decl,1,1,15,15,0,5,5,0,
+fmt,cpp,test/module-test.cc,preprocessor_conditional,1,1,42,42,0,242,242,0,"#if defined(__cpp_impl_reflection) && __has_include(<meta>)"
+fmt,cpp,test/ostream-test.cc,macro_invocation_at_decl,1,1,52,52,0,160,160,0,
+fmt,cpp,test/printf-test.cc,other_syntax_or_macro,1,1,51,51,0,451,451,0,"SPECIALIZE_MAKE_SIGNED(char, signed char)"
+fmt,cpp,test/ranges-test.cc,preprocessor_conditional,1,1,141,141,0,439,439,0,"#if FMT_CPLUSPLUS > 201703L && FMT_HAS_INCLUDE(<ranges>)\n#"
+fmt,cpp,test/scan.h,other_syntax_or_macro,1,1,110,118,8,172,162,-10,detail
+fmt,cpp,test/std-test.cc,preprocessor_conditional,1,1,56,56,0,459,459,0,"FMT_PRAGMA_CLANG(diagnostic ignored ""-Wbit-int-extension"")"
+fmt,cpp,test/xchar-test.cc,macro_invocation_at_decl,1,1,67,67,0,355,355,0,
+doctest,cpp,doctest/doctest.h,other_syntax_or_macro,1,1,435,435,0,2401,2401,0,// =========================================================
+doctest,cpp,doctest/parts/doctest_fwd.h,preprocessor_conditional,1,0,0,0,0,0,0,0,
+doctest,cpp,doctest/parts/private/assert/data.cpp,macro_invocation_at_decl,1,0,1,1,0,0,0,0,
+doctest,cpp,doctest/parts/private/assert/expression.cpp,macro_invocation_at_decl,1,0,1,1,0,0,0,0,
+doctest,cpp,doctest/parts/private/assert/handler.cpp,macro_invocation_at_decl,1,0,5,5,0,11,11,0,
+doctest,cpp,doctest/parts/private/assert/handler.h,preprocessor_conditional,1,0,3,3,0,0,0,0,
+doctest,cpp,doctest/parts/private/assert/message.cpp,macro_invocation_at_decl,1,0,4,4,0,9,9,0,
+doctest,cpp,doctest/parts/private/assert/result.cpp,macro_invocation_at_decl,1,0,7,7,0,12,12,0,
+doctest,cpp,doctest/parts/private/assert/type.cpp,other_syntax_or_macro,1,1,2,2,0,19,19,0,doctest
+doctest,cpp,doctest/parts/private/atomic.h,preprocessor_conditional,1,1,7,7,0,11,11,0,
+doctest,cpp,doctest/parts/private/color.cpp,macro_invocation_at_decl,1,1,3,3,0,23,22,-1,
+doctest,cpp,doctest/parts/private/context.cpp,other_syntax_or_macro,1,1,40,40,0,195,195,0,doctest
+doctest,cpp,doctest/parts/private/context/options.cpp,other_syntax_or_macro,1,0,1,1,0,1,1,0,doctest
+doctest,cpp,doctest/parts/private/context_scope.cpp,attribute_or_export_macro,1,1,3,3,0,14,14,0,DOCTEST_SUPPRESS_PRIVATE_WARNINGS_PUSH\n\nnamespace doctest 
+doctest,cpp,doctest/parts/private/context_scope.h,preprocessor_conditional,1,1,0,0,0,0,0,0,
+doctest,cpp,doctest/parts/private/context_state.cpp,macro_invocation_at_decl,1,1,2,2,0,5,5,0,
+doctest,cpp,doctest/parts/private/context_state.h,preprocessor_conditional,1,1,3,3,0,0,0,0,
+doctest,cpp,doctest/parts/private/debugger.cpp,macro_invocation_at_decl,1,0,8,8,0,8,8,0,
+doctest,cpp,doctest/parts/private/exception_translator.cpp,macro_invocation_at_decl,1,0,2,2,0,15,13,-2,
+doctest,cpp,doctest/parts/private/exception_translator.h,preprocessor_conditional,1,0,1,1,0,0,0,0,
+doctest,cpp,doctest/parts/private/exceptions.cpp,macro_invocation_at_decl,1,0,3,3,0,3,3,0,
+doctest,cpp,doctest/parts/private/exceptions.h,other_syntax_or_macro,1,0,1,1,0,3,3,0,doctest
+doctest,cpp,doctest/parts/private/filters.cpp,other_syntax_or_macro,1,0,2,2,0,7,7,0,doctest
+doctest,cpp,doctest/parts/private/filters.h,preprocessor_conditional,1,0,2,2,0,0,0,0,
+doctest,cpp,doctest/parts/private/main.cpp,macro_invocation_at_decl,1,1,1,1,0,3,3,0,
+doctest,cpp,doctest/parts/private/matchers/approx.cpp,other_syntax_or_macro,1,0,15,15,0,9,9,0,doctest
+doctest,cpp,doctest/parts/private/matchers/contains.cpp,other_syntax_or_macro,1,0,7,7,0,7,7,0,doctest
+doctest,cpp,doctest/parts/private/matchers/is_nan.cpp,other_syntax_or_macro,1,1,4,4,0,7,6,-1,doctest
+doctest,cpp,doctest/parts/private/path.cpp,macro_invocation_at_decl,1,0,1,1,0,12,10,-2,
+doctest,cpp,doctest/parts/private/prelude.h,macro_invocation_at_decl,1,1,0,0,0,1,1,0,
+doctest,cpp,doctest/parts/private/reporter.cpp,other_syntax_or_macro,1,0,10,10,0,18,16,-2,doctest
+doctest,cpp,doctest/parts/private/reporter.h,preprocessor_conditional,1,0,0,0,0,0,0,0,
+doctest,cpp,doctest/parts/private/reporters/common.cpp,macro_invocation_at_decl,1,0,1,1,0,7,7,0,
+doctest,cpp,doctest/parts/private/reporters/common.h,preprocessor_conditional,1,0,1,1,0,0,0,0,
+doctest,cpp,doctest/parts/private/reporters/console.cpp,macro_invocation_at_decl,1,1,26,26,0,135,127,-8,
+doctest,cpp,doctest/parts/private/reporters/console.h,preprocessor_conditional,1,0,27,26,-1,1,1,0,
+doctest,cpp,doctest/parts/private/reporters/debug_output_window.cpp,macro_invocation_at_decl,1,1,1,1,0,2,0,-2,
+doctest,cpp,doctest/parts/private/reporters/debug_output_window.h,preprocessor_conditional,1,1,13,13,0,0,0,0,
+doctest,cpp,doctest/parts/private/reporters/junit.cpp,macro_invocation_at_decl,1,0,24,24,0,105,98,-7,
+doctest,cpp,doctest/parts/private/reporters/junit.h,preprocessor_conditional,1,0,27,27,0,1,1,0,
+doctest,cpp,doctest/parts/private/reporters/xml.cpp,macro_invocation_at_decl,1,0,16,16,0,148,140,-8,
+doctest,cpp,doctest/parts/private/reporters/xml.h,preprocessor_conditional,1,0,18,17,-1,1,1,0,
+doctest,cpp,doctest/parts/private/signals.cpp,macro_invocation_at_decl,1,1,15,15,0,59,57,-2,
+doctest,cpp,doctest/parts/private/signals.h,preprocessor_conditional,1,1,13,13,0,0,0,0,
+doctest,cpp,doctest/parts/private/string.cpp,other_syntax_or_macro,1,1,54,54,0,118,117,-1,doctest
+doctest,cpp,doctest/parts/private/subcase.cpp,other_syntax_or_macro,1,1,6,5,-1,22,20,-2,doctest
+doctest,cpp,doctest/parts/private/test_case.cpp,macro_invocation_at_decl,1,1,4,4,0,9,9,0,
+doctest,cpp,doctest/parts/private/test_case.h,preprocessor_conditional,1,0,0,0,0,0,0,0,
+doctest,cpp,doctest/parts/private/test_suite.cpp,macro_invocation_at_decl,1,0,1,1,0,1,1,0,
+doctest,cpp,doctest/parts/private/timer.cpp,macro_invocation_at_decl,1,0,6,6,0,13,13,0,
+doctest,cpp,doctest/parts/private/timer.h,preprocessor_conditional,1,0,5,5,0,0,0,0,
+doctest,cpp,doctest/parts/private/traversal.cpp,macro_invocation_at_decl,1,0,8,8,0,24,24,0,
+doctest,cpp,doctest/parts/private/traversal.h,preprocessor_conditional,1,0,10,10,0,0,0,0,
+doctest,cpp,doctest/parts/private/xml.cpp,macro_invocation_at_decl,1,1,14,14,0,38,38,0,
+doctest,cpp,doctest/parts/private/xml.h,preprocessor_conditional,1,1,14,14,0,3,3,0,
+doctest,cpp,doctest/parts/public/assert/comparator.h,preprocessor_conditional,1,0,16,16,0,31,12,-19,
+doctest,cpp,doctest/parts/public/assert/data.h,other_syntax_or_macro,1,0,3,7,4,5,2,-3,doctest
+doctest,cpp,doctest/parts/public/assert/expression.h,preprocessor_conditional,1,1,8,8,0,15,15,0,#ifndef DOCTEST_PARTS_PUBLIC_ASSERT_EXPRESSION\n#define DOCT
+doctest,cpp,doctest/parts/public/assert/handler.h,preprocessor_conditional,1,1,4,4,0,10,10,0,
+doctest,cpp,doctest/parts/public/assert/message.h,other_syntax_or_macro,1,1,4,7,3,4,3,-1,doctest
+doctest,cpp,doctest/parts/public/assert/result.h,preprocessor_conditional,1,1,1,1,0,18,18,0,#ifndef DOCTEST_PARTS_PUBLIC_ASSERT_RESULT\n#define DOCTEST_
+doctest,cpp,doctest/parts/public/assert/type.h,other_syntax_or_macro,1,0,1,1,0,0,0,0,doctest
+doctest,cpp,doctest/parts/public/color.h,other_syntax_or_macro,1,0,1,1,0,0,0,0,doctest
+doctest,cpp,doctest/parts/public/config.h,preprocessor_conditional,1,1,0,0,0,5,5,0,
+doctest,cpp,doctest/parts/public/context.h,other_syntax_or_macro,1,0,12,14,2,1,0,-1,doctest
+doctest,cpp,doctest/parts/public/context/options.h,other_syntax_or_macro,1,0,1,1,0,0,0,0,doctest
+doctest,cpp,doctest/parts/public/context_scope.h,other_syntax_or_macro,1,0,11,13,2,6,4,-2,doctest
+doctest,cpp,doctest/parts/public/debugger.h,preprocessor_conditional,1,0,1,2,1,2,1,-1,#include
+doctest,cpp,doctest/parts/public/decorators.h,preprocessor_conditional,1,1,0,0,0,0,0,0,#ifndef DOCTEST_PARTS_PUBLIC_DECORATORS\n#define DOCTEST_PAR
+doctest,cpp,doctest/parts/public/exception_translator.h,other_syntax_or_macro,1,0,8,9,1,4,3,-1,doctest
+doctest,cpp,doctest/parts/public/exceptions.h,preprocessor_conditional,1,0,2,3,1,0,0,0,
+doctest,cpp,doctest/parts/public/generator.h,preprocessor_conditional,1,0,2,2,0,2,2,0,
+doctest,cpp,doctest/parts/public/macros.h,preprocessor_conditional,1,1,8,8,0,26,26,0,#ifndef DOCTEST_PARTS_PUBLIC_MACROS\n#define DOCTEST_PARTS_P
+doctest,cpp,doctest/parts/public/matchers/approx.h,other_syntax_or_macro,1,1,17,18,1,12,12,0,doctest
+doctest,cpp,doctest/parts/public/matchers/contains.h,other_syntax_or_macro,1,0,5,6,1,0,0,0,doctest
+doctest,cpp,doctest/parts/public/matchers/is_nan.h,preprocessor_conditional,1,1,3,3,0,0,0,0,#ifndef DOCTEST_PARTS_PUBLIC_MATCHERS_IS_NAN\n#define DOCTES
+doctest,cpp,doctest/parts/public/path.h,other_syntax_or_macro,1,0,0,0,0,0,0,0,doctest
+doctest,cpp,doctest/parts/public/reporter.h,other_syntax_or_macro,1,0,7,23,16,2,1,-1,doctest
+doctest,cpp,doctest/parts/public/std/fwd.h,preprocessor_conditional,1,0,0,0,0,2,1,-1,
+doctest,cpp,doctest/parts/public/std/type_traits.h,preprocessor_conditional,1,0,19,19,0,1,1,0,
+doctest,cpp,doctest/parts/public/std/utility.h,other_syntax_or_macro,1,1,1,1,0,2,2,0,doctest
+doctest,cpp,doctest/parts/public/string.h,other_syntax_or_macro,1,1,65,68,3,60,59,-1,doctest
+doctest,cpp,doctest/parts/public/subcase.h,other_syntax_or_macro,1,0,5,8,3,1,0,-1,doctest
+doctest,cpp,doctest/parts/public/test_case.h,other_syntax_or_macro,1,1,4,6,2,3,2,-1,doctest
+doctest,cpp,doctest/parts/public/test_suite.h,preprocessor_conditional,1,1,1,2,1,5,5,0,
+doctest,cpp,doctest/parts/public/utility.h,preprocessor_conditional,1,0,1,1,0,2,1,-1,
+doctest,cpp,doctest/parts/public/warnings.h,macro_invocation_at_decl,1,1,0,0,0,47,0,-47,
+doctest,cpp,examples/all_features/alternative_macros.cpp,macro_invocation_at_decl,1,1,0,0,0,7,7,0,
+doctest,cpp,examples/all_features/assert_returns_disabled.cpp,preprocessor_conditional,1,1,0,0,0,21,20,-1,#include
+doctest,cpp,examples/all_features/assertion_macros.cpp,macro_invocation_at_decl,1,1,2,2,0,243,243,0,
+doctest,cpp,examples/all_features/asserts_used_outside_of_tests.cpp,macro_invocation_at_decl,1,0,3,3,0,15,14,-1,
+doctest,cpp,examples/all_features/concurrency.cpp,preprocessor_conditional,1,1,0,0,0,18,18,0,
+doctest,cpp,examples/all_features/coverage_maxout.cpp,macro_invocation_at_decl,1,1,0,0,0,98,98,0,
+doctest,cpp,examples/all_features/double_stringification.cpp,macro_invocation_at_decl,1,1,2,2,0,4,4,0,
+doctest,cpp,examples/all_features/enums.cpp,macro_invocation_at_decl,1,1,7,7,0,34,34,0,
+doctest,cpp,examples/all_features/generators.cpp,macro_invocation_at_decl,1,1,2,2,0,216,217,1,
+doctest,cpp,examples/all_features/header.h,macro_invocation_at_decl,1,1,5,5,0,17,15,-2,
+doctest,cpp,examples/all_features/logging.cpp,macro_invocation_at_decl,1,1,2,2,0,35,36,1,
+doctest,cpp,examples/all_features/main.cpp,macro_invocation_at_decl,1,1,2,2,0,15,15,0,
+doctest,cpp,examples/all_features/no_failures.cpp,macro_invocation_at_decl,1,1,0,0,0,12,12,0,
+doctest,cpp,examples/all_features/reporters_and_listeners.cpp,macro_invocation_at_decl,1,0,14,14,0,8,2,-6,
+doctest,cpp,examples/all_features/stringification.cpp,macro_invocation_at_decl,1,1,19,19,0,92,92,0,
+doctest,cpp,examples/all_features/subcases.cpp,macro_invocation_at_decl,1,1,2,2,0,102,102,0,
+doctest,cpp,examples/all_features/templated_test_cases.cpp,macro_invocation_at_decl,1,1,1,1,0,31,32,1,
+doctest,cpp,examples/all_features/test_cases_and_suites.cpp,macro_invocation_at_decl,1,1,2,2,0,57,57,0,
+doctest,cpp,examples/combining_the_same_tests_built_differently_in_multiple_shared_objects/default.cpp,other_syntax_or_macro,1,0,1,1,0,0,0,0,void
+doctest,cpp,examples/combining_the_same_tests_built_differently_in_multiple_shared_objects/foo.h,macro_invocation_at_decl,1,1,1,1,0,15,13,-2,
+doctest,cpp,examples/combining_the_same_tests_built_differently_in_multiple_shared_objects/main.cpp,macro_invocation_at_decl,1,1,1,1,0,6,6,0,void
+doctest,cpp,examples/combining_the_same_tests_built_differently_in_multiple_shared_objects/return42.cpp,other_syntax_or_macro,1,0,1,1,0,0,0,0,void
+doctest,cpp,examples/combining_the_same_tests_built_differently_in_multiple_shared_objects/test_runner.cpp,macro_invocation_at_decl,1,1,0,0,0,2,2,0,
+doctest,cpp,examples/exe_with_static_libs/lib_1_src1.cpp,macro_invocation_at_decl,1,1,0,0,0,0,1,1,
+doctest,cpp,examples/exe_with_static_libs/lib_1_src2.cpp,macro_invocation_at_decl,1,1,0,0,0,0,1,1,
+doctest,cpp,examples/exe_with_static_libs/lib_2_src.cpp,macro_invocation_at_decl,1,1,0,0,0,0,1,1,
+doctest,cpp,examples/exe_with_static_libs/main.cpp,macro_invocation_at_decl,1,1,0,0,0,1,1,0,
+doctest,cpp,examples/executable_dll_and_plugin/dll.cpp,macro_invocation_at_decl,1,1,1,1,0,1,2,1,
+doctest,cpp,examples/executable_dll_and_plugin/implementation.cpp,macro_invocation_at_decl,1,1,0,0,0,0,1,1,
+doctest,cpp,examples/executable_dll_and_plugin/implementation_2.cpp,macro_invocation_at_decl,1,1,0,0,0,0,1,1,
+doctest,cpp,examples/executable_dll_and_plugin/main.cpp,macro_invocation_at_decl,1,1,2,3,1,8,8,0,
+doctest,cpp,examples/executable_dll_and_plugin/plugin.cpp,macro_invocation_at_decl,1,1,1,1,0,8,9,1,
+doctest,cpp,examples/installed_doctest_cmake/dll/dll.cpp,macro_invocation_at_decl,1,1,2,2,0,13,13,0,
+doctest,c,examples/installed_doctest_cmake/dll/dll.h,macro_invocation_at_decl,1,1,1,1,0,0,0,0,void
+doctest,cpp,examples/installed_doctest_cmake/dll/main.cpp,macro_invocation_at_decl,1,1,2,2,0,13,13,0,
+doctest,cpp,examples/installed_doctest_cmake/executable/main.cpp,macro_invocation_at_decl,1,1,2,2,0,16,16,0,
+doctest,cpp,examples/mpi/mpi.cpp,macro_invocation_at_decl,1,1,1,1,0,14,14,0,
+doctest,cpp,scripts/hello_world.cpp,macro_invocation_at_decl,1,1,1,1,0,12,12,0,
+doctest,cpp,scripts/how_stuff_works/how_subcases_work.cpp,macro_invocation_at_decl,1,1,5,5,0,23,23,0,
+doctest,cpp,scripts/how_stuff_works/testing_crash_scenarios.cpp,macro_invocation_at_decl,1,1,0,0,0,8,3,-5,
+doctest,cpp,scripts/playground/test.cpp,macro_invocation_at_decl,1,0,0,0,0,0,0,0,
+doctest,cpp,tests/common/utils/callback.h,other_syntax_or_macro,1,0,9,9,0,7,6,-1,R
+doctest,cpp,tests/common/utils/text.h,other_syntax_or_macro,1,0,2,2,0,28,28,0,
+doctest,cpp,tests/doctest/assert/test_expression.cpp,macro_invocation_at_decl,1,1,4,4,0,112,112,0,
+doctest,cpp,tests/doctest/assert/test_message.cpp,macro_invocation_at_decl,1,1,0,0,0,8,8,0,
+doctest,cpp,tests/doctest/assert/test_type.cpp,macro_invocation_at_decl,1,1,0,0,0,272,272,0,
+doctest,cpp,tests/doctest/matchers/test_approx.cpp,other_syntax_or_macro,1,1,3,3,0,275,275,0,"float, double, long double) {\n    const auto m = Approx(T(1"
+doctest,cpp,tests/doctest/matchers/test_contains.cpp,macro_invocation_at_decl,1,1,0,0,0,24,24,0,
+doctest,cpp,tests/doctest/matchers/test_is_nan.cpp,other_syntax_or_macro,1,1,0,0,0,77,77,0,"TEST_CASE_TEMPLATE(""Stringification"", F, float, double, long"
+doctest,cpp,tests/doctest/test_color.ansi.cpp,macro_invocation_at_decl,1,1,2,2,0,42,41,-1,
+doctest,cpp,tests/doctest/test_color.none.cpp,macro_invocation_at_decl,1,1,1,1,0,26,26,0,
+doctest,cpp,tests/doctest/test_color.win32.cpp,macro_invocation_at_decl,1,1,7,7,0,47,44,-3,
+doctest,cpp,tests/doctest/test_debugger.cpp,macro_invocation_at_decl,1,1,3,3,0,18,17,-1,
+doctest,cpp,tests/doctest/test_exception_translator.cpp,macro_invocation_at_decl,1,1,5,5,0,39,39,0,
+doctest,cpp,tests/doctest/test_filters.cpp,macro_invocation_at_decl,1,1,0,0,0,174,174,0,
+doctest,cpp,tests/doctest/test_path.cpp,macro_invocation_at_decl,1,1,3,3,0,60,60,0,
+doctest,cpp,tests/doctest/test_platform.cpp,macro_invocation_at_decl,1,1,0,0,0,17,17,0,
+doctest,cpp,tests/doctest/test_string.cpp,macro_invocation_at_decl,1,1,7,7,0,694,693,-1,
+doctest,cpp,tests/doctest/test_traversal.cpp,macro_invocation_at_decl,1,1,0,0,0,62,62,0,
+doctest,cpp,tests/doctest/test_xml.cpp,macro_invocation_at_decl,1,1,3,3,0,141,141,0,
+doctest,cpp,tests/regression/test.443/namespace1.cpp,macro_invocation_at_decl,1,1,3,3,0,4,2,-2,
+doctest,cpp,tests/regression/test.443/namespace2.cpp,macro_invocation_at_decl,1,1,3,3,0,2,2,0,
+doctest,cpp,tests/regression/test.443/namespace3.cpp,macro_invocation_at_decl,1,1,3,3,0,2,2,0,
+doctest,cpp,tests/regression/test.443/namespace4.cpp,macro_invocation_at_decl,1,1,6,6,0,3,3,0,
+doctest,cpp,tests/regression/test.443/namespace5.cpp,macro_invocation_at_decl,1,1,6,6,0,3,3,0,
+doctest,cpp,tests/regression/test.443/namespace6.cpp,macro_invocation_at_decl,1,1,6,6,0,3,3,0,
+doctest,cpp,tests/regression/test.443/namespace7.cpp,macro_invocation_at_decl,1,1,6,6,0,5,3,-2,
+doctest,cpp,tests/regression/test.443/namespace8.cpp,macro_invocation_at_decl,1,1,6,6,0,5,3,-2,
+doctest,cpp,tests/regression/test.443/namespace9.cpp,macro_invocation_at_decl,1,1,6,6,0,7,3,-4,
+doctest,cpp,tests/regression/test.630.cpp,macro_invocation_at_decl,1,1,6,6,0,7,6,-1,
+doctest,cpp,tests/regression/test.651.cpp,macro_invocation_at_decl,1,1,5,6,1,5,4,-1,
+doctest,cpp,tests/regression/test.782.cpp,macro_invocation_at_decl,1,1,0,0,0,5,5,0,
+doctest,cpp,tests/regression/test.786.cpp,macro_invocation_at_decl,1,1,3,3,0,5,4,-1,
+doctest,cpp,tests/regression/test.873.cpp,macro_invocation_at_decl,1,0,14,14,0,4,1,-3,
+doctest,cpp,tests/regression/test.915.cpp,macro_invocation_at_decl,1,1,1,1,0,8,8,0,
+zod,typescript,packages/zod/src/v4/classic/schemas.ts,grammar_limitation_ts_variance,1,1,323,323,0,735,735,0,out
+zod,typescript,packages/zod/src/v4/core/checks.ts,grammar_limitation_ts_variance,1,1,72,72,0,119,119,0,T
+zod,typescript,packages/zod/src/v4/core/schemas.ts,grammar_limitation_ts_variance,1,1,298,298,0,857,857,0,O
+zod,typescript,packages/zod/src/v4/mini/schemas.ts,grammar_limitation_ts_variance,1,1,201,201,0,382,382,0,out

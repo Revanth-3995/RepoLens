@@ -1,0 +1,22 @@
+{
+  "symbols": [
+    {"file": "src/service.js", "kind": "class", "qualified_name": "src/service.BaseService"},
+    {"file": "src/service.js", "kind": "function", "qualified_name": "src/service.BaseService.ping"},
+    {"file": "src/service.js", "kind": "function", "qualified_name": "src/service.helper"},
+    {"file": "src/app.jsx", "kind": "class", "qualified_name": "src/app.AppService"},
+    {"file": "src/app.jsx", "kind": "function", "qualified_name": "src/app.AppService.run"}
+  ],
+  "imports": [
+    {"src_module": "src/app", "target_name": "./service", "status": "resolved", "dst_qname": "src/service"},
+    {"src_module": "src/app", "target_name": "path", "status": "unresolved", "dst_kind": "external"},
+    {"src_module": "src/app", "target_name": "require(<dynamic>)", "status": "dynamic", "dst_kind": null}
+  ],
+  "inheritances": [
+    {"src_qname": "src/app.AppService", "kind": "inherits", "status": "resolved", "dst_qname": "src/service.BaseService"}
+  ],
+  "calls": [
+    {"src_qname": "src/service.helper", "target_name": "console.log"},
+    {"src_qname": "src/app.AppService.run", "target_name": "helper"},
+    {"src_qname": "src/app.AppService.run", "target_name": "this.ping"}
+  ]
+}

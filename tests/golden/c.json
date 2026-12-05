@@ -1,0 +1,17 @@
+{
+  "symbols": [
+    {"file": "include/math_util.h", "kind": "class", "qualified_name": "include/math_util.Vec2"},
+    {"file": "include/math_util.h", "kind": "function", "qualified_name": "include/math_util.add_ints"},
+    {"file": "src/main.c", "kind": "function", "qualified_name": "src/main.scale"},
+    {"file": "src/main.c", "kind": "function", "qualified_name": "src/main.add_ints"}
+  ],
+  "imports": [
+    {"src_module": "src/main", "target_name": "stdio.h", "status": "unresolved", "dst_kind": "external"},
+    {"src_module": "src/main", "target_name": "math_util.h", "status": "resolved", "dst_qname": "include/math_util"}
+  ],
+  "inheritances": [],
+  "calls": [
+    {"src_qname": "src/main.add_ints", "target_name": "printf"},
+    {"src_qname": "src/main.add_ints", "target_name": "scale"}
+  ]
+}

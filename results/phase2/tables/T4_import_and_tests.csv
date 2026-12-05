@@ -1,0 +1,15 @@
+Language,EdgeKind,Total,Resolved,Res%,GoldF1
+c,imports,2494,941,37.7%,pending annotations
+cpp,imports,7303,1889,25.9%,pending annotations
+go,imports,2086,50,2.4%,pending annotations
+java,imports,11829,2268,19.2%,pending annotations
+javascript,imports,3232,1058,32.7%,pending annotations
+python,imports,9379,4241,45.2%,pending annotations
+typescript,imports,9335,7029,75.3%,pending annotations
+c,tests,4141,4141,100.0%,pending annotations
+cpp,tests,3602,3602,100.0%,pending annotations
+go,tests,5009,5009,100.0%,pending annotations
+java,tests,22773,22773,100.0%,pending annotations
+javascript,tests,2139,2139,100.0%,pending annotations
+python,tests,80171,80171,100.0%,pending annotations
+typescript,tests,23743,23743,100.0%,pending annotations

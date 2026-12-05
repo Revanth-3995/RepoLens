@@ -1,0 +1,15 @@
+Category,RepoLensNativeF1,NaiveNameF1,PyCGF1
+arguments,0.666667,0.666667,1.0
+assignments,1.0,0.0,1.0
+builtins,0.0,0.0,0.0
+classes,1.0,0.666667,0.666667
+decorators,1.0,1.0,0.666667
+dicts,0.0,0.0,0.0
+direct_calls,1.0,1.0,1.0
+imports,1.0,1.0,1.0
+inheritance,1.0,0.0,0.0
+lambdas,0.0,0.0,0.0
+mro,1.0,1.0,1.0
+nested_functions,1.0,1.0,1.0
+returns,1.0,0.8,0.8
+OVERALL,0.928571,0.75,0.785714

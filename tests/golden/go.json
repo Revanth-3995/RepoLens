@@ -1,0 +1,20 @@
+{
+  "symbols": [
+    {"file": "pkg/store/repo.go", "kind": "class", "qualified_name": "pkg/store.Repo"},
+    {"file": "pkg/store/repo.go", "kind": "function", "qualified_name": "pkg/store.Repo.Save"},
+    {"file": "pkg/store/repo.go", "kind": "class", "qualified_name": "pkg/store.MemoryRepo"},
+    {"file": "pkg/store/repo.go", "kind": "function", "qualified_name": "pkg/store.(MemoryRepo).Save"},
+    {"file": "cmd/app/main.go", "kind": "function", "qualified_name": "cmd/app.run"},
+    {"file": "cmd/app/main.go", "kind": "function", "qualified_name": "cmd/app.main"}
+  ],
+  "imports": [
+    {"src_module": "cmd/app", "target_name": "fmt", "status": "unresolved", "dst_kind": "external"},
+    {"src_module": "cmd/app", "target_name": "example.com/demo/pkg/store", "status": "resolved", "dst_qname": "pkg/store"}
+  ],
+  "inheritances": [],
+  "calls": [
+    {"src_qname": "cmd/app.run", "target_name": "r.Save"},
+    {"src_qname": "cmd/app.run", "target_name": "fmt.Println"},
+    {"src_qname": "cmd/app.main", "target_name": "run"}
+  ]
+}

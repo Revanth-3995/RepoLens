@@ -1,0 +1,1010 @@
+{
+  "divergence_examples": [
+    {
+      "baseline_ccn": 7,
+      "decision_points": {
+        "elif_clause": 1,
+        "if_clause": 1,
+        "if_statement": 3
+      },
+      "file": "examples/aliases/aliases.py",
+      "function": "get_command",
+      "line": 42,
+      "repolens_ccn": 6,
+      "tool": "lizard"
+    },
+    {
+      "baseline_ccn": 3,
+      "decision_points": {
+        "if_clause": 1
+      },
+      "file": "examples/completion/completion.py",
+      "function": "get_env_vars",
+      "line": 18,
+      "repolens_ccn": 2,
+      "tool": "lizard"
+    },
+    {
+      "baseline_ccn": 7,
+      "decision_points": {
+        "for_statement": 5
+      },
+      "file": "examples/termui/termui.py",
+      "function": "progress",
+      "line": 38,
+      "repolens_ccn": 6,
+      "tool": "lizard"
+    },
+    {
+      "baseline_ccn": 21,
+      "decision_points": {
+        "conditional_expression": 1,
+        "except_clause": 2,
+        "if_statement": 11,
+        "op:and": 3,
+        "op:or": 1,
+        "while_statement": 1
+      },
+      "file": "src/click/_compat.py",
+      "function": "open_stream",
+      "line": 374,
+      "repolens_ccn": 20,
+      "tool": "lizard"
+    },
+    {
+      "baseline_ccn": 2,
+      "decision_points": {},
+      "file": "src/click/_termui_impl.py",
+      "function": "get_pager_file",
+      "line": 495,
+      "repolens_ccn": 1,
+      "tool": "lizard"
+    },
+    {
+      "baseline_ccn": 7,
+      "decision_points": {
+        "elif_clause": 1,
+        "if_clause": 1,
+        "if_statement": 3
+      },
+      "file": "examples/aliases/aliases.py",
+      "function": "get_command",
+      "line": 42,
+      "repolens_ccn": 6,
+      "tool": "radon"
+    },
+    {
+      "baseline_ccn": 3,
+      "decision_points": {
+        "if_clause": 1
+      },
+      "file": "examples/completion/completion.py",
+      "function": "get_env_vars",
+      "line": 18,
+      "repolens_ccn": 2,
+      "tool": "radon"
+    },
+    {
+      "baseline_ccn": 7,
+      "decision_points": {
+        "for_statement": 5
+      },
+      "file": "examples/termui/termui.py",
+      "function": "progress",
+      "line": 38,
+      "repolens_ccn": 6,
+      "tool": "radon"
+    },
+    {
+      "baseline_ccn": 21,
+      "decision_points": {
+        "conditional_expression": 1,
+        "except_clause": 2,
+        "if_statement": 11,
+        "op:and": 3,
+        "op:or": 1,
+        "while_statement": 1
+      },
+      "file": "src/click/_compat.py",
+      "function": "open_stream",
+      "line": 374,
+      "repolens_ccn": 20,
+      "tool": "radon"
+    },
+    {
+      "baseline_ccn": 13,
+      "decision_points": {
+        "elif_clause": 1,
+        "except_clause": 4,
+        "if_statement": 3,
+        "op:and": 2,
+        "while_statement": 1
+      },
+      "file": "src/click/_termui_impl.py",
+      "function": "_pipepager",
+      "line": 547,
+      "repolens_ccn": 12,
+      "tool": "radon"
+    },
+    {
+      "baseline_ccn": 6,
+      "decision_points": {
+        "conditional_expression": 2,
+        "if_statement": 2
+      },
+      "file": "httpx/_client.py",
+      "function": "_get_proxy_map",
+      "line": 239,
+      "repolens_ccn": 5,
+      "tool": "lizard"
+    },
+    {
+      "baseline_ccn": 8,
+      "decision_points": {
+        "conditional_expression": 1,
+        "except_clause": 1,
+        "if_statement": 2,
+        "op:and": 1
+      },
+      "file": "httpx/_client.py",
+      "function": "__init__",
+      "line": 639,
+      "repolens_ccn": 6,
+      "tool": "lizard"
+    },
+    {
+      "baseline_ccn": 2,
+      "decision_points": {},
+      "file": "httpx/_client.py",
+      "function": "stream",
+      "line": 828,
+      "repolens_ccn": 1,
+      "tool": "lizard"
+    },
+    {
+      "baseline_ccn": 5,
+      "decision_points": {
+        "except_clause": 2,
+        "while_statement": 1
+      },
+      "file": "httpx/_client.py",
+      "function": "_send_handling_auth",
+      "line": 930,
+      "repolens_ccn": 4,
+      "tool": "lizard"
+    },
+    {
+      "baseline_ccn": 8,
+      "decision_points": {
+        "conditional_expression": 1,
+        "except_clause": 1,
+        "if_statement": 2,
+        "op:and": 1
+      },
+      "file": "httpx/_client.py",
+      "function": "__init__",
+      "line": 1353,
+      "repolens_ccn": 6,
+      "tool": "lizard"
+    },
+    {
+      "baseline_ccn": 8,
+      "decision_points": {
+        "for_statement": 1,
+        "if_statement": 4,
+        "op:or": 1
+      },
+      "file": "httpx/_auth.py",
+      "function": "auth_flow",
+      "line": 193,
+      "repolens_ccn": 7,
+      "tool": "radon"
+    },
+    {
+      "baseline_ccn": 6,
+      "decision_points": {
+        "conditional_expression": 2,
+        "except_clause": 1,
+        "for_statement": 1
+      },
+      "file": "httpx/_auth.py",
+      "function": "_parse_challenge",
+      "line": 224,
+      "repolens_ccn": 5,
+      "tool": "radon"
+    },
+    {
+      "baseline_ccn": 6,
+      "decision_points": {
+        "conditional_expression": 2,
+        "if_statement": 2
+      },
+      "file": "httpx/_client.py",
+      "function": "_get_proxy_map",
+      "line": 239,
+      "repolens_ccn": 5,
+      "tool": "radon"
+    },
+    {
+      "baseline_ccn": 8,
+      "decision_points": {
+        "conditional_expression": 1,
+        "except_clause": 1,
+        "if_statement": 2,
+        "op:and": 1
+      },
+      "file": "httpx/_client.py",
+      "function": "__init__",
+      "line": 639,
+      "repolens_ccn": 6,
+      "tool": "radon"
+    },
+    {
+      "baseline_ccn": 3,
+      "decision_points": {
+        "if_statement": 1
+      },
+      "file": "httpx/_client.py",
+      "function": "_send_single_request",
+      "line": 1001,
+      "repolens_ccn": 2,
+      "tool": "radon"
+    },
+    {
+      "baseline_ccn": 2,
+      "decision_points": {},
+      "file": "examples/rainbow.py",
+      "function": "highlight",
+      "line": 14,
+      "repolens_ccn": 1,
+      "tool": "lizard"
+    },
+    {
+      "baseline_ccn": 2,
+      "decision_points": {},
+      "file": "examples/repr.py",
+      "function": "__init__",
+      "line": 6,
+      "repolens_ccn": 1,
+      "tool": "lizard"
+    },
+    {
+      "baseline_ccn": 3,
+      "decision_points": {
+        "for_statement": 1
+      },
+      "file": "examples/top_lite_simulator.py",
+      "function": "create_process_table",
+      "line": 51,
+      "repolens_ccn": 2,
+      "tool": "lizard"
+    },
+    {
+      "baseline_ccn": 28,
+      "decision_points": {
+        "conditional_expression": 2,
+        "elif_clause": 1,
+        "for_statement": 1,
+        "if_clause": 2,
+        "if_statement": 15,
+        "op:and": 1,
+        "op:or": 2
+      },
+      "file": "rich/_inspect.py",
+      "function": "_render",
+      "line": 125,
+      "repolens_ccn": 25,
+      "tool": "lizard"
+    },
+    {
+      "baseline_ccn": 2,
+      "decision_points": {},
+      "file": "rich/_inspect.py",
+      "function": "get_object_types_mro_as_strings",
+      "line": 249,
+      "repolens_ccn": 1,
+      "tool": "lizard"
+    }
+  ],
+  "metadata": {
+    "corpus_lock_sha256": "1bfbd2e16225fdb2529582bd88272d241956120c2d518e1fbc9f6b4dd715e692",
+    "cpu_count": 12,
+    "git_commit": null,
+    "git_dirty": false,
+    "machine": "AMD64",
+    "os": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.13.3",
+    "ram_bytes": 16890978304,
+    "repolens_version": "0.1.0",
+    "seed": 20260101,
+    "timestamp_utc": "2026-12-05T09:12:07.522623+00:00",
+    "tools": {
+      "aider_chat": {
+        "available": false,
+        "binary_path": null,
+        "note": "aider-chat not installed",
+        "version": "unavailable"
+      },
+      "aider_style": {
+        "available": true,
+        "binary_path": null,
+        "note": "",
+        "version": "networkx-3.7 (reimplemented)"
+      },
+      "ctags": {
+        "available": true,
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\AppData\\Local\\Microsoft\\WinGet\\Packages\\UniversalCtags.Ctags_Microsoft.Winget.Source_8wekyb3d8bbwe\\ctags.exe",
+        "note": "",
+        "version": "Universal Ctags 6.1.0(v6.1.0), Copyright (C) 2015-2023 Universal Ctags Team"
+      },
+      "lizard": {
+        "available": true,
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\Desktop\\Repolens\\.venv\\Scripts\\lizard.EXE",
+        "note": "",
+        "version": "1.26.1"
+      },
+      "pycg": {
+        "available": true,
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\Desktop\\Repolens\\.eval_venvs\\pycg\\Scripts\\python.exe",
+        "note": "",
+        "version": "pycg==0.0.8 (C:\\Users\\REVANTH VISHNU REDDY\\Desktop\\Repolens\\.eval_venvs\\pycg\\Scripts\\python.exe)"
+      },
+      "radon": {
+        "available": true,
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\Desktop\\Repolens\\.venv\\Scripts\\radon.EXE",
+        "note": "",
+        "version": "6.0.1"
+      },
+      "ripgrep": {
+        "available": true,
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BurntSushi.ripgrep.MSVC_Microsoft.Winget.Source_8wekyb3d8bbwe\\ripgrep-16.0.0-x86_64-pc-windows-msvc\\rg.exe",
+        "note": "",
+        "version": "ripgrep 16.0.0 (rev 669cb4c755)"
+      },
+      "scip-clang": {
+        "available": false,
+        "binary_path": null,
+        "note": "optional; skipped without penalty",
+        "version": "unavailable"
+      },
+      "scip-go": {
+        "available": false,
+        "binary_path": null,
+        "note": "optional; skipped without penalty",
+        "version": "unavailable"
+      },
+      "scip-java": {
+        "available": false,
+        "binary_path": null,
+        "note": "optional; skipped without penalty",
+        "version": "unavailable"
+      },
+      "scip-python": {
+        "available": false,
+        "binary_path": null,
+        "note": "optional; skipped without penalty",
+        "version": "unavailable"
+      },
+      "scip-typescript": {
+        "available": false,
+        "binary_path": null,
+        "note": "optional; skipped without penalty",
+        "version": "unavailable"
+      },
+      "tree_sitter_tags": {
+        "available": true,
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\Desktop\\Repolens\\.venv\\Scripts\\python.exe",
+        "note": "",
+        "version": "bundled-tree-sitter"
+      }
+    }
+  },
+  "per_repo": [
+    {
+      "language": "python",
+      "repo": "click",
+      "tools": {
+        "lizard": {
+          "exact_match_rate": 0.952457,
+          "matched_functions": 1872,
+          "mean_abs_diff": 0.063,
+          "spearman_rho": 0.972443
+        },
+        "radon": {
+          "exact_match_rate": 0.521673,
+          "matched_functions": 1315,
+          "mean_abs_diff": 1.1772,
+          "spearman_rho": 0.524557
+        }
+      }
+    },
+    {
+      "language": "python",
+      "repo": "httpx",
+      "tools": {
+        "lizard": {
+          "exact_match_rate": 0.926808,
+          "matched_functions": 1134,
+          "mean_abs_diff": 0.0961,
+          "spearman_rho": 0.924043
+        },
+        "radon": {
+          "exact_match_rate": 0.491429,
+          "matched_functions": 1050,
+          "mean_abs_diff": 1.3267,
+          "spearman_rho": 0.428765
+        }
+      }
+    },
+    {
+      "language": "python",
+      "repo": "rich",
+      "tools": {
+        "lizard": {
+          "exact_match_rate": 0.939912,
+          "matched_functions": 1814,
+          "mean_abs_diff": 0.0849,
+          "spearman_rho": 0.978324
+        },
+        "radon": {
+          "exact_match_rate": 0.541003,
+          "matched_functions": 1695,
+          "mean_abs_diff": 0.9068,
+          "spearman_rho": 0.608778
+        }
+      }
+    },
+    {
+      "language": "python",
+      "repo": "fastapi",
+      "tools": {
+        "lizard": {
+          "exact_match_rate": 0.945686,
+          "matched_functions": 6444,
+          "mean_abs_diff": 0.0878,
+          "spearman_rho": 0.917979
+        },
+        "radon": {
+          "exact_match_rate": 0.451455,
+          "matched_functions": 5325,
+          "mean_abs_diff": 1.379,
+          "spearman_rho": 0.34184
+        }
+      }
+    },
+    {
+      "language": "python",
+      "repo": "pytest-dev",
+      "tools": {
+        "lizard": {
+          "exact_match_rate": 0.942775,
+          "matched_functions": 699,
+          "mean_abs_diff": 0.0672,
+          "spearman_rho": 0.90229
+        },
+        "radon": {
+          "exact_match_rate": 0.464789,
+          "matched_functions": 355,
+          "mean_abs_diff": 1.2676,
+          "spearman_rho": 0.43152
+        }
+      }
+    },
+    {
+      "language": "python",
+      "repo": "typer",
+      "tools": {
+        "lizard": {
+          "exact_match_rate": 0.965762,
+          "matched_functions": 2395,
+          "mean_abs_diff": 0.0518,
+          "spearman_rho": 0.97799
+        },
+        "radon": {
+          "exact_match_rate": 0.504552,
+          "matched_functions": 2087,
+          "mean_abs_diff": 1.2597,
+          "spearman_rho": 0.394064
+        }
+      }
+    },
+    {
+      "language": "python",
+      "repo": "attrs",
+      "tools": {
+        "lizard": {
+          "exact_match_rate": 0.950649,
+          "matched_functions": 1155,
+          "mean_abs_diff": 0.0745,
+          "spearman_rho": 0.941165
+        },
+        "radon": {
+          "exact_match_rate": 0.0,
+          "matched_functions": 0,
+          "mean_abs_diff": 0.0,
+          "spearman_rho": 0.0
+        }
+      }
+    },
+    {
+      "language": "javascript",
+      "repo": "commander",
+      "tools": {
+        "lizard": {
+          "exact_match_rate": 0.900285,
+          "matched_functions": 351,
+          "mean_abs_diff": 0.1681,
+          "spearman_rho": 0.899396
+        }
+      }
+    },
+    {
+      "language": "javascript",
+      "repo": "express",
+      "tools": {
+        "lizard": {
+          "exact_match_rate": 0.915033,
+          "matched_functions": 153,
+          "mean_abs_diff": 0.0915,
+          "spearman_rho": 0.784603
+        }
+      }
+    },
+    {
+      "language": "javascript",
+      "repo": "chalk",
+      "tools": {
+        "lizard": {
+          "exact_match_rate": 0.84375,
+          "matched_functions": 32,
+          "mean_abs_diff": 0.2188,
+          "spearman_rho": 0.887935
+        }
+      }
+    },
+    {
+      "language": "javascript",
+      "repo": "axios",
+      "tools": {
+        "lizard": {
+          "exact_match_rate": 0.883422,
+          "matched_functions": 1321,
+          "mean_abs_diff": 0.2082,
+          "spearman_rho": 0.851908
+        }
+      }
+    },
+    {
+      "language": "javascript",
+      "repo": "yargs",
+      "tools": {
+        "lizard": {
+          "exact_match_rate": 0.940701,
+          "matched_functions": 371,
+          "mean_abs_diff": 0.0863,
+          "spearman_rho": 0.952101
+        }
+      }
+    },
+    {
+      "language": "javascript",
+      "repo": "koa",
+      "tools": {
+        "lizard": {
+          "exact_match_rate": 0.894737,
+          "matched_functions": 228,
+          "mean_abs_diff": 0.1623,
+          "spearman_rho": 0.898818
+        }
+      }
+    },
+    {
+      "language": "javascript",
+      "repo": "sinon",
+      "tools": {
+        "lizard": {
+          "exact_match_rate": 0.97341,
+          "matched_functions": 865,
+          "mean_abs_diff": 0.0382,
+          "spearman_rho": 0.939235
+        }
+      }
+    },
+    {
+      "language": "typescript",
+      "repo": "zod",
+      "tools": {
+        "lizard": {
+          "exact_match_rate": 0.851234,
+          "matched_functions": 2877,
+          "mean_abs_diff": 0.2614,
+          "spearman_rho": 0.814248
+        }
+      }
+    },
+    {
+      "language": "typescript",
+      "repo": "hono",
+      "tools": {
+        "lizard": {
+          "exact_match_rate": 0.873146,
+          "matched_functions": 2562,
+          "mean_abs_diff": 0.3138,
+          "spearman_rho": 0.79876
+        }
+      }
+    },
+    {
+      "language": "typescript",
+      "repo": "immer",
+      "tools": {
+        "lizard": {
+          "exact_match_rate": 0.868597,
+          "matched_functions": 449,
+          "mean_abs_diff": 0.3697,
+          "spearman_rho": 0.863297
+        }
+      }
+    },
+    {
+      "language": "typescript",
+      "repo": "zustand",
+      "tools": {
+        "lizard": {
+          "exact_match_rate": 0.932203,
+          "matched_functions": 354,
+          "mean_abs_diff": 0.1243,
+          "spearman_rho": 0.783197
+        }
+      }
+    },
+    {
+      "language": "typescript",
+      "repo": "ky",
+      "tools": {
+        "lizard": {
+          "exact_match_rate": 0.903882,
+          "matched_functions": 1082,
+          "mean_abs_diff": 0.1405,
+          "spearman_rho": 0.830121
+        }
+      }
+    },
+    {
+      "language": "typescript",
+      "repo": "date-fns",
+      "tools": {
+        "lizard": {
+          "exact_match_rate": 0.941351,
+          "matched_functions": 1347,
+          "mean_abs_diff": 0.1455,
+          "spearman_rho": 0.961996
+        }
+      }
+    },
+    {
+      "language": "java",
+      "repo": "gson",
+      "tools": {
+        "lizard": {
+          "exact_match_rate": 0.98161,
+          "matched_functions": 3589,
+          "mean_abs_diff": 0.0234,
+          "spearman_rho": 0.989136
+        }
+      }
+    },
+    {
+      "language": "java",
+      "repo": "javapoet",
+      "tools": {
+        "lizard": {
+          "exact_match_rate": 0.992941,
+          "matched_functions": 850,
+          "mean_abs_diff": 0.0071,
+          "spearman_rho": 0.997657
+        }
+      }
+    },
+    {
+      "language": "java",
+      "repo": "spark",
+      "tools": {
+        "lizard": {
+          "exact_match_rate": 0.98937,
+          "matched_functions": 1317,
+          "mean_abs_diff": 0.0205,
+          "spearman_rho": 0.97891
+        }
+      }
+    },
+    {
+      "language": "java",
+      "repo": "picocli",
+      "tools": {
+        "lizard": {
+          "exact_match_rate": 0.990712,
+          "matched_functions": 4522,
+          "mean_abs_diff": 0.0179,
+          "spearman_rho": 0.981863
+        }
+      }
+    },
+    {
+      "language": "java",
+      "repo": "moshi",
+      "tools": {
+        "lizard": {
+          "exact_match_rate": 0.995935,
+          "matched_functions": 984,
+          "mean_abs_diff": 0.0041,
+          "spearman_rho": 1.0
+        }
+      }
+    },
+    {
+      "language": "java",
+      "repo": "retrofit",
+      "tools": {
+        "lizard": {
+          "exact_match_rate": 0.562519,
+          "matched_functions": 6542,
+          "mean_abs_diff": 2.0387,
+          "spearman_rho": 0.446403
+        }
+      }
+    },
+    {
+      "language": "go",
+      "repo": "cobra",
+      "tools": {
+        "lizard": {
+          "exact_match_rate": 0.96038,
+          "matched_functions": 631,
+          "mean_abs_diff": 0.0697,
+          "spearman_rho": 0.953822
+        }
+      }
+    },
+    {
+      "language": "go",
+      "repo": "chi",
+      "tools": {
+        "lizard": {
+          "exact_match_rate": 0.854244,
+          "matched_functions": 542,
+          "mean_abs_diff": 0.4428,
+          "spearman_rho": 0.726998
+        }
+      }
+    },
+    {
+      "language": "go",
+      "repo": "gin",
+      "tools": {
+        "lizard": {
+          "exact_match_rate": 0.987351,
+          "matched_functions": 1423,
+          "mean_abs_diff": 0.026,
+          "spearman_rho": 0.970503
+        }
+      }
+    },
+    {
+      "language": "go",
+      "repo": "testify",
+      "tools": {
+        "lizard": {
+          "exact_match_rate": 0.998058,
+          "matched_functions": 1545,
+          "mean_abs_diff": 0.0058,
+          "spearman_rho": 0.996226
+        }
+      }
+    },
+    {
+      "language": "go",
+      "repo": "zap",
+      "tools": {
+        "lizard": {
+          "exact_match_rate": 0.981361,
+          "matched_functions": 1234,
+          "mean_abs_diff": 0.0235,
+          "spearman_rho": 0.960664
+        }
+      }
+    },
+    {
+      "language": "go",
+      "repo": "viper",
+      "tools": {
+        "lizard": {
+          "exact_match_rate": 0.9801,
+          "matched_functions": 402,
+          "mean_abs_diff": 0.0249,
+          "spearman_rho": 0.96797
+        }
+      }
+    },
+    {
+      "language": "c",
+      "repo": "cjson",
+      "tools": {
+        "lizard": {
+          "exact_match_rate": 0.861925,
+          "matched_functions": 478,
+          "mean_abs_diff": 0.4184,
+          "spearman_rho": 0.837784
+        }
+      }
+    },
+    {
+      "language": "c",
+      "repo": "sds",
+      "tools": {
+        "lizard": {
+          "exact_match_rate": 0.980392,
+          "matched_functions": 51,
+          "mean_abs_diff": 0.0196,
+          "spearman_rho": 0.998164
+        }
+      }
+    },
+    {
+      "language": "c",
+      "repo": "jansson",
+      "tools": {
+        "lizard": {
+          "exact_match_rate": 0.927739,
+          "matched_functions": 429,
+          "mean_abs_diff": 0.1538,
+          "spearman_rho": 0.993903
+        }
+      }
+    },
+    {
+      "language": "c",
+      "repo": "llhttp",
+      "tools": {
+        "lizard": {
+          "exact_match_rate": 0.902222,
+          "matched_functions": 225,
+          "mean_abs_diff": 0.16,
+          "spearman_rho": 0.957805
+        }
+      }
+    },
+    {
+      "language": "c",
+      "repo": "libuv",
+      "tools": {
+        "lizard": {
+          "exact_match_rate": 0.939344,
+          "matched_functions": 3050,
+          "mean_abs_diff": 0.1056,
+          "spearman_rho": 0.989583
+        }
+      }
+    },
+    {
+      "language": "cpp",
+      "repo": "fmt",
+      "tools": {
+        "lizard": {
+          "exact_match_rate": 0.916475,
+          "matched_functions": 3484,
+          "mean_abs_diff": 0.2095,
+          "spearman_rho": 0.906528
+        }
+      }
+    },
+    {
+      "language": "cpp",
+      "repo": "doctest",
+      "tools": {
+        "lizard": {
+          "exact_match_rate": 0.935065,
+          "matched_functions": 693,
+          "mean_abs_diff": 0.127,
+          "spearman_rho": 0.905739
+        }
+      }
+    },
+    {
+      "language": "cpp",
+      "repo": "nlohmann-json",
+      "tools": {
+        "lizard": {
+          "exact_match_rate": 0.901221,
+          "matched_functions": 6145,
+          "mean_abs_diff": 0.532,
+          "spearman_rho": 0.87256
+        }
+      }
+    },
+    {
+      "language": "cpp",
+      "repo": "spdlog",
+      "tools": {
+        "lizard": {
+          "exact_match_rate": 0.903974,
+          "matched_functions": 2114,
+          "mean_abs_diff": 0.2805,
+          "spearman_rho": 0.845115
+        }
+      }
+    },
+    {
+      "language": "cpp",
+      "repo": "yaml-cpp",
+      "tools": {
+        "lizard": {
+          "exact_match_rate": 0.977702,
+          "matched_functions": 8162,
+          "mean_abs_diff": 0.0352,
+          "spearman_rho": 0.961395
+        }
+      }
+    }
+  ],
+  "repos_evaluated": 42,
+  "stage": "all",
+  "summary_by_language_lizard": {
+    "c": {
+      "exact_match_rate": 0.927947,
+      "matched_functions": 4233,
+      "mean_abs_diff": 0.1476,
+      "spearman_rho": 0.97203
+    },
+    "cpp": {
+      "exact_match_rate": 0.935528,
+      "matched_functions": 20598,
+      "mean_abs_diff": 0.2411,
+      "spearman_rho": 0.906525
+    },
+    "go": {
+      "exact_match_rate": 0.972996,
+      "matched_functions": 5777,
+      "mean_abs_diff": 0.0639,
+      "spearman_rho": 0.948482
+    },
+    "java": {
+      "exact_match_rate": 0.831836,
+      "matched_functions": 17804,
+      "mean_abs_diff": 0.7604,
+      "spearman_rho": 0.768557
+    },
+    "javascript": {
+      "exact_match_rate": 0.916893,
+      "matched_functions": 3321,
+      "mean_abs_diff": 0.1376,
+      "spearman_rho": 0.888776
+    },
+    "python": {
+      "exact_match_rate": 0.947786,
+      "matched_functions": 15513,
+      "mean_abs_diff": 0.0776,
+      "spearman_rho": 0.947656
+    },
+    "typescript": {
+      "exact_match_rate": 0.882482,
+      "matched_functions": 8671,
+      "mean_abs_diff": 0.2438,
+      "spearman_rho": 0.845653
+    }
+  },
+  "summary_tools": {
+    "lizard": {
+      "exact_match_rate": 0.909269,
+      "matched_functions": 75917,
+      "mean_abs_diff": 0.3066,
+      "spearman_rho": 0.880295
+    },
+    "radon": {
+      "exact_match_rate": 0.485415,
+      "matched_functions": 11827,
+      "mean_abs_diff": 1.2598,
+      "spearman_rho": 0.425162
+    }
+  }
+}

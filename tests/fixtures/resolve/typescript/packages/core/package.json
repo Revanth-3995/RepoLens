@@ -1,0 +1,4 @@
+{
+  "name": "@mono/core",
+  "main": "src/index.ts"
+}

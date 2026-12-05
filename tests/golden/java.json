@@ -1,0 +1,26 @@
+{
+  "symbols": [
+    {"file": "src/main/java/com/example/core/RunnableTask.java", "kind": "class", "qualified_name": "com.example.core.RunnableTask"},
+    {"file": "src/main/java/com/example/core/RunnableTask.java", "kind": "function", "qualified_name": "com.example.core.RunnableTask.execute()"},
+    {"file": "src/main/java/com/example/core/BaseTask.java", "kind": "class", "qualified_name": "com.example.core.BaseTask"},
+    {"file": "src/main/java/com/example/core/BaseTask.java", "kind": "function", "qualified_name": "com.example.core.BaseTask.log(String)"},
+    {"file": "src/main/java/com/example/app/SyncTask.java", "kind": "class", "qualified_name": "com.example.app.SyncTask"},
+    {"file": "src/main/java/com/example/app/SyncTask.java", "kind": "function", "qualified_name": "com.example.app.SyncTask.SyncTask()"},
+    {"file": "src/main/java/com/example/app/SyncTask.java", "kind": "function", "qualified_name": "com.example.app.SyncTask.execute()"},
+    {"file": "src/main/java/com/example/app/SyncTask.java", "kind": "function", "qualified_name": "com.example.app.SyncTask.execute(int)"}
+  ],
+  "imports": [
+    {"src_module": "com.example.app.SyncTask", "target_name": "com.example.core.BaseTask", "status": "resolved", "dst_qname": "com.example.core.BaseTask"},
+    {"src_module": "com.example.app.SyncTask", "target_name": "com.example.core.RunnableTask", "status": "resolved", "dst_qname": "com.example.core.RunnableTask"},
+    {"src_module": "com.example.app.SyncTask", "target_name": "java.util.List", "status": "unresolved", "dst_kind": "external"}
+  ],
+  "inheritances": [
+    {"src_qname": "com.example.app.SyncTask", "kind": "inherits", "status": "resolved", "dst_qname": "com.example.core.BaseTask"},
+    {"src_qname": "com.example.app.SyncTask", "kind": "implements", "status": "resolved", "dst_qname": "com.example.core.RunnableTask"}
+  ],
+  "calls": [
+    {"src_qname": "com.example.core.BaseTask.log(String)", "target_name": "System.out.println"},
+    {"src_qname": "com.example.app.SyncTask.execute()", "target_name": "log"},
+    {"src_qname": "com.example.app.SyncTask.execute(int)", "target_name": "execute"}
+  ]
+}

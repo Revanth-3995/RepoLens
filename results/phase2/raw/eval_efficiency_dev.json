@@ -1,0 +1,1031 @@
+{
+  "metadata": {
+    "corpus_lock_sha256": "1bfbd2e16225fdb2529582bd88272d241956120c2d518e1fbc9f6b4dd715e692",
+    "cpu_count": 12,
+    "git_commit": null,
+    "git_dirty": false,
+    "machine": "AMD64",
+    "os": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.13.3",
+    "ram_bytes": 16890978304,
+    "repolens_version": "0.1.0",
+    "seed": 20260101,
+    "timestamp_utc": "2026-12-05T08:23:28.931742+00:00",
+    "tools": {
+      "aider_chat": {
+        "available": false,
+        "binary_path": null,
+        "note": "aider-chat not installed",
+        "version": "unavailable"
+      },
+      "aider_style": {
+        "available": true,
+        "binary_path": null,
+        "note": "",
+        "version": "networkx-3.7 (reimplemented)"
+      },
+      "ctags": {
+        "available": true,
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\AppData\\Local\\Microsoft\\WinGet\\Packages\\UniversalCtags.Ctags_Microsoft.Winget.Source_8wekyb3d8bbwe\\ctags.exe",
+        "note": "",
+        "version": "Universal Ctags 6.1.0(v6.1.0), Copyright (C) 2015-2023 Universal Ctags Team"
+      },
+      "lizard": {
+        "available": true,
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\Desktop\\Repolens\\.venv\\Scripts\\lizard.EXE",
+        "note": "",
+        "version": "1.26.1"
+      },
+      "pycg": {
+        "available": true,
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\Desktop\\Repolens\\.eval_venvs\\pycg\\Scripts\\python.exe",
+        "note": "",
+        "version": "pycg==0.0.8 (C:\\Users\\REVANTH VISHNU REDDY\\Desktop\\Repolens\\.eval_venvs\\pycg\\Scripts\\python.exe)"
+      },
+      "radon": {
+        "available": true,
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\Desktop\\Repolens\\.venv\\Scripts\\radon.EXE",
+        "note": "",
+        "version": "6.0.1"
+      },
+      "ripgrep": {
+        "available": true,
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BurntSushi.ripgrep.MSVC_Microsoft.Winget.Source_8wekyb3d8bbwe\\ripgrep-16.0.0-x86_64-pc-windows-msvc\\rg.exe",
+        "note": "",
+        "version": "ripgrep 16.0.0 (rev 669cb4c755)"
+      },
+      "scip-clang": {
+        "available": false,
+        "binary_path": null,
+        "note": "optional; skipped without penalty",
+        "version": "unavailable"
+      },
+      "scip-go": {
+        "available": false,
+        "binary_path": null,
+        "note": "optional; skipped without penalty",
+        "version": "unavailable"
+      },
+      "scip-java": {
+        "available": false,
+        "binary_path": null,
+        "note": "optional; skipped without penalty",
+        "version": "unavailable"
+      },
+      "scip-python": {
+        "available": false,
+        "binary_path": null,
+        "note": "optional; skipped without penalty",
+        "version": "unavailable"
+      },
+      "scip-typescript": {
+        "available": false,
+        "binary_path": null,
+        "note": "optional; skipped without penalty",
+        "version": "unavailable"
+      },
+      "tree_sitter_tags": {
+        "available": true,
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\Desktop\\Repolens\\.venv\\Scripts\\python.exe",
+        "note": "",
+        "version": "bundled-tree-sitter"
+      }
+    }
+  },
+  "per_repo": [
+    {
+      "baselines": {
+        "aider_style": {
+          "available": true,
+          "items_count": 2093,
+          "wall_ms": 2362.134
+        },
+        "ctags": {
+          "available": true,
+          "items_count": 2094,
+          "peak_rss_bytes": 8138752,
+          "wall_ms": 321.961
+        },
+        "lizard": {
+          "available": true,
+          "items_count": 1872,
+          "peak_rss_bytes": 32178176,
+          "wall_ms": 1700.571
+        },
+        "pycg": {
+          "available": true,
+          "failed": true,
+          "wall_ms": 3115.938
+        },
+        "radon": {
+          "available": true,
+          "items_count": 1315,
+          "peak_rss_bytes": 44457984,
+          "wall_ms": 1427.288
+        },
+        "ripgrep": {
+          "available": true,
+          "items_count": 2107,
+          "peak_rss_bytes": 5681152,
+          "wall_ms": 61.141
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "items_count": 2093,
+          "peak_rss_bytes": 36913152,
+          "wall_ms": 1896.028
+        }
+      },
+      "calls_total": 0,
+      "cold_wall_ms": 8733.112,
+      "coverage_all": 0.9832,
+      "coverage_code": 1.0,
+      "db_size_bytes": 17584128,
+      "edges_count": 14532,
+      "eval_role": "dev",
+      "files_parsed": 176,
+      "files_partial": 0,
+      "files_seen": 179,
+      "kb_per_kloc": 424.18,
+      "language": "python",
+      "loc_code": 31003,
+      "loc_total": 40483,
+      "median_kloc_per_sec": 3.492,
+      "median_wall_ms": 8879.776,
+      "nodes_count": 2458,
+      "peak_rss_bytes": 100904960,
+      "phase1_db_size_bytes": 8175616,
+      "phase1_wall_ms": 4093.327,
+      "repo": "click",
+      "resolved_edges": 0,
+      "startup_ms": 1410.12,
+      "warm_median_wall_ms": 9026.441
+    },
+    {
+      "baselines": {
+        "aider_style": {
+          "available": true,
+          "items_count": 1005,
+          "wall_ms": 442.655
+        },
+        "ctags": {
+          "available": true,
+          "items_count": 1005,
+          "peak_rss_bytes": 7692288,
+          "wall_ms": 140.32
+        },
+        "lizard": {
+          "available": true,
+          "items_count": 699,
+          "peak_rss_bytes": 30871552,
+          "wall_ms": 885.666
+        },
+        "pycg": {
+          "available": true,
+          "items_count": 887,
+          "peak_rss_bytes": 62259200,
+          "wall_ms": 11834.233
+        },
+        "radon": {
+          "available": true,
+          "items_count": 355,
+          "peak_rss_bytes": 35569664,
+          "wall_ms": 797.288
+        },
+        "ripgrep": {
+          "available": true,
+          "items_count": 1010,
+          "peak_rss_bytes": 6770688,
+          "wall_ms": 50.781
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "items_count": 1005,
+          "peak_rss_bytes": 33157120,
+          "wall_ms": 1159.814
+        }
+      },
+      "calls_total": 0,
+      "cold_wall_ms": 2179.18,
+      "coverage_all": 0.9765,
+      "coverage_code": 1.0,
+      "db_size_bytes": 5079040,
+      "edges_count": 4119,
+      "eval_role": "dev",
+      "files_parsed": 83,
+      "files_partial": 0,
+      "files_seen": 85,
+      "kb_per_kloc": 471.53,
+      "language": "python",
+      "loc_code": 7792,
+      "loc_total": 10519,
+      "median_kloc_per_sec": 3.546,
+      "median_wall_ms": 2197.945,
+      "nodes_count": 1171,
+      "peak_rss_bytes": 68173824,
+      "phase1_db_size_bytes": 3006464,
+      "phase1_wall_ms": 1235.656,
+      "repo": "pytest-dev",
+      "resolved_edges": 0,
+      "startup_ms": 1410.12,
+      "warm_median_wall_ms": 2216.711
+    },
+    {
+      "baselines": {
+        "aider_style": {
+          "available": true,
+          "items_count": 125,
+          "wall_ms": 1028.104
+        },
+        "ctags": {
+          "available": true,
+          "items_count": 3189,
+          "peak_rss_bytes": 7442432,
+          "wall_ms": 389.071
+        },
+        "lizard": {
+          "available": true,
+          "items_count": 3205,
+          "peak_rss_bytes": 34656256,
+          "wall_ms": 2817.353
+        },
+        "ripgrep": {
+          "available": true,
+          "items_count": 125,
+          "peak_rss_bytes": 6230016,
+          "wall_ms": 74.845
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "items_count": 125,
+          "peak_rss_bytes": 34336768,
+          "wall_ms": 1444.924
+        }
+      },
+      "calls_total": 0,
+      "cold_wall_ms": 4942.146,
+      "coverage_all": 1.0,
+      "coverage_code": 1.0,
+      "db_size_bytes": 13926400,
+      "edges_count": 14208,
+      "eval_role": "dev",
+      "files_parsed": 216,
+      "files_partial": 0,
+      "files_seen": 216,
+      "kb_per_kloc": 497.11,
+      "language": "javascript",
+      "loc_code": 20666,
+      "loc_total": 27358,
+      "median_kloc_per_sec": 4.148,
+      "median_wall_ms": 4982.593,
+      "nodes_count": 609,
+      "peak_rss_bytes": 84109312,
+      "phase1_db_size_bytes": 7577600,
+      "phase1_wall_ms": 2707.566,
+      "repo": "express",
+      "resolved_edges": 0,
+      "startup_ms": 1410.12,
+      "warm_median_wall_ms": 5023.04
+    },
+    {
+      "baselines": {
+        "aider_style": {
+          "available": true,
+          "items_count": 355,
+          "wall_ms": 1069.417
+        },
+        "ctags": {
+          "available": true,
+          "items_count": 364,
+          "peak_rss_bytes": 8454144,
+          "wall_ms": 316.602
+        },
+        "lizard": {
+          "available": true,
+          "items_count": 2832,
+          "peak_rss_bytes": 35631104,
+          "wall_ms": 3078.302
+        },
+        "ripgrep": {
+          "available": true,
+          "items_count": 164,
+          "peak_rss_bytes": 5767168,
+          "wall_ms": 64.274
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "items_count": 355,
+          "peak_rss_bytes": 37654528,
+          "wall_ms": 1470.042
+        }
+      },
+      "calls_total": 0,
+      "cold_wall_ms": 4640.77,
+      "coverage_all": 0.9885,
+      "coverage_code": 1.0,
+      "db_size_bytes": 11354112,
+      "edges_count": 11060,
+      "eval_role": "dev",
+      "files_parsed": 172,
+      "files_partial": 0,
+      "files_seen": 174,
+      "kb_per_kloc": 370.76,
+      "language": "javascript",
+      "loc_code": 25808,
+      "loc_total": 29906,
+      "median_kloc_per_sec": 5.637,
+      "median_wall_ms": 4578.959,
+      "nodes_count": 739,
+      "peak_rss_bytes": 85155840,
+      "phase1_db_size_bytes": 6811648,
+      "phase1_wall_ms": 2602.797,
+      "repo": "yargs",
+      "resolved_edges": 0,
+      "startup_ms": 1410.12,
+      "warm_median_wall_ms": 4517.147
+    },
+    {
+      "baselines": {
+        "aider_style": {
+          "available": true,
+          "items_count": 538,
+          "wall_ms": 2026.841
+        },
+        "ctags": {
+          "available": true,
+          "items_count": 2882,
+          "peak_rss_bytes": 9519104,
+          "wall_ms": 738.014
+        },
+        "lizard": {
+          "available": true,
+          "items_count": 4344,
+          "peak_rss_bytes": 37134336,
+          "wall_ms": 4381.785
+        },
+        "ripgrep": {
+          "available": true,
+          "items_count": 228,
+          "peak_rss_bytes": 7421952,
+          "wall_ms": 135.522
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "items_count": 538,
+          "peak_rss_bytes": 38580224,
+          "wall_ms": 1885.793
+        }
+      },
+      "calls_total": 0,
+      "cold_wall_ms": 9687.396,
+      "coverage_all": 0.9924,
+      "coverage_code": 1.0,
+      "db_size_bytes": 20860928,
+      "edges_count": 19907,
+      "eval_role": "dev",
+      "files_parsed": 653,
+      "files_partial": 0,
+      "files_seen": 658,
+      "kb_per_kloc": 407.99,
+      "language": "javascript",
+      "loc_code": 38360,
+      "loc_total": 49932,
+      "median_kloc_per_sec": 3.968,
+      "median_wall_ms": 9667.874,
+      "nodes_count": 1767,
+      "peak_rss_bytes": 212561920,
+      "phase1_db_size_bytes": 11079680,
+      "phase1_wall_ms": 4447.103,
+      "repo": "sinon",
+      "resolved_edges": 0,
+      "startup_ms": 1410.12,
+      "warm_median_wall_ms": 9648.353
+    },
+    {
+      "baselines": {
+        "aider_style": {
+          "available": true,
+          "items_count": 677,
+          "wall_ms": 5323.057
+        },
+        "ctags": {
+          "available": true,
+          "items_count": 568,
+          "peak_rss_bytes": 10276864,
+          "wall_ms": 1593.306
+        },
+        "lizard": {
+          "available": true,
+          "items_count": 10327,
+          "peak_rss_bytes": 46104576,
+          "wall_ms": 11689.023
+        },
+        "ripgrep": {
+          "available": true,
+          "items_count": 1371,
+          "peak_rss_bytes": 7811072,
+          "wall_ms": 165.449
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "items_count": 677,
+          "peak_rss_bytes": 43593728,
+          "wall_ms": 3557.229
+        }
+      },
+      "calls_total": 0,
+      "cold_wall_ms": 26823.166,
+      "coverage_all": 0.9808,
+      "coverage_code": 1.0,
+      "db_size_bytes": 75206656,
+      "edges_count": 71509,
+      "eval_role": "dev",
+      "files_parsed": 553,
+      "files_partial": 8,
+      "files_seen": 572,
+      "kb_per_kloc": 729.24,
+      "language": "typescript",
+      "loc_code": 84355,
+      "loc_total": 100713,
+      "median_kloc_per_sec": 3.18,
+      "median_wall_ms": 26531.85,
+      "nodes_count": 3331,
+      "peak_rss_bytes": 246718464,
+      "phase1_db_size_bytes": 30101504,
+      "phase1_wall_ms": 11820.436,
+      "repo": "hono",
+      "resolved_edges": 0,
+      "startup_ms": 1410.12,
+      "warm_median_wall_ms": 26240.533
+    },
+    {
+      "baselines": {
+        "aider_style": {
+          "available": true,
+          "items_count": 118,
+          "wall_ms": 598.483
+        },
+        "ctags": {
+          "available": true,
+          "items_count": 49,
+          "peak_rss_bytes": 7323648,
+          "wall_ms": 126.36
+        },
+        "lizard": {
+          "available": true,
+          "items_count": 1615,
+          "peak_rss_bytes": 32948224,
+          "wall_ms": 2152.265
+        },
+        "ripgrep": {
+          "available": true,
+          "items_count": 232,
+          "peak_rss_bytes": 2105344,
+          "wall_ms": 45.907
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "items_count": 118,
+          "peak_rss_bytes": 38051840,
+          "wall_ms": 1305.514
+        }
+      },
+      "calls_total": 0,
+      "cold_wall_ms": 2527.946,
+      "coverage_all": 0.8812,
+      "coverage_code": 1.0,
+      "db_size_bytes": 5976064,
+      "edges_count": 5751,
+      "eval_role": "dev",
+      "files_parsed": 84,
+      "files_partial": 5,
+      "files_seen": 101,
+      "kb_per_kloc": 443.16,
+      "language": "typescript",
+      "loc_code": 11440,
+      "loc_total": 13169,
+      "median_kloc_per_sec": 4.591,
+      "median_wall_ms": 2492.02,
+      "nodes_count": 473,
+      "peak_rss_bytes": 72122368,
+      "phase1_db_size_bytes": 3502080,
+      "phase1_wall_ms": 1498.869,
+      "repo": "zustand",
+      "resolved_edges": 0,
+      "startup_ms": 1410.12,
+      "warm_median_wall_ms": 2456.095
+    },
+    {
+      "baselines": {
+        "ctags": {
+          "available": true,
+          "items_count": 1136,
+          "peak_rss_bytes": 11358208,
+          "wall_ms": 3110.218
+        },
+        "lizard": {
+          "available": true,
+          "items_count": 5941,
+          "peak_rss_bytes": 35864576,
+          "wall_ms": 13692.993
+        },
+        "ripgrep": {
+          "available": true,
+          "items_count": 1200,
+          "peak_rss_bytes": 7639040,
+          "wall_ms": 662.638
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "items_count": 1128,
+          "peak_rss_bytes": 37793792,
+          "wall_ms": 4078.718
+        }
+      },
+      "calls_total": 0,
+      "cold_wall_ms": 23572.483,
+      "coverage_all": 0.998,
+      "coverage_code": 1.0,
+      "db_size_bytes": 53211136,
+      "edges_count": 50360,
+      "eval_role": "dev",
+      "files_parsed": 2032,
+      "files_partial": 5,
+      "files_seen": 2041,
+      "kb_per_kloc": 291.52,
+      "language": "typescript",
+      "loc_code": 150446,
+      "loc_total": 178252,
+      "median_kloc_per_sec": 6.392,
+      "median_wall_ms": 23536.488,
+      "nodes_count": 6775,
+      "peak_rss_bytes": 252532736,
+      "phase1_db_size_bytes": 29364224,
+      "phase1_wall_ms": 12991.251,
+      "repo": "date-fns",
+      "resolved_edges": 0,
+      "startup_ms": 1410.12,
+      "warm_median_wall_ms": 23500.493
+    },
+    {
+      "baselines": {
+        "aider_style": {
+          "available": true,
+          "items_count": 7820,
+          "wall_ms": 6464.434
+        },
+        "ctags": {
+          "available": true,
+          "items_count": 8438,
+          "peak_rss_bytes": 16404480,
+          "wall_ms": 1725.922
+        },
+        "lizard": {
+          "available": true,
+          "items_count": 7714,
+          "peak_rss_bytes": 40153088,
+          "wall_ms": 12590.834
+        },
+        "ripgrep": {
+          "available": true,
+          "items_count": 1669,
+          "peak_rss_bytes": 7917568,
+          "wall_ms": 224.096
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "items_count": 7820,
+          "peak_rss_bytes": 46403584,
+          "wall_ms": 4111.284
+        }
+      },
+      "calls_total": 0,
+      "cold_wall_ms": 34392.628,
+      "coverage_all": 0.8224,
+      "coverage_code": 0.9977,
+      "db_size_bytes": 74944512,
+      "edges_count": 67281,
+      "eval_role": "dev",
+      "files_parsed": 1415,
+      "files_partial": 2,
+      "files_seen": 1723,
+      "kb_per_kloc": 139.56,
+      "language": "java",
+      "loc_code": 479622,
+      "loc_total": 524419,
+      "median_kloc_per_sec": 13.861,
+      "median_wall_ms": 34601.465,
+      "nodes_count": 10657,
+      "peak_rss_bytes": 302118912,
+      "phase1_db_size_bytes": 45629440,
+      "phase1_wall_ms": 19483.278,
+      "repo": "picocli",
+      "resolved_edges": 0,
+      "startup_ms": 1410.12,
+      "warm_median_wall_ms": 34810.302
+    },
+    {
+      "baselines": {
+        "aider_style": {
+          "available": true,
+          "items_count": 4531,
+          "wall_ms": 3894.848
+        },
+        "ctags": {
+          "available": true,
+          "items_count": 5928,
+          "peak_rss_bytes": 16257024,
+          "wall_ms": 1196.585
+        },
+        "lizard": {
+          "available": true,
+          "items_count": 6600,
+          "peak_rss_bytes": 38375424,
+          "wall_ms": 9640.686
+        },
+        "ripgrep": {
+          "available": true,
+          "items_count": 362,
+          "peak_rss_bytes": 8105984,
+          "wall_ms": 238.587
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "items_count": 4531,
+          "peak_rss_bytes": 74817536,
+          "wall_ms": 2871.095
+        }
+      },
+      "calls_total": 0,
+      "cold_wall_ms": 24583.981,
+      "coverage_all": 0.9955,
+      "coverage_code": 1.0,
+      "db_size_bytes": 51953664,
+      "edges_count": 44975,
+      "eval_role": "dev",
+      "files_parsed": 1105,
+      "files_partial": 0,
+      "files_seen": 1110,
+      "kb_per_kloc": 331.28,
+      "language": "java",
+      "loc_code": 139238,
+      "loc_total": 153150,
+      "median_kloc_per_sec": 5.62,
+      "median_wall_ms": 24776.085,
+      "nodes_count": 6854,
+      "peak_rss_bytes": 285902848,
+      "phase1_db_size_bytes": 28803072,
+      "phase1_wall_ms": 12620.239,
+      "repo": "retrofit",
+      "resolved_edges": 0,
+      "startup_ms": 1410.12,
+      "warm_median_wall_ms": 24968.189
+    },
+    {
+      "baselines": {
+        "aider_style": {
+          "available": true,
+          "items_count": 428,
+          "wall_ms": 707.299
+        },
+        "ctags": {
+          "available": true,
+          "items_count": 583,
+          "peak_rss_bytes": 7188480,
+          "wall_ms": 182.287
+        },
+        "lizard": {
+          "available": true,
+          "items_count": 1087,
+          "peak_rss_bytes": 31264768,
+          "wall_ms": 1191.271
+        },
+        "ripgrep": {
+          "available": true,
+          "items_count": 491,
+          "peak_rss_bytes": 5718016,
+          "wall_ms": 68.485
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "items_count": 428,
+          "peak_rss_bytes": 34041856,
+          "wall_ms": 1284.458
+        }
+      },
+      "calls_total": 0,
+      "cold_wall_ms": 2763.06,
+      "coverage_all": 0.982,
+      "coverage_code": 1.0,
+      "db_size_bytes": 6529024,
+      "edges_count": 5956,
+      "eval_role": "dev",
+      "files_parsed": 109,
+      "files_partial": 0,
+      "files_seen": 111,
+      "kb_per_kloc": 430.43,
+      "language": "go",
+      "loc_code": 10968,
+      "loc_total": 14813,
+      "median_kloc_per_sec": 3.936,
+      "median_wall_ms": 2786.967,
+      "nodes_count": 792,
+      "peak_rss_bytes": 69591040,
+      "phase1_db_size_bytes": 3612672,
+      "phase1_wall_ms": 1575.787,
+      "repo": "chi",
+      "resolved_edges": 0,
+      "startup_ms": 1410.12,
+      "warm_median_wall_ms": 2810.874
+    },
+    {
+      "baselines": {
+        "aider_style": {
+          "available": true,
+          "items_count": 379,
+          "wall_ms": 321.413
+        },
+        "ctags": {
+          "available": true,
+          "items_count": 465,
+          "peak_rss_bytes": 7028736,
+          "wall_ms": 111.543
+        },
+        "lizard": {
+          "available": true,
+          "items_count": 448,
+          "peak_rss_bytes": 30449664,
+          "wall_ms": 865.217
+        },
+        "ripgrep": {
+          "available": true,
+          "items_count": 437,
+          "peak_rss_bytes": 7147520,
+          "wall_ms": 49.975
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "items_count": 379,
+          "peak_rss_bytes": 35291136,
+          "wall_ms": 1150.102
+        }
+      },
+      "calls_total": 0,
+      "cold_wall_ms": 1582.783,
+      "coverage_all": 0.9385,
+      "coverage_code": 1.0,
+      "db_size_bytes": 3702784,
+      "edges_count": 3292,
+      "eval_role": "dev",
+      "files_parsed": 61,
+      "files_partial": 0,
+      "files_seen": 65,
+      "kb_per_kloc": 397.14,
+      "language": "go",
+      "loc_code": 6603,
+      "loc_total": 9105,
+      "median_kloc_per_sec": 4.256,
+      "median_wall_ms": 1552.102,
+      "nodes_count": 601,
+      "peak_rss_bytes": 69183488,
+      "phase1_db_size_bytes": 2281472,
+      "phase1_wall_ms": 922.318,
+      "repo": "viper",
+      "resolved_edges": 0,
+      "startup_ms": 1410.12,
+      "warm_median_wall_ms": 1521.422
+    },
+    {
+      "baselines": {
+        "aider_style": {
+          "available": true,
+          "items_count": 488,
+          "wall_ms": 853.864
+        },
+        "ctags": {
+          "available": true,
+          "items_count": 607,
+          "peak_rss_bytes": 7872512,
+          "wall_ms": 173.6
+        },
+        "lizard": {
+          "available": true,
+          "items_count": 431,
+          "peak_rss_bytes": 30535680,
+          "wall_ms": 1444.535
+        },
+        "ripgrep": {
+          "available": true,
+          "items_count": 45,
+          "peak_rss_bytes": 5705728,
+          "wall_ms": 49.244
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "items_count": 488,
+          "peak_rss_bytes": 37249024,
+          "wall_ms": 1395.798
+        }
+      },
+      "calls_total": 0,
+      "cold_wall_ms": 3802.72,
+      "coverage_all": 0.9893,
+      "coverage_code": 1.0,
+      "db_size_bytes": 7413760,
+      "edges_count": 6796,
+      "eval_role": "dev",
+      "files_parsed": 355,
+      "files_partial": 16,
+      "files_seen": 375,
+      "kb_per_kloc": 275.13,
+      "language": "c",
+      "loc_code": 19709,
+      "loc_total": 26315,
+      "median_kloc_per_sec": 5.172,
+      "median_wall_ms": 3810.657,
+      "nodes_count": 1127,
+      "peak_rss_bytes": 77246464,
+      "phase1_db_size_bytes": 4329472,
+      "phase1_wall_ms": 2646.748,
+      "repo": "jansson",
+      "resolved_edges": 0,
+      "startup_ms": 1410.12,
+      "warm_median_wall_ms": 3818.594
+    },
+    {
+      "baselines": {
+        "aider_style": {
+          "available": true,
+          "items_count": 211,
+          "wall_ms": 247.708
+        },
+        "ctags": {
+          "available": true,
+          "items_count": 225,
+          "peak_rss_bytes": 7958528,
+          "wall_ms": 133.373
+        },
+        "lizard": {
+          "available": true,
+          "items_count": 238,
+          "peak_rss_bytes": 31399936,
+          "wall_ms": 1035.531
+        },
+        "ripgrep": {
+          "available": true,
+          "items_count": 37,
+          "peak_rss_bytes": 7163904,
+          "wall_ms": 43.782
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "items_count": 211,
+          "peak_rss_bytes": 34701312,
+          "wall_ms": 1068.104
+        }
+      },
+      "calls_total": 0,
+      "cold_wall_ms": 1136.402,
+      "coverage_all": 0.9595,
+      "coverage_code": 1.0,
+      "db_size_bytes": 2367488,
+      "edges_count": 2041,
+      "eval_role": "dev",
+      "files_parsed": 69,
+      "files_partial": 2,
+      "files_seen": 74,
+      "kb_per_kloc": 142.94,
+      "language": "c",
+      "loc_code": 13013,
+      "loc_total": 16175,
+      "median_kloc_per_sec": 11.468,
+      "median_wall_ms": 1134.79,
+      "nodes_count": 404,
+      "peak_rss_bytes": 64327680,
+      "phase1_db_size_bytes": 1597440,
+      "phase1_wall_ms": 766.657,
+      "repo": "llhttp",
+      "resolved_edges": 0,
+      "startup_ms": 1410.12,
+      "warm_median_wall_ms": 1133.178
+    },
+    {
+      "baselines": {
+        "aider_style": {
+          "available": true,
+          "items_count": 1432,
+          "wall_ms": 2240.023
+        },
+        "ctags": {
+          "available": true,
+          "items_count": 1740,
+          "peak_rss_bytes": 10301440,
+          "wall_ms": 477.334
+        },
+        "lizard": {
+          "available": true,
+          "items_count": 797,
+          "peak_rss_bytes": 32165888,
+          "wall_ms": 2208.876
+        },
+        "ripgrep": {
+          "available": true,
+          "items_count": 355,
+          "peak_rss_bytes": 6402048,
+          "wall_ms": 91.439
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "items_count": 1432,
+          "peak_rss_bytes": 40370176,
+          "wall_ms": 2025.28
+        }
+      },
+      "calls_total": 0,
+      "cold_wall_ms": 7748.511,
+      "coverage_all": 0.9751,
+      "coverage_code": 1.0,
+      "db_size_bytes": 12431360,
+      "edges_count": 10490,
+      "eval_role": "dev",
+      "files_parsed": 287,
+      "files_partial": 104,
+      "files_seen": 401,
+      "kb_per_kloc": 241.07,
+      "language": "cpp",
+      "loc_code": 38622,
+      "loc_total": 50358,
+      "median_kloc_per_sec": 5.022,
+      "median_wall_ms": 7689.792,
+      "nodes_count": 2324,
+      "peak_rss_bytes": 94713856,
+      "phase1_db_size_bytes": 8208384,
+      "phase1_wall_ms": 4967.972,
+      "repo": "doctest",
+      "resolved_edges": 0,
+      "startup_ms": 1410.12,
+      "warm_median_wall_ms": 7631.074
+    },
+    {
+      "baselines": {
+        "aider_style": {
+          "available": true,
+          "items_count": 10762,
+          "wall_ms": 6735.113
+        },
+        "ctags": {
+          "available": true,
+          "items_count": 11703,
+          "peak_rss_bytes": 13852672,
+          "wall_ms": 1351.109
+        },
+        "lizard": {
+          "available": true,
+          "items_count": 8522,
+          "peak_rss_bytes": 39608320,
+          "wall_ms": 6833.925
+        },
+        "ripgrep": {
+          "available": true,
+          "items_count": 1886,
+          "peak_rss_bytes": 7774208,
+          "wall_ms": 153.105
+        },
+        "tree_sitter_tags": {
+          "available": true,
+          "items_count": 10762,
+          "peak_rss_bytes": 49352704,
+          "wall_ms": 4321.435
+        }
+      },
+      "calls_total": 0,
+      "cold_wall_ms": 32281.414,
+      "coverage_all": 1.0,
+      "coverage_code": 1.0,
+      "db_size_bytes": 74977280,
+      "edges_count": 64007,
+      "eval_role": "dev",
+      "files_parsed": 311,
+      "files_partial": 93,
+      "files_seen": 404,
+      "kb_per_kloc": 485.6,
+      "language": "cpp",
+      "loc_code": 104418,
+      "loc_total": 150784,
+      "median_kloc_per_sec": 3.218,
+      "median_wall_ms": 32446.113,
+      "nodes_count": 11575,
+      "peak_rss_bytes": 282093568,
+      "phase1_db_size_bytes": 45780992,
+      "phase1_wall_ms": 20955.584,
+      "repo": "yaml-cpp",
+      "resolved_edges": 0,
+      "startup_ms": 1410.12,
+      "warm_median_wall_ms": 32610.812
+    }
+  ],
+  "repeats": 2,
+  "repos_evaluated": 16,
+  "stage": "dev",
+  "startup_ms": 1410.12
+}
