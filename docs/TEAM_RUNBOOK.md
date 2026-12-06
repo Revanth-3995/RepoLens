@@ -4,24 +4,22 @@ Follow these exact ordered steps once the team is ready to transition from verif
 
 ---
 
-## Step 1: Resolve Pre-Freeze Owner Decisions (`results/audit/OWNER_DECISIONS.md`)
-1. Decide `OD-1` (keep frozen 41-feature schema `1.0.1` `58a3ada6e322a016` with `G13` documented, OR move `func_cyclomatic_complexity` from `G` to `C` and bump to `1.0.2`).
-2. Review `OD-2`: update line 91 of `docs/ANALYSIS_PLAN.md` from `fmt` to `spdlog` to match `bench/splits.json` (`O2-AMENDMENT`) and confirm keeping `spdlog` (`clean_parse_rate=0.0`, 1,234 extracted functions).
-3. Refresh Phase 3 shuffled feature runs if needed after the `views.py` fix (`OD-3`).
-4. Set final software license & citation metadata in `LICENSE` and `CITATION.cff`, and verify all 15 bibliography entries in `paper/refs.bib` per `paper/REFS_TODO.md` (`OD-5`).
+## Step 1: Pre-Freeze Owner Decisions Status (`results/audit/OWNER_DECISIONS.md`)
+- **`OD-1`–`OD-4` RESOLVED (`O23`–`O26`):**
+  1. `OD-1` (`O23` / `D-5-12`): Authoritative 41-feature definitions restored (`FEATURE_VERSION = 1.0.2`, `feature_schema_hash = 81860d5e8db45b9e`), `x_G` isolated cleanly in `features/graph_features.py`, all 22 `TRAINVAL` caches rebuilt cleanly (`91` runs).
+  2. `OD-2` (`O24` / `D-5-13`): `docs/ANALYSIS_PLAN.md:91` matches `bench/splits.json` (`spdlog`), all 8 `TEST` DBs are indexed in `bench/dbs/`, and `spdlog`'s explicit `clean_parse_rate=0.1899` exception is locked in `bench/splits.json` (`b58b897e151821a11d9f48fc4f876403a87ec73fb108acf725a37129f0792663`).
+  3. `OD-3` (`O25` / `D-5-14`): Shuffled feature matrices, `eval_retrieval_efficiency.json`, Phase 4 `dev` closeout & synthetic controls, and `paper/` macros regenerated after `views.py` fix.
+  4. `OD-4` (`O26` / `D-5-15`): Go (`36` cases, `88.9%`), C (`34` cases, `91.2%`), and C++ (`37` cases, `83.8%` -> marked `experimental` in `LANGUAGE_SUPPORT.md` & `EVAL_PROTOCOL.md`) fixtures expanded to `>= 25` cases cleanly (`bench/questions/*.yaml` stay `questions: []` for human authoring in Step 4).
+- **Remaining Owner Action (`OD-5` before final release/camera-ready):**
+  - Set final software license & citation metadata in `LICENSE` and `CITATION.cff`, verify the 15 bibliography entries in `paper/refs.bib` (`paper/REFS_TODO.md`), and run `pdflatex`/`latexmk`, `docker build`, and Playwright on a host with those tools installed.
 
 ---
 
-## Step 2: Populate Remaining Indexed DBs (`bench/dbs/`)
-Ensure all `22` TRAINVAL and `8` TEST repositories have up-to-date `repolens.db` snapshots prior to final candidate pooling:
+## Step 2: Verify Pre-Indexed DBs (`bench/dbs/`)
+All `22` `TRAINVAL` and `8` `TEST` repositories already have up-to-date `repolens.db` snapshots (`O24`). Confirm split & parse-exception integrity before Step 3:
 ```bash
 uv run repolens qa verify-splits
-# Index any missing TEST repos (when preparing final pool/eval ONLY):
-for r in axios cobra javapoet ky libuv rich spdlog typer; do
-  uv run repolens index "corpus/repos/$r" --out "bench/dbs/$r" --providers native naive_name
-done
 ```
-*(Or via Python/PowerShell loop over `splits["test"]`.)*
 
 ---
 

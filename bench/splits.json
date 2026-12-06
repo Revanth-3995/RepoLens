@@ -1,4 +1,15 @@
 {
+  "clean_parse_exceptions": {
+    "spdlog": {
+      "clean_parse_rate": 0.1899,
+      "decision": "D-5-13",
+      "funcs_extracted": 2651,
+      "funcs_in_partial_files": 2575,
+      "reason": "O2-AMENDMENT sole eligible heldout C++ repo inside 30-repo [5k,100k] benchmark after macro-tuned fmt moved to TRAINVAL fold 4; retained without parser/resolver tuning as documented C++ macro-partial stress test.",
+      "tier1_files_parsed": 60,
+      "tier1_files_partial": 128
+    }
+  },
   "fold_members": {
     "0": [
       "llhttp",
@@ -59,7 +70,7 @@
   },
   "n_folds": 5,
   "seed": 20260301,
-  "splits_sha256": "c8d42d688c4883f2863f51e816d98333948d1f4338a48857bdc2100d55243d61",
+  "splits_sha256": "b58b897e151821a11d9f48fc4f876403a87ec73fb108acf725a37129f0792663",
   "test": [
     "axios",
     "cobra",

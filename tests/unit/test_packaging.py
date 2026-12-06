@@ -18,8 +18,8 @@ def test_version_verbose_and_doctor_cli() -> None:
     assert res_v.exit_code == 0
     data = json.loads(res_v.stdout)
     assert data["repolens_version"] == "0.1.0"
-    assert data["feature_schema_version"] == "1.0.1"
-    assert data["feature_schema_hash"] == "58a3ada6e322a016"
+    assert data["feature_schema_version"] == "1.0.2"
+    assert data["feature_schema_hash"] == "81860d5e8db45b9e"
     assert data["sqlite_schema_version"] == 3
     assert "tree-sitter-python" in data["grammar_versions"]
 

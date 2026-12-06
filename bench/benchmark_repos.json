@@ -80,7 +80,7 @@
       "url": "https://github.com/fmtlib/fmt.git"
     },
     {
-      "clean_parse_rate": 0.0,
+      "clean_parse_rate": 0.1899,
       "eval_role": "heldout",
       "func_count": 1234,
       "in_loc_band": true,

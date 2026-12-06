@@ -9,7 +9,8 @@
 - **`EXTRACTED_FACT` vs `STATIC_INFERENCE`:** Strict `O17` provenance tags separating direct syntactic/local-binding extractions from heuristic fallbacks or statistical ranker attributions.
 - **`graph_hash`:** Deterministic SHA-256 digest of canonicalized SQLite Graph IR nodes, edges, and metadata (`root_path` excluded for cross-machine invariance).
 - **MDE:** Minimum Detectable Effect in `NDCG@10` computed under clustered repository variance (`ICC`, `n_repos`, `queries_per_repo`, Holm-Bonferroni $\alpha$).
-- **`O16`:** Phase 5 purity fix isolating `x_L` (`L1..L8`) in `repolens/features/lexical.py` and restoring `L6` to `query_token_coverage` (`FEATURE_VERSION = 1.0.1`, hash `58a3ada6e322a016`).
+- **`O16` / `O23`:** Feature purity & specification restoration fixes: `O16` isolated `x_L` (`L1..L8`) in `repolens/features/lexical.py` and restored `L6` to `query_token_coverage`; `O23` (`D-5-12`) restored all 41 authoritative slots (`FEATURE_VERSION = 1.0.2`, hash `81860d5e8db45b9e`) and physically isolated `x_G` (`G1..G14`) in `repolens/features/graph_features.py` with zero `loc`/`cyclomatic`/`CONTAINS`/`file_path`.
 - **`O22`:** Redistribution hygiene rule guaranteeing zero source code or raw snippets from analyzed corpus repositories ship in wheels or release bundles.
+- **`O24` / `O26`:** `TEST`-set C++ parse-quality exception ledger (`spdlog` `0.1899` in `bench/splits.json`, `verify_test_parse_quality`) and `experimental` classification of C++ Tier-2 resolution (`83.8% < 85%` on expanded 37-case fixture suite).
 - **`Tier 0` / `Tier 1` / `Tier 2`:** Analysis honesty tiers: `Tier 0` (file/LOC metadata only), `Tier 1` (Tree-sitter AST extraction across 7 languages), `Tier 2` (resolved dependency edges via pluggable providers).
 - **`TRAINVAL` / `TEST` / `WEAK`:** Cryptographically locked benchmark split roles (`22` 5-fold CV repos / `8` held-out sealed test repos / `12` auxiliary weak-supervision repos).

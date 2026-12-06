@@ -25,6 +25,7 @@ from repolens.qa.splits import (
     freeze_ml_splits,
     select_benchmark_corpus,
     verify_splits_lock,
+    verify_test_parse_quality,
 )
 from repolens.qa.weak import generate_weak_supervision
 
@@ -87,11 +88,28 @@ def register_qa_commands(qa_app: typer.Typer) -> None:
     @qa_app.command("verify-splits")
     def cmd_qa_verify_splits(
         splits: Path = typer.Option(Path("bench/splits.json"), "--splits"),
+        benchmark_repos: Path = typer.Option(
+            Path("bench/benchmark_repos.json"), "--benchmark-repos"
+        ),
     ) -> None:
-        """Verify SHA-256 lock on bench/splits.json."""
+        """Verify SHA-256 lock and parse-quality exception ledger on bench/splits.json."""
         ok = verify_splits_lock(splits)
-        typer.echo(json.dumps({"splits": str(splits), "sha256_valid": ok}, indent=2))
-        if not ok:
+        low_parse = (
+            verify_test_parse_quality(splits, benchmark_repos)
+            if benchmark_repos.is_file()
+            else []
+        )
+        typer.echo(
+            json.dumps(
+                {
+                    "splits": str(splits),
+                    "sha256_valid": ok,
+                    "unexcepted_low_parse_test_repos": low_parse,
+                },
+                indent=2,
+            )
+        )
+        if not ok or low_parse:
             raise typer.Exit(code=1)
 
     @qa_app.command("init")

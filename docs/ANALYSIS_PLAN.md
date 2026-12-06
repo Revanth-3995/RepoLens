@@ -39,10 +39,10 @@ Holm–Bonferroni step-down adjustment is applied across `{H1, H1b, H1c}` so fam
 ## 2. Frozen System & Feature Definitions (`O9`)
 
 Feature vector families (41 base features frozen in Phase 3, `features/schema.py`, plus 2 pool-only dense features `D1, D2`):
-- **`L`** (`8`): `x_L` (`L1..L8`, BM25F, flat BM25, exact symbol matches, `dense_cosine`, `query_token_coverage` per `O16` restoration, `query_term_coverage`, `query_id_exact_overlap`; pure lexical, zero graph/edge inputs)
-- **`C`** (`12`): `x_C` (`C1..C12`, code properties, LOC, complexity, parameter count, docstring, kind)
-- **`G`** (`14`): `x_G` (`G1..G14`, in/out call/import/inherit degrees, resolved call fraction, unweighted/weighted PPR, 1-hop/2-hop neighbourhood lexical maxima & totals)
-- **`R`** (`7`): `x_R` (`R1..R7`, repo-relative ranks & normalised candidate signals, BM25F margin over median/max)
+- **`L`** (`8`): `x_L` (`L1..L8`: single-field BM25 on `body`, `name`, `doc`, `path`, `tfidf_cosine`, `query_token_coverage` per `O16`, `exact_ident_match`, `name_fuzzy_score`; pure lexical, zero graph/edge inputs)
+- **`C`** (`12`): `x_C` (`C1..C12`: `kind_id`, `loc_code`, `loc_comment`, `cyclomatic`, `max_nesting`, `param_count`, `return_count`, `call_count`, `is_test`, `visibility_ordinal`, `has_docstring`, `is_trivial`)
+- **`G`** (`14`): `x_G` (`G1..G14`: undirected & directed seed hop distances, resolved & ambiguous-weighted degrees, `typed_degree`, `unresolved_dyn_out_frac`, `seeds_within_k_hops`, bounded simple paths, `graph_b4_ppr_score`, `best_path_resolved_frac`, `tests_in_degree`; physically isolated from `loc`/`cyclomatic`/`CONTAINS`/`file_path` per `O23`)
+- **`R`** (`7`): `x_R` (`R1..R7`: `same_file_best_seed`, `same_class_best_seed`, `dir_tree_dist_best_seed`, `parent_module_bm25f`, `sibling_max_name_bm25`, `import_graph_hop_dist`, `linked_test_max_name_bm25`)
 - **`D`** (`2`, pool-only in `B6d`/`B8`): `D1` (dense cosine similarity with query), `D2` (within-pool z-score / min-max normalised dense similarity)
 
 Reserved systems:
@@ -88,7 +88,7 @@ Inside 5-fold outer repo-grouped CV on the 22 `TRAINVAL` repos (4-fold inner gro
 
 - **Splits (`bench/splits.json`, `O2-AMENDMENT`)**:
   - `TRAINVAL`: 22 repositories in 5 stratified repo-grouped folds (`0..4`).
-  - `TEST` (held-out, single-shot `--stage final` only): 8 repositories (`axios, cobra, fmt, javapoet, ky, libuv, rich, typer`).
+  - `TEST` (held-out, single-shot `--stage final` only): 8 repositories (`axios, cobra, javapoet, ky, libuv, rich, spdlog, typer`) under `O2-AMENDMENT`, with explicit C++ macro-header partial-parse exception recorded for `spdlog` in `bench/splits.json` (`fmt` moved to `TRAINVAL` fold 4).
   - `WEAK_ONLY`: 12 repositories restricted exclusively to optional weak-supervision augmentation (`X5`), strictly non-test.
 - **Exclusion & Flagging Rules**:
   1. **No grade-2 gold**: Questions lacking any adjudicated `grade == 2` document are retained in descriptive corpus counts, excluded from primary `NDCG@10` when no positive gold exists (if `max_grade == 0`), and analyzed separately under `grade == 2 only` binary strictness sensitivity in `E1`.
@@ -138,7 +138,7 @@ Inside 5-fold outer repo-grouped CV on the 22 `TRAINVAL` repos (4-fold inner gro
 
 ## 8. Deviations Log
 
-- *Amends prior to signing (`O16`, `O18`)*: Restored `L6` to pure-lexical `query_token_coverage` and added exploratory `X8 = B6f / B7f` (`O16`); added pre-registered descriptive evidence-validity protocol `H3` (`E8`, `O18`) while renaming the `E7` dense contrast label to `H3_dense`. Any deviation required during `--stage final` execution (including unfreezing `final_test.lock`) must be appended here and to `docs/DECISIONS.md` prior to reporting.
+- *Amends prior to signing (`O16`, `O18`, `O23`, `O24`)*: Restored `L6` to pure-lexical `query_token_coverage` and added exploratory `X8 = B6f / B7f` (`O16`); added pre-registered descriptive evidence-validity protocol `H3` (`E8`, `O18`) while renaming the `E7` dense contrast label to `H3_dense`; restored every slot of the frozen 41-feature schema to the exact authoritative definition set (`FEATURE_VERSION = 1.0.2`, `feature_schema_hash = 81860d5e8db45b9e`) with physically isolated `x_G` (`O23`); and recorded the explicit `spdlog` C++ macro-header partial-parse exception (`clean_parse_rate < 0.2`) and `fmt` macro-tuning exclusion (`O2-AMENDMENT`, `O24`). Any deviation required during `--stage final` execution (including unfreezing `final_test.lock`) must be appended here and to `docs/DECISIONS.md` prior to reporting.
 
 ---
 

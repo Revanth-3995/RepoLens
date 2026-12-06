@@ -78,6 +78,7 @@ def _make_synthetic_rank_dataset(
                         val += 1.6 * grade
                     base[fname] = val
                     base[f"norm_{fname}"] = val
+                base["b2_bm25f_score"] = float(base["bm25_name"])
                 rows.append(base)
                 c_list.append((did, float(base["b2_bm25f_score"])))
             c_list.sort(key=lambda x: (-x[1], x[0]))

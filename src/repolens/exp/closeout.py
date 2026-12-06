@@ -244,34 +244,36 @@ def _run_synthetic_plumbing_benchmark(seed: int = 20260401) -> dict[str, Any]:
                     v = round(rng.uniform(0.0, 1.0), 4)
                     row[fname] = v
                     row[f"norm_{fname}"] = v
-                # Inject modest realistic signal into L1, G1, G2, R1, C1 for plumbing check
+                # Inject modest realistic signal into v1.0.2 FEATURE_NAMES for plumbing check
                 lex_sig = rng.uniform(0.3, 0.7) + (0.25 if is_rel else 0.0)
-                row["L1_bm25_flat"] = round(lex_sig, 4)
-                row["L2_bm25f"] = round(lex_sig * 1.1, 4)
-                row["L6_query_token_cov"] = round(min(1.0, 0.35 + (0.35 if is_rel else 0.0)), 4)
-                row["L7_query_term_cov"] = row["L6_query_token_cov"]
-                row["C1_loc_code"] = round(rng.uniform(10.0, 80.0), 2)
-                row["G1_ppr_from_seeds"] = round(
+                row["bm25_body"] = round(lex_sig, 4)
+                row["bm25_name"] = round(lex_sig * 1.1, 4)
+                row["query_token_coverage"] = round(min(1.0, 0.35 + (0.35 if is_rel else 0.0)), 4)
+                row["loc_code"] = round(rng.uniform(10.0, 80.0), 2)
+                row["cyclomatic"] = float(rng.randint(1, 10))
+                row["graph_b4_ppr_score"] = round(
                     rng.uniform(0.0, 0.2) + (0.6 if is_rel else 0.0), 4
                 )
-                row["G3_min_hop_from_seeds"] = float(1 if is_rel else rng.choice([2, 3, 9]))
-                row["R1_resolved_in_deg"] = float(3 if is_rel else rng.randint(0, 2))
+                row["undir_seed_dist"] = float(1 if is_rel else rng.choice([2, 3, 4]))
+                row["resolved_in_degree"] = float(3 if is_rel else rng.randint(0, 2))
+                row["best_path_resolved_frac"] = round(1.0 if is_rel else rng.uniform(0.0, 0.5), 4)
                 row["file_ppr"] = round(rng.uniform(0.0, 0.3) + (0.4 if is_rel else 0.0), 4)
                 for fn in (
-                    "L1_bm25_flat",
-                    "L2_bm25f",
-                    "L6_query_token_cov",
-                    "L7_query_term_cov",
-                    "C1_loc_code",
-                    "G1_ppr_from_seeds",
-                    "G3_min_hop_from_seeds",
-                    "R1_resolved_in_deg",
+                    "bm25_body",
+                    "bm25_name",
+                    "query_token_coverage",
+                    "loc_code",
+                    "cyclomatic",
+                    "graph_b4_ppr_score",
+                    "undir_seed_dist",
+                    "resolved_in_degree",
+                    "best_path_resolved_frac",
                     "file_ppr",
                 ):
                     row[f"norm_{fn}"] = float(row[fn])
-                row["b2_bm25f_score"] = row["L2_bm25f"]
+                row["b2_bm25f_score"] = row["bm25_name"]
                 rows.append(row)
-                scored_b2.append((-row["L2_bm25f"], did))
+                scored_b2.append((-row["b2_bm25f_score"], did))
             scored_b2.sort()
             b2_order[qid] = [d for _, d in scored_b2]
 

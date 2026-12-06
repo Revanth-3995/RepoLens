@@ -85,6 +85,7 @@ def _build_synthetic_corpus(
                 row["dense_pool_zscore"] = dc
                 row["norm_dense_pool_cosine"] = dc
                 row["norm_dense_pool_zscore"] = dc
+                row["b2_bm25f_score"] = float(row["bm25_name"])
                 rows.append(row)
                 c_scores.append((did, float(row["b2_bm25f_score"])))
             c_scores.sort(key=lambda x: (-x[1], x[0]))

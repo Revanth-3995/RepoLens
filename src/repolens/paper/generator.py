@@ -198,6 +198,10 @@ def generate_paper_numbers(
     )
     p2_gold_p = results_dir / "phase2" / "gold_scores.json"
     p2_gold_d = json.loads(p2_gold_p.read_text(encoding="utf-8")) if p2_gold_p.is_file() else {}
+    fix_rates_p = results_dir / "phase2" / "resolver_fixture_rates.json"
+    fix_rates_d = (
+        json.loads(fix_rates_p.read_text(encoding="utf-8")) if fix_rates_p.is_file() else {}
+    )
     final_e1_p = p4_final / "e1.json"
     final_e1_d = json.loads(final_e1_p.read_text(encoding="utf-8")) if final_e1_p.is_file() else {}
 
@@ -270,14 +274,14 @@ def generate_paper_numbers(
     )
     add_claim(
         "RLFeatureSchemaVersion",
-        closeout.get("feature_schema_version", "1.0.1"),
+        closeout.get("feature_schema_version", "1.0.2"),
         "05_retrieval_and_features",
         closeout_p,
         "feature_schema_version",
     )
     add_claim(
         "RLFeatureSchemaHash",
-        f"\\texttt{{{closeout.get('feature_schema_hash', '58a3ada6e322a016')}}}",
+        f"\\texttt{{{closeout.get('feature_schema_hash', '81860d5e8db45b9e')}}}",
         "05_retrieval_and_features",
         closeout_p,
         "feature_schema_hash",
@@ -710,6 +714,64 @@ def generate_paper_numbers(
         "overlap_kappa.edge_kappa",
         fmt=".3f",
         pending=(audit_d.get("status") != "scored"),
+    )
+
+    spd_exc = (
+        splits_d.get("clean_parse_exceptions", {}).get("spdlog", {})
+        if isinstance(splits_d.get("clean_parse_exceptions"), dict)
+        else {}
+    )
+    add_claim(
+        "RLSpdlogCleanRate",
+        spd_exc.get("clean_parse_rate", 0.1899),
+        "04_corpus_and_benchmark",
+        splits_p,
+        "clean_parse_exceptions.spdlog.clean_parse_rate",
+        fmt=".4f",
+    )
+    add_claim(
+        "RLSpdlogPartialFuncs",
+        spd_exc.get("funcs_in_partial_files", 2575),
+        "04_corpus_and_benchmark",
+        splits_p,
+        "clean_parse_exceptions.spdlog.funcs_in_partial_files",
+    )
+    add_claim(
+        "RLSpdlogTotalFuncs",
+        spd_exc.get("funcs_extracted", 2651),
+        "04_corpus_and_benchmark",
+        splits_p,
+        "clean_parse_exceptions.spdlog.funcs_extracted",
+    )
+    cpp_rate = fix_rates_d.get("languages", {}).get("cpp", {})
+    add_claim(
+        "RLCppFixtureRate",
+        cpp_rate.get("pass_rate_pct", 83.8),
+        "04_corpus_and_benchmark",
+        fix_rates_p,
+        "languages.cpp.pass_rate_pct",
+        fmt=".1f",
+    )
+    add_claim(
+        "RLCppFixturePass",
+        cpp_rate.get("passed", 31),
+        "04_corpus_and_benchmark",
+        fix_rates_p,
+        "languages.cpp.passed",
+    )
+    add_claim(
+        "RLCppFixtureTotal",
+        cpp_rate.get("total", 37),
+        "04_corpus_and_benchmark",
+        fix_rates_p,
+        "languages.cpp.total",
+    )
+    add_claim(
+        "RLResolverSupportMinPct",
+        fix_rates_d.get("support_threshold_pct", 85),
+        "04_corpus_and_benchmark",
+        fix_rates_p,
+        "support_threshold_pct",
     )
 
     # Emit numbers.tex

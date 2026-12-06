@@ -1,4 +1,4 @@
-"""Frozen 41-feature schema (Task B: L1-L8, C1-C12, G1-G14, R1-R7)."""
+"""Frozen 41-feature schema (v1.0.2 — O23 authoritative specification: L1-L8, C1-C12, G1-G14, R1-R7)."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ import hashlib
 import json
 from dataclasses import dataclass
 
-FEATURE_VERSION = "1.0.1"
+FEATURE_VERSION = "1.0.2"
 EXPLORATORY_FILE_PPR_FEATURE = "file_ppr"
 
 
@@ -19,15 +19,16 @@ class FeatureSpec:
 
 
 FROZEN_FEATURES: tuple[FeatureSpec, ...] = (
-    # Lexical (L1-L8)
-    FeatureSpec("L1", "b2_bm25f_score", "lexical", "Raw BM25F multi-field retrieval score"),
-    FeatureSpec("L2", "b2_bm25f_norm", "lexical", "Per-query max-normalised BM25F score in [0,1]"),
-    FeatureSpec("L3", "b1_bm25_score", "lexical", "Unfielded flat BM25 score"),
+    # Lexical (L1-L8) — zero graph/edge dependencies (O16)
+    FeatureSpec("L1", "bm25_body", "lexical", "Single-field BM25 on function body slice"),
+    FeatureSpec("L2", "bm25_name", "lexical", "Single-field BM25 on identifier name/signature"),
+    FeatureSpec("L3", "bm25_doc", "lexical", "Single-field BM25 on docstring"),
+    FeatureSpec("L4", "bm25_path", "lexical", "Single-field BM25 on repo_rel_path"),
     FeatureSpec(
-        "L4", "b0_exact_score", "lexical", "Exact/qualified identifier match baseline score"
-    ),
-    FeatureSpec(
-        "L5", "dense_cosine", "lexical", "Offline [dense] local cosine similarity (0.0 if absent)"
+        "L5",
+        "tfidf_cosine",
+        "lexical",
+        "L2-normalised TF-IDF cosine similarity over concatenated name+docstring+body tokens",
     ),
     FeatureSpec(
         "L6",
@@ -37,156 +38,210 @@ FROZEN_FEATURES: tuple[FeatureSpec, ...] = (
     ),
     FeatureSpec(
         "L7",
-        "query_term_coverage",
+        "exact_ident_match",
         "lexical",
-        "Fraction of query stems matched in flattened document",
+        "1.0 if exact unsplit query identifier matches function name or qualified_name else 0.0",
     ),
     FeatureSpec(
         "L8",
-        "query_id_exact_overlap",
+        "name_fuzzy_score",
         "lexical",
-        "Jaccard/overlap on unsplit exact query identifiers",
+        "0.5 * token_jaccard + 0.5 * (1 - normalised_edit_distance) over identifier name",
     ),
     # Code-Field (C1-C12)
     FeatureSpec(
-        "C1", "field_bm25_identifier", "code_field", "Single-field BM25 on identifier/signature"
+        "C1",
+        "kind_id",
+        "code_field",
+        "Numeric kind ID (0=free_function, 1=class_method, 2=class, 3=module)",
     ),
-    FeatureSpec("C2", "field_bm25_docstring", "code_field", "Single-field BM25 on docstring"),
-    FeatureSpec("C3", "field_bm25_filepath", "code_field", "Single-field BM25 on repo_rel_path"),
-    FeatureSpec("C4", "field_bm25_body", "code_field", "Single-field BM25 on function body slice"),
-    FeatureSpec("C5", "id_term_coverage", "code_field", "Query stem coverage in identifier field"),
-    FeatureSpec("C6", "path_term_coverage", "code_field", "Query stem coverage in filepath field"),
-    FeatureSpec("C7", "doc_term_coverage", "code_field", "Query stem coverage in docstring field"),
     FeatureSpec(
-        "C8", "has_docstring", "code_field", "Indicator: non-empty docstring or leading comment"
+        "C2",
+        "loc_code",
+        "code_field",
+        "Non-blank non-comment lines of code (function_metrics.loc_code)",
     ),
-    FeatureSpec("C9", "is_public_visibility", "code_field", "Indicator: visibility == public"),
-    FeatureSpec("C10", "is_test_func", "code_field", "Indicator: function or file flagged is_test"),
-    FeatureSpec("C11", "func_loc_code", "code_field", "log1p of function LOC span"),
+    FeatureSpec(
+        "C3",
+        "loc_comment",
+        "code_field",
+        "Comment lines inside function span (function_metrics.loc_comment)",
+    ),
+    FeatureSpec(
+        "C4",
+        "cyclomatic",
+        "code_field",
+        "Static McCabe cyclomatic complexity (function_metrics.cyclomatic)",
+    ),
+    FeatureSpec(
+        "C5",
+        "max_nesting",
+        "code_field",
+        "Maximum control-flow nesting depth (function_metrics.max_nesting)",
+    ),
+    FeatureSpec(
+        "C6",
+        "param_count",
+        "code_field",
+        "Declared parameter count (function_metrics.param_count)",
+    ),
+    FeatureSpec(
+        "C7",
+        "return_count",
+        "code_field",
+        "Return/yield statement count (function_metrics.return_count)",
+    ),
+    FeatureSpec(
+        "C8",
+        "call_count",
+        "code_field",
+        "Call-expression AST node count inside function (function_metrics.call_count)",
+    ),
+    FeatureSpec(
+        "C9", "is_test", "code_field", "Indicator: function or containing file flagged is_test"
+    ),
+    FeatureSpec(
+        "C10",
+        "visibility_ordinal",
+        "code_field",
+        "Visibility ordinal (unknown=0, private=1, internal=2, package=3, protected=4, public=5)",
+    ),
+    FeatureSpec(
+        "C11", "has_docstring", "code_field", "Indicator: non-empty docstring or leading comment"
+    ),
     FeatureSpec(
         "C12",
-        "exact_name_or_qname_hit",
+        "is_trivial",
         "code_field",
-        "Indicator: query matches function name or qname verbatim",
+        "Indicator: trivial function (loc_code <= 3 and call_count <= 1)",
     ),
-    # Typed-Graph (G1-G14, derived from selected --edge-view)
+    # Typed-Graph (G1-G14, derived strictly from active edge_view; no loc/cyclomatic/CONTAINS/file_path)
     FeatureSpec(
         "G1",
-        "graph_in_degree_calls",
+        "undir_seed_dist",
         "typed_graph",
-        "Incoming CALLS edge count in active edge_view",
+        "Undirected hop distance to nearest top-10 B2 seed over resolved calls/references/inherits/implements (cap k_max+1=4)",
     ),
     FeatureSpec(
         "G2",
-        "graph_out_degree_calls",
+        "dir_seed_to_cand_dist",
         "typed_graph",
-        "Outgoing CALLS edge count in active edge_view",
+        "Directed hop distance seed->candidate over resolved calls/references/inherits/implements (cap 4)",
     ),
     FeatureSpec(
-        "G3", "graph_in_degree_total", "typed_graph", "Total incoming semantic edges across kinds"
+        "G3",
+        "dir_cand_to_seed_dist",
+        "typed_graph",
+        "Directed hop distance candidate->seed over resolved calls/references/inherits/implements (cap 4)",
     ),
     FeatureSpec(
-        "G4", "graph_out_degree_total", "typed_graph", "Total outgoing semantic edges across kinds"
+        "G4",
+        "resolved_in_degree",
+        "typed_graph",
+        "Incoming resolved semantic edge count (excludes CONTAINS)",
     ),
     FeatureSpec(
         "G5",
-        "graph_global_pagerank",
+        "resolved_out_degree",
         "typed_graph",
-        "Global unfiltered function PageRank scaled by N",
+        "Outgoing resolved semantic edge count (excludes CONTAINS)",
     ),
     FeatureSpec(
         "G6",
-        "graph_b4_ppr_score",
+        "weighted_in_degree",
         "typed_graph",
-        "Query-seeded Personalized PageRank (alpha=0.85) over function graph",
+        "Weighted incoming semantic degree including ambiguous edges weighted 1/candidate_count",
     ),
     FeatureSpec(
         "G7",
-        "graph_seed_min_hops",
+        "weighted_out_degree",
         "typed_graph",
-        "Inverse shortest undirected hop distance 1/(1+d) from top-10 B2 seeds (d<=3)",
+        "Weighted outgoing semantic degree including ambiguous edges weighted 1/candidate_count",
     ),
     FeatureSpec(
         "G8",
-        "graph_nbr_mean_bm25f",
+        "typed_degree",
         "typed_graph",
-        "Mean normalised BM25F score of 1-hop graph neighbors",
+        "Incident inherits + implements + references edge count (resolved + ambiguous)",
     ),
     FeatureSpec(
         "G9",
-        "graph_nbr_max_bm25f",
+        "unresolved_dyn_out_frac",
         "typed_graph",
-        "Max normalised BM25F score among 1-hop graph neighbors",
+        "Candidate outgoing unresolved+dynamic call-site fraction",
     ),
     FeatureSpec(
         "G10",
-        "graph_in_calls_from_top20",
+        "seeds_within_k_hops",
         "typed_graph",
-        "Incoming CALLS/REFERENCES count from top-20 B2 hits",
+        "Count of distinct top-10 B2 seeds reachable within <=3 undirected hops over resolved edges",
     ),
     FeatureSpec(
         "G11",
-        "graph_out_calls_to_top20",
+        "simple_paths_from_seeds",
         "typed_graph",
-        "Outgoing CALLS/REFERENCES count to top-20 B2 hits",
+        "Distinct simple directed paths of length <=3 from any seed to candidate (cap 50)",
     ),
     FeatureSpec(
         "G12",
-        "graph_has_inherits_or_implements",
+        "graph_b4_ppr_score",
         "typed_graph",
-        "Overriding method INHERITS/IMPLEMENTS edge count",
+        "Personalized PageRank score from B2 seeds (same PPR as B4)",
     ),
     FeatureSpec(
         "G13",
-        "func_cyclomatic_complexity",
+        "best_path_resolved_frac",
         "typed_graph",
-        "log1p static cyclomatic complexity from function_metrics",
+        "Fraction of resolved edges on best (shortest, then most-resolved) seed->candidate path (1.0 if seed, 0.0 if unreachable)",
     ),
     FeatureSpec(
         "G14",
-        "graph_unresolved_or_dyn_out",
+        "tests_in_degree",
         "typed_graph",
-        "log1p unresolved + dynamic outgoing call count",
+        "Incoming TESTS edge count targeting candidate",
     ),
     # Repo-Context (R1-R7)
     FeatureSpec(
-        "R1", "repo_file_func_count", "repo_context", "log1p number of functions in containing file"
+        "R1",
+        "same_file_best_seed",
+        "repo_context",
+        "1.0 if candidate is in same file as rank-1 B2 seed else 0.0",
     ),
     FeatureSpec(
         "R2",
-        "repo_file_b2_mean",
+        "same_class_best_seed",
         "repo_context",
-        "Mean normalised BM25F across sibling functions in same file",
+        "1.0 if candidate shares non-empty enclosing class with rank-1 B2 seed else 0.0",
     ),
     FeatureSpec(
         "R3",
-        "repo_file_b2_max",
+        "dir_tree_dist_best_seed",
         "repo_context",
-        "Max normalised BM25F among functions in same file",
+        "Directory-tree hop distance between candidate file and rank-1 B2 seed file (cap 10.0)",
     ),
     FeatureSpec(
         "R4",
-        "repo_class_b2_max",
+        "parent_module_bm25f",
         "repo_context",
-        "Max normalised BM25F among sibling methods in same class",
+        "BM25F relevance (max B2 score) of enclosing class or module/file",
     ),
     FeatureSpec(
         "R5",
-        "repo_file_is_test_ratio",
+        "sibling_max_name_bm25",
         "repo_context",
-        "Fraction of functions in same file flagged is_test",
+        "Max bm25_name score among sibling functions in same class/file",
     ),
     FeatureSpec(
         "R6",
-        "repo_file_import_degree",
+        "import_graph_hop_dist",
         "repo_context",
-        "log1p cross-file graph/import connectivity of containing file",
+        "Hop distance between candidate module and rank-1 B2 seed module over resolved IMPORTS (cap 6.0)",
     ),
     FeatureSpec(
         "R7",
-        "repo_b2_rank_recip",
+        "linked_test_max_name_bm25",
         "repo_context",
-        "Reciprocal B2 rank 1/(1+rank0), 0.0 if absent from B2 positive hits",
+        "Max bm25_name score among tests linked to candidate via TESTS edges",
     ),
 )
 

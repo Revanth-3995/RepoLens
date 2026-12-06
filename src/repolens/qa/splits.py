@@ -326,6 +326,36 @@ def verify_splits_lock(splits_path: Path = Path("bench/splits.json")) -> bool:
     return recorded == expected
 
 
+def verify_test_parse_quality(
+    splits_path: Path = Path("bench/splits.json"),
+    benchmark_repos_path: Path = Path("bench/benchmark_repos.json"),
+    *,
+    min_clean_parse_rate: float = 0.2,
+) -> list[dict[str, Any]]:
+    """Return TEST repos below `min_clean_parse_rate` lacking an explicit documented exception."""
+    splits = json.loads(splits_path.read_text(encoding="utf-8"))
+    bdata = json.loads(benchmark_repos_path.read_text(encoding="utf-8"))
+    selected_map = {str(r["name"]): r for r in bdata.get("selected", [])}
+    exceptions = splits.get("clean_parse_exceptions", {})
+    if not isinstance(exceptions, dict):
+        exceptions = {}
+
+    failures: list[dict[str, Any]] = []
+    for repo_name in sorted(splits.get("test", [])):
+        meta = selected_map.get(str(repo_name), {})
+        rate = float(meta.get("clean_parse_rate", 0.0))
+        if rate >= min_clean_parse_rate:
+            continue
+        exc_entry = exceptions.get(str(repo_name))
+        has_valid_exc = (
+            isinstance(exc_entry, dict)
+            and bool(str(exc_entry.get("reason", "")).strip())
+        )
+        if not has_valid_exc:
+            failures.append({"repo": str(repo_name), "clean_parse_rate": rate})
+    return failures
+
+
 def guard_test_split(
     repos: list[str] | set[str],
     *,

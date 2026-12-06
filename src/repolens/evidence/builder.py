@@ -361,16 +361,18 @@ def build_evidence_bundle(
     ml_attr: dict[str, Any] | None = None
     if feature_contributions is not None:
         fam_totals: dict[str, float] = {}
+        fam_by_feat: dict[str, str] = {}
         for feat_nm, val in sorted(feature_contributions.items()):
             try:
                 fam = family_of_feature(feat_nm)
             except KeyError:
                 fam = "other"
+            fam_by_feat[feat_nm] = fam
             fam_totals[fam] = round(fam_totals.get(fam, 0.0) + float(val), 6)
         top5 = [
             {
                 "feature": k,
-                "family": (family_of_feature(k) if k in feature_contributions else "other"),
+                "family": fam_by_feat.get(k, "other"),
                 "contribution": round(float(v), 6),
             }
             for k, v in sorted(feature_contributions.items(), key=lambda kv: (-abs(kv[1]), kv[0]))[

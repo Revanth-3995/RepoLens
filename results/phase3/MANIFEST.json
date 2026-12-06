@@ -2,19 +2,19 @@
   "artifacts": {
     "results/phase3/figures/F_R1_split_allocation.pdf": {
       "bytes": 17079,
-      "sha256": "2d60df1b8da71889888f1f4e3a8be8d1971d28d4fcadf5d24971efb8a8b236e2"
+      "sha256": "e231da3ea9a1f34fa4b2270506cb7526e7074bc59f8e5333fad1fcbe7a46fddb"
     },
     "results/phase3/figures/F_R1_split_allocation.png": {
       "bytes": 66357,
       "sha256": "d5ab708786d08deea61b0e4d603002758a2fb1d0c0ab86e5bbb3ddaf1b670534"
     },
     "results/phase3/figures/F_R2_latency_percentiles.pdf": {
-      "bytes": 15432,
-      "sha256": "afe458a7433c3e1e6303ee79d1bb83bb896ecd6d457b75a392822a91b2739c26"
+      "bytes": 15441,
+      "sha256": "7af1436d1a39ba91cd60ff811521b289df096385c9fb33aa3e0a45a8b41a6e2c"
     },
     "results/phase3/figures/F_R2_latency_percentiles.png": {
-      "bytes": 84119,
-      "sha256": "293f07379b7ce018c7f06345ff7ccb3c0a746de85d102b2618a1d1af6a4f70cc"
+      "bytes": 84105,
+      "sha256": "b18265f0988ef6737555ddd484adebc305169e85e63eb4a04c96b55fbeaccf07"
     },
     "results/phase3/tables/R1_benchmark_corpus.csv": {
       "bytes": 231,
@@ -49,12 +49,12 @@
       "sha256": "2b9b4583a3ba82b2ed7c69317cef509e98ccf3ecec73b436e6082ebe2ea189d4"
     },
     "results/phase3/tables/R5_retrieval_efficiency.csv": {
-      "bytes": 439,
-      "sha256": "c8120fbdf8ededdfd1e54894766baff5f6c258a91a54757793c07bbc2669228f"
+      "bytes": 436,
+      "sha256": "739cdf1533722c84e9b3fe5bd0449aeae5b954f9fc46c826879ddb531ceb2ffd"
     },
     "results/phase3/tables/R5_retrieval_efficiency.tex": {
-      "bytes": 860,
-      "sha256": "0478d73be7a2ec87096118156f38473e81c20458eb6dee5fa36546975b2dc31c"
+      "bytes": 857,
+      "sha256": "9a6679ee09207cd6675379463bc63e720cee342ef724086618e18a4db1428cfa"
     },
     "results/phase3/tables/R6_dense_proxy_selection.csv": {
       "bytes": 227,

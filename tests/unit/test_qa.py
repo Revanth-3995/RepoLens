@@ -20,6 +20,7 @@ from repolens.qa import (
     validate_questions,
     verify_qrels,
     verify_splits_lock,
+    verify_test_parse_quality,
 )
 
 
@@ -145,3 +146,50 @@ def test_qa_pilot_workflow_on_synthetic_fixture(tmp_path: Path) -> None:
 
     pw = compute_statistical_power()
     assert len(pw["scenarios"]) >= 4
+
+
+def test_test_split_parse_quality_requires_explicit_exception(tmp_path: Path) -> None:
+    """O24: Fail if any TEST repo has clean_parse_rate < 0.2 without documented exception."""
+    if Path("bench/splits.json").is_file() and Path("bench/benchmark_repos.json").is_file():
+        assert verify_splits_lock(Path("bench/splits.json")) is True
+        assert (
+            verify_test_parse_quality(Path("bench/splits.json"), Path("bench/benchmark_repos.json"))
+            == []
+        )
+
+    bench_p = tmp_path / "benchmark_repos.json"
+    bench_p.write_text(
+        json.dumps(
+            {
+                "selected": [
+                    {"name": "clean_repo", "language": "python", "clean_parse_rate": 0.95},
+                    {"name": "noisy_cpp", "language": "cpp", "clean_parse_rate": 0.1899},
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    sp_no_exc = tmp_path / "splits_no_exc.json"
+    sp_no_exc.write_text(
+        json.dumps({"test": ["clean_repo", "noisy_cpp"], "clean_parse_exceptions": {}}),
+        encoding="utf-8",
+    )
+    failures = verify_test_parse_quality(sp_no_exc, bench_p)
+    assert failures == [{"repo": "noisy_cpp", "clean_parse_rate": 0.1899}]
+
+    sp_with_exc = tmp_path / "splits_with_exc.json"
+    sp_with_exc.write_text(
+        json.dumps(
+            {
+                "test": ["clean_repo", "noisy_cpp"],
+                "clean_parse_exceptions": {
+                    "noisy_cpp": {
+                        "clean_parse_rate": 0.1899,
+                        "reason": "Sole eligible heldout repo after macro-tuned exclusion.",
+                    }
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    assert verify_test_parse_quality(sp_with_exc, bench_p) == []

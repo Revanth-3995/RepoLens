@@ -299,6 +299,7 @@ def build_rank_dataset(
 
             # B2 full universe ordering for deterministic O15 fallback scoring
             b2_hits, _ = run_system_query("B2", idx, adj, qid, qtext, top_k=max(1, len(idx.docs)))
+            b2_score_map = {h.doc_id: float(h.score) for h in b2_hits}
             b2_docs = [h.doc_id for h in b2_hits]
             seen_b2 = set(b2_docs)
             if len(seen_b2) < len(idx.docs):
@@ -349,6 +350,7 @@ def build_rank_dataset(
                     max_grade = grade
                 fr["relevance"] = grade
                 fr["fold"] = folds_by_repo.get(repo_name, -1)
+                fr.setdefault("b2_bm25f_score", b2_score_map.get(did, 0.0))
                 if include_dense_pool:
                     dc, dz = dense_feats.get(did, (0.0, 0.0))
                     fr["dense_pool_cosine"] = dc

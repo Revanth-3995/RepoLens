@@ -6,7 +6,7 @@
     },
     "04_corpus_and_benchmark": {
       "pending": 0,
-      "verified": 9
+      "verified": 16
     },
     "05_retrieval_and_features": {
       "pending": 0,
@@ -36,6 +36,6 @@
   },
   "numbers_tex": "paper\\generated\\numbers.tex",
   "pending_macros": 10,
-  "total_macros": 74,
-  "verified_macros": 64
+  "total_macros": 81,
+  "verified_macros": 71
 }

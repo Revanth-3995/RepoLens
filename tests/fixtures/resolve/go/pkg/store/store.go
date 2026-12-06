@@ -19,3 +19,7 @@ type FileStore struct {
 func NewFileStore() *FileStore {
 	return &FileStore{}
 }
+
+func Save(id string) string {
+	return "store:" + id
+}

@@ -22,6 +22,7 @@ from repolens.qa.splits import (
     guard_test_split,
     select_benchmark_corpus,
     verify_splits_lock,
+    verify_test_parse_quality,
 )
 
 __all__ = [
@@ -44,4 +45,5 @@ __all__ = [
     "validate_questions",
     "verify_qrels",
     "verify_splits_lock",
+    "verify_test_parse_quality",
 ]

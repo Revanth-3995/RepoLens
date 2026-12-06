@@ -79,7 +79,7 @@ To ensure consistent symbol counts and reproducible benchmarks across languages,
 | **Java** | `full` | Package/static imports, field/local/param types, return types, arity overload filtering, DFS MRO + CHA | `IMPLEMENTS` (explicit), `TESTS` (`@Test` annotations & naming) | Reflection (`Method.invoke`) tagged `dynamic`; Spring DI / generated builders not resolved |
 | **Go** | `full` | Package-directory multi-file resolution, `NewX()` heuristics, receiver vars, struct fields & embeddings | **Go structural `IMPLEMENTS`** (`(name, arity)` method-set containment incl. embeddings), `TESTS` (`_test.go`) | Interface-valued dynamic dispatch uses CHA; `interface{}` / `any` skipped |
 | **C** | `partial` | Quoted `#include` graph + same-stem `.h`/`.c` pairing, space-neutralised macro retry, function-ptr `dynamic` detection | `REFERENCES` (address-of callbacks), `TESTS` (test files/names) | Variadic/token-pasting preprocessor macros generating declarations are not expanded |
-| **C++** | `partial` | Header/TU + `compile_commands.json` `-I` search, `using namespace`, class/template/arity matching | `REFERENCES`, `TESTS` (`TEST`, `TEST_F`, `TEST_CASE`, `SCENARIO` macro spans) | ADL, template specialization & SFINAE overload resolution are approximated by arity & CHA |
+| **C++** | `experimental` (`<85%` fixture suite: `83.8%` on 37 cases) | Header/TU + `compile_commands.json` `-I` search, `using namespace`, class/template/arity matching | `REFERENCES`, `TESTS` (`TEST`, `TEST_F`, `TEST_CASE`, `SCENARIO` macro spans) | Cross-TU namespace aliases, out-of-line overload matching, ADL, template specialization & SFINAE; marked `experimental` per `O26` |
 
 ---
 
@@ -87,6 +87,22 @@ To ensure consistent symbol counts and reproducible benchmarks across languages,
 
 RepoLens computes per-function cyclomatic complexity cleanly from `src/repolens/metrics/decision_points.yaml`:
 $$\text{CCN} = 1 + \text{branches} + \text{ternaries} + \text{comprehension ifs} + \text{boolean ops}$$
+
+---
+
+## 8. Resolver Golden Fixture Verification (`O26`)
+
+Measured on `tests/fixtures/resolve/<lang>` via `tests/integration/test_resolver_goldens.py` (`>= 25` semantic edges per language covering imports/re-exports, aliasing, shadowing, cross-TU/cross-package collisions, interface/virtual dispatch, arity overloads, and macro/dynamic detection):
+
+| Language | Semantic Cases | Fixture Pass Rate | Support Status |
+|---|---|---|---|
+| Python | 36 | 94.4% (34/36) | Supported (`>= 85%`) |
+| JavaScript | 35 | 97.1% (34/35) | Supported (`>= 85%`) |
+| TypeScript | 27 | 100.0% (27/27) | Supported (`>= 85%`) |
+| Java | 27 | 85.2% (23/27) | Supported (`>= 85%`) |
+| Go | 36 | 88.9% (32/36) | Supported (`>= 85%`) |
+| C | 34 | 91.2% (31/34) | Supported (`>= 85%`) |
+| **C++** | **37** | **83.8% (31/37)** | **Experimental (`< 85%`)** |
 
 - **Boundary rule**: Nested functions, closures, and inline lambdas (`lambda`, `arrow_function`, `function_expression`, `lambda_expression`) are **not** traversed inside their enclosing function's count.
 - **Included decision points**: `if`/`elif`/`else if`, `for`/`while`/`do`, `switch case` (excluding `default:` without condition), `except`/`catch` clauses, `&&`/`||` (`and`/`or` in Python), ternary conditionals (`?:` and Python `a if c else b`), and Python comprehension `if` clauses. Optional chaining (`?.`) and C++ stream `&&`/`||` macros inside unevaluated branches follow AST operator nodes.

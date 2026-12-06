@@ -1,0 +1,54 @@
+{
+  "languages": {
+    "c": {
+      "calls": 26,
+      "pass_rate_pct": 91.2,
+      "passed": 31,
+      "status": "supported",
+      "total": 34
+    },
+    "cpp": {
+      "calls": 27,
+      "pass_rate_pct": 83.8,
+      "passed": 31,
+      "status": "experimental",
+      "total": 37
+    },
+    "go": {
+      "calls": 27,
+      "pass_rate_pct": 88.9,
+      "passed": 32,
+      "status": "supported",
+      "total": 36
+    },
+    "java": {
+      "calls": 21,
+      "pass_rate_pct": 85.2,
+      "passed": 23,
+      "status": "supported",
+      "total": 27
+    },
+    "javascript": {
+      "calls": 28,
+      "pass_rate_pct": 97.1,
+      "passed": 34,
+      "status": "supported",
+      "total": 35
+    },
+    "python": {
+      "calls": 25,
+      "pass_rate_pct": 94.4,
+      "passed": 34,
+      "status": "supported",
+      "total": 36
+    },
+    "typescript": {
+      "calls": 22,
+      "pass_rate_pct": 100.0,
+      "passed": 27,
+      "status": "supported",
+      "total": 27
+    }
+  },
+  "support_threshold_pct": 85
+}

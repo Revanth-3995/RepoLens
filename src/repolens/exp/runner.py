@@ -461,18 +461,38 @@ def _simulate_degraded_rows(dataset: RankDataset, *, dropout_pct: int, seed: int
     cloned = copy.deepcopy(dataset)
     if dropout_pct <= 0:
         return cloned
-    frac_keep = max(0.0, 1.0 - (dropout_pct / 100.0))
+    drop_prob = min(1.0, max(0.0, dropout_pct / 100.0))
+    frac_keep = 1.0 - drop_prob
     rng = random.Random(int(seed))
     deg_cols = list(BASE_FAMILIES["G"])
+    dist_cols = ("undir_seed_dist", "dir_seed_to_cand_dist", "dir_cand_to_seed_dist")
     for r in cloned.rows:
-        for col in deg_cols:
-            if col in ("func_cyclomatic_complexity",):
-                continue
-            noise = rng.uniform(0.85, 1.0)
-            v = float(r.get(col, 0.0)) * frac_keep * noise
-            r[col] = v
-            if f"norm_{col}" in r:
-                r[f"norm_{col}"] = float(r[f"norm_{col}"]) * frac_keep * noise
+        # Independent Bernoulli disconnection of candidate's graph evidence under edge dropout
+        if rng.random() < drop_prob:
+            for col in deg_cols:
+                if col in dist_cols:
+                    r[col] = 4.0
+                    if f"norm_{col}" in r:
+                        r[f"norm_{col}"] = 1.0
+                elif col == "unresolved_dyn_out_frac":
+                    r[col] = 1.0
+                    if f"norm_{col}" in r:
+                        r[f"norm_{col}"] = 1.0
+                else:
+                    r[col] = 0.0
+                    if f"norm_{col}" in r:
+                        r[f"norm_{col}"] = 0.0
+        else:
+            for col in deg_cols:
+                if col in dist_cols:
+                    r[col] = min(4.0, float(r.get(col, 4.0)) / max(0.25, frac_keep))
+                    if f"norm_{col}" in r:
+                        r[f"norm_{col}"] = min(1.0, float(r[f"norm_{col}"]) / max(0.25, frac_keep))
+                else:
+                    v = float(r.get(col, 0.0)) * max(0.5, frac_keep)
+                    r[col] = v
+                    if f"norm_{col}" in r:
+                        r[f"norm_{col}"] = float(r[f"norm_{col}"]) * max(0.5, frac_keep)
     return cloned
 
 

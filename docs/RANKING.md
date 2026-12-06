@@ -6,14 +6,14 @@ This document specifies the Phase 4 deterministic supervised ranking pipeline, c
 
 ## 1. Feature Family Partition & Reserved Systems (`O9`)
 
-Every candidate `(query, function)` pair inside a candidate pool has 41 frozen base features (`features/schema.py`, `FEATURE_VERSION = 1.0.1`) plus 2 optional pool-only dense similarity features (`D`):
+Every candidate `(query, function)` pair inside a candidate pool has 41 frozen base features (`features/schema.py`, `FEATURE_VERSION = 1.0.2`, hash `81860d5e8db45b9e`) plus 2 optional pool-only dense similarity features (`D`):
 
 | Family | Count | Features | Source & Notes |
 |---|---|---|---|
-| `L` (Lexical) | 8 | `b2_bm25f_score`, `b2_bm25f_norm`, `b1_bm25_score`, `b0_exact_score`, `dense_cosine`, `query_token_coverage`, `query_term_coverage`, `query_id_exact_overlap` | Pure lexical signals (`features/lexical.py`, zero graph/edge imports per `O16`); `dense_cosine == 0.0` unless full-repo dense cache is explicitly supplied |
-| `C` (Code Field) | 12 | `field_bm25_{identifier,docstring,filepath,body}`, `{id,path,doc}_term_coverage`, `has_docstring`, `is_public_visibility`, `is_test_func`, `func_loc_code`, `exact_name_or_qname_hit` | Pure code/identifier/comment/file attributes, zero graph edges |
-| `R` (Repo Context) | 7 | `repo_file_func_count`, `repo_file_b2_mean`, `repo_file_b2_max`, `repo_class_b2_max`, `repo_file_is_test_ratio`, `repo_file_import_degree`, `repo_b2_rank_recip` | Within-file & within-class sibling BM25 context |
-| `G` (Typed Graph) | 14 | `graph_{in,out}_degree_calls`, `graph_{in,out}_degree_total`, `graph_global_pagerank`, `graph_b4_ppr_score`, `graph_seed_min_hops`, `graph_nbr_{mean,max}_bm25f`, `graph_{in,out}_calls_from/to_top20`, `graph_has_inherits_or_implements`, `func_cyclomatic_complexity`, `graph_unresolved_or_dyn_out` | Derived strictly from active `--edge-view` (`native`, `naive_name`, `pycg`, `kinds:...`, `degrade:...`) |
+| `L` (Lexical) | 8 | `bm25_body`, `bm25_name`, `bm25_doc`, `bm25_path`, `tfidf_cosine`, `query_token_coverage`, `exact_ident_match`, `name_fuzzy_score` | Pure lexical signals (`features/lexical.py`, zero graph/edge imports per `O16`) |
+| `C` (Code Field) | 12 | `kind_id`, `loc_code`, `loc_comment`, `cyclomatic`, `max_nesting`, `param_count`, `return_count`, `call_count`, `is_test`, `visibility_ordinal`, `has_docstring`, `is_trivial` | Pure AST/complexity/code attributes, zero graph edges |
+| `R` (Repo Context) | 7 | `same_file_best_seed`, `same_class_best_seed`, `dir_tree_dist_best_seed`, `parent_module_bm25f`, `sibling_max_name_bm25`, `import_graph_hop_dist`, `linked_test_max_name_bm25` | Seed-relative file/class/directory/import & sibling/test context |
+| `G` (Typed Graph) | 14 | `undir_seed_dist`, `dir_seed_to_cand_dist`, `dir_cand_to_seed_dist`, `resolved_in_degree`, `resolved_out_degree`, `weighted_in_degree`, `weighted_out_degree`, `typed_degree`, `unresolved_dyn_out_frac`, `seeds_within_k_hops`, `simple_paths_from_seeds`, `graph_b4_ppr_score`, `best_path_resolved_frac`, `tests_in_degree` | Derived strictly from active `--edge-view` (`native`, `naive_name`, `pycg`, `kinds:...`, `degrade:...`, `shuffled:...`); isolated in `features/graph_features.py` (`O23`) with zero `loc`/`cyclomatic`/`CONTAINS`/`file_path` |
 | `D` (Dense Pool) | 2 | `dense_pool_cosine`, `dense_pool_zscore` | Computed **on the candidate pool only** via `score_pool_dense(...)` so full-repo neural indexing is unnecessary |
 
 Reserved system configurations:

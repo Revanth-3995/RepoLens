@@ -70,7 +70,7 @@ def test_evidence_all_7_languages_determinism_and_template_roundtrip(tmp_path: P
             target_doc_id=target_doc.doc_id,
             rank=1,
             score=2.5,
-            feature_contributions={"b2_bm25f_score": 1.25, "graph_b4_ppr_score": 0.4},
+            feature_contributions={"bm25_name": 1.25, "undir_seed_dist": 0.4},
             learner_name="lr",
         )
         b2 = build_evidence_bundle(
@@ -83,7 +83,7 @@ def test_evidence_all_7_languages_determinism_and_template_roundtrip(tmp_path: P
             target_doc_id=target_doc.doc_id,
             rank=1,
             score=2.5,
-            feature_contributions={"b2_bm25f_score": 1.25, "graph_b4_ppr_score": 0.4},
+            feature_contributions={"bm25_name": 1.25, "undir_seed_dist": 0.4},
             learner_name="lr",
         )
         assert json.dumps(b1, sort_keys=True) == json.dumps(b2, sort_keys=True)

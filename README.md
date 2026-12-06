@@ -5,7 +5,7 @@
 - **Zero LLMs anywhere:** retrieval, ranking, comprehension cards, and evidence statements use deterministic graph algorithms and fixed templates (`EXTRACTED_FACT` vs `STATIC_INFERENCE`).
 - **Zero runtime network calls:** all tree-sitter grammars, templates, UI assets, and optional local dense models run offline.
 - **Zero execution of analyzed code:** never imports, compiles, or runs target test suites.
-- **Reproducible by construction:** identical inputs and options yield identical `graph_hash`, rankings, evidence bundles, and feature hashes (`FEATURE_VERSION = 1.0.1`, SHA-256 prefix `58a3ada6e322a016`).
+- **Reproducible by construction:** identical inputs and options yield identical `graph_hash`, rankings, evidence bundles, and feature hashes (`FEATURE_VERSION = 1.0.2`, SHA-256 prefix `81860d5e8db45b9e`).
 
 ---
 

@@ -79,9 +79,13 @@ Strict exposure log and split integrity across Phases 2–4:
   - **Task A3 (`D-2-03`)** skip-reason inspection on `httpx` (`heldout`, `train`: 10 binary doc images).
   - **Task A6 (`D-2-05`)** runtime `cProfile` hotspot profiling on `gson` (`heldout`, `train`), `fmt` (`heldout`, moved to `TRAINVAL fold 4`), `rich` (`heldout`, **`TEST`** — CPU timing/hotspot profiling only, no symbol/edge inspection), and `zod` (`heldout`, `weak_only`).
   - **Task F1 (`D-2-06`)** `--jobs` scaling strictly on `dev` repos (`click`, `chi`, `doctest`, `hono`, `picocli`).
-- **O2-AMENDMENT applied prior to Phase 4 human annotation** (`0` TEST questions/labels existed):
-  - Replaced `fmt` in `TEST` with `spdlog` (`cpp`, `eval_role=heldout`, `func_count=1234 >= 200`, `30` clean-parsed / `158` Tier-1 files); moved `fmt` into `TRAINVAL fold 4`. Re-locked `bench/splits.json` (`splits_sha256: c8d42d688c4883f2863f51e816d98333948d1f4338a48857bdc2100d55243d61`) and updated `corpus/manifest.yaml`.
-  - Remaining exposure on `TEST`: `rich` received read-only `cProfile` timing measurement in Phase 2 (`D-2-05`) with zero rule changes tailored to `rich`; `spdlog` was indexed only for aggregate corpus statistics.
+- **O2-AMENDMENT & C++ Parse-Quality Exception (`O24`/`O26`) applied prior to Phase 4 human annotation** (`0` TEST questions/labels existed):
+  - Replaced `fmt` in `TEST` with `spdlog` (`cpp`, `eval_role=heldout`, `2,651` functions extracted post-`D-2-02`, `60/189` Tier-1 files parsed cleanly, `128` partial files containing `2,575` functions, `clean_parse_rate=0.1899 < 0.2`); moved `fmt` into `TRAINVAL fold 4`. Recorded explicit `clean_parse_exceptions` ledger entry for `spdlog` in `bench/splits.json` (`splits_sha256: b58b897e151821a11d9f48fc4f876403a87ec73fb108acf725a37129f0792663`, enforced by `verify_test_parse_quality`) and updated `corpus/manifest.yaml`.
+  - **C++ Threat to Validity (`O24`/`O26`)**: Heavy macro headers cause low C++ clean parse rates (`spdlog`: `0.1899`) and native C++ call/overload/namespace-alias resolution scores `83.8%` (`31/37 < 85%`) on the expanded fixture suite (`tests/fixtures/resolve/cpp`); C++ Tier-2 resolution is therefore classified as `experimental` in `LANGUAGE_SUPPORT.md` without modifying parser/resolver code on held-out or `TEST` repos.
+  - **Full `TEST` Exposure Log (all 8 `TEST` repos, `0` human questions/labels/metrics ever viewed or run)**:
+    - `rich`: Phase 2 `cProfile` timing hotspot profiling only (`D-2-05`); zero rules tailored to `rich`.
+    - `spdlog`: Phase 2 aggregate `corpus_stats.csv`, pre-amendment inclusion in initial Phase 3 `feature_views_summary.json` / `eval_retrieval_efficiency.json` prior to `O2-AMENDMENT` (purged from rebuilt Phase 3 `TRAINVAL` artifacts in `D-5-12`), and Phase 5 `D-5-13` partial-parse exception check.
+    - All 8 `TEST` repos (`axios`, `cobra`, `javapoet`, `ky`, `libuv`, `rich`, `spdlog`, `typer`): indexed cleanly into `bench/dbs/` (`providers=native,naive_name`, Phase 1/2 counts only) plus a transient blind `repolens qa pool --final` smoke check on synthetic/temporary probe queries logged in `bench/test_access.log` and immediately deleted (with zero labels/scores generated or inspected).
 - **Blind held-out sample items**: strip `status`, `dst`, `candidates`, `method`, and `provenance` cleanly prior to human annotation (`gold_scores: null`).
 
 ---

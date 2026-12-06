@@ -410,3 +410,39 @@
   - **Why**: Closes OS-specific path traversal and static guard holes cleanly.
   - **Impact**: Low/Medium — strengthens security and leakage guarantees.
   - **Reversibility**: Easy.
+
+- **ID**: D-5-12
+  - **Ambiguity**: Resolving independent audit finding `OD-1` (`O23`) where `v1.0.1` (`58a3ada6e322a016`) differed from the authoritative 41-feature specification (e.g., lexical BM25 columns in `C1`–`C7`, `cyclomatic` in `G13`, missing AST/complexity metrics and pure topology distances/paths/weighted degrees).
+  - **Options considered**: (a) Freeze `v1.0.1` permanently; (b) Because zero real human questions, labels, or `--stage final` runs exist yet, restore every single slot of `L1`–`L8` (8), `C1`–`C12` (12), `G1`–`G14` (14), and `R1`–`R7` (7) to match the exact authoritative definitions, isolate `x_G` in `src/repolens/features/graph_features.py` without `loc`/`cyclomatic`/`CONTAINS`/`file_path`, preserve `O16` pure lexical isolation in `features/lexical.py`, bump `FEATURE_VERSION` to `"1.0.2"` (`feature_schema_hash() = "81860d5e8db45b9e"`), purge and rebuild all 22 `TRAINVAL` cached feature matrices, and log full audit provenance.
+  - **Decision**: Option (b) per owner decision `O23`.
+  - **How**: Updated `features/schema.py`, `features/lexical.py`, authored `features/graph_features.py`, rewired `features/extractor.py`, updated `rank/dataset.py`, `exp/runner.py`, `exp/closeout.py`, `paper/generator.py`, added full 41-feature + static `x_G` isolation regression tests in `tests/unit/test_features.py`, rebuilt `results/phase3/features/` cleanly for the 22 `TRAINVAL` repos, and refreshed `docs/FEATURES.md`, `docs/RANKING.md`, and `paper/`.
+  - **Why**: Ensures `B6` vs `B7` tests genuine local AST complexity (`C1`–`C12`) + lexical (`L1`–`L8`) + repo context (`R1`–`R7`) against clean structural graph topology (`G1`–`G14`) with zero misplaced signals before human labeling starts.
+  - **Impact**: High — invalidates all `v1.0.1` cached feature CSVs and updates `feature_schema_hash` to `81860d5e8db45b9e`.
+  - **Reversibility**: Frozen once `bench/labels/final.jsonl` and `--stage final` run.
+
+- **ID**: D-5-13
+  - **Ambiguity**: Resolving `OD-2` (`O24`): validating `O2-AMENDMENT` (`fmt -> spdlog`), indexing all 8 `TEST` repos into `bench/dbs/`, and handling `spdlog`'s low clean parse rate (`0.1899 < 0.2`).
+  - **Options considered**: (a) Replace `spdlog` with another C++ repo (`nlohmann-json` at 282k LOC in `weak_only`, nearly 3x above the 100k LOC quota cap); (b) Keep `spdlog` (`2,651` functions, `60/189` clean Tier-1 files, `2,575` functions extracted across `128` partial files, zero `fmt`-style macro tuning), record an explicit `clean_parse_exceptions` entry in `bench/splits.json`, add `verify_test_parse_quality` guard in `qa/splits.py` + `tests/unit/test_qa.py`, disclose all Phase 2–4 `TEST` exposure in `EVAL_PROTOCOL.md`, `ANALYSIS_PLAN.md`, `VIVA_QA.md`, and `paper/`, and smoke-check `qa pool --final` on temporary probe queries with immediate cleanup.
+  - **Decision**: Option (b) per owner decision `O24`.
+  - **How**: Indexed `axios`, `cobra`, `javapoet`, `ky`, `libuv`, `rich`, `spdlog`, `typer` (`providers=native,naive_name`), updated `bench/benchmark_repos.json` (`spdlog.clean_parse_rate=0.1899`) and `bench/splits.json` (`splits_sha256: b58b897e151821a11d9f48fc4f876403a87ec73fb108acf725a37129f0792663`).
+  - **Why**: Keeps `fmt` out of `TEST` after Phase 2 tuning, preserves 30-repo `[5k, 100k]` stratification without fabricating or tuning on `TEST`, and guards against un-excepted low-parse `TEST` additions.
+  - **Impact**: High — completes `bench/dbs/` for blind pooling while preserving zero-label isolation.
+  - **Reversibility**: Frozen once `FROZEN.lock` is generated.
+
+- **ID**: D-5-14
+  - **Ambiguity**: Resolving `OD-3` (`O25`): refreshing every artifact computed under the pre-fix zero-swap `shuffle_edges_in_memory`.
+  - **Options considered**: Re-verify `shuffle_edges_in_memory` rewired percentages & exact degree preservation across all 7 languages (`click`, `chi`, `jansson`, `express`, `hono`, `gson`, `doctest`), rebuild all 22 `TRAINVAL` `shuffled:20260101` feature matrices cleanly, re-run synthetic closeout (`results/phase4/dev/`) + planted/null/label-shuffled controls + `paper numbers`, and remove stale pre-fix `feature_views_summary.json` (`spdlog`).
+  - **Decision**: Implemented cleanly per owner decision `O25`.
+  - **How**: Re-ran `rebuild_phase3_features.py`, `eval retrieval-efficiency`, `generate_phase4_closeout`, `eval report --phase 3`, `exp report --phase 4 --stage dev`, and `paper numbers`.
+  - **Why**: Guarantees all shuffled topology baselines, synthetic closeouts, and LaTeX macros reflect the genuine degree-preserving rewired `views.py` implementation and `v1.0.2` features.
+  - **Impact**: Medium — updates Phase 3 raw summaries, Phase 4 `dev` synthetic closeout, and `paper/generated/numbers.tex`.
+  - **Reversibility**: Deterministic from inputs.
+
+- **ID**: D-5-15
+  - **Ambiguity**: Resolving `OD-4` (`O26`): expanding `tests/fixtures/resolve/{go,c,cpp}` to `>= 25` semantic cases each and grading per-language fixture pass rates.
+  - **Options considered**: (a) Leave 20-case fixtures or tune C++ resolver heuristics on corpus repos; (b) Expand `go` (`36` cases), `c` (`34` cases), and `cpp` (`37` cases) cleanly covering aliasing, shadowing, same-name cross-package/cross-TU collisions, interface/virtual dispatch, overloads, include chains, and macros/callbacks without touching parser/resolver code, and mark **C++ (`83.8% < 85%`) as `experimental`** in `docs/LANGUAGE_SUPPORT.md` and `docs/EVAL_PROTOCOL.md`.
+  - **Decision**: Option (b) per owner decision `O26`.
+  - **How**: Added fixtures & golden assertions in `tests/fixtures/resolve/{go,c,cpp}` and `tests/integration/test_resolver_goldens.py`, and recorded all 7 language pass rates honestly.
+  - **Why**: Exposes real C++ cross-TU namespace-alias and out-of-line overload limits without any forbidden tuning on held-out/TEST repos.
+  - **Impact**: Low/Medium — tightens resolver honesty and CI regression coverage.
+  - **Reversibility**: Easy.

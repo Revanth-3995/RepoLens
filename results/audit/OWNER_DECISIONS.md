@@ -1,30 +1,22 @@
-# Decisions Requiring Project Owner Sign-Off Before `--stage final`
+# Owner Decisions Status (`OD-1`–`OD-5`)
 
-The independent audit intentionally left **frozen schemas, splits, scientific thresholds, analysis plans, and human annotation files untouched**. Owners should review and decide each item below cleanly before running `repolens exp final-test --final`.
+Decisions `OD-1` through `OD-4` have been **RESOLVED** (`O23`–`O26`, `docs/DECISIONS.md` `D-5-12`–`D-5-15`; see [RESOLUTION_OF_OD1-4.md](RESOLUTION_OF_OD1-4.md)) prior to any human question authoring, labeling, or `--stage final` execution. Only **`OD-5`** (legal license/citation + external LaTeX/Docker/Playwright verification) remains open before final camera-ready publication.
 
 ---
 
-## OD-1: Frozen 41-Feature Composition (`G13` Cyclomatic Complexity & Spec Differences)
-- **Observation (`DEVIATIONS.md` §2A):** `src/repolens/features/schema.py` (`1.0.1`, hash `58a3ada6e322a016`) places `G13 = func_cyclomatic_complexity` (a local per-function AST metric, NOT a graph edge feature) inside `typed_graph` (`x_G`) rather than `code_field` (`x_C`). Consequently, in any `B7` (`L+C+R+G`) vs `B6` (`L+C+R`) comparison, `B7` sees `cyclomatic` while `B6` does not. Also ~25 feature slots differ in naming from the original Phase 3 spec prose (matching `docs/FEATURES.md`).
-- **Options:**
-  1. *(Recommended if freezing `1.0.1`)* Acknowledge cleanly as a documented design choice in the thesis (`x_G` captures static complexity + graph topology; `C1` permutation control in `E2` tests whether `x_G` signal is real) or cite `X2` ablation subsets cleanly.
-  2. *(Before human labeling if strict non-graph parity is desired)* Bump `FEATURE_VERSION` to `1.0.2`, move `func_cyclomatic_complexity` from `G` to `C`, replace `G13` with a pure graph signal (e.g., `repo_file_import_degree` / `tests_in_deg`), and regenerate `results/phase3/features/` & feature cache.
+## OD-1: RESOLVED (`O23` / `D-5-12`) — Exact Authoritative 41 Features (`v1.0.2`, `81860d5e8db45b9e`)
+- **Resolution:** Restored every slot across `L1`–`L8` (`8`), `C1`–`C12` (`12`), `G1`–`G14` (`14`), and `R1`–`R7` (`7`) to exact authoritative definitions; isolated `x_G` inside `src/repolens/features/graph_features.py` with zero `loc`/`cyclomatic`/`CONTAINS`/`file_path` fields; preserved `O16` pure lexical isolation; bumped `FEATURE_VERSION = "1.0.2"` (`feature_schema_hash = 81860d5e8db45b9e`); rebuilt all 22 `TRAINVAL` cached feature matrices cleanly (`91` runs).
 
-## OD-2: Fix `docs/ANALYSIS_PLAN.md` Line 91 (`fmt` -> `spdlog`) & Check `spdlog` Parse Quality Before Signing
-- **Observation:** `bench/splits.json` correctly swaps `fmt` -> `spdlog` under `O2-AMENDMENT`, and `D-4-01` documents why. However:
-  1. `docs/ANALYSIS_PLAN.md` line 91 still says `TEST: ... (axios, cobra, fmt, javapoet, ky, libuv, rich, typer)` instead of `spdlog`.
-  2. `bench/benchmark_repos.json` records `spdlog` (`cpp`) with `func_count: 1234`, `clean_parse_rate: 0.0`, `meets_quality_pref: False` (all C++ files incurred `SYNTAX_ERROR_PARTIAL`, though `1,234` functions were still extracted). Note also `bench/dbs/` currently has 0 indexed snapshots for all 8 `TEST` repos.
-- **Options:** Update `docs/ANALYSIS_PLAN.md:91` (`fmt` -> `spdlog`) BEFORE running `repolens exp sign-plan`; confirm owners accept `spdlog` (`clean_parse_rate=0.0`, partial extraction) as the `TEST` C++ repo (honest stress test of C++ macro tolerance), and index the 8 `TEST` DBs cleanly right before `qa pool` / `--stage final`.
+## OD-2: RESOLVED (`O24` / `D-5-13`) — `TEST`-Set Integrity, `spdlog` Exception & 8 TEST DBs
+- **Resolution:** Verified `docs/ANALYSIS_PLAN.md:91` lists `spdlog`; indexed all 8 `TEST` repos (`axios`, `cobra`, `javapoet`, `ky`, `libuv`, `rich`, `spdlog`, `typer`) into `bench/dbs/`; confirmed `spdlog` (`clean_parse_rate=0.1899`, `2,651` functions, `2,575` across `128` partial files) is the sole eligible held-out C++ repo inside the `[5k, 100k]` benchmark quota after macro-tuned `fmt` moved to `TRAINVAL` fold 4 under `O2-AMENDMENT`; locked explicit `clean_parse_exceptions` for `spdlog` in `bench/splits.json` (`splits_sha256: b58b897e151821a11d9f48fc4f876403a87ec73fb108acf725a37129f0792663`); added regression test `test_test_split_parse_quality_requires_explicit_exception`; documented full `TEST` exposure history; and verified `qa pool --final` cleanly on temporary synthetic queries (`bench/test_access.log`, `30/30` `bench/questions/*.yaml` empty).
 
-## OD-3: Refresh Pre-Computed Phase 3 Shuffled Feature CSVs After `views.py` Fix (`P3-08`)
-- **Observation:** Prior to Part C (`D-5-07`), `shuffle_edges_in_memory` (`src/repolens/store/views.py:56`) contained a bug (`v1 in (u2, v1)`) that left `rewired=0`. While Phase 4 experiments compute views fresh from current code (and Phase 3 human retrieval evaluations have not run yet), `results/phase3/raw/feature_views_summary.json` and any pre-extracted `shuffled:20260101` matrices reflected zero rewired edges.
-- **Action:** Owners should re-run `repolens features build` for `shuffled:20260101` views (or regenerate Phase 3 feature summary) when ready.
+## OD-3: RESOLVED (`O25` / `D-5-14`) — Refresh Shuffle-Affected & Synthetic Control Artifacts
+- **Resolution:** Verified `shuffle_edges_in_memory` rewires edges with exact degree preservation and zero added self-loops across all 7 languages (`click 93.6%`, `chi 94.8%`, `jansson 96.2%`, `express 48.3%`, `hono 98.1%`, `gson 97.7%`, `doctest 94.3%`); regenerated Phase 3 shuffled feature runs (`91` `TRAINVAL` runs), `eval_retrieval_efficiency.json` (`22` `TRAINVAL` repos cleanly), Phase 4 `dev` closeout + planted/null/label-shuffled controls, and `paper/` macros.
 
-## OD-4: Question Stub Format (`bench/questions/*.yaml`, `P3-11`) & `P2-05` Go/C/C++ Fixture Counts
-- **Observation:** `bench/questions/*.yaml` has `questions: []` rather than 5 pre-filled blank category templates; and `tests/fixtures/resolve/{go,c,cpp}` have `23`, `20`, `24` semantic assertions (`>= 20` enforced in tests, vs `>= 25` target).
-- **Options:** Proceed as-is (clean authoring YAML comments are already present at the top of each file; Go/C/C++ `>= 20` is clean) OR optionally expand Go/C/C++ resolve fixtures to `>= 25` before Phase 2 camera-ready freeze.
+## OD-4: RESOLVED (`O26` / `D-5-15`) — Expanded `{go,c,cpp}` Resolver Fixtures & C++ Experimental Status
+- **Resolution:** Kept `bench/questions/*.yaml` empty (`questions: []`) for human authoring (`0` AI text), expanded `tests/fixtures/resolve/{go,c,cpp}` to `36`, `34`, `37` semantic cases (`>= 25` target), measured exact per-language fixture pass rates, and classified **C++ (`83.8% < 85%`) as `experimental`** in `docs/LANGUAGE_SUPPORT.md` and `docs/EVAL_PROTOCOL.md` without modifying parser/resolver code on held-out or `TEST` repos.
 
-## OD-5: Legal Licensing (`LICENSE` / `CITATION.cff`), Bibliography Verification (`paper/REFS_TODO.md`), & External Build Host
+## OD-5: OPEN (Before Camera-Ready Release) — Legal Licensing, Bibliography & External Build Host
 - **Action Needed Before Publication/Release:**
   1. Replace `"OWNERS TO DECIDE"` in `LICENSE` and `CITATION.cff` with chosen software license (e.g. MIT or Apache-2.0) and final author metadata.
   2. Populate real DOIs/pages/authors for all 15 `TODO-VERIFY` entries in `paper/refs.bib` tracked by `paper/REFS_TODO.md`.
