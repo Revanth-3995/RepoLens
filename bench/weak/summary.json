@@ -1,0 +1,24 @@
+{
+  "by_kind": {
+    "commit_to_func": 85,
+    "docstring_proxy": 1103,
+    "test_to_target": 1204
+  },
+  "by_language": {
+    "c": 237,
+    "cpp": 310,
+    "go": 649,
+    "java": 368,
+    "javascript": 69,
+    "python": 629,
+    "typescript": 130
+  },
+  "by_split": {
+    "train": 1605,
+    "weak_only": 787
+  },
+  "out_jsonl": "bench\\weak\\weak_queries.jsonl",
+  "repos_processed": 31,
+  "test_repos_excluded": 8,
+  "total_weak_pairs": 2392
+}

@@ -8,6 +8,7 @@ Generated strictly from raw evaluation JSON/CSV artifacts via `repolens eval rep
 
 ## Symbol Parity (T2)
 - `ctags`: RepoLens matched 74732/101113 (73.9%) baseline symbols
+- `python_ast_oracle`: RepoLens matched 18181/18181 (100.0%) baseline symbols
 - `ripgrep`: RepoLens matched 35878/40684 (88.2%) baseline symbols
 - `tree_sitter_tags`: RepoLens matched 83495/88257 (94.6%) baseline symbols
 

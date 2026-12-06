@@ -1,0 +1,77 @@
+{
+  "artifacts": {
+    "results/phase3/figures/F_R1_split_allocation.pdf": {
+      "bytes": 17079,
+      "sha256": "2d60df1b8da71889888f1f4e3a8be8d1971d28d4fcadf5d24971efb8a8b236e2"
+    },
+    "results/phase3/figures/F_R1_split_allocation.png": {
+      "bytes": 66357,
+      "sha256": "d5ab708786d08deea61b0e4d603002758a2fb1d0c0ab86e5bbb3ddaf1b670534"
+    },
+    "results/phase3/figures/F_R2_latency_percentiles.pdf": {
+      "bytes": 15432,
+      "sha256": "afe458a7433c3e1e6303ee79d1bb83bb896ecd6d457b75a392822a91b2739c26"
+    },
+    "results/phase3/figures/F_R2_latency_percentiles.png": {
+      "bytes": 84119,
+      "sha256": "293f07379b7ce018c7f06345ff7ccb3c0a746de85d102b2618a1d1af6a4f70cc"
+    },
+    "results/phase3/tables/R1_benchmark_corpus.csv": {
+      "bytes": 231,
+      "sha256": "13e2da4630bd52b5208f9dc75a958b903bbb7ee522cbd5406668d9d74c1cceea"
+    },
+    "results/phase3/tables/R1_benchmark_corpus.tex": {
+      "bytes": 587,
+      "sha256": "94dc0f2785263fc4b39d88a2fcfcc36fe8fc22194b39e9e4e141b90c1fb1f5e0"
+    },
+    "results/phase3/tables/R2_retrieval_main.csv": {
+      "bytes": 115,
+      "sha256": "13a502d018af8495c5021e4aad20d65fb1aecd744cb4e7a8d51dd365c38af01e"
+    },
+    "results/phase3/tables/R2_retrieval_main.tex": {
+      "bytes": 447,
+      "sha256": "ae02f5176aa89796c8101bf663efb8154b5f0da95a67f591bba357f8f8171107"
+    },
+    "results/phase3/tables/R3_retrieval_by_language.csv": {
+      "bytes": 66,
+      "sha256": "2b140d28da59d8950d4275c69c020473817c2ec3ca7c405c47c8e6b12d5dc284"
+    },
+    "results/phase3/tables/R3_retrieval_by_language.tex": {
+      "bytes": 292,
+      "sha256": "6f9ef31af204703aec8785ea2097a83cac0dd6795576daee2b0c25382369b50d"
+    },
+    "results/phase3/tables/R4_retrieval_by_category.csv": {
+      "bytes": 66,
+      "sha256": "2713801fc6d594c54421a5037e4442df71a6fe3aa0b567d3c7767c3e88020103"
+    },
+    "results/phase3/tables/R4_retrieval_by_category.tex": {
+      "bytes": 301,
+      "sha256": "2b9b4583a3ba82b2ed7c69317cef509e98ccf3ecec73b436e6082ebe2ea189d4"
+    },
+    "results/phase3/tables/R5_retrieval_efficiency.csv": {
+      "bytes": 439,
+      "sha256": "c8120fbdf8ededdfd1e54894766baff5f6c258a91a54757793c07bbc2669228f"
+    },
+    "results/phase3/tables/R5_retrieval_efficiency.tex": {
+      "bytes": 860,
+      "sha256": "0478d73be7a2ec87096118156f38473e81c20458eb6dee5fa36546975b2dc31c"
+    },
+    "results/phase3/tables/R6_dense_proxy_selection.csv": {
+      "bytes": 227,
+      "sha256": "d8aa6fb5a6f2efaacaf8d692cb9303b278857320196b483e614c740b87ef3359"
+    },
+    "results/phase3/tables/R6_dense_proxy_selection.tex": {
+      "bytes": 528,
+      "sha256": "8c6f5051b410b0443e99fa572f762325eeeaebdde012339627731818cb0295dc"
+    },
+    "results/phase3/tables/R7_weak_supervision.csv": {
+      "bytes": 153,
+      "sha256": "5539937c3b2b65a47610f66e3e24ef8388f5c933241643cf152af9b79c098a1b"
+    },
+    "results/phase3/tables/R7_weak_supervision.tex": {
+      "bytes": 433,
+      "sha256": "19ee869f1ad53db0530d5520ccffebb95380c033958eee568539e777c02159b6"
+    }
+  },
+  "phase": 3
+}

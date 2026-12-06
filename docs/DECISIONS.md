@@ -137,6 +137,7 @@
   - **Options considered**: (a) Keep re-reading source slices in `_infer_call_arity` and linearly scanning spans per AST token; (b) Cache per-file bytes once in `NativeResolutionProvider.resolve()` and pre-filter AST nodes by `_TARGET_TYPES` with `bisect_right` byte-span scope lookup in `bindings.py`, plus `target_spans` pre-filtering in `complexity.py`.
   - **Decision**: Option (b).
   - **How**: Profiled `picocli` (49,894 call sites): total runtime dropped from >100s timeout to ~44–50s with zero change in extracted symbols or `graph_hash`.
+  - **Why**: Eliminates repeated disk reads and quadratic AST span scans so full 42-repo Phase 2 evaluation runs comfortably on a single workstation.
   - **Impact**: High — makes 42-repo Phase 2 evaluation computationally tractable on a single workstation.
   - **Reversibility**: Easy — pure in-memory algorithmic optimizations.
 
@@ -145,5 +146,167 @@
   - **Options considered**: (a) Downgrade RepoLens runtime to Python 3.9; (b) Mark PyCG unavailable; (c) Install `pycg==0.0.8` (+ `setuptools<70`) in an isolated Python 3.9 venv (`.eval_venvs/pycg`) invoked via a lightweight `MetaPathFinder` shim (`pycg.* -> PyCG.*` case-mismatch fix + Windows backslash normalization), and add `chunk_file_args` + WinGet package discovery in `eval/tools/common.py`.
   - **Decision**: Option (c).
   - **How**: Verified live via `repolens eval doctor` and `repolens eval pycg-micro` (`ripgrep 16.0.0`, `Universal Ctags 6.1.0`, `lizard 1.26.1`, `radon 6.0.1`, `aider_style networkx-3.7`, and `pycg 0.0.8` all live and reproducible offline).
+  - **Why**: Preserves modern Python 3.11+ typing/runtime for RepoLens while exercising authentic PyCG call-graph output in RQ-A without polluting the core environment.
   - **Impact**: High — enables live comparison against all 7 offline baseline tools in RQ-A.
   - **Reversibility**: Easy — strictly isolated inside `src/repolens/eval/tools/` and `.eval_venvs/`.
+
+- **ID**: D-2-09
+  - **Ambiguity**: How to scope nested functions, inline lambdas, and comprehension clauses when computing per-function cyclomatic complexity (`function_metrics`, Task C).
+  - **Options considered**: (a) Include nested function and lambda decision points inside enclosing function CCN (Radon style); (b) Stop AST traversal at nested function/lambda boundaries and exclude Python `for_in_clause` (`decision_points.yaml`, Lizard style).
+  - **Decision**: Option (b).
+  - **How**: Configured `decision_points.yaml` with `stop_boundary_nodes` for nested functions/closures and verified rank correlation against Lizard across all 7 languages and against Radon on Python.
+  - **Why**: Matches static per-function control-flow boundaries and achieves high rank correlation with Lizard across polyglot functions without double-counting nested helpers.
+  - **Impact**: Medium — governs `function_metrics.cyclomatic` and downstream Phase 3 structural feature `G13`.
+  - **Reversibility**: Easy — declarative rules in `src/repolens/metrics/decision_points.yaml`.
+
+- **ID**: D-2-10
+  - **Ambiguity**: Whether to assign a `dynamic` status for reflective/macro/function-pointer calls vs leaving them `unresolved`.
+  - **Options considered**: (a) Group all unresolvable calls under `unresolved`; (b) Introduce `EdgeStatus.DYNAMIC` (`dynamic`) for explicit dynamic dispatch (`getattr`, `eval`, `Function.apply`, Java reflection `Method.invoke`, C function-pointer calls, dynamic property/dict dispatch).
+  - **Decision**: Option (b).
+  - **How**: Added explicit pattern checks in `NativeResolutionProvider` (`resolve/native_provider.py`) prior to static name/type resolution.
+  - **Why**: Distinguishes inherently non-static constructs from static resolution gaps, avoiding misleading false-negative counts in RQ-A and downstream graph features.
+  - **Impact**: Medium — reflected in `edge_resolutions`, T3 call resolution breakdowns, and F2 stacked plots.
+  - **Reversibility**: Easy — isolated tagger rule inside `NativeResolutionProvider`.
+
+- **ID**: D-2-11
+  - **Ambiguity**: Resolution depth of Go interface `IMPLEMENTS` and JS/TS type inference without executing `tsc` or Go toolchain compilers.
+  - **Options considered**: (a) Only emit explicit `implements` syntax clauses (leaving Go structural interfaces empty); (b) Infer Go structural `IMPLEMENTS` deterministically via `(method_name, arity)` set containment including struct embeddings (`native_provider.py`), and resolve JS/TS via local `tsconfig.json` `paths`/`baseUrl` + `package.json` workspaces + binding annotations.
+  - **Decision**: Option (b).
+  - **How**: Implemented purely from parsed AST/GraphIR tables without executing `go build` or `tsc`.
+  - **Why**: Captures Go polymorphism statically in an offline zero-execution pipeline and resolves TS workspace/alias imports cleanly.
+  - **Impact**: High — substantially raises Go/TS cross-file edge connectivity for PageRank and retrieval.
+  - **Reversibility**: Easy — gated per-language inside `NativeResolutionProvider`.
+
+- **ID**: D-2-12
+  - **Ambiguity**: How to materialize controlled edge degradation without mutating historical snapshots (Task G).
+  - **Options considered**: (a) Delete rows from `edges` in a copied DB; (b) Persist a sorted surviving edge-ID helper table `degraded_<view>` paired with read-only SQLite view `v_edges_<view>` (`store/degrade.py`).
+  - **Decision**: Option (b).
+  - **How**: Implemented `repolens degrade` writing `degraded_<view>` + `CREATE VIEW v_edges_<view>` inside Schema v2 without touching `edges` or `snapshots`.
+  - **Why**: Enforces the immutability invariant on historical snapshots and enables reproducible multi-seed edge ablations in one DB.
+  - **Impact**: Medium — underpins Phase 2 T9 robustness curves and inspires Phase 3 `edge_views`.
+  - **Reversibility**: Easy — views can be dropped independently without altering base tables.
+
+- **ID**: D-2-13
+  - **Ambiguity**: Where to persist `ParseCache` (`--incremental`) without violating `repolens.db` snapshot immutability (Task F2).
+  - **Options considered**: (a) Store pickle blobs inside `repolens.db`; (b) Store per-file `ExtractedFacts` cache entries in a sibling `<out>/cache.db` keyed by `(repo_rel_path, content_hash, extractor_name, extractor_version, query_hash)`.
+  - **Decision**: Option (b).
+  - **How**: Verified via `eval_incremental` that incremental `graph_hash` matches full non-incremental `graph_hash` bit-for-bit across 20 git commits and synthetic edit scenarios.
+  - **Why**: Keeps `repolens.db` strictly clean and invariant across cached vs uncached runs.
+  - **Impact**: Medium — enables fast incremental re-indexing in CI/eval loops.
+  - **Reversibility**: Easy — deleting `cache.db` restores cold parse behavior cleanly.
+
+- **ID**: D-2-14
+  - **Ambiguity**: Which stratified held-out sample sizes and overlap rate to use for RQ-A manual precision estimation (`eval sample`).
+  - **Options considered**: (a) Small 15/8/8 pilot counts; (b) 100 calls, 50 imports, and 30 tests per language with 25% dual-rater overlap (`seed=20260101`), skipping `status` and predicted targets from exported files.
+  - **Decision**: Option (b).
+  - **How**: Set `calls=100`, `imports=50`, `tests=30` defaults in `repolens eval sample` and generated blind JSONL+HTML packs strictly from `eval_role=heldout`.
+  - **Why**: Provides tight cluster-bootstrap 95% confidence intervals per language while estimating inter-rater Cohen's kappa cleanly.
+  - **Impact**: High — governs RQ-A human precision reporting once external annotations are completed.
+  - **Reversibility**: Easy — CLI flags `--per-language` and `--overlap` override defaults.
+
+- **ID**: D-2-15
+  - **Ambiguity**: How to distinguish clean parses from recovery-mode partial parses cleanly (`clean_parse_rate`, Phase 2 close-out Task 0.4).
+  - **Options considered**: (a) Report only `coverage_code` (`(parsed + partial) / code_seen`); (b) Report both `coverage_code` (tolerant parse coverage) and `clean_parse_rate` (`parsed / code_seen`) separately in `RunReport`, `stats`, `bench_results.csv`, and T1.
+  - **Decision**: Option (b).
+  - **How**: Added `clean_parse_rate` and `code_files_clean_parsed` alongside `coverage_code` across `metrics/report.py`, `store/queries.py`, `cli.py`, and `eval/`.
+  - **Why**: Prevents macro-heavy or syntax-error partial files from masking true error-free parse rates in paper tables.
+  - **Impact**: Medium — increases honesty and transparency of T1/T8 coverage tables.
+  - **Reversibility**: Easy — additive JSON/CSV fields.
+
+- **ID**: D-3-01
+  - **Ambiguity**: How to satisfy exact O1 language quotas (`java=5, cpp=4`) when only 4 Java and 3 C++ corpus repositories fall strictly inside `[5k, 100k]` code LOC.
+  - **Options considered**: (a) Lower the quotas for Java and C++; (b) Sort within each language by `(in_5k_100k_band, quality_pref, distance_from_5k_100k_band, seeded_sha256)` so strict in-band repos fill first and nearest boundary repos (`retrofit` at 139,238 LOC for Java and `yaml-cpp` at 104,418 LOC for C++) complete exact quotas `(5,4,4,5,5,3,4)=30`.
+  - **Decision**: Option (b), recording exact fallback notes inside `bench/benchmark_repos.json`.
+  - **How**: Verified deterministically via `repolens qa select` and `repolens qa splits`, producing 8 strictly `eval_role=heldout` TEST repos (`axios, cobra, fmt, javapoet, ky, libuv, rich, typer`), 22 5-fold stratified TRAINVAL repos, and 12 `weak_only` repos.
+  - **Why**: Preserves exact O1 quotas and 30-repo stratified balance while choosing the smallest possible boundary overages.
+  - **Impact**: High — governs all Phase 3–4 splits (`bench/splits.json`, SHA-256 locked).
+  - **Reversibility**: Medium — splits are frozen via SHA-256 lock (`splits_sha256`); changing requires explicit owner sign-off.
+
+- **ID**: D-3-02
+  - **Ambiguity**: Stemmer & stop-list dependency for code tokenization (Task A2) while keeping RepoLens core lightweight with zero runtime downloads.
+  - **Options considered**: (a) Require `nltk` or `pystemmer` C extensions in core dependencies; (b) Implement a deterministic pure-Python Porter stemmer (`porter_stem`) paired with explicit JSON English + 7-language + query stop-lists (`src/repolens/retrieve/stoplists.json`) hashed into `tokenizer_hash`.
+  - **Decision**: Option (b).
+  - **How**: Added `porter_stem`, `split_code_identifier`, and `stoplists.json` tested in `tests/unit/test_retrieve.py`.
+  - **Why**: Avoids external corpus downloads (NLTK data) and binary wheel build issues while locking exact tokenization versioning via `tokenizer_hash`.
+  - **Impact**: High — guarantees 100% offline reproducible BM25/BM25F caching across machines.
+  - **Reversibility**: Easy — changing `stoplists.json` automatically bumps `tokenizer_hash` and invalidates old caches.
+
+- **ID**: D-3-03
+  - **Ambiguity**: How to materialize degree-preserving shuffled graphs (`repolens graph shuffle`, Task B/Schema v3) cleanly without mutating immutable Phase 1–2 snapshots.
+  - **Options considered**: (a) Rewrite `edges` in a copied SQLite DB; (b) Perform deterministic seeded Maslov-Sneppen endpoint swaps per `EdgeKind` preserving exact in/out degrees and creating zero new self-loops, exposed as read-only SQLite `VIEW` + `edge_views` metadata table (`Schema v3`) and composable `--edge-view shuffled:<seed>` / `degrade:<drop>:<seed>:<mode>` loaders.
+  - **Decision**: Option (b).
+  - **How**: Implemented in `src/repolens/store/views.py` and verified by degree-sequence & determinism assertions in `tests/unit/test_views_v3.py`.
+  - **Why**: Preserves historical snapshot immutability and supports fast in-memory ablation sweeps across edge views without copying GBs of DB files.
+  - **Impact**: High — enables Phase 3/4 ablations comparing `native` vs `naive_name` vs `pycg` vs `degraded` vs `shuffled` graphs.
+  - **Reversibility**: Easy — read-only views can be dropped independently.
+
+- **ID**: D-3-04
+  - **Ambiguity**: How to run the 1,000-query Phase 3 efficiency benchmark across benchmark repositories without inspecting `ml_split=test` source code.
+  - **Options considered**: (a) Generate repo-specific queries by reading `ml_split=test` function identifiers; (b) Keep default `repolens eval retrieval-efficiency` strictly restricted to `TRAINVAL` repos unless `--final` is passed, and use fixed domain-neutral programming probe terms (`GENERIC_BENCH_TERMS`) for timing measurements so `ml_split=test` code/identifiers are never inspected to craft queries.
+  - **Decision**: Option (b).
+  - **How**: Implemented in `src/repolens/eval/retrieval/runner.py` with `guard_test_split` audit logging to `bench/test_access.log` on `--final`.
+  - **Why**: Measures authentic BM25/PPR/ripgrep/ctags query latency while strictly honouring evaluation integrity against `ml_split=test`.
+  - **Impact**: Medium — separates retrieval latency evaluation cleanly from human relevance annotation.
+  - **Reversibility**: Easy — real human query runtimes can also be logged alongside generic latency probes.
+
+- **ID**: D-3-05
+  - **Ambiguity**: Whether SWE-bench Verified satisfies the Phase 3 secondary patch-localization benchmark scope (`>=5` Python repos `<=100 KLOC` and `>=60` instances, Task F P2).
+  - **Options considered**: (a) Include giant `>140 KLOC` Python monoliths (`django`, `sympy`, `sphinx`, `matplotlib`, `scikit-learn`, `astropy`, `xarray`) or build an underpowered `<60`-instance slice; (b) Run an empirical audit (`corpus/fetch_swebench.py`, `SHA-256` recorded) across all 500 `SWE-bench_Verified` instances and defer cleanly when the `<=100 KLOC` subset falls short of 60 instances.
+  - **Decision**: Option (b) — audit persisted at `bench/secondary/swebench_audit.json` (`5` repos `<=100 KLOC` — `pytest`, `pylint`, `requests`, `seaborn`, `flask` — totaling `40` instances `< 60`; `460/500` instances reside in `>140 KLOC` monoliths), deferred cleanly without bloating scope.
+  - **Why**: Enforces the honest P2 threshold without diluting the benchmark or blowing workstation time budgets on 300–500 KLOC monoliths.
+  - **Impact**: Low — documented transparently in `bench/secondary/swebench_audit.json` and `results/phase3/FINDINGS.md`.
+  - **Reversibility**: Easy — can clone those 5 qualified `<=100 KLOC` repos anytime via `corpus/fetch_swebench.py`.
+
+- **ID**: D-3-06
+  - **Ambiguity**: Which open-licence local dense embedding model (`[dense]` baseline B5) to freeze for offline retrieval (`O7`).
+  - **Options considered**: Benchmarked three small CPU-runnable open-licence models strictly on `eval_role=dev` `TRAIN` repositories across 484 docstring-first-sentence proxy queries (own name tokens removed, `max_seq_length=256`): (a) `sentence-transformers/all-MiniLM-L6-v2` (22.7M params, `Apache-2.0`, SHA `1110a243fdf4706b3f48f1d95db1a4f5529b4d41`, MRR@10 `0.6074`, `23.7 docs/s`); (b) `BAAI/bge-small-en-v1.5` (33.4M params, `MIT`, SHA `5c38ec7c405ec4b44b94cc5a9bb96e735b38267a`, MRR@10 `0.6393`, `10.9 docs/s`); (c) `intfloat/e5-small-v2` (33.4M params, `MIT`, SHA `ffb93f3bd4047442299a41ebb6fa998a38507c52`, MRR@10 `0.6838`, `11.8 docs/s`).
+  - **Decision**: Option (c) — `intfloat/e5-small-v2` (HuggingFace SHA `ffb93f3bd4047442299a41ebb6fa998a38507c52`, `MIT`), frozen in `src/repolens/retrieve/dense.py` as `DEFAULT_DENSE_MODEL`. It beats the smaller `all-MiniLM-L6-v2` by `+0.0764` MRR@10 (`> 0.020` tolerance) and `bge-small-en-v1.5` by `+0.0445` MRR@10.
+  - **How**: Executed `repolens retrieve select-dense --allow-download` (`results/phase3/dense_proxy_selection.json`, `R6_dense_proxy_selection.csv`), then cached locally for strict `local_files_only=True` execution.
+  - **Why**: Selects the smallest model within 2 MRR points of the measured optimum strictly offline without leaking held-out or `test`-split data.
+  - **Impact**: Medium — fixes baseline `B5` and feature `L5` across all Phase 3/4 experiments.
+  - **Reversibility**: Easy — `--model` CLI flag overrides `DEFAULT_DENSE_MODEL`.
+
+- **ID**: D-4-01
+  - **Ambiguity**: How to handle Phase 2 `fmt` macro-neutralisation/profiling exposure in `TEST` split (`O2-AMENDMENT`) when zero TEST questions or labels exist yet.
+  - **Options considered**: (a) Keep `fmt` in `TEST` with disclosure only; (b) Swap `fmt` out of `TEST` for another `eval_role=heldout` C++ repo from the 30 benchmark repos (`spdlog`, `func_count=1234 >= 200`), move `fmt` into `TRAINVAL` fold 4, re-lock `bench/splits.json`, and log full exposure in `docs/EVAL_PROTOCOL.md`.
+  - **Decision**: Option (b) via `apply_o2_fmt_amendment()` in `src/repolens/qa/splits.py`.
+  - **How**: Verified zero questions/labels across all 30 repos (`repolens qa status` = 0 questions), swapped `fmt` <-> `spdlog`, removed `bench/dbs/spdlog`, indexed `bench/dbs/fmt`, and verified `repolens qa verify-splits` & `repolens eval guard`.
+  - **Why**: Eliminates macro-tuning exposure from the frozen replication `TEST` set while preserving exact 7-language stratified quotas and zero leakage.
+  - **Impact**: High — updates `TEST` replication C++ repository (`spdlog`) and `TRAINVAL fold 4` (`fmt`).
+  - **Reversibility**: Hard once human annotation starts (locked via `splits_sha256 = c8d42d688c4883f2863f51e816d98333948d1f4338a48857bdc2100d55243d61`).
+
+- **ID**: D-4-02
+  - **Ambiguity**: How to apply asymmetric `e5-*` instruction prefixes cleanly and whether any code-specific <150M embedding model in HF hub improves over `e5-small-v2` under `transformers==5.26.0`.
+  - **Options considered**: Evaluated (a) `flax-sentence-embeddings/st-codesearch-distilroberta-base` (rejected: `license=None`), (b) `Salesforce/codet5p-110m-embedding` (`bsd-3-clause`, failed under `transformers 5.26.0`: `AttributeError: 'CodeT5pEmbeddingConfig' object has no attribute 'is_decoder'`), (c) `jinaai/jina-embeddings-v2-base-code` (`apache-2.0`, failed under `transformers 5.26.0`: `ImportError: cannot import name 'find_pruneable_heads_and_indices'`), and (d) updating `src/repolens/retrieve/dense.py` to prepend `"passage: "` / `"query: "` for `e5-*` models with cache-key bump `:e5v2` plus pool-only scoring `score_pool_dense` for `B6d`/`B8`.
+  - **Decision**: Option (d) — keep open-licence `intfloat/e5-small-v2` with `"query: "`/`"passage: "` formatting (and fall back cleanly on the incompatible `custom_code` HF repos).
+  - **How**: Updated `DenseIndex` & `score_pool_dense` in `src/repolens/retrieve/dense.py`; `all-MiniLM-L6-v2` and `bge-small-en-v1.5` caches remain untouched while `:e5v2` caches isolate prefix-encoded vectors.
+  - **Why**: Honest compatibility under installed `transformers==5.26.0` and zero licence ambiguity while guaranteeing instruction-tuned E5 representations follow upstream E5 specification.
+  - **Impact**: Medium — fixes E5 query/passage asymmetry cleanly for `B5`, `L5`, `B6d`, and `B8`.
+  - **Reversibility**: Easy — `--model` overrides `DEFAULT_DENSE_MODEL`.
+
+- **ID**: D-4-03
+  - **Ambiguity**: Feature-family mapping (`O9`) relative to Phase 3's frozen `L6` (`b4a_aider_file_ppr`) and pool-only dense `B6d`/`B8` features.
+  - **Options considered**: (a) Move `b4a_aider_file_ppr` out of `L` into `G`; (b) Preserve the exact frozen Phase 3 partition `(L=8, C=12, G=14, R=7)` in `src/repolens/rank/families.py` and add `D = ("dense_pool_cosine", "dense_pool_zscore")` computed strictly inside `score_pool_dense` for `B6d`/`B8`.
+  - **Decision**: Option (b) — keep exact `(8, 12, 14, 7)` family counts verbatim from `FROZEN_FEATURES` (`features/schema.py`) with `dense_cosine=0.0` in non-dense runs (`dense_index=None`), noting in `docs/RANKING.md` that `B6` therefore already includes file-level Aider heuristic `L6`, making `B7 vs B6` a stringent test of typed function-level graph features `x_G`.
+  - **How**: Implemented `BASE_FAMILIES`, `RESERVED_SYSTEMS`, and `X2_ABLATION_GRID` in `src/repolens/rank/families.py`.
+  - **Why**: Preserves full backward compatibility with frozen Phase 3 feature hashes (`FEATURE_VERSION = 1.0.0`) and never puts graph-free vs graph results at an unfair advantage.
+  - **Impact**: High — locks all `O9` feature subsets and candidate pool dense evaluation.
+  - **Reversibility**: Easy — family definitions live centrally in `src/repolens/rank/families.py`.
+
+- **ID**: D-4-04
+  - **Ambiguity**: Model artifact serialization format and inner-to-outer tree count rule for deterministic LightGBM under `O10`.
+  - **Options considered**: (a) Pickle/joblib estimators; (b) Pure canonical JSON serialization (`TrainedRanker` storing LR scaler/coef/intercept or LightGBM `booster_.model_to_string()`) with deterministic single-thread flags (`num_threads=1, deterministic=True, force_col_wise=True`), transferring the median inner-CV `best_iteration_` to outer full-fold refits and `fit_final_trainval_model`.
+  - **Decision**: Option (b) — zero pickle dependency, byte-identical repeat outputs, and exact inner-CV early-stop complexity without discarding 20% of outer training data.
+  - **How**: Implemented in `src/repolens/rank/learners.py` and `src/repolens/rank/cv.py`.
+  - **Why**: Satisfies strict reproducibility ("same inputs + seeds => byte-identical models, scores, run files") and safe artifact portability.
+  - **Impact**: High — guarantees bit-identical `model_hash()` across repeated `repolens rank train` / CV runs.
+  - **Reversibility**: Medium — model loader expects `TrainedRanker` JSON format.
+
+- **ID**: D-4-05
+  - **Ambiguity**: `E9` (`P2`) SWE-bench Verified handling when raising cap to `<=350 KLOC` (`O14`) without pre-cloned secondary repos.
+  - **Options considered**: (a) Attempt runtime `git clone` during tests/dev runs; (b) Raise screening cap to `max_kloc=350` in `src/repolens/exp/swebench_e9.py` over cached `bench/secondary/swebench_verified_raw.jsonl` (yielding `11` qualified non-test repos `>= 6`), running zero-shot `B6`/`B7` hunk evaluation whenever local checkouts populate `bench/secondary/repos/` and cleanly reporting offline screening status otherwise.
+  - **Decision**: Option (b).
+  - **How**: Implemented `run_e9_swebench_transfer` (`repolens exp e9`).
+  - **Why**: Never triggers unrequested network clones during offline test/dev runs while automatically enabling zero-shot `B6`/`B7` transfer evaluation as soon as secondary clones exist.
+  - **Impact**: Low — cleanly isolates secondary P2 scope from core P0/P1 benchmark pipelines.
+  - **Reversibility**: Easy — configurable via `--max-kloc`, `--repos-cache`, and `--allow-download`.

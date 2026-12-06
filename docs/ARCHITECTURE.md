@@ -1,8 +1,8 @@
-# RepoLens Architecture (Phase 1)
+# RepoLens Architecture
 
 ## 1. Overview and Design Principles
 
-RepoLens is a fully offline, deterministic static code analysis tool that transforms any codebase (git repository, arbitrary directory, or single file) into a typed knowledge graph stored in SQLite. Phase 1 establishes the polyglot foundation:
+RepoLens is a fully offline, deterministic static code analysis tool that transforms any codebase (git repository, arbitrary directory, or single file) into a typed knowledge graph stored in SQLite (`Phase 1` foundation + `Phase 2` resolution/complexity/evaluation). Core principles:
 
 - **Zero LLM / zero network at analysis time** (network is used only in `corpus/fetch.py` to clone pinned benchmark repositories; pinned tree-sitter grammars load purely from local installed wheels with zero runtime downloads).
 - **Never execute analyzed code** (only static parsing via `tree-sitter` and Python's `ast` module).
@@ -31,59 +31,26 @@ Repolens/
 │   ├── ARCHITECTURE.md
 │   ├── SCHEMA.md
 │   ├── DECISIONS.md
-│   └── LANGUAGE_SUPPORT.md         # Qualified-name conventions & function policy
+│   ├── LANGUAGE_SUPPORT.md         # Qualified-name conventions, function policy & CCN rules
+│   └── EVAL_PROTOCOL.md            # Dev/held-out discipline, baselines & bootstrap rules
 ├── src/
 │   └── repolens/
 │       ├── __init__.py
-│       ├── cli.py                  # Typer CLI: index, stats, export, doctor, symbols, bench
+│       ├── cli.py                  # Typer CLI: index, stats, export, doctor, symbols, bench, degrade, eval
 │       ├── config.py               # Runtime config, defaults, ignore patterns, limits
-│       ├── ingest/
-│       │   ├── __init__.py
-│       │   ├── discovery.py        # Sorted traversal, symlink loop & permission guards
-│       │   ├── ignore.py           # .gitignore + built-in excludes (binaries, lockfiles, etc.)
-│       │   ├── language.py         # Extension, filename, and shebang detection
-│       │   ├── decoding.py         # Raw-byte hashing, UTF-8 + fallback decoding, binary check, LOC
-│       │   ├── hashing.py          # Deterministic SHA-256 content, ID & graph hashing
-│       │   ├── source_reader.py    # Re-reads source slices by (start_byte, end_byte) & verifies content_hash
-│       │   └── snapshot.py         # Snapshot assembly, deterministic snapshot.id & git commit lookup
-│       ├── adapters/
-│       │   ├── __init__.py
-│       │   ├── base.py             # LanguageAdapter ABC, CapabilityManifest, ExtractedFacts, EdgeProvider hook
-│       │   ├── registry.py         # Adapter discovery & registration by language
-│       │   ├── ts_utils.py         # Offline tree-sitter grammar loading & query helpers
-│       │   ├── python_adapter.py   # Tree-sitter + stdlib ast enrichment keyed by (line, col)
-│       │   ├── js_ts_adapter.py    # JS, JSX, TS, TSX adapter
-│       │   ├── java_adapter.py     # Java adapter
-│       │   ├── go_adapter.py       # Go adapter
-│       │   ├── c_cpp_adapter.py    # C and C++ adapters
-│       │   └── queries/
-│       │       ├── python.scm
-│       │       ├── javascript.scm
-│       │       ├── typescript.scm
-│       │       ├── tsx.scm
-│       │       ├── java.scm
-│       │       ├── go.scm
-│       │       ├── c.scm
-│       │       └── cpp.scm
-│       ├── graph/
-│       │   ├── __init__.py
-│       │   ├── enums.py            # NodeKind, EdgeKind, EdgeStatus, Tier, ParseStatus, DiagnosticCode
-│       │   ├── ir.py               # Core IR dataclasses (NodeRecord, EdgeRecord, SnapshotRecord, etc.)
-│       │   ├── ids.py              # Deterministic ID generators (SHA-256 over canonical keys)
-│       │   ├── imports.py          # Phase 1 intra-repo import path resolution per language
-│       │   └── builder.py          # Builds unified GraphIR from Snapshot + ExtractedFacts
-│       ├── store/
-│       │   ├── __init__.py
-│       │   ├── schema.py           # DDL statements and PRAGMA setup (WAL, foreign_keys)
-│       │   ├── migrations.py       # Schema versioning & migration runner
-│       │   ├── sqlite_store.py     # Read/write repository API + export helpers (JSON, GraphML)
-│       │   └── queries.py          # Stats & symbol search queries
-│       └── metrics/
-│           ├── __init__.py
-│           ├── timer.py            # High-resolution per-stage timers
-│           ├── memory.py           # Cross-platform peak RSS sampling
-│           ├── loc.py              # Language-aware blank/comment/code LOC counter
-│           └── report.py           # RunReport builder, JSON writer, and benchmark CSV writer
+│       ├── pipeline.py             # End-to-end orchestration + parallel/incremental cache
+│       ├── ingest/                 # Discovery, ignore, language detection, hashing, SourceReader, snapshot
+│       ├── adapters/               # Pure stateless LanguageAdapter + tree-sitter queries + ast enrichment
+│       ├── graph/                  # Typed IR dataclasses, deterministic IDs, builder
+│       ├── resolve/                # Phase 2 providers (native, naive_name, pycg), bindings, MRO/CHA, config loaders
+│       ├── store/                  # SQLite WAL store, Schema v1/v2 migrations, queries, degrade views
+│       ├── metrics/                # Stage timers, RSS sampler, complexity.py, decision_points.yaml, RunReport
+│       ├── retrieve/               # Phase 3 offline BM25/BM25F, B0-B5 baselines, candidate pool, TREC runs
+│       ├── features/               # Phase 3 frozen 41-feature extractor (x_L, x_C, x_G, x_R)
+│       ├── qa/                     # Benchmark selection, locked splits, blind pooling & inter-rater tools
+│       ├── rank/                   # Phase 4 supervised rankers (LR, LightGBM GBDT/LambdaMART), nested CV
+│       ├── exp/                    # Phase 4 E1-E9 / X1-X7 suite, cluster bootstrap, Task F gates, reports
+│       └── eval/                   # Corpus splits, blind sample/viewer, 7 baseline wrappers, report/tables/figures
 ├── corpus/
 │   ├── manifest.yaml               # 25+ pinned open-source benchmark repositories
 │   ├── manifest.lock.json          # Resolved HEAD commits recorded on first fetch (if unverified)
@@ -418,3 +385,29 @@ Phase 2 builds strictly atop Phase 1 Graph IR without breaking Phase 1 `graph_ha
    - `repolens eval guard` fails CI if any held-out repo appears inside `tests/`.
    - Wraps offline baseline tools (`ripgrep`, `universal-ctags`, raw `tree-sitter tags`, `lizard`, `radon`, Aider-style personalised PageRank, `pycg` in an isolated `.eval_venvs/pycg` Python 3.9 environment) over identical file lists with `psutil` child-tree RSS sampling.
    - Generates stratified blind held-out annotation JSONLs + HTML viewers (`repolens eval sample`) with zero leaked prediction fields, cluster-bootstrap 95% CIs + Cohen's kappa (`repolens eval score`), and full CSV/LaTeX tables + 300 DPI matplotlib figures (`repolens eval report`).
+
+---
+
+## 9. Phase 3 Extensions: Retrieval, Frozen 41-Feature Store, QA & Evaluation Harness
+
+Phase 3 extends RepoLens cleanly atop Schema v3 (`src/repolens/store/migrations.py`) without modifying historical Phase 1–2 snapshots:
+
+1. **Read-Only Edge Views (`src/repolens/store/views.py`)**:
+   - Supports `--edge-view` (`native`, `naive_name`, `pycg`, `degrade:<drop>:<seed>:<mode>`, `shuffled:<seed>`, `view:<name>`).
+   - `repolens graph shuffle` runs Maslov-Sneppen degree-preserving edge rewiring per `EdgeKind` without introducing self-loops, persisting `shuffled_<view>` + SQLite `VIEW` + `edge_views` row while preserving `edges` immutable.
+
+2. **Retrieval Engine (`src/repolens/retrieve/`)**:
+   - Strictly `NodeKind.FUNCTION` universe with `SourceReader`-verified bodies and `<repo>@<commit>:<path>:<qname>:<line>` external IDs.
+   - Deterministic code-aware tokenizer (`camelCase`, `snake_case`, acronyms, digits, pure-Python Porter stemmer, explicit `stoplists.json`) locked under `tokenizer_hash`.
+   - Offline baselines `B0` (exact/regex), `B1` (flat BM25), `B2` (4-field BM25F cached under `retrieval_cache/`), `B3` (BM25F + 1-hop typed neighbors), `B4` (BM25F + function-graph Personalized PageRank), `B4a` (Aider-style file PPR projected to functions), and optional `B5` (`[dense]` cosine similarity with `local_files_only=True`).
+   - Deterministic candidate pool generator (`S=10` union / `K=100` BM25F+B0 + `<=2`-hop expansion capped at `M=300`, SHA-256 `pool_hash`).
+
+3. **Frozen 41-Feature Store (`src/repolens/features/`)**:
+   - Extracts `L1–L8`, `C1–C12`, `G1–G14`, and `R1–R7` (raw + per-query min-max normalised) into deterministic CSV/Parquet + `.manifest.json` with zero label/qrel imports (`test_features.py` static leakage check).
+
+4. **Human QA Benchmark & Weak Supervision (`src/repolens/qa/`)**:
+   - Enforces frozen O1 (30 benchmark repos, 12 `weak_only`) and O2 (`8` strictly `eval_role=heldout` `TEST` repos + `22` 5-fold stratified `TRAINVAL` repos locked in `bench/splits.json`).
+   - Provides blind pooling (`repolens qa pool`), offline HTML annotation packs (`label-pack`), TREC qrel merging (`label-merge`), inter-rater kappa (`agreement`), adjudication (`adjudicate`), `freeze`, cluster-design `power`, and non-test weak supervision (`weak-gen`).
+
+5. **RQ-B Evaluation & Reporting (`src/repolens/eval/retrieval/`)**:
+   - Computes O6 graded `NDCG@10`, `MRR` (`rel>=1` & `rel==2`), `Recall@10/20`, `Precision@5`, `judged@10`, cluster-bootstrap 95% CIs, paired Wilcoxon, and Holm-Bonferroni correction across `end_to_end` and `fixed_pool` settings, plus `repolens eval report --phase 3` (`R1–R7`).

@@ -15,6 +15,8 @@ from repolens.eval.metadata import detect_all_baseline_tools
 from repolens.eval.metrics import score_human_gold_jsonl
 from repolens.eval.micro import run_eval_pycg_micro
 from repolens.eval.report import generate_phase2_report
+from repolens.eval.retrieval import benchmark_retrieval_efficiency, run_eval_retrieval
+from repolens.eval.retrieval.report import generate_phase3_report
 from repolens.eval.runner import (
     run_eval_all,
     run_eval_complexity,
@@ -237,17 +239,23 @@ def register_eval_commands(eval_app: typer.Typer) -> None:
         repos_dir: Path = typer.Option(Path("corpus/repos"), "--repos-dir"),
         out: Path = typer.Option(Path("results/phase2/heldout_calls_sample.jsonl"), "--out"),
         seed: int = typer.Option(20260101, "--seed"),
-        per_language: int = typer.Option(15, "--per-language"),
+        per_language: int | None = typer.Option(
+            None,
+            "--per-language",
+            help="Items per language (defaults: calls=100, imports=50, tests=30).",
+        ),
         overlap: float = typer.Option(0.25, "--overlap"),
     ) -> None:
         """Draw a blind stratified annotation sample strictly from held-out repositories."""
+        default_per_lang = {"calls": 100, "imports": 50, "tests": 30}.get(kind, 50)
+        eff_per_lang = per_language if per_language is not None else default_per_lang
         summary = generate_blind_sample(
             manifest_path=manifest,
             repos_dir=repos_dir,
             out_jsonl=out,
             kind=kind,
             seed=seed,
-            per_language=per_language,
+            per_language=eff_per_lang,
             overlap_fraction=overlap,
         )
         typer.echo(json.dumps(summary, indent=2))
@@ -335,9 +343,95 @@ def register_eval_commands(eval_app: typer.Typer) -> None:
 
     @eval_app.command("report")
     def cmd_eval_report(
-        results_dir: Path = typer.Option(Path("results/phase2"), "--results-dir"),
+        phase: int = typer.Option(2, "--phase", help="Paper phase report: 2, 3, or 4."),
+        results_dir: Path | None = typer.Option(None, "--results-dir"),
         stage: str = typer.Option("final", "--stage", help="dev | final"),
     ) -> None:
-        """Regenerate T1-T10 CSV+TeX tables, F1-F7 plots, MANIFEST.json, and FINDINGS.md."""
-        res = generate_phase2_report(results_dir=results_dir, stage=stage)
+        """Regenerate paper tables, figures, MANIFEST.json, and FINDINGS.md for Phase 2, 3, or 4."""
+        if phase == 4:
+            from repolens.exp.guards import require_final_preconditions
+            from repolens.exp.report import generate_phase4_report
+            from repolens.qa.benchmark import qa_status_dashboard
+
+            if stage.lower() == "final":
+                try:
+                    require_final_preconditions()
+                except Exception as exc:
+                    typer.echo(str(exc), err=True)
+                    raise typer.Exit(code=2) from exc
+            rdir = results_dir if results_dir is not None else Path("results/phase4")
+            qa_st = qa_status_dashboard() if Path("bench/splits.json").is_file() else None
+            res = generate_phase4_report(out_dir=rdir, stage=stage, qa_status=qa_st)
+        elif phase == 3:
+            rdir = results_dir if results_dir is not None else Path("results/phase3")
+            res = generate_phase3_report(results_dir=rdir)
+        else:
+            rdir = results_dir if results_dir is not None else Path("results/phase2")
+            res = generate_phase2_report(results_dir=rdir, stage=stage)
         typer.echo(json.dumps(res, indent=2))
+
+    @eval_app.command("retrieval")
+    def cmd_eval_retrieval(
+        run: list[str] = typer.Option(..., "--run", help="SYSTEM=path/to/run.trec entries."),
+        qrels: Path = typer.Option(..., "--qrels"),
+        questions: Path = typer.Option(..., "--questions"),
+        splits: Path = typer.Option(Path("bench/splits.json"), "--splits"),
+        setting: str = typer.Option("end_to_end", "--setting", help="end_to_end | fixed_pool"),
+        out: Path = typer.Option(Path("results/phase3/raw/eval_retrieval.json"), "--out"),
+        seed: int = typer.Option(20260101, "--seed"),
+        resamples: int = typer.Option(10000, "--resamples"),
+        final: bool = typer.Option(False, "--final"),
+    ) -> None:
+        """Evaluate TREC retrieval runs against human qrels with cluster-bootstrap 95% CIs."""
+        run_map: dict[str, Path] = {}
+        for item in run:
+            if "=" not in item:
+                raise typer.BadParameter(f"Expected SYSTEM=path format, got '{item}'")
+            sname, rpath = item.split("=", 1)
+            run_map[sname.strip()] = Path(rpath.strip())
+        res = run_eval_retrieval(
+            runs=run_map,
+            qrels_path=qrels,
+            questions_path=questions,
+            splits_path=splits,
+            setting=setting,
+            out_path=out,
+            seed=seed,
+            n_resamples=resamples,
+            final=final,
+        )
+        typer.echo(json.dumps(res, indent=2))
+
+    @eval_app.command("retrieval-efficiency")
+    def cmd_eval_retrieval_efficiency(
+        bench_repos: Path = typer.Option(Path("bench/benchmark_repos.json"), "--bench-repos"),
+        dbs_dir: Path = typer.Option(Path("bench/dbs"), "--dbs-dir"),
+        repos_dir: Path = typer.Option(Path("corpus/repos"), "--repos-dir"),
+        splits: Path = typer.Option(Path("bench/splits.json"), "--splits"),
+        n_queries: int = typer.Option(1000, "--n-queries"),
+        out: Path = typer.Option(
+            Path("results/phase3/raw/eval_retrieval_efficiency.json"), "--out"
+        ),
+        seed: int = typer.Option(20260301, "--seed"),
+        final: bool = typer.Option(False, "--final"),
+    ) -> None:
+        """Run 1000-query latency & index-size efficiency benchmark across retrieval baselines."""
+        res = benchmark_retrieval_efficiency(
+            bench_repos_path=bench_repos,
+            dbs_dir=dbs_dir,
+            repos_dir=repos_dir,
+            splits_path=splits,
+            n_queries=n_queries,
+            out_path=out,
+            seed=seed,
+            final=final,
+        )
+        typer.echo(
+            json.dumps(
+                {
+                    "repos_measured": res["repos_measured"],
+                    "summary_latencies_ms": res["summary_latencies_ms"],
+                },
+                indent=2,
+            )
+        )

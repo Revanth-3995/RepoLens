@@ -142,7 +142,12 @@ def generate_phase2_report(
         edges = sum(int(x["edges_count"]) for x in grp)
         cov_all = round(sum(float(x["coverage_all"]) for x in grp) / len(grp), 3)
         cov_code = round(sum(float(x["coverage_code"]) for x in grp) / len(grp), 3)
-        t1_rows.append([lg, len(grp), seen, parsed, cov_all, cov_code, loc, nodes, edges])
+        clean_rate = round(
+            sum(float(x.get("clean_parse_rate", x["coverage_code"])) for x in grp) / len(grp), 3
+        )
+        t1_rows.append(
+            [lg, len(grp), seen, parsed, cov_all, cov_code, clean_rate, loc, nodes, edges]
+        )
     generated_files.extend(
         _write_table(
             tables_dir,
@@ -154,11 +159,12 @@ def generate_phase2_report(
                 "Parsed",
                 "CovAll",
                 "CovCode",
+                "CleanParse",
                 "LOC",
                 "Nodes",
                 "Edges",
             ],
-            t1_rows or [["no_data", 0, 0, 0, 0, 0, 0, 0, 0]],
+            t1_rows or [["no_data", 0, 0, 0, 0, 0, 0, 0, 0, 0]],
             "Phase 2 Corpus Composition and Coverage by Primary Language",
         )
     )
@@ -182,7 +188,10 @@ def generate_phase2_report(
             "T2_symbol_parity",
             ["Baseline", "RepoLensSyms", "BaselineSyms", "Matched", "CovOfBaseline", "BaselineCov"],
             t2_rows or [["no_data", 0, 0, 0, 0.0, 0.0]],
-            "Symbol Extraction Parity Against Offline Baselines (Identical File List)",
+            (
+                "Symbol Extraction Parity vs Offline Baselines (Identical File List; "
+                "python_ast_oracle parses raw .py files independently via stdlib ast)"
+            ),
         )
     )
 
@@ -350,10 +359,22 @@ def generate_phase2_report(
             else 0.0,
             1,
         )
+        rl_pg_wall = round(
+            statistics.median(
+                float(r.get("parse_graph_ms", r["phase1_wall_ms"])) for r in eff_rows
+            ),
+            1,
+        )
         rl_rss_mb = round(
             statistics.median(float(r["peak_rss_bytes"]) for r in eff_rows) / (1024 * 1024), 1
         )
         rl_kb_kloc = round(statistics.median(float(r["kb_per_kloc"]) for r in eff_rows), 1)
+        rl_defs_sec = round(
+            statistics.median(float(r.get("definitions_per_sec", 0.0)) for r in eff_rows), 1
+        )
+        rl_edges_sec = round(
+            statistics.median(float(r.get("edges_per_sec", 0.0)) for r in eff_rows), 1
+        )
         p1_rss_vals = [
             float(r.get("phase1_peak_rss_bytes", 0))
             for r in eff_rows
@@ -366,8 +387,37 @@ def generate_phase2_report(
             round(statistics.median(p1_rss_vals) / (1024 * 1024), 1) if p1_rss_vals else "-"
         )
         p1_kb_kloc: Any = round(statistics.median(p1_kb_vals), 1) if p1_kb_vals else "-"
-        t7_rows.append(["repolens_p1", len(eff_rows), rl_p1_wall, p1_rss_mb, p1_kb_kloc])
-        t7_rows.append(["repolens_p2", len(eff_rows), rl_med_wall, rl_rss_mb, rl_kb_kloc])
+        _subset_labels = {
+            "radon": "7 Python",
+            "pycg": "2 Python dev",
+        }
+        t7_rows.append(
+            [
+                "repolens_parse_graph",
+                "42 all",
+                len(eff_rows),
+                rl_pg_wall,
+                "-",
+                "-",
+                rl_defs_sec,
+                "-",
+            ]
+        )
+        t7_rows.append(
+            ["repolens_p1", "42 all", len(eff_rows), rl_p1_wall, p1_rss_mb, p1_kb_kloc, "-", "-"]
+        )
+        t7_rows.append(
+            [
+                "repolens_p2",
+                "42 all",
+                len(eff_rows),
+                rl_med_wall,
+                rl_rss_mb,
+                rl_kb_kloc,
+                rl_defs_sec,
+                rl_edges_sec,
+            ]
+        )
 
         bnames = sorted({bn for r in eff_rows for bn in r.get("baselines", {})})
         for bn in bnames:
@@ -383,14 +433,85 @@ def generate_phase2_report(
             med_w = round(statistics.median(float(v["wall_ms"]) for v in vals), 1)
             rss_vals = [float(v.get("peak_rss_bytes", 0)) for v in vals if v.get("peak_rss_bytes")]
             med_r = round(statistics.median(rss_vals) / (1024 * 1024), 1) if rss_vals else "-"
-            t7_rows.append([bn, len(vals), med_w, med_r, "-"])
+            med_ips = round(
+                statistics.median(
+                    float(v.get("items_count", 0)) / max(0.001, float(v["wall_ms"]) / 1000.0)
+                    for v in vals
+                ),
+                1,
+            )
+            sub_lbl = _subset_labels.get(bn, f"{len(vals)} matched")
+            t7_rows.append([bn, sub_lbl, len(vals), med_w, med_r, "-", med_ips, "-"])
     generated_files.extend(
         _write_table(
             tables_dir,
             "T7_efficiency_baselines",
-            ["Tool", "ReposMeasured", "MedianWallMs", "MedianPeakRSS_MB", "MedianKBPerKLOC"],
-            t7_rows or [["repolens_p2", 0, 0.0, 0.0, 0.0]],
-            "End-to-End Runtime, Peak RSS Memory, and Storage Efficiency vs Baselines",
+            [
+                "Tool",
+                "RepoSubset",
+                "ReposMeasured",
+                "MedianWallMs",
+                "MedianPeakRSS_MB",
+                "MedianKBPerKLOC",
+                "ItemsOrDefsPerSec",
+                "EdgesPerSec",
+            ],
+            t7_rows or [["repolens_p2", "0", 0, 0.0, 0.0, 0.0, 0.0, 0.0]],
+            "End-to-End Runtime, Peak RSS Memory, Throughput, and Storage Efficiency vs Baselines",
+        )
+    )
+
+    # T7b: Like-for-like matched-pair comparisons
+    t7b_rows: list[list[Any]] = []
+    if eff_rows:
+        for bn, scope, rl_key, sub_lbl in [
+            ("tree_sitter_tags", "symbols (parse+graph)", "parse_graph_ms", "42 all"),
+            ("ctags", "symbols (parse+graph)", "parse_graph_ms", "42 all"),
+            ("ripgrep", "regex symbol scan (parse+graph)", "parse_graph_ms", "42 all"),
+            ("aider_style", "full graph+resolution+ranking", "warm_median_wall_ms", "42 all"),
+            ("pycg", "Python call graph (full)", "warm_median_wall_ms", "2 Python dev"),
+        ]:
+            pairs = [
+                (
+                    float(r.get(rl_key, r["warm_median_wall_ms"])),
+                    float(r["baselines"][bn]["wall_ms"]),
+                )
+                for r in eff_rows
+                if bn in r.get("baselines", {})
+                and r["baselines"][bn].get("available")
+                and not r["baselines"][bn].get("failed")
+            ]
+            if not pairs:
+                continue
+            rl_m = round(statistics.median(p[0] for p in pairs), 1)
+            bl_m = round(statistics.median(p[1] for p in pairs), 1)
+            ratios = [p[0] / max(0.001, p[1]) for p in pairs]
+            t7b_rows.append(
+                [
+                    scope,
+                    bn,
+                    sub_lbl,
+                    len(pairs),
+                    rl_m,
+                    bl_m,
+                    f"{round(statistics.median(ratios), 2)}x",
+                ]
+            )
+    generated_files.extend(
+        _write_table(
+            tables_dir,
+            "T7b_like_for_like_pairs",
+            [
+                "ComparisonScope",
+                "Baseline",
+                "RepoSubset",
+                "MatchedRepos",
+                "RepoLensMedMs",
+                "BaselineMedMs",
+                "MedRatio",
+            ],
+            t7b_rows or [["no_data", "-", "-", 0, 0.0, 0.0, "-"]],
+            "Like-for-Like Matched-Pair Latency Comparisons by Equivalent Analysis Scope",
         )
     )
 
@@ -403,6 +524,8 @@ def generate_phase2_report(
                 g["commits_tested"],
                 g["median_full_wall_ms"],
                 g["median_incr_wall_ms"],
+                g.get("median_parse_ms", "-"),
+                g.get("median_resolve_ms", "-"),
                 f"{g['speedup_ratio']}x",
                 g["all_graph_hashes_identical"],
             ]
@@ -414,6 +537,8 @@ def generate_phase2_report(
                 s["touched_files"],
                 s["full_wall_ms"],
                 s["incr_wall_ms"],
+                "-",
+                "-",
                 f"{round(float(s['full_wall_ms']) / max(1.0, float(s['incr_wall_ms'])), 2)}x",
                 s["hash_match"],
             ]
@@ -422,9 +547,18 @@ def generate_phase2_report(
         _write_table(
             tables_dir,
             "T8_incremental_summary",
-            ["Workload", "StepsOrFiles", "FullMs", "IncrementalMs", "Speedup", "HashIdentical"],
-            t8_rows or [["no_data", 0, 0.0, 0.0, "1.0x", True]],
-            "Incremental Parsing Cache Speedup and Strict Graph-Hash Equivalence",
+            [
+                "Workload",
+                "StepsOrFiles",
+                "FullMs",
+                "IncrementalMs",
+                "WarmParseMs",
+                "WarmResolveMs",
+                "Speedup",
+                "HashIdentical",
+            ],
+            t8_rows or [["no_data", 0, 0.0, 0.0, "-", "-", "1.0x", True]],
+            "Incremental Parsing Cache Speedup (Stage Split) and Graph-Hash Equivalence",
         )
     )
 

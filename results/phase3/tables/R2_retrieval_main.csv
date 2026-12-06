@@ -1,0 +1,2 @@
+System,Queries,NDCG@10 [95% CI],MRR(>=1),MRR(==2),R@10,R@20,P@5,p_Holm
+pending_human_qrels,0,pending,-,-,-,-,-,-

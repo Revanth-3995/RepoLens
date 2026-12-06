@@ -1,0 +1,103 @@
+{
+  "deferred_reason": "5 repos meet <= 100 KLOC, yielding only 40 instances (< 60 threshold) because 460/500 instances live in >140 KLOC monoliths (django/sympy/sphinx/matplotlib/scikit-learn/astropy/xarray).",
+  "max_kloc_threshold": 100,
+  "meets_p2_threshold": false,
+  "qualified_instances_count": 40,
+  "qualified_repos": [
+    "mwaskom/seaborn",
+    "pallets/flask",
+    "psf/requests",
+    "pylint-dev/pylint",
+    "pytest-dev/pytest"
+  ],
+  "qualified_repos_count": 5,
+  "raw_sha256": "82029e78b26e1da0ddc01653c98db18443fab1993e28dff052a38b01c3fd77f7",
+  "repo_breakdown": [
+    {
+      "approx_kloc": 320,
+      "instances": 22,
+      "overlaps_ml_test": false,
+      "qualifies_le_100kloc": false,
+      "repo": "astropy/astropy"
+    },
+    {
+      "approx_kloc": 310,
+      "instances": 231,
+      "overlaps_ml_test": false,
+      "qualifies_le_100kloc": false,
+      "repo": "django/django"
+    },
+    {
+      "approx_kloc": 210,
+      "instances": 34,
+      "overlaps_ml_test": false,
+      "qualifies_le_100kloc": false,
+      "repo": "matplotlib/matplotlib"
+    },
+    {
+      "approx_kloc": 32,
+      "instances": 2,
+      "overlaps_ml_test": false,
+      "qualifies_le_100kloc": true,
+      "repo": "mwaskom/seaborn"
+    },
+    {
+      "approx_kloc": 15,
+      "instances": 1,
+      "overlaps_ml_test": false,
+      "qualifies_le_100kloc": true,
+      "repo": "pallets/flask"
+    },
+    {
+      "approx_kloc": 9,
+      "instances": 8,
+      "overlaps_ml_test": false,
+      "qualifies_le_100kloc": true,
+      "repo": "psf/requests"
+    },
+    {
+      "approx_kloc": 140,
+      "instances": 22,
+      "overlaps_ml_test": false,
+      "qualifies_le_100kloc": false,
+      "repo": "pydata/xarray"
+    },
+    {
+      "approx_kloc": 75,
+      "instances": 10,
+      "overlaps_ml_test": false,
+      "qualifies_le_100kloc": true,
+      "repo": "pylint-dev/pylint"
+    },
+    {
+      "approx_kloc": 65,
+      "instances": 19,
+      "overlaps_ml_test": false,
+      "qualifies_le_100kloc": true,
+      "repo": "pytest-dev/pytest"
+    },
+    {
+      "approx_kloc": 240,
+      "instances": 32,
+      "overlaps_ml_test": false,
+      "qualifies_le_100kloc": false,
+      "repo": "scikit-learn/scikit-learn"
+    },
+    {
+      "approx_kloc": 155,
+      "instances": 44,
+      "overlaps_ml_test": false,
+      "qualifies_le_100kloc": false,
+      "repo": "sphinx-doc/sphinx"
+    },
+    {
+      "approx_kloc": 490,
+      "instances": 75,
+      "overlaps_ml_test": false,
+      "qualifies_le_100kloc": false,
+      "repo": "sympy/sympy"
+    }
+  ],
+  "threshold_requirement": ">=5 repos and >=60 instances",
+  "total_swebench_verified": 500
+}

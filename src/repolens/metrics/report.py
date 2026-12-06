@@ -29,8 +29,8 @@ _IGNORED_VENDOR_CODES: frozenset[str] = frozenset(
 )
 
 
-def compute_coverages(graph: GraphIR) -> tuple[float, float, int, int]:
-    """Return (coverage_all, coverage_code, code_seen, code_parsed)."""
+def compute_coverages(graph: GraphIR) -> tuple[float, float, float, int, int, int]:
+    """Return coverage_all, coverage_code, clean_parse_rate, and file counts."""
     files = graph.files
     files_seen = len(files)
     covered_all = sum(
@@ -48,8 +48,10 @@ def compute_coverages(graph: GraphIR) -> tuple[float, float, int, int]:
     code_parsed = sum(
         1 for f in code_files if f.parse_status in (ParseStatus.PARSED, ParseStatus.PARTIAL)
     )
+    clean_parsed = sum(1 for f in code_files if f.parse_status == ParseStatus.PARSED)
     coverage_code = round(code_parsed / code_seen, 4) if code_seen > 0 else 1.0
-    return (coverage_all, coverage_code, code_seen, code_parsed)
+    clean_parse_rate = round(clean_parsed / code_seen, 4) if code_seen > 0 else 1.0
+    return (coverage_all, coverage_code, clean_parse_rate, code_seen, code_parsed, clean_parsed)
 
 
 def build_run_report(
@@ -78,7 +80,9 @@ def build_run_report(
     files_errored = sum(1 for f in files if f.parse_status == ParseStatus.ERROR)
 
     covered = files_parsed + files_partial
-    coverage_all, coverage_code, code_seen, code_parsed = compute_coverages(graph)
+    coverage_all, coverage_code, clean_parse_rate, code_seen, code_parsed, clean_parsed = (
+        compute_coverages(graph)
+    )
 
     loc_total = sum(f.loc_total for f in files)
     loc_code = sum(f.loc_code for f in files)
@@ -109,9 +113,11 @@ def build_run_report(
         "files_errored": files_errored,
         "code_files_seen": code_seen,
         "code_files_parsed": code_parsed,
+        "code_files_clean_parsed": clean_parsed,
         "coverage": coverage_all,
         "coverage_all": coverage_all,
         "coverage_code": coverage_code,
+        "clean_parse_rate": clean_parse_rate,
         "loc": {
             "total": loc_total,
             "code": loc_code,
@@ -178,8 +184,10 @@ def write_bench_csv(rows: list[dict[str, Any]], out_path: Path) -> None:
         "files_errored",
         "code_files_seen",
         "code_files_parsed",
+        "code_files_clean_parsed",
         "coverage_all",
         "coverage_code",
+        "clean_parse_rate",
         "loc_total",
         "loc_code",
         "loc_comment",

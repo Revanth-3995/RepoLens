@@ -20,6 +20,19 @@ bench_out*/
 *.db-wal
 *.db-shm
 *.sqlite
+retrieval_cache/
+.dense_proxy_cache/
+.sample_cache/
+*.emb.npy
+*.idx.pkl.gz
+bench/dbs/
+results/phase2/.sample_tmp/
+results/phase3/features/
+results/phase4/cache/
+results/phase4/datasets/
+results/phase4/models/
+bench/weak/*.jsonl
+bench/secondary/*.jsonl
 
 # OS / Editors
 .DS_Store

@@ -1,0 +1,13 @@
+\begin{table}[htbp]
+\centering
+\caption{Offline Dense Embedding Proxy Selection on Dev Repositories (O7)}
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Model} & \textbf{Params} & \textbf{Licence} & \textbf{ProxyMRR10} & \textbf{DocsPerSec} & \textbf{Chosen} \\
+\midrule
+sentence-transformers/all-MiniLM-L6-v2 & 22.7M & Apache-2.0 & 0.6074 & 23.7 & False \\
+BAAI/bge-small-en-v1.5 & 33.4M & MIT & 0.6393 & 10.9 & False \\
+intfloat/e5-small-v2 & 33.4M & MIT & 0.6838 & 11.8 & True \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -58,7 +58,8 @@ def get_snapshot_stats(store: SQLiteStore, snapshot_id: str | None = None) -> di
         """
         SELECT
             COUNT(*) AS code_seen,
-            SUM(CASE WHEN parse_status IN ('parsed', 'partial') THEN 1 ELSE 0 END) AS code_parsed
+            SUM(CASE WHEN parse_status IN ('parsed', 'partial') THEN 1 ELSE 0 END) AS code_parsed,
+            SUM(CASE WHEN parse_status = 'parsed' THEN 1 ELSE 0 END) AS code_clean_parsed
         FROM files f
         WHERE f.snapshot_id = ?
           AND f.tier >= 1
@@ -76,7 +77,9 @@ def get_snapshot_stats(store: SQLiteStore, snapshot_id: str | None = None) -> di
     ).fetchone()
     code_seen = int(code_row["code_seen"]) if code_row else 0
     code_parsed = int(code_row["code_parsed"] or 0) if code_row else 0
+    code_clean_parsed = int(code_row["code_clean_parsed"] or 0) if code_row else 0
     coverage_code = round(code_parsed / code_seen, 4) if code_seen > 0 else 1.0
+    clean_parse_rate = round(code_clean_parsed / code_seen, 4) if code_seen > 0 else 1.0
 
     return {
         "snapshot": {
@@ -90,6 +93,8 @@ def get_snapshot_stats(store: SQLiteStore, snapshot_id: str | None = None) -> di
             "coverage": round(coverage, 4),
             "coverage_all": round(coverage, 4),
             "coverage_code": coverage_code,
+            "clean_parse_rate": clean_parse_rate,
+            "code_files_clean_parsed": code_clean_parsed,
         },
         "files_by_language": [dict(r) for r in files_by_lang],
         "nodes_by_kind": [dict(r) for r in nodes_by_kind],

@@ -23,13 +23,19 @@ from repolens.adapters.ts_utils import get_grammar_versions
 from repolens.config import DEFAULT_MAX_FILE_SIZE_BYTES, DEFAULT_RANDOM_SEED, IndexConfig
 from repolens.eval.cli import register_eval_commands
 from repolens.eval.corpus import check_heldout_leakage, load_manifest_roles
+from repolens.exp.cli import register_exp_commands
+from repolens.features.cli import register_features_commands
 from repolens.metrics.report import compare_bench_csvs, write_bench_csv
 from repolens.pipeline import index_codebase
+from repolens.qa.cli import register_qa_commands
+from repolens.rank.cli import register_rank_commands
 from repolens.resolve.base import ResolutionOptions
 from repolens.resolve.registry import ProviderRegistry, resolve_database
+from repolens.retrieve.cli import register_retrieve_commands
 from repolens.store import SQLiteStore, get_snapshot_stats, search_symbols
 from repolens.store.degrade import degrade_snapshot_edges
 from repolens.store.queries import get_function_metrics_summary
+from repolens.store.views import shuffle_snapshot_edges
 
 app = typer.Typer(
     name="repolens",
@@ -37,9 +43,26 @@ app = typer.Typer(
     no_args_is_help=True,
 )
 providers_app = typer.Typer(name="providers", help="Inspect resolution providers.")
-eval_app = typer.Typer(name="eval", help="RQ-A evaluation harness and paper artifacts.")
+graph_app = typer.Typer(name="graph", help="Read-only graph views and transformations.")
+retrieve_app = typer.Typer(name="retrieve", help="Deterministic offline code retrieval engine.")
+features_app = typer.Typer(name="features", help="Frozen 41-feature candidate matrix extractor.")
+qa_app = typer.Typer(name="qa", help="Human-annotated retrieval benchmark & split guardrails.")
+rank_app = typer.Typer(name="rank", help="Supervised ranker dataset, CV training, and inference.")
+exp_app = typer.Typer(name="exp", help="Phase 4 controlled experiments, guards, and paper outputs.")
+eval_app = typer.Typer(name="eval", help="RQ-A/RQ-B evaluation harness and paper artifacts.")
 app.add_typer(providers_app, name="providers")
+app.add_typer(graph_app, name="graph")
+app.add_typer(retrieve_app, name="retrieve")
+app.add_typer(features_app, name="features")
+app.add_typer(qa_app, name="qa")
+app.add_typer(rank_app, name="rank")
+app.add_typer(exp_app, name="exp")
 app.add_typer(eval_app, name="eval")
+register_retrieve_commands(retrieve_app)
+register_features_commands(features_app)
+register_qa_commands(qa_app)
+register_rank_commands(rank_app)
+register_exp_commands(exp_app)
 register_eval_commands(eval_app)
 
 
@@ -425,8 +448,14 @@ def cmd_bench(
                 "files_errored": last["files_errored"],
                 "code_files_seen": last.get("code_files_seen", last["files_seen"]),
                 "code_files_parsed": last.get("code_files_parsed", last["files_parsed"]),
+                "code_files_clean_parsed": last.get(
+                    "code_files_clean_parsed", last["files_parsed"]
+                ),
                 "coverage_all": last.get("coverage_all", last["coverage"]),
                 "coverage_code": last.get("coverage_code", last["coverage"]),
+                "clean_parse_rate": last.get(
+                    "clean_parse_rate", last.get("coverage_code", last["coverage"])
+                ),
                 "loc_total": last["loc"]["total"],
                 "loc_code": last["loc"]["code"],
                 "loc_comment": last["loc"]["comment"],
@@ -468,13 +497,32 @@ def cmd_eval_guard(
     manifest: Path = typer.Option(Path("corpus/manifest.yaml"), "--manifest"),
     tests_dir: Path = typer.Option(Path("tests"), "--tests-dir"),
 ) -> None:
-    """Verify no held-out repository paths appear inside tests/ or tests/fixtures/."""
+    """Verify no held-out or test-split repository paths appear inside tests/ or tests/fixtures/."""
     violations = check_heldout_leakage(manifest, tests_dir)
     if violations:
         for v in violations:
             typer.echo(f"[LEAKAGE VIOLATION] {v}", err=True)
         raise typer.Exit(code=1)
-    typer.echo("OK: zero held-out repository references found in tests/.")
+    typer.echo("OK: zero held-out/test-split repository references found in tests/.")
+
+
+@graph_app.command("shuffle")
+def cmd_graph_shuffle(
+    db: Path = typer.Option(..., "--db", help="Path to repolens.db."),
+    seed: int = typer.Option(20260101, "--seed"),
+    out_view: str = typer.Option("shuffled_edges", "--out-view"),
+    snapshot: str | None = typer.Option(None, "--snapshot"),
+    out_json: Path | None = typer.Option(None, "--out-json"),
+) -> None:
+    """Create a degree-preserving shuffled edge VIEW without mutating snapshots or `edges`."""
+    res = shuffle_snapshot_edges(
+        db,
+        seed=seed,
+        out_view=out_view,
+        snapshot_id=snapshot,
+        out_json=out_json,
+    )
+    typer.echo(json.dumps(res, indent=2, sort_keys=True))
 
 
 def _measure_startup_ms(repeats: int = 3) -> float:

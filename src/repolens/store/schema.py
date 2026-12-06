@@ -242,6 +242,47 @@ CREATE INDEX IF NOT EXISTS idx_function_metrics_cyc
     ON function_metrics(snapshot_id, cyclomatic DESC);
 """
 
+SCHEMA_V3_TABLES_DDL: str = """
+CREATE TABLE IF NOT EXISTS retrieval_caches (
+    snapshot_id      TEXT NOT NULL REFERENCES snapshots(id) ON DELETE CASCADE,
+    cache_kind       TEXT NOT NULL,
+    tokenizer_hash   TEXT NOT NULL,
+    model_id         TEXT NOT NULL DEFAULT '',
+    cache_path       TEXT NOT NULL,
+    doc_count        INTEGER NOT NULL,
+    created_at       TEXT NOT NULL,
+    PRIMARY KEY (snapshot_id, cache_kind, tokenizer_hash, model_id)
+);
+
+CREATE TABLE IF NOT EXISTS edge_views (
+    snapshot_id      TEXT NOT NULL REFERENCES snapshots(id) ON DELETE CASCADE,
+    view_name        TEXT NOT NULL,
+    view_kind        TEXT NOT NULL CHECK (view_kind IN ('degraded', 'shuffled')),
+    params_json      TEXT NOT NULL,
+    edge_count       INTEGER NOT NULL,
+    created_at       TEXT NOT NULL,
+    PRIMARY KEY (snapshot_id, view_name)
+);
+
+CREATE TABLE IF NOT EXISTS feature_runs (
+    run_id           TEXT PRIMARY KEY,
+    snapshot_id      TEXT NOT NULL REFERENCES snapshots(id) ON DELETE CASCADE,
+    edge_view        TEXT NOT NULL,
+    feature_version  TEXT NOT NULL,
+    query_count      INTEGER NOT NULL,
+    row_count        INTEGER NOT NULL,
+    output_path      TEXT NOT NULL,
+    manifest_hash    TEXT NOT NULL,
+    created_at       TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_edge_views_snapshot
+    ON edge_views(snapshot_id, view_kind);
+
+CREATE INDEX IF NOT EXISTS idx_feature_runs_snapshot
+    ON feature_runs(snapshot_id, edge_view);
+"""
+
 
 def apply_pragmas(conn: sqlite3.Connection) -> None:
     """Apply standard WAL and foreign key pragmas on an open SQLite connection."""

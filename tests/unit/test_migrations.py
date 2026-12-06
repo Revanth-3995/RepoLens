@@ -53,8 +53,10 @@ def test_v1_database_upgrades_cleanly_to_v2(tmp_path: Path) -> None:
     conn.close()
 
     with SQLiteStore(db_path) as store:
+        from repolens.store.migrations import CURRENT_SCHEMA_VERSION
+
         ver = store.connection.execute("SELECT MAX(version) FROM schema_migrations").fetchone()[0]
-        assert ver == 2
+        assert ver == CURRENT_SCHEMA_VERSION >= 2
         tables = {
             r[0]
             for r in store.connection.execute(

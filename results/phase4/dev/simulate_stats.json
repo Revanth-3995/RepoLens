@@ -1,0 +1,25 @@
+{
+  "icc": 0.1,
+  "n_repos": 22,
+  "null_calibration": {
+    "bootstrap_rejection_rate": 0.025,
+    "ci_95_coverage": 0.9667,
+    "mean_estimated_diff": -0.000581,
+    "n_sims": 120,
+    "true_effect": 0.0,
+    "wilcoxon_rejection_rate": 0.075
+  },
+  "planted_power": {
+    "bootstrap_rejection_rate": 0.9583,
+    "ci_95_coverage": 0.9583,
+    "mean_estimated_diff": 0.08229,
+    "n_sims": 120,
+    "true_effect": 0.08,
+    "wilcoxon_rejection_rate": 0.975
+  },
+  "power_ok": true,
+  "queries_per_repo": 8,
+  "sd_total": 0.18,
+  "seed": 20260101,
+  "type1_ok": true
+}

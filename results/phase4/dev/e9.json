@@ -1,0 +1,114 @@
+{
+  "b6_recall_10": null,
+  "b7_recall_10": null,
+  "evaluated_instances_count": 0,
+  "evaluated_repos": [],
+  "instances": [],
+  "max_kloc": 350,
+  "meets_repo_threshold": true,
+  "min_repos_target": 6,
+  "qualified_instances_count": 425,
+  "qualified_repos": [
+    "astropy/astropy",
+    "django/django",
+    "matplotlib/matplotlib",
+    "mwaskom/seaborn",
+    "pallets/flask",
+    "psf/requests",
+    "pydata/xarray",
+    "pylint-dev/pylint",
+    "pytest-dev/pytest",
+    "scikit-learn/scikit-learn",
+    "sphinx-doc/sphinx"
+  ],
+  "qualified_repos_count": 11,
+  "screened_repos": [
+    {
+      "approx_kloc": 320,
+      "instances": 22,
+      "overlaps_test": false,
+      "qualifies": true,
+      "repo": "astropy/astropy"
+    },
+    {
+      "approx_kloc": 310,
+      "instances": 231,
+      "overlaps_test": false,
+      "qualifies": true,
+      "repo": "django/django"
+    },
+    {
+      "approx_kloc": 210,
+      "instances": 34,
+      "overlaps_test": false,
+      "qualifies": true,
+      "repo": "matplotlib/matplotlib"
+    },
+    {
+      "approx_kloc": 32,
+      "instances": 2,
+      "overlaps_test": false,
+      "qualifies": true,
+      "repo": "mwaskom/seaborn"
+    },
+    {
+      "approx_kloc": 15,
+      "instances": 1,
+      "overlaps_test": false,
+      "qualifies": true,
+      "repo": "pallets/flask"
+    },
+    {
+      "approx_kloc": 9,
+      "instances": 8,
+      "overlaps_test": false,
+      "qualifies": true,
+      "repo": "psf/requests"
+    },
+    {
+      "approx_kloc": 140,
+      "instances": 22,
+      "overlaps_test": false,
+      "qualifies": true,
+      "repo": "pydata/xarray"
+    },
+    {
+      "approx_kloc": 75,
+      "instances": 10,
+      "overlaps_test": false,
+      "qualifies": true,
+      "repo": "pylint-dev/pylint"
+    },
+    {
+      "approx_kloc": 65,
+      "instances": 19,
+      "overlaps_test": false,
+      "qualifies": true,
+      "repo": "pytest-dev/pytest"
+    },
+    {
+      "approx_kloc": 240,
+      "instances": 32,
+      "overlaps_test": false,
+      "qualifies": true,
+      "repo": "scikit-learn/scikit-learn"
+    },
+    {
+      "approx_kloc": 155,
+      "instances": 44,
+      "overlaps_test": false,
+      "qualifies": true,
+      "repo": "sphinx-doc/sphinx"
+    },
+    {
+      "approx_kloc": 490,
+      "instances": 75,
+      "overlaps_test": false,
+      "qualifies": false,
+      "repo": "sympy/sympy"
+    }
+  ],
+  "status": "audit_only_clones_not_present",
+  "subset_jsonl": "bench\\secondary\\swebench_e9_350kloc.jsonl",
+  "subset_sha256": "49b0ad0759bbbe980161a7bd1acc407c14c5bc64b122644459d56ed4d2421e01"
+}

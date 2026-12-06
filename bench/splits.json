@@ -1,0 +1,169 @@
+{
+  "fold_members": {
+    "0": [
+      "llhttp",
+      "retrofit",
+      "sinon",
+      "testify",
+      "zustand"
+    ],
+    "1": [
+      "chi",
+      "click",
+      "immer",
+      "jansson",
+      "spark"
+    ],
+    "2": [
+      "httpx",
+      "moshi",
+      "viper",
+      "yaml-cpp"
+    ],
+    "3": [
+      "doctest",
+      "express",
+      "pytest-dev",
+      "zap"
+    ],
+    "4": [
+      "fmt",
+      "gson",
+      "hono",
+      "yargs"
+    ]
+  },
+  "folds": {
+    "chi": 1,
+    "click": 1,
+    "doctest": 3,
+    "express": 3,
+    "fmt": 4,
+    "gson": 4,
+    "hono": 4,
+    "httpx": 2,
+    "immer": 1,
+    "jansson": 1,
+    "llhttp": 0,
+    "moshi": 2,
+    "pytest-dev": 3,
+    "retrofit": 0,
+    "sinon": 0,
+    "spark": 1,
+    "testify": 0,
+    "viper": 2,
+    "yaml-cpp": 2,
+    "yargs": 4,
+    "zap": 3,
+    "zustand": 0
+  },
+  "n_folds": 5,
+  "seed": 20260301,
+  "splits_sha256": "c8d42d688c4883f2863f51e816d98333948d1f4338a48857bdc2100d55243d61",
+  "test": [
+    "axios",
+    "cobra",
+    "javapoet",
+    "ky",
+    "libuv",
+    "rich",
+    "spdlog",
+    "typer"
+  ],
+  "test_details": [
+    {
+      "eval_role": "heldout",
+      "func_count": 1650,
+      "language": "c",
+      "loc_code": 97717,
+      "name": "libuv"
+    },
+    {
+      "eval_role": "heldout",
+      "func_count": 1234,
+      "language": "cpp",
+      "loc_code": 27863,
+      "name": "spdlog"
+    },
+    {
+      "eval_role": "heldout",
+      "func_count": 250,
+      "language": "go",
+      "loc_code": 15045,
+      "name": "cobra"
+    },
+    {
+      "eval_role": "heldout",
+      "func_count": 397,
+      "language": "java",
+      "loc_code": 11217,
+      "name": "javapoet"
+    },
+    {
+      "eval_role": "heldout",
+      "func_count": 749,
+      "language": "javascript",
+      "loc_code": 71548,
+      "name": "axios"
+    },
+    {
+      "eval_role": "heldout",
+      "func_count": 980,
+      "language": "python",
+      "loc_code": 60115,
+      "name": "rich"
+    },
+    {
+      "eval_role": "heldout",
+      "func_count": 1395,
+      "language": "python",
+      "loc_code": 38333,
+      "name": "typer"
+    },
+    {
+      "eval_role": "heldout",
+      "func_count": 387,
+      "language": "typescript",
+      "loc_code": 34439,
+      "name": "ky"
+    }
+  ],
+  "trainval": [
+    "chi",
+    "click",
+    "doctest",
+    "express",
+    "fmt",
+    "gson",
+    "hono",
+    "httpx",
+    "immer",
+    "jansson",
+    "llhttp",
+    "moshi",
+    "pytest-dev",
+    "retrofit",
+    "sinon",
+    "spark",
+    "testify",
+    "viper",
+    "yaml-cpp",
+    "yargs",
+    "zap",
+    "zustand"
+  ],
+  "weak_only": [
+    "attrs",
+    "chalk",
+    "cjson",
+    "commander",
+    "date-fns",
+    "fastapi",
+    "gin",
+    "koa",
+    "nlohmann-json",
+    "picocli",
+    "sds",
+    "zod"
+  ]
+}

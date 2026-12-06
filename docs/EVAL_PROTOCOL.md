@@ -68,3 +68,38 @@ Metrics computed:
 
 Every raw evaluation artifact under `results/phase2/raw/` records:
 `repolens_commit`, `git_dirty`, `corpus_lock_hash`, `tool_versions`, `os_cpu_ram`, `python_version`, `seed`, and `timestamp`.
+
+---
+
+## 9. Phase 2 Held-Out Exposure Disclosure & O2-AMENDMENT
+
+Strict exposure log and split integrity across Phases 2–4:
+- **Phase 2 development & profiling exposure** (all recorded in `docs/DECISIONS.md`):
+  - **Task A2 (`D-2-02`)** macro-neutralisation error classification/before-after counts inspected partial-parse summaries on `doctest` (`dev`, `train`), `cjson` (`heldout`, `weak_only`), and `fmt` (`heldout`, originally `TEST`, now moved to `TRAINVAL fold 4` under `O2-AMENDMENT`).
+  - **Task A3 (`D-2-03`)** skip-reason inspection on `httpx` (`heldout`, `train`: 10 binary doc images).
+  - **Task A6 (`D-2-05`)** runtime `cProfile` hotspot profiling on `gson` (`heldout`, `train`), `fmt` (`heldout`, moved to `TRAINVAL fold 4`), `rich` (`heldout`, **`TEST`** — CPU timing/hotspot profiling only, no symbol/edge inspection), and `zod` (`heldout`, `weak_only`).
+  - **Task F1 (`D-2-06`)** `--jobs` scaling strictly on `dev` repos (`click`, `chi`, `doctest`, `hono`, `picocli`).
+- **O2-AMENDMENT applied prior to Phase 4 human annotation** (`0` TEST questions/labels existed):
+  - Replaced `fmt` in `TEST` with `spdlog` (`cpp`, `eval_role=heldout`, `func_count=1234 >= 200`, `30` clean-parsed / `158` Tier-1 files); moved `fmt` into `TRAINVAL fold 4`. Re-locked `bench/splits.json` (`splits_sha256: c8d42d688c4883f2863f51e816d98333948d1f4338a48857bdc2100d55243d61`) and updated `corpus/manifest.yaml`.
+  - Remaining exposure on `TEST`: `rich` received read-only `cProfile` timing measurement in Phase 2 (`D-2-05`) with zero rule changes tailored to `rich`; `spdlog` was indexed only for aggregate corpus statistics.
+- **Blind held-out sample items**: strip `status`, `dst`, `candidates`, `method`, and `provenance` cleanly prior to human annotation (`gold_scores: null`).
+
+---
+
+## 10. Phase 3–4 RQ-B Evaluation Protocol (O1–O15)
+
+1. **Corpus & Split Isolation**:
+   - `bench/splits.json` locks 8 `TEST` repos (`axios`, `cobra`, `javapoet`, `ky`, `libuv`, `rich`, `spdlog`, `typer` — all `eval_role=heldout`), 22 5-fold stratified `TRAINVAL` repos (including `fmt` in fold 4), and 12 `weak_only` repos under `splits_sha256`.
+   - Every ML, tuning, and efficiency workflow blocks `ml_split=test` repos unless `--final` is passed, which logs an immutable entry to `bench/test_access.log`.
+   - `repolens eval guard` fails CI if either `eval_role=heldout` or `ml_split=test` repos appear in `tests/`.
+2. **Human-Only Gold Policy**:
+   - Models and LLMs never author evaluation questions or relevance judgements. Automated tests use synthetic/fixture repos only (`tests/fixtures/`).
+3. **Retrieval Metrics (O6)**:
+   - Primary metric: graded `NDCG@10` with exponential gain $(2^{\text{rel}} - 1) / \log_2(\text{rank} + 1)$.
+   - Secondary metrics: `MRR` (`rel >= 1` and strict `rel == 2`), `Recall@10`, `Recall@20`, `Precision@5`, `pool_recall`, and `judged@10`.
+   - Evaluation settings: primary `end_to_end` (full corpus ranking), secondary `fixed_pool` (reranking within judged pool).
+   - Inference: 10,000-resample repository-cluster bootstrap 95% CIs, two-sided paired Wilcoxon signed-rank tests, and Holm-Bonferroni adjustment across baselines.
+4. **Offline Dense Model Protocol (O7)**:
+   - Optional `[dense]` extra only (`torch` CPU + `sentence-transformers`), never required in core. Candidate models evaluated strictly on `eval_role=dev` TRAIN repos by docstring-first-sentence proxy MRR (`local_files_only=True` at retrieval/eval time), choosing the smallest model within 2 MRR points (0.020) of the best.
+5. **Supervised Ranking, Confirmatory Testing & Final Gate (O9–O15, Task F)**:
+   - See pre-registered [ANALYSIS_PLAN.md](ANALYSIS_PLAN.md), [RANKING.md](RANKING.md), and [EXPERIMENTS.md](EXPERIMENTS.md). All confirmatory statistics use two-stage cluster bootstrap (10,000 resamples, seed `20260101`), per-repo Wilcoxon signed-rank tests, and Holm–Bonferroni correction across `{H1, H1b, H1c}`. Single-shot `TEST` evaluation is blocked unless all 5 Task F preconditions pass.

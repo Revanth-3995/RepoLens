@@ -1,16 +1,16 @@
 {
   "metadata": {
-    "corpus_lock_sha256": "1bfbd2e16225fdb2529582bd88272d241956120c2d518e1fbc9f6b4dd715e692",
+    "corpus_lock_sha256": "aab92f11dfdb72d9f628927cd8231f14d8b486579af580726441937853af2ca5",
     "cpu_count": 12,
-    "git_commit": null,
-    "git_dirty": false,
+    "git_commit": "e3fce9628f228acc8467cebb0810c8aeb82c62d5",
+    "git_dirty": true,
     "machine": "AMD64",
     "os": "Windows-11-10.0.26300-SP0",
     "python_version": "3.13.3",
     "ram_bytes": 16890978304,
     "repolens_version": "0.1.0",
     "seed": 20260101,
-    "timestamp_utc": "2026-12-05T09:06:50.159630+00:00",
+    "timestamp_utc": "2026-12-05T11:45:25.657955+00:00",
     "tools": {
       "aider_chat": {
         "available": false,
@@ -26,7 +26,7 @@
       },
       "ctags": {
         "available": true,
-        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\AppData\\Local\\Microsoft\\WinGet\\Packages\\UniversalCtags.Ctags_Microsoft.Winget.Source_8wekyb3d8bbwe\\ctags.exe",
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\AppData\\Local\\Microsoft\\WinGet\\Packages\\UniversalCtags.Ctags_Microsoft.Winget.Source_8wekyb3d8bbwe\\.\\ctags.EXE",
         "note": "",
         "version": "Universal Ctags 6.1.0(v6.1.0), Copyright (C) 2015-2023 Universal Ctags Team"
       },
@@ -50,7 +50,7 @@
       },
       "ripgrep": {
         "available": true,
-        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BurntSushi.ripgrep.MSVC_Microsoft.Winget.Source_8wekyb3d8bbwe\\ripgrep-16.0.0-x86_64-pc-windows-msvc\\rg.exe",
+        "binary_path": "C:\\Users\\REVANTH VISHNU REDDY\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BurntSushi.ripgrep.MSVC_Microsoft.Winget.Source_8wekyb3d8bbwe\\ripgrep-16.0.0-x86_64-pc-windows-msvc\\rg.EXE",
         "note": "",
         "version": "ripgrep 16.0.0 (rev 669cb4c755)"
       },
@@ -105,6 +105,14 @@
           "repolens_count": 2093,
           "repolens_coverage_of_baseline": 0.999522
         },
+        "python_ast_oracle": {
+          "available": true,
+          "baseline_count": 2093,
+          "baseline_coverage_of_repolens": 1.0,
+          "matched_count": 2093,
+          "repolens_count": 2093,
+          "repolens_coverage_of_baseline": 1.0
+        },
         "ripgrep": {
           "available": true,
           "baseline_count": 2107,
@@ -128,6 +136,14 @@
       "repo": "httpx",
       "tools": {
         "ctags": {
+          "available": true,
+          "baseline_count": 1241,
+          "baseline_coverage_of_repolens": 1.0,
+          "matched_count": 1241,
+          "repolens_count": 1241,
+          "repolens_coverage_of_baseline": 1.0
+        },
+        "python_ast_oracle": {
           "available": true,
           "baseline_count": 1241,
           "baseline_coverage_of_repolens": 1.0,
@@ -165,6 +181,14 @@
           "repolens_count": 2096,
           "repolens_coverage_of_baseline": 1.0
         },
+        "python_ast_oracle": {
+          "available": true,
+          "baseline_count": 2096,
+          "baseline_coverage_of_repolens": 1.0,
+          "matched_count": 2096,
+          "repolens_count": 2096,
+          "repolens_coverage_of_baseline": 1.0
+        },
         "ripgrep": {
           "available": true,
           "baseline_count": 2103,
@@ -195,6 +219,14 @@
           "repolens_count": 7439,
           "repolens_coverage_of_baseline": 0.999463
         },
+        "python_ast_oracle": {
+          "available": true,
+          "baseline_count": 7408,
+          "baseline_coverage_of_repolens": 0.995833,
+          "matched_count": 7408,
+          "repolens_count": 7439,
+          "repolens_coverage_of_baseline": 1.0
+        },
         "ripgrep": {
           "available": true,
           "baseline_count": 7483,
@@ -218,6 +250,14 @@
       "repo": "pytest-dev",
       "tools": {
         "ctags": {
+          "available": true,
+          "baseline_count": 1005,
+          "baseline_coverage_of_repolens": 1.0,
+          "matched_count": 1005,
+          "repolens_count": 1005,
+          "repolens_coverage_of_baseline": 1.0
+        },
+        "python_ast_oracle": {
           "available": true,
           "baseline_count": 1005,
           "baseline_coverage_of_repolens": 1.0,
@@ -255,6 +295,14 @@
           "repolens_count": 2527,
           "repolens_coverage_of_baseline": 0.999209
         },
+        "python_ast_oracle": {
+          "available": true,
+          "baseline_count": 2505,
+          "baseline_coverage_of_repolens": 0.991294,
+          "matched_count": 2505,
+          "repolens_count": 2527,
+          "repolens_coverage_of_baseline": 1.0
+        },
         "ripgrep": {
           "available": true,
           "baseline_count": 2607,
@@ -278,6 +326,14 @@
       "repo": "attrs",
       "tools": {
         "ctags": {
+          "available": true,
+          "baseline_count": 1833,
+          "baseline_coverage_of_repolens": 0.94582,
+          "matched_count": 1833,
+          "repolens_count": 1938,
+          "repolens_coverage_of_baseline": 1.0
+        },
+        "python_ast_oracle": {
           "available": true,
           "baseline_count": 1833,
           "baseline_coverage_of_repolens": 0.94582,
@@ -1469,6 +1525,13 @@
       "repolens_coverage_of_baseline": 0.999616,
       "rl": 18339
     },
+    "python:python_ast_oracle": {
+      "baseline_coverage_of_repolens": 0.991384,
+      "matched": 18181,
+      "other": 18181,
+      "repolens_coverage_of_baseline": 1.0,
+      "rl": 18339
+    },
     "python:ripgrep": {
       "baseline_coverage_of_repolens": 0.998364,
       "matched": 18309,
@@ -1512,6 +1575,13 @@
       "other": 101113,
       "repolens_coverage_of_baseline": 0.739094,
       "rl": 91754
+    },
+    "python_ast_oracle": {
+      "baseline_coverage_of_repolens": 0.991384,
+      "matched": 18181,
+      "other": 18181,
+      "repolens_coverage_of_baseline": 1.0,
+      "rl": 18339
     },
     "ripgrep": {
       "baseline_coverage_of_repolens": 0.391024,

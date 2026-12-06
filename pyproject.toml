@@ -39,6 +39,16 @@ eval = [
     "lizard>=1.17.13",
     "radon>=6.0.1",
 ]
+dense = [
+    "torch>=2.3.0",
+    "sentence-transformers>=3.0.0",
+    "numpy>=1.26.0",
+]
+rank = [
+    "scikit-learn>=1.5.0",
+    "lightgbm>=4.5.0",
+    "numpy>=1.26.0",
+]
 
 [project.scripts]
 repolens = "repolens.cli:app"
@@ -49,10 +59,12 @@ packages = ["src/repolens"]
 [tool.hatch.build.targets.wheel.force-include]
 "src/repolens/adapters/queries" = "repolens/adapters/queries"
 "src/repolens/metrics/decision_points.yaml" = "repolens/metrics/decision_points.yaml"
+"src/repolens/retrieve/stoplists.json" = "repolens/retrieve/stoplists.json"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+markers = ["slow: marks slow benchmark tests"]
 
 [tool.ruff]
 target-version = "py311"
@@ -86,5 +98,9 @@ module = [
     "tree_sitter_go",
     "tree_sitter_c",
     "tree_sitter_cpp",
+    "sklearn",
+    "sklearn.*",
+    "lightgbm",
+    "lightgbm.*",
 ]
 ignore_missing_imports = true

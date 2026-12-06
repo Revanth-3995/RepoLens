@@ -1,0 +1,11 @@
+# Human-authored benchmark questions ONLY (never AI-generated or model-extracted).
+# Allowed categories: exact_symbol | behaviour_how | control_flow | dependency | error_path | test_coverage
+# Expected entry format inside `questions:`:
+#   - qid: <repo>_001
+#     text: "Where is ... handled?"
+#     category: behaviour_how
+#     difficulty: medium   # easy | medium | hard
+#     notes: ""
+repo: javapoet
+language: java
+questions: []

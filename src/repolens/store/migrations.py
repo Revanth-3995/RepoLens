@@ -5,9 +5,9 @@ from __future__ import annotations
 import sqlite3
 from datetime import UTC, datetime
 
-from repolens.store.schema import SCHEMA_V1_DDL, SCHEMA_V2_TABLES_DDL
+from repolens.store.schema import SCHEMA_V1_DDL, SCHEMA_V2_TABLES_DDL, SCHEMA_V3_TABLES_DDL
 
-CURRENT_SCHEMA_VERSION = 2
+CURRENT_SCHEMA_VERSION = 3
 
 
 def ensure_migrated(conn: sqlite3.Connection) -> int:
@@ -41,6 +41,15 @@ def ensure_migrated(conn: sqlite3.Connection) -> int:
         )
         conn.commit()
         current = 2
+
+    if current < 3:
+        conn.executescript(SCHEMA_V3_TABLES_DDL)
+        conn.execute(
+            "INSERT OR IGNORE INTO schema_migrations (version, name, applied_at) VALUES (?, ?, ?)",
+            (3, "v3_phase3_retrieval_and_features", datetime.now(tz=UTC).isoformat()),
+        )
+        conn.commit()
+        current = 3
 
     return current
 

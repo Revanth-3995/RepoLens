@@ -183,12 +183,48 @@ def run_eval_symbols(
             ts_s, _, ts_av = run_ts_defs_subprocess(rdir, file_list)
             rg_s, _, rg_av = run_ripgrep_symbols(rdir, file_list)
 
-            tool_results: dict[str, dict[str, Any]] = {}
-            for tname, av, syms in [
+            tool_candidates: list[tuple[str, bool, list[NormalizedSymbol]]] = [
                 ("ctags", ct_av.available, ctags_s),
                 ("tree_sitter_tags", ts_av.available, ts_s),
                 ("ripgrep", rg_av.available, rg_s),
-            ]:
+            ]
+            if lang == "python":
+                import ast as _ast
+
+                py_syms: list[NormalizedSymbol] = []
+                for rel in file_list:
+                    if not rel.endswith(".py"):
+                        continue
+                    fp = rdir / rel
+                    try:
+                        tree = _ast.parse(fp.read_text(encoding="utf-8", errors="replace"))
+                    except Exception:
+                        continue
+                    for node in _ast.walk(tree):
+                        if isinstance(node, _ast.ClassDef):
+                            py_syms.append(
+                                NormalizedSymbol(
+                                    tool="python_ast_oracle",
+                                    file_path=rel,
+                                    name=node.name,
+                                    kind="class",
+                                    start_line=int(node.lineno),
+                                )
+                            )
+                        elif isinstance(node, (_ast.FunctionDef, _ast.AsyncFunctionDef)):
+                            py_syms.append(
+                                NormalizedSymbol(
+                                    tool="python_ast_oracle",
+                                    file_path=rel,
+                                    name=node.name,
+                                    kind="function",
+                                    start_line=int(node.lineno),
+                                )
+                            )
+                tool_candidates.append(("python_ast_oracle", True, py_syms))
+
+            tool_results: dict[str, dict[str, Any]] = {}
+            for tname, av, syms in tool_candidates:
                 if not av:
                     tool_results[tname] = {"available": False}
                     continue
@@ -702,6 +738,17 @@ def run_eval_efficiency(
             edge_cnts = last.get("edge_status_counts", {})
             c_calls = int(last.get("edges_by_kind", {}).get("calls", 0))
             res_calls = int(edge_cnts.get("resolved", 0))
+            med_wall_ms = round(statistics.median(walls), 3)
+            pg_vals = [
+                float(r["timings_ms"].get("ingest", 0.0))
+                + float(r["timings_ms"].get("parse", 0.0))
+                + float(r["timings_ms"].get("graph_build", 0.0))
+                for r in reports
+            ]
+            med_parse_graph_ms = round(statistics.median(pg_vals), 3) if pg_vals else med_wall_ms
+            nbk = last.get("nodes_by_kind", {})
+            defs_cnt = int(nbk.get("class", 0)) + int(nbk.get("function", 0))
+            edges_cnt = int(last["edges_count"])
             rec = {
                 "repo": rname,
                 "language": lang,
@@ -711,16 +758,23 @@ def run_eval_efficiency(
                 "files_partial": last["files_partial"],
                 "coverage_all": last.get("coverage_all", last.get("coverage")),
                 "coverage_code": last.get("coverage_code", last.get("coverage")),
+                "clean_parse_rate": last.get(
+                    "clean_parse_rate", last.get("coverage_code", last.get("coverage"))
+                ),
                 "loc_total": last["loc"]["total"],
                 "loc_code": last["loc"]["code"],
                 "nodes_count": last["nodes_count"],
-                "edges_count": last["edges_count"],
+                "definitions_count": defs_cnt,
+                "edges_count": edges_cnt,
                 "calls_total": c_calls,
                 "resolved_edges": res_calls,
                 "startup_ms": startup_ms,
                 "cold_wall_ms": round(walls[0], 3),
                 "warm_median_wall_ms": round(statistics.median(warm_walls), 3),
-                "median_wall_ms": round(statistics.median(walls), 3),
+                "median_wall_ms": med_wall_ms,
+                "parse_graph_ms": med_parse_graph_ms,
+                "definitions_per_sec": round(defs_cnt / max(0.001, med_parse_graph_ms / 1000.0), 1),
+                "edges_per_sec": round(edges_cnt / max(0.001, med_wall_ms / 1000.0), 1),
                 "phase1_wall_ms": round(p1_wall, 3),
                 "phase1_peak_rss_bytes": p1_rss,
                 "peak_rss_bytes": int(statistics.median(rss_vals)),
@@ -836,6 +890,7 @@ def run_eval_incremental(
                         if full_res.graph.snapshot.graph_hash != inc_res.graph.snapshot.graph_hash:
                             all_hash_ok = False
                         shutil.rmtree(full_out, ignore_errors=True)
+                    tm = inc_res.report["timings_ms"]
                     step_rows.append(
                         {
                             "step": idx,
@@ -844,7 +899,11 @@ def run_eval_incremental(
                             "full_wall_ms": round(full_ms, 2) if full_ms is not None else None,
                             "cache_hits": inc_res.report["options"]["cache_hits"],
                             "cache_misses": inc_res.report["options"]["cache_misses"],
-                            "parse_ms": inc_res.report["timings_ms"]["parse"],
+                            "parse_ms": float(tm.get("parse", 0.0)),
+                            "graph_build_ms": float(tm.get("graph_build", 0.0)),
+                            "resolve_ms": float(tm.get("resolve", 0.0)),
+                            "metrics_ms": float(tm.get("metrics", 0.0)),
+                            "store_write_ms": float(tm.get("store_write", 0.0)),
                         }
                     )
                 warm_steps = step_rows[1:]
@@ -862,6 +921,18 @@ def run_eval_incremental(
                         "all_graph_hashes_identical": all_hash_ok,
                         "median_incr_wall_ms": round(med_inc, 2),
                         "median_full_wall_ms": round(med_full, 2),
+                        "median_parse_ms": round(
+                            statistics.median(r["parse_ms"] for r in warm_steps), 2
+                        ),
+                        "median_resolve_ms": round(
+                            statistics.median(r["resolve_ms"] for r in warm_steps), 2
+                        ),
+                        "median_metrics_ms": round(
+                            statistics.median(r["metrics_ms"] for r in warm_steps), 2
+                        ),
+                        "median_store_write_ms": round(
+                            statistics.median(r["store_write_ms"] for r in warm_steps), 2
+                        ),
                         "speedup_ratio": round(med_full / max(1.0, med_inc), 3),
                         "steps": step_rows,
                     }

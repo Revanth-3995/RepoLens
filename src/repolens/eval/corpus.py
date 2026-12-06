@@ -115,9 +115,21 @@ def check_heldout_leakage(
     manifest_path: Path,
     tests_dir: Path,
 ) -> list[str]:
-    """Return violation messages if any held-out repo path appears inside tests/."""
+    """Return violation messages if any held-out or ml_split=test repo appears inside tests/."""
+    data = yaml.safe_load(manifest_path.read_text(encoding="utf-8"))
+    entries: list[dict[str, Any]] = data.get("repos", []) if isinstance(data, dict) else []
     roles = load_manifest_roles(manifest_path)
-    heldout_names = sorted(name for name, role in roles.items() if role == "heldout")
+    protected: dict[str, str] = {}
+    for e in entries:
+        name = str(e["name"])
+        reasons: list[str] = []
+        if roles.get(name) == "heldout":
+            reasons.append("eval_role=heldout")
+        if str(e.get("ml_split", "unassigned")) == "test":
+            reasons.append("ml_split=test")
+        if reasons:
+            protected[name] = "+".join(reasons)
+    heldout_names = sorted(protected.keys())
     if not heldout_names or not tests_dir.is_dir():
         return []
 

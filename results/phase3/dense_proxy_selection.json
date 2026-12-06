@@ -1,0 +1,45 @@
+{
+  "available": true,
+  "candidates": [
+    {
+      "docs_per_sec": 23.7,
+      "elapsed_sec": 794.85,
+      "licence": "Apache-2.0",
+      "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "model_sha": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "mrr10": 0.6074,
+      "params": "22.7M",
+      "proxy_queries": 484
+    },
+    {
+      "docs_per_sec": 10.9,
+      "elapsed_sec": 1724.8,
+      "licence": "MIT",
+      "model_id": "BAAI/bge-small-en-v1.5",
+      "model_sha": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "mrr10": 0.6393,
+      "params": "33.4M",
+      "proxy_queries": 484
+    },
+    {
+      "docs_per_sec": 11.8,
+      "elapsed_sec": 1595.75,
+      "licence": "MIT",
+      "model_id": "intfloat/e5-small-v2",
+      "model_sha": "ffb93f3bd4047442299a41ebb6fa998a38507c52",
+      "mrr10": 0.6838,
+      "params": "33.4M",
+      "proxy_queries": 484
+    }
+  ],
+  "chosen": {
+    "docs_per_sec": 11.8,
+    "elapsed_sec": 1595.75,
+    "licence": "MIT",
+    "model_id": "intfloat/e5-small-v2",
+    "model_sha": "ffb93f3bd4047442299a41ebb6fa998a38507c52",
+    "mrr10": 0.6838,
+    "params": "33.4M",
+    "proxy_queries": 484
+  }
+}

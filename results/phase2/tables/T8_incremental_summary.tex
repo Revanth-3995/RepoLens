@@ -1,14 +1,17 @@
 \begin{table}[htbp]
 \centering
-\caption{Incremental Parsing Cache Speedup and Strict Graph-Hash Equivalence}
-\begin{tabular}{lrrrrr}
+\caption{Incremental Parsing Cache Speedup (Stage Split) and Graph-Hash Equivalence}
+\begin{tabular}{lrrrrrrr}
 \toprule
-\textbf{Workload} & \textbf{StepsOrFiles} & \textbf{FullMs} & \textbf{IncrementalMs} & \textbf{Speedup} & \textbf{HashIdentical} \\
+\textbf{Workload} & \textbf{StepsOrFiles} & \textbf{FullMs} & \textbf{IncrementalMs} & \textbf{WarmParseMs} & \textbf{WarmResolveMs} & \textbf{Speedup} & \textbf{HashIdentical} \\
 \midrule
-synth:0pct\_noop & 0 & 8201.837 & 7508.515 & 1.09x & True \\
-synth:1\_file & 1 & 8378.751 & 6790.149 & 1.23x & True \\
-synth:1pct & 1 & 7857.782 & 6776.695 & 1.16x & True \\
-synth:10pct & 9 & 8876.666 & 7740.958 & 1.15x & True \\
+git20:click & 20 & 10789.98 & 9936.2 & 371.02 & 3793.58 & 1.086x & True \\
+git20:chi & 20 & 3411.8 & 3453.99 & 110.33 & 942.67 & 0.988x & True \\
+git20:doctest & 20 & 9710.39 & 8451.94 & 936.36 & 2940.63 & 1.149x & True \\
+synth:0pct\_noop & 0 & 10620.142 & 9459.365 & - & - & 1.12x & True \\
+synth:1\_file & 1 & 9994.442 & 8224.16 & - & - & 1.22x & True \\
+synth:1pct & 1 & 9297.523 & 8705.008 & - & - & 1.07x & True \\
+synth:10pct & 9 & 10170.122 & 9042.526 & - & - & 1.12x & True \\
 \bottomrule
 \end{tabular}
 \end{table}

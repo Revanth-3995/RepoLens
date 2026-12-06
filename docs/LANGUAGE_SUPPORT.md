@@ -1,4 +1,4 @@
-# RepoLens Language Support (Phase 1)
+# RepoLens Language Support
 
 ## 1. Support Tiers (Honest Capability Matrix)
 
@@ -8,7 +8,7 @@
 | **JavaScript** | Tier 1 | `.js`, `.mjs`, `.cjs`, `.jsx` | `tree-sitter-javascript` | Yes | Yes | Yes (ESM + `require`) | Yes (`inherits`) | Yes (unresolved) | JSDoc comments | Unknown |
 | **TypeScript** | Tier 1 | `.ts`, `.mts`, `.cts`, `.tsx` | `tree-sitter-typescript` / `tsx` | Yes | Yes | Yes (ESM + `require`) | Yes (`inherits` + `implements`) | Yes (unresolved) | JSDoc comments | TS modifiers (`public`/`private`/`protected`) |
 | **Java** | Tier 1 | `.java` | `tree-sitter-java` | Yes | Yes | Yes | Yes (`inherits` + `implements`) | Yes (unresolved) | Javadoc comments | Java modifiers |
-| **Go** | Tier 1 | `.go` | `tree-sitter-go` | Yes | Yes | Yes | Structural embedding not inferred in Phase 1 | Yes (unresolved) | Go doc comments | Exported capitalization (`public`/`package`) |
+| **Go** | Tier 1 | `.go` | `tree-sitter-go` | Yes | Yes | Yes | Structural interface `IMPLEMENTS` (Phase 2) | Yes (`CALLS`) | Go doc comments | Exported capitalization (`public`/`package`) |
 | **C** | Tier 1 | `.c`, `.h` | `tree-sitter-c` | Yes | Yes | Yes (`#include`) | N/A | Yes (unresolved) | Leading block/line comments | `static` -> `private`, else `public` |
 | **C++** | Tier 1 | `.cpp`, `.cc`, `.cxx`, `.hpp`, `.hh`, `.hxx` | `tree-sitter-cpp` | Yes | Yes | Yes (`#include`) | Yes (`inherits`) | Yes (unresolved) | Leading comments | `public`/`private`/`protected` sections |
 | **Any other text file** | Tier 0 | Any non-binary text file | `tier0-text` | File node only | Directory -> File | No | No | No | No | N/A |
@@ -30,30 +30,30 @@ Every file has a `module` node whose `qualified_name` is derived from its `repo_
 
 ---
 
-## 3. Function Extraction Policy (Phase 1)
+## 3. Function Extraction Policy
 
-To ensure consistent symbol counts and reproducible benchmarks across languages, Phase 1 enforces an explicit policy for non-standard function constructs:
+To ensure consistent symbol counts and reproducible benchmarks across languages, RepoLens enforces an explicit policy for non-standard function constructs:
 
 1. **Named functions & methods**: Always extracted as `NodeKind.FUNCTION` (`raw_kind`: `"function"`, `"method"`, `"constructor"`).
 2. **Assigned arrow functions / function expressions (JS/TS)**: When bound directly to an identifier via `const foo = (...) => ...` or `const foo = function(...) {}` or object/class field `foo = (...) => ...`, extracted as `NodeKind.FUNCTION` with `name = "foo"` and `raw_kind = "arrow_function"` (or `"function_expression"`).
 3. **Anonymous inline lambdas & callbacks**:
-   - Python `lambda x: ...`, JS/TS un-bound callbacks `arr.map(x => x + 1)`, Java lambdas `x -> x + 1`, Go anonymous `func(...) {}`, C++ lambdas `[](...){}` are **NOT** extracted as `NodeKind.FUNCTION` nodes in Phase 1.
+   - Python `lambda x: ...`, JS/TS un-bound callbacks `arr.map(x => x + 1)`, Java lambdas `x -> x + 1`, Go anonymous `func(...) {}`, C++ lambdas `[](...){}` are **NOT** extracted as `NodeKind.FUNCTION` nodes.
    - Call sites occurring inside an inline lambda/callback are attributed to the **nearest enclosing named function/method** (or the file's `module` node if at module top level).
 4. **Nested named functions**: Extracted as `NodeKind.FUNCTION` with `parent_qualified_name` pointing to the enclosing function/method (`<outer>.<inner>`), with a `CONTAINS` edge from the enclosing function to the nested function.
 5. **Templates & Generics (C++, Java, TS, Go)**:
-   - Template/generic declarations (`template <typename T> class Box`, `template <typename T> T id(T x)`, `class Box<T>`) are extracted as a single `CLASS` or `FUNCTION` node for the template declaration itself (`raw_kind` may note `"template_class"` / `"template_function"`). Template instantiations are not monomorphized in Phase 1.
+   - Template/generic declarations (`template <typename T> class Box`, `template <typename T> T id(T x)`, `class Box<T>`) are extracted as a single `CLASS` or `FUNCTION` node for the template declaration itself (`raw_kind` may note `"template_class"` / `"template_function"`). Template instantiations are not monomorphized.
 6. **Declarations vs Definitions (C/C++)**:
    - Function definitions with bodies (`function_definition`) are always extracted. Forward declarations without bodies (`declaration` with `function_declarator`) in `.h`/`.hpp` files are extracted with `raw_kind = "declaration"` if no definition exists in the same file; in `.c`/`.cpp` files, definitions take precedence.
 
 ---
 
-## 4. Known Phase 1 Limitations
+## 4. Known Analysis Boundaries & Phase Evolution
 
-1. **No inter-procedural or type-directed call resolution**: All `CALLS` edges in Phase 1 have `status = 'unresolved'` (with `dst = NULL` and `target_name` populated) or `status = 'ambiguous'`. Tier 2 call resolution is deferred to Phase 2 via `EdgeProvider`.
-2. **Macros & C/C++ Preprocessor**: Complex C/C++ preprocessor macros that synthesize functions or alter control flow are not expanded; tree-sitter parses raw tokens.
-3. **Path aliases & package registries**: JS/TS `tsconfig.json` `paths` aliases, Python `sys.path` mutations, and external package manager dependencies (PyPI, npm, Maven, Go external modules) map to `EXTERNAL` nodes with `status = 'unresolved'`.
+1. **Resolution depth (`unresolved` / `ambiguous` / `dynamic`)**: Phase 1 records syntactic edges with `status = 'unresolved'` / `'ambiguous'`; Phase 2 upgrades `CALLS`, `IMPORTS`, `INHERITS`, Go structural `IMPLEMENTS`, `REFERENCES`, and `TESTS` deterministically via `NativeResolutionProvider`. Remaining dynamic dispatches (`eval`, `getattr`, reflection, C function pointers, dict/map dispatch) remain `dynamic`, `ambiguous`, or `unresolved` cleanly without guessing.
+2. **Macros & C/C++ Preprocessor**: Complex C/C++ preprocessor macros that synthesize functions or alter control flow are not expanded by an external compiler (`gcc -E` is never invoked). When an initial C/C++ parse contains `ERROR`/`MISSING` nodes, RepoLens attempts one equal-length space-neutralised retry-parse (`MACRO_NEUTRALISED_REPARSE`) preserving exact byte offsets (`D-2-02`).
+3. **Path aliases & package registries**: JS/TS `tsconfig.json` `paths`/`baseUrl` aliases and `package.json` workspaces, plus C/C++ `compile_commands.json` `-I` include paths, are resolved when present; external third-party packages map to `EXTERNAL` nodes cleanly.
 4. **Python `ast` fallback**: If `ast.parse()` raises `SyntaxError` (e.g., partial/broken file or Python 2 syntax), the Python adapter cleanly falls back to `tree-sitter`-only extraction and records a `SYNTAX_ERROR_PARTIAL` diagnostic.
-5. **`TESTS` edges**: `EdgeKind.TESTS` is defined in the IR and schema but stubbed (not inferred) until Phase 2; `is_test` boolean flags on files and symbols are populated heuristically.
+5. **`TESTS` edges**: Implemented in Phase 2 (`native` provider emits `TESTS` edges via static call/import/naming rules; `tests` never link to other `tests` nodes).
 
 ---
 
@@ -91,5 +91,5 @@ $$\text{CCN} = 1 + \text{branches} + \text{ternaries} + \text{comprehension ifs}
 - **Boundary rule**: Nested functions, closures, and inline lambdas (`lambda`, `arrow_function`, `function_expression`, `lambda_expression`) are **not** traversed inside their enclosing function's count.
 - **Included decision points**: `if`/`elif`/`else if`, `for`/`while`/`do`, `switch case` (excluding `default:` without condition), `except`/`catch` clauses, `&&`/`||` (`and`/`or` in Python), ternary conditionals (`?:` and Python `a if c else b`), and Python comprehension `if` clauses. Optional chaining (`?.`) and C++ stream `&&`/`||` macros inside unevaluated branches follow AST operator nodes.
 - **Expected differences vs baselines**:
-  - **Radon (Python)**: RepoLens isolates nested `def` helpers (`def cli()` inside tests) and excludes Python comprehension `for_in_clause`, matching Lizard cleanly ($\rho = 0.972$ on `click`); Radon aggregates nested closure decision points into enclosing functions and counts `for_in_clause`, yielding lower rank correlation ($\rho \approx 0.52$) on test-heavy suites.
-  - **Lizard (Polyglot)**: Lizard token-parses branches cleanly across C/C++/JS/TS/Python/Go ($\rho = 0.85$–$0.98$) and differs slightly on ternary expressions and multi-line Java annotations.
+  - **Radon (Python)**: RepoLens isolates nested `def` helpers (`def cli()` inside tests) and excludes Python comprehension `for_in_clause`, aligning closely with Lizard on Python repositories while Radon aggregates nested closure decision points into enclosing functions and counts `for_in_clause`. See [results/phase2/tables/T5_complexity_agreement.csv](file:///c:/Users/REVANTH%20VISHNU%20REDDY/Desktop/Repolens/results/phase2/tables/T5_complexity_agreement.csv) and [results/phase2/FINDINGS.md](file:///c:/Users/REVANTH%20VISHNU%20REDDY/Desktop/Repolens/results/phase2/FINDINGS.md) for measured correlations.
+  - **Lizard (Polyglot)**: Lizard token-parses branches across C/C++/JS/TS/Python/Go and differs slightly on ternary expressions and multi-line annotations; see `T5_complexity_agreement.csv` for measured per-language agreement.

@@ -1,0 +1,742 @@
+{
+  "runs": [
+    {
+      "edge_view": "native",
+      "ms_per_query": 168.37,
+      "ms_total": 1683.67,
+      "output_sha256": "75a099efc334edc4",
+      "queries": 10,
+      "repo": "chi",
+      "rows": 2997
+    },
+    {
+      "edge_view": "naive_name",
+      "ms_per_query": 162.65,
+      "ms_total": 1626.52,
+      "output_sha256": "e3d7583e9d26f755",
+      "queries": 10,
+      "repo": "chi",
+      "rows": 3000
+    },
+    {
+      "edge_view": "degrade:0.25:20260101:random",
+      "ms_per_query": 159.68,
+      "ms_total": 1596.75,
+      "output_sha256": "02f752d29813fa65",
+      "queries": 10,
+      "repo": "chi",
+      "rows": 2942
+    },
+    {
+      "edge_view": "shuffled:20260101",
+      "ms_per_query": 176.36,
+      "ms_total": 1763.55,
+      "output_sha256": "eee0922b427ee837",
+      "queries": 10,
+      "repo": "chi",
+      "rows": 2997
+    },
+    {
+      "edge_view": "native",
+      "ms_per_query": 348.07,
+      "ms_total": 3480.74,
+      "output_sha256": "a25985b5a0033d09",
+      "queries": 10,
+      "repo": "click",
+      "rows": 3000
+    },
+    {
+      "edge_view": "naive_name",
+      "ms_per_query": 300.22,
+      "ms_total": 3002.16,
+      "output_sha256": "33025a02fad22131",
+      "queries": 10,
+      "repo": "click",
+      "rows": 3000
+    },
+    {
+      "edge_view": "degrade:0.25:20260101:random",
+      "ms_per_query": 345.2,
+      "ms_total": 3452.03,
+      "output_sha256": "4ce318eaa26432fb",
+      "queries": 10,
+      "repo": "click",
+      "rows": 3000
+    },
+    {
+      "edge_view": "shuffled:20260101",
+      "ms_per_query": 348.99,
+      "ms_total": 3489.91,
+      "output_sha256": "53345774318d3c51",
+      "queries": 10,
+      "repo": "click",
+      "rows": 3000
+    },
+    {
+      "edge_view": "pycg",
+      "ms_per_query": 350.12,
+      "ms_total": 3501.15,
+      "output_sha256": "7e9b2572a2a39cad",
+      "queries": 10,
+      "repo": "click",
+      "rows": 3000
+    },
+    {
+      "edge_view": "native",
+      "ms_per_query": 200.57,
+      "ms_total": 2005.69,
+      "output_sha256": "4e05ed2f0e5782e3",
+      "queries": 10,
+      "repo": "doctest",
+      "rows": 2551
+    },
+    {
+      "edge_view": "naive_name",
+      "ms_per_query": 183.1,
+      "ms_total": 1830.97,
+      "output_sha256": "55f1c7d9a774cff8",
+      "queries": 10,
+      "repo": "doctest",
+      "rows": 2393
+    },
+    {
+      "edge_view": "degrade:0.25:20260101:random",
+      "ms_per_query": 190.52,
+      "ms_total": 1905.2,
+      "output_sha256": "927cf11d92a03ac7",
+      "queries": 10,
+      "repo": "doctest",
+      "rows": 2291
+    },
+    {
+      "edge_view": "shuffled:20260101",
+      "ms_per_query": 208.26,
+      "ms_total": 2082.58,
+      "output_sha256": "b9342d76272ee0ae",
+      "queries": 10,
+      "repo": "doctest",
+      "rows": 2551
+    },
+    {
+      "edge_view": "native",
+      "ms_per_query": 712.84,
+      "ms_total": 7128.44,
+      "output_sha256": "1e4df5e90fa7b975",
+      "queries": 10,
+      "repo": "gson",
+      "rows": 3000
+    },
+    {
+      "edge_view": "naive_name",
+      "ms_per_query": 589.69,
+      "ms_total": 5896.88,
+      "output_sha256": "72931e055edefacb",
+      "queries": 10,
+      "repo": "gson",
+      "rows": 3000
+    },
+    {
+      "edge_view": "degrade:0.25:20260101:random",
+      "ms_per_query": 602.09,
+      "ms_total": 6020.93,
+      "output_sha256": "7f075e837358033f",
+      "queries": 10,
+      "repo": "gson",
+      "rows": 3000
+    },
+    {
+      "edge_view": "shuffled:20260101",
+      "ms_per_query": 613.75,
+      "ms_total": 6137.46,
+      "output_sha256": "309a6f5a6b6231a9",
+      "queries": 10,
+      "repo": "gson",
+      "rows": 3000
+    },
+    {
+      "edge_view": "native",
+      "ms_per_query": 449.02,
+      "ms_total": 4490.24,
+      "output_sha256": "b8210fd58dd0570a",
+      "queries": 10,
+      "repo": "hono",
+      "rows": 2948
+    },
+    {
+      "edge_view": "naive_name",
+      "ms_per_query": 401.51,
+      "ms_total": 4015.1,
+      "output_sha256": "15d885ef9591b121",
+      "queries": 10,
+      "repo": "hono",
+      "rows": 2966
+    },
+    {
+      "edge_view": "degrade:0.25:20260101:random",
+      "ms_per_query": 422.78,
+      "ms_total": 4227.84,
+      "output_sha256": "73cf06cff9c8164e",
+      "queries": 10,
+      "repo": "hono",
+      "rows": 2866
+    },
+    {
+      "edge_view": "shuffled:20260101",
+      "ms_per_query": 474.5,
+      "ms_total": 4745.02,
+      "output_sha256": "a51e8ba10438e592",
+      "queries": 10,
+      "repo": "hono",
+      "rows": 2948
+    },
+    {
+      "edge_view": "native",
+      "ms_per_query": 285.07,
+      "ms_total": 2850.66,
+      "output_sha256": "66d3561253d0abdc",
+      "queries": 10,
+      "repo": "httpx",
+      "rows": 3000
+    },
+    {
+      "edge_view": "naive_name",
+      "ms_per_query": 259.32,
+      "ms_total": 2593.24,
+      "output_sha256": "48027621bfcba519",
+      "queries": 10,
+      "repo": "httpx",
+      "rows": 3000
+    },
+    {
+      "edge_view": "degrade:0.25:20260101:random",
+      "ms_per_query": 254.84,
+      "ms_total": 2548.36,
+      "output_sha256": "60ef29b6b5d983e9",
+      "queries": 10,
+      "repo": "httpx",
+      "rows": 3000
+    },
+    {
+      "edge_view": "shuffled:20260101",
+      "ms_per_query": 213.35,
+      "ms_total": 2133.48,
+      "output_sha256": "3bbaab57a009673c",
+      "queries": 10,
+      "repo": "httpx",
+      "rows": 3000
+    },
+    {
+      "edge_view": "native",
+      "ms_per_query": 120.64,
+      "ms_total": 482.54,
+      "output_sha256": "c4bc4938992d123e",
+      "queries": 4,
+      "repo": "immer",
+      "rows": 858
+    },
+    {
+      "edge_view": "naive_name",
+      "ms_per_query": 125.14,
+      "ms_total": 500.54,
+      "output_sha256": "5462642e970713de",
+      "queries": 4,
+      "repo": "immer",
+      "rows": 858
+    },
+    {
+      "edge_view": "degrade:0.25:20260101:random",
+      "ms_per_query": 112.93,
+      "ms_total": 451.71,
+      "output_sha256": "23f9e0a81dbb815e",
+      "queries": 4,
+      "repo": "immer",
+      "rows": 804
+    },
+    {
+      "edge_view": "shuffled:20260101",
+      "ms_per_query": 122.39,
+      "ms_total": 489.58,
+      "output_sha256": "9db0cf898de63762",
+      "queries": 4,
+      "repo": "immer",
+      "rows": 858
+    },
+    {
+      "edge_view": "native",
+      "ms_per_query": 146.06,
+      "ms_total": 1460.64,
+      "output_sha256": "9e9c347d240b4f61",
+      "queries": 10,
+      "repo": "jansson",
+      "rows": 2435
+    },
+    {
+      "edge_view": "naive_name",
+      "ms_per_query": 148.77,
+      "ms_total": 1487.66,
+      "output_sha256": "e35ed1ec56be30bd",
+      "queries": 10,
+      "repo": "jansson",
+      "rows": 2365
+    },
+    {
+      "edge_view": "degrade:0.25:20260101:random",
+      "ms_per_query": 163.56,
+      "ms_total": 1635.59,
+      "output_sha256": "02a10dc3ad495229",
+      "queries": 10,
+      "repo": "jansson",
+      "rows": 2393
+    },
+    {
+      "edge_view": "shuffled:20260101",
+      "ms_per_query": 162.18,
+      "ms_total": 1621.78,
+      "output_sha256": "5af871d85b1aa929",
+      "queries": 10,
+      "repo": "jansson",
+      "rows": 2435
+    },
+    {
+      "edge_view": "native",
+      "ms_per_query": 68.8,
+      "ms_total": 688.01,
+      "output_sha256": "f704f686b4dfaa2f",
+      "queries": 10,
+      "repo": "llhttp",
+      "rows": 1431
+    },
+    {
+      "edge_view": "naive_name",
+      "ms_per_query": 63.93,
+      "ms_total": 639.25,
+      "output_sha256": "bea6170dc6ed5a1b",
+      "queries": 10,
+      "repo": "llhttp",
+      "rows": 1383
+    },
+    {
+      "edge_view": "degrade:0.25:20260101:random",
+      "ms_per_query": 68.78,
+      "ms_total": 687.8,
+      "output_sha256": "6dedbf4a1ec6967a",
+      "queries": 10,
+      "repo": "llhttp",
+      "rows": 1393
+    },
+    {
+      "edge_view": "shuffled:20260101",
+      "ms_per_query": 69.53,
+      "ms_total": 695.32,
+      "output_sha256": "36488a00eeaeef2e",
+      "queries": 10,
+      "repo": "llhttp",
+      "rows": 1431
+    },
+    {
+      "edge_view": "native",
+      "ms_per_query": 200.21,
+      "ms_total": 1001.06,
+      "output_sha256": "6a5be2e375295e64",
+      "queries": 5,
+      "repo": "moshi",
+      "rows": 1500
+    },
+    {
+      "edge_view": "naive_name",
+      "ms_per_query": 212.32,
+      "ms_total": 1061.59,
+      "output_sha256": "d905a8580f0c362c",
+      "queries": 5,
+      "repo": "moshi",
+      "rows": 1500
+    },
+    {
+      "edge_view": "degrade:0.25:20260101:random",
+      "ms_per_query": 199.95,
+      "ms_total": 999.77,
+      "output_sha256": "fede08e547ef06e5",
+      "queries": 5,
+      "repo": "moshi",
+      "rows": 1456
+    },
+    {
+      "edge_view": "shuffled:20260101",
+      "ms_per_query": 133.21,
+      "ms_total": 666.04,
+      "output_sha256": "332f65406c8e239c",
+      "queries": 5,
+      "repo": "moshi",
+      "rows": 1500
+    },
+    {
+      "edge_view": "native",
+      "ms_per_query": 97.42,
+      "ms_total": 974.18,
+      "output_sha256": "8b0b88a2bf237f31",
+      "queries": 10,
+      "repo": "pytest-dev",
+      "rows": 2719
+    },
+    {
+      "edge_view": "naive_name",
+      "ms_per_query": 106.66,
+      "ms_total": 1066.61,
+      "output_sha256": "9ddfbaff67991428",
+      "queries": 10,
+      "repo": "pytest-dev",
+      "rows": 2688
+    },
+    {
+      "edge_view": "degrade:0.25:20260101:random",
+      "ms_per_query": 97.43,
+      "ms_total": 974.34,
+      "output_sha256": "5dfa9170e78d98a5",
+      "queries": 10,
+      "repo": "pytest-dev",
+      "rows": 2636
+    },
+    {
+      "edge_view": "shuffled:20260101",
+      "ms_per_query": 106.75,
+      "ms_total": 1067.52,
+      "output_sha256": "128be21aeda2699d",
+      "queries": 10,
+      "repo": "pytest-dev",
+      "rows": 2719
+    },
+    {
+      "edge_view": "pycg",
+      "ms_per_query": 104.99,
+      "ms_total": 1049.94,
+      "output_sha256": "8b0397efdc580bb2",
+      "queries": 10,
+      "repo": "pytest-dev",
+      "rows": 2718
+    },
+    {
+      "edge_view": "native",
+      "ms_per_query": 631.37,
+      "ms_total": 6313.74,
+      "output_sha256": "d3d3e8c5f1e704f0",
+      "queries": 10,
+      "repo": "retrofit",
+      "rows": 3000
+    },
+    {
+      "edge_view": "naive_name",
+      "ms_per_query": 662.66,
+      "ms_total": 6626.59,
+      "output_sha256": "7dc40c7c9435233f",
+      "queries": 10,
+      "repo": "retrofit",
+      "rows": 3000
+    },
+    {
+      "edge_view": "degrade:0.25:20260101:random",
+      "ms_per_query": 532.7,
+      "ms_total": 5327.03,
+      "output_sha256": "1fd0dc15d4feea8f",
+      "queries": 10,
+      "repo": "retrofit",
+      "rows": 3000
+    },
+    {
+      "edge_view": "shuffled:20260101",
+      "ms_per_query": 402.88,
+      "ms_total": 4028.79,
+      "output_sha256": "3f93d80a60f1923a",
+      "queries": 10,
+      "repo": "retrofit",
+      "rows": 3000
+    },
+    {
+      "edge_view": "native",
+      "ms_per_query": 138.62,
+      "ms_total": 1386.16,
+      "output_sha256": "1c1452262758714d",
+      "queries": 10,
+      "repo": "sinon",
+      "rows": 1796
+    },
+    {
+      "edge_view": "naive_name",
+      "ms_per_query": 145.98,
+      "ms_total": 1459.77,
+      "output_sha256": "e1b87eb6ffe9f85a",
+      "queries": 10,
+      "repo": "sinon",
+      "rows": 1858
+    },
+    {
+      "edge_view": "degrade:0.25:20260101:random",
+      "ms_per_query": 84.47,
+      "ms_total": 844.66,
+      "output_sha256": "928bd1fdc86c8760",
+      "queries": 10,
+      "repo": "sinon",
+      "rows": 1746
+    },
+    {
+      "edge_view": "shuffled:20260101",
+      "ms_per_query": 92.02,
+      "ms_total": 920.19,
+      "output_sha256": "3e32c01b499523a3",
+      "queries": 10,
+      "repo": "sinon",
+      "rows": 1796
+    },
+    {
+      "edge_view": "native",
+      "ms_per_query": 307.73,
+      "ms_total": 3077.32,
+      "output_sha256": "eee029de914c728d",
+      "queries": 10,
+      "repo": "spark",
+      "rows": 2748
+    },
+    {
+      "edge_view": "naive_name",
+      "ms_per_query": 309.35,
+      "ms_total": 3093.53,
+      "output_sha256": "0a957f5d963609e0",
+      "queries": 10,
+      "repo": "spark",
+      "rows": 2748
+    },
+    {
+      "edge_view": "degrade:0.25:20260101:random",
+      "ms_per_query": 287.09,
+      "ms_total": 2870.89,
+      "output_sha256": "3b7f218971831c2c",
+      "queries": 10,
+      "repo": "spark",
+      "rows": 2532
+    },
+    {
+      "edge_view": "shuffled:20260101",
+      "ms_per_query": 299.68,
+      "ms_total": 2996.8,
+      "output_sha256": "b5662aeb36299cdb",
+      "queries": 10,
+      "repo": "spark",
+      "rows": 2748
+    },
+    {
+      "edge_view": "native",
+      "ms_per_query": 383.77,
+      "ms_total": 3837.69,
+      "output_sha256": "8259cb28587e237d",
+      "queries": 10,
+      "repo": "spdlog",
+      "rows": 2903
+    },
+    {
+      "edge_view": "naive_name",
+      "ms_per_query": 416.7,
+      "ms_total": 4166.98,
+      "output_sha256": "440c1870bf42e592",
+      "queries": 10,
+      "repo": "spdlog",
+      "rows": 2903
+    },
+    {
+      "edge_view": "degrade:0.25:20260101:random",
+      "ms_per_query": 347.64,
+      "ms_total": 3476.36,
+      "output_sha256": "0cef5457bad80da0",
+      "queries": 10,
+      "repo": "spdlog",
+      "rows": 2870
+    },
+    {
+      "edge_view": "shuffled:20260101",
+      "ms_per_query": 379.84,
+      "ms_total": 3798.42,
+      "output_sha256": "0b5099860196cd46",
+      "queries": 10,
+      "repo": "spdlog",
+      "rows": 2903
+    },
+    {
+      "edge_view": "native",
+      "ms_per_query": 282.64,
+      "ms_total": 2826.36,
+      "output_sha256": "807694c5a36ccc8a",
+      "queries": 10,
+      "repo": "testify",
+      "rows": 2814
+    },
+    {
+      "edge_view": "naive_name",
+      "ms_per_query": 287.5,
+      "ms_total": 2875.02,
+      "output_sha256": "5384f5dfbc78e1da",
+      "queries": 10,
+      "repo": "testify",
+      "rows": 2814
+    },
+    {
+      "edge_view": "degrade:0.25:20260101:random",
+      "ms_per_query": 366.3,
+      "ms_total": 3662.98,
+      "output_sha256": "a4f14eac23ad7855",
+      "queries": 10,
+      "repo": "testify",
+      "rows": 2777
+    },
+    {
+      "edge_view": "shuffled:20260101",
+      "ms_per_query": 278.44,
+      "ms_total": 2784.41,
+      "output_sha256": "9878ea6cf8a265c0",
+      "queries": 10,
+      "repo": "testify",
+      "rows": 2814
+    },
+    {
+      "edge_view": "native",
+      "ms_per_query": 95.2,
+      "ms_total": 952.02,
+      "output_sha256": "efca0012f258642c",
+      "queries": 10,
+      "repo": "viper",
+      "rows": 1919
+    },
+    {
+      "edge_view": "naive_name",
+      "ms_per_query": 95.98,
+      "ms_total": 959.83,
+      "output_sha256": "d5720d73d61f6c6c",
+      "queries": 10,
+      "repo": "viper",
+      "rows": 1941
+    },
+    {
+      "edge_view": "degrade:0.25:20260101:random",
+      "ms_per_query": 89.93,
+      "ms_total": 899.32,
+      "output_sha256": "1dee0497632103c0",
+      "queries": 10,
+      "repo": "viper",
+      "rows": 1852
+    },
+    {
+      "edge_view": "shuffled:20260101",
+      "ms_per_query": 94.43,
+      "ms_total": 944.29,
+      "output_sha256": "f95976afe2bc3554",
+      "queries": 10,
+      "repo": "viper",
+      "rows": 1919
+    },
+    {
+      "edge_view": "native",
+      "ms_per_query": 1169.25,
+      "ms_total": 11692.49,
+      "output_sha256": "0d3953b409019331",
+      "queries": 10,
+      "repo": "yaml-cpp",
+      "rows": 3000
+    },
+    {
+      "edge_view": "naive_name",
+      "ms_per_query": 728.54,
+      "ms_total": 7285.36,
+      "output_sha256": "937768a3bedd6d8e",
+      "queries": 10,
+      "repo": "yaml-cpp",
+      "rows": 3000
+    },
+    {
+      "edge_view": "degrade:0.25:20260101:random",
+      "ms_per_query": 1182.51,
+      "ms_total": 11825.06,
+      "output_sha256": "c02b271114ee95eb",
+      "queries": 10,
+      "repo": "yaml-cpp",
+      "rows": 3000
+    },
+    {
+      "edge_view": "shuffled:20260101",
+      "ms_per_query": 1188.87,
+      "ms_total": 11888.74,
+      "output_sha256": "50874d6bb833ea8c",
+      "queries": 10,
+      "repo": "yaml-cpp",
+      "rows": 3000
+    },
+    {
+      "edge_view": "native",
+      "ms_per_query": 249.66,
+      "ms_total": 2496.61,
+      "output_sha256": "d3a09dc548d4b6da",
+      "queries": 10,
+      "repo": "zap",
+      "rows": 3000
+    },
+    {
+      "edge_view": "naive_name",
+      "ms_per_query": 273.63,
+      "ms_total": 2736.26,
+      "output_sha256": "aa94303fd184de2a",
+      "queries": 10,
+      "repo": "zap",
+      "rows": 3000
+    },
+    {
+      "edge_view": "degrade:0.25:20260101:random",
+      "ms_per_query": 253.73,
+      "ms_total": 2537.28,
+      "output_sha256": "d8e32e549245e87d",
+      "queries": 10,
+      "repo": "zap",
+      "rows": 3000
+    },
+    {
+      "edge_view": "shuffled:20260101",
+      "ms_per_query": 295.6,
+      "ms_total": 2956.03,
+      "output_sha256": "a57d46f0c39f2911",
+      "queries": 10,
+      "repo": "zap",
+      "rows": 3000
+    },
+    {
+      "edge_view": "native",
+      "ms_per_query": 60.37,
+      "ms_total": 241.47,
+      "output_sha256": "9b2c79cd61f8df88",
+      "queries": 4,
+      "repo": "zustand",
+      "rows": 568
+    },
+    {
+      "edge_view": "naive_name",
+      "ms_per_query": 60.7,
+      "ms_total": 242.8,
+      "output_sha256": "9da703b67c15046a",
+      "queries": 4,
+      "repo": "zustand",
+      "rows": 566
+    },
+    {
+      "edge_view": "degrade:0.25:20260101:random",
+      "ms_per_query": 58.58,
+      "ms_total": 234.32,
+      "output_sha256": "5d88f195ecf14474",
+      "queries": 4,
+      "repo": "zustand",
+      "rows": 557
+    },
+    {
+      "edge_view": "shuffled:20260101",
+      "ms_per_query": 60.52,
+      "ms_total": 242.06,
+      "output_sha256": "89b77ea3b3f7d3f0",
+      "queries": 4,
+      "repo": "zustand",
+      "rows": 568
+    }
+  ]
+}

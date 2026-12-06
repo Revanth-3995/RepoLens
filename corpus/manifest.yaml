@@ -6,9 +6,10 @@ repos:
   licence: BSD-3-Clause
   approx_loc: 31000
   domain: cli-framework
-  ml_split: unassigned
+  ml_split: train
   notes: Pallets CLI toolkit
   eval_role: dev
+  ml_fold: 1
 - name: httpx
   url: https://github.com/encode/httpx.git
   pinned_commit: e347fb5e93b91f7cf63a575f595f33db8d90fe20
@@ -16,9 +17,10 @@ repos:
   licence: BSD-3-Clause
   approx_loc: 28000
   domain: http-client
-  ml_split: unassigned
+  ml_split: train
   notes: Async/sync HTTP client
   eval_role: heldout
+  ml_fold: 2
 - name: rich
   url: https://github.com/Textualize/rich.git
   pinned_commit: 3a109ccdffe5b2d0e30684a304fbd388e99ce57b
@@ -26,7 +28,7 @@ repos:
   licence: MIT
   approx_loc: 60000
   domain: terminal-ui
-  ml_split: unassigned
+  ml_split: test
   notes: Rich text and terminal formatting
   eval_role: heldout
 - name: fastapi
@@ -36,7 +38,7 @@ repos:
   licence: MIT
   approx_loc: 90000
   domain: web-framework
-  ml_split: unassigned
+  ml_split: weak_only
   notes: Modern Python web API framework
   eval_role: heldout
 - name: pytest-dev
@@ -46,9 +48,10 @@ repos:
   licence: MIT
   approx_loc: 8000
   domain: plugin-system
-  ml_split: unassigned
+  ml_split: train
   notes: Minimalist plugin hook system
   eval_role: dev
+  ml_fold: 3
 - name: typer
   url: https://github.com/fastapi/typer.git
   pinned_commit: ee53314c1a832640a440b857f74d3f886ca521d5
@@ -56,7 +59,7 @@ repos:
   licence: MIT
   approx_loc: 20000
   domain: cli-framework
-  ml_split: unassigned
+  ml_split: test
   notes: Type-hinted CLI builder
   eval_role: heldout
 - name: attrs
@@ -67,7 +70,7 @@ repos:
   approx_loc: 22000
   domain: metaprogramming
   stress: dynamic
-  ml_split: unassigned
+  ml_split: weak_only
   notes: Dynamic class generation and decorator metaprogramming stress repo
   eval_role: heldout
 - name: commander
@@ -77,7 +80,7 @@ repos:
   licence: MIT
   approx_loc: 20000
   domain: cli-framework
-  ml_split: unassigned
+  ml_split: weak_only
   notes: Node.js command-line interfaces
   eval_role: heldout
 - name: express
@@ -87,9 +90,10 @@ repos:
   licence: MIT
   approx_loc: 21000
   domain: web-framework
-  ml_split: unassigned
+  ml_split: train
   notes: Minimal Node.js web framework
   eval_role: dev
+  ml_fold: 3
 - name: chalk
   url: https://github.com/chalk/chalk.git
   pinned_commit: 72110019e147683f60e13fa0ff5c14a0c27cd9fe
@@ -97,7 +101,7 @@ repos:
   licence: MIT
   approx_loc: 1500
   domain: terminal-styling
-  ml_split: unassigned
+  ml_split: weak_only
   notes: Terminal string styling
   eval_role: heldout
 - name: axios
@@ -107,7 +111,7 @@ repos:
   licence: MIT
   approx_loc: 22000
   domain: http-client
-  ml_split: unassigned
+  ml_split: test
   notes: Promise-based HTTP client
   eval_role: heldout
 - name: yargs
@@ -117,9 +121,10 @@ repos:
   licence: MIT
   approx_loc: 20000
   domain: cli-framework
-  ml_split: unassigned
+  ml_split: train
   notes: Interactive CLI argument parser
   eval_role: dev
+  ml_fold: 4
 - name: koa
   url: https://github.com/koajs/koa.git
   pinned_commit: 2862e789fc20232aa7ee30a4c99a71862cc8f580
@@ -127,7 +132,7 @@ repos:
   licence: MIT
   approx_loc: 6000
   domain: web-framework
-  ml_split: unassigned
+  ml_split: weak_only
   notes: Expressive middleware HTTP framework
   eval_role: heldout
 - name: sinon
@@ -138,9 +143,10 @@ repos:
   approx_loc: 35000
   domain: mocking-testing
   stress: dynamic
-  ml_split: unassigned
+  ml_split: train
   notes: Monkey-patching spies/stubs/mocks stress repo
   eval_role: dev
+  ml_fold: 0
 - name: zod
   url: https://github.com/colinhacks/zod.git
   pinned_commit: 9758cb66f47e82328f80ca59974dad0707f9ed48
@@ -148,7 +154,7 @@ repos:
   licence: MIT
   approx_loc: 130000
   domain: validation
-  ml_split: unassigned
+  ml_split: weak_only
   notes: TypeScript-first schema validation
   eval_role: heldout
 - name: hono
@@ -158,9 +164,10 @@ repos:
   licence: MIT
   approx_loc: 65000
   domain: web-framework
-  ml_split: unassigned
+  ml_split: train
   notes: Ultrafast TypeScript web framework
   eval_role: dev
+  ml_fold: 4
 - name: immer
   url: https://github.com/immerjs/immer.git
   pinned_commit: b80ac34777bbab332d0aa3ded8dc81dc246c1eb9
@@ -168,9 +175,10 @@ repos:
   licence: MIT
   approx_loc: 12000
   domain: state-management
-  ml_split: unassigned
+  ml_split: train
   notes: Immutable state via Proxy
   eval_role: heldout
+  ml_fold: 1
 - name: zustand
   url: https://github.com/pmndrs/zustand.git
   pinned_commit: e76346b36c1e29e4de747996748fda3b22cda6d9
@@ -178,9 +186,10 @@ repos:
   licence: MIT
   approx_loc: 10000
   domain: state-management
-  ml_split: unassigned
+  ml_split: train
   notes: Bear necessities state management
   eval_role: dev
+  ml_fold: 0
 - name: ky
   url: https://github.com/sindresorhus/ky.git
   pinned_commit: 3541888878c4d303a8bc2ad61815f4e048f55a5d
@@ -188,7 +197,7 @@ repos:
   licence: MIT
   approx_loc: 5000
   domain: http-client
-  ml_split: unassigned
+  ml_split: test
   notes: Tiny elegant Fetch HTTP client
   eval_role: heldout
 - name: date-fns
@@ -198,7 +207,7 @@ repos:
   licence: unverified
   approx_loc: 140000
   domain: utilities
-  ml_split: unassigned
+  ml_split: weak_only
   notes: Modular JavaScript date utility library
   eval_role: dev
 - name: gson
@@ -208,9 +217,10 @@ repos:
   licence: Apache-2.0
   approx_loc: 46000
   domain: serialization
-  ml_split: unassigned
+  ml_split: train
   notes: Java JSON serialization library
   eval_role: heldout
+  ml_fold: 4
 - name: javapoet
   url: https://github.com/square/javapoet.git
   pinned_commit: b9017a9503b76e11b4ad4c1a9f050e2d29112cb0
@@ -218,7 +228,7 @@ repos:
   licence: Apache-2.0
   approx_loc: 11000
   domain: codegen
-  ml_split: unassigned
+  ml_split: test
   notes: Java source file generator
   eval_role: heldout
 - name: spark
@@ -228,9 +238,10 @@ repos:
   licence: Apache-2.0
   approx_loc: 13000
   domain: web-microframework
-  ml_split: unassigned
+  ml_split: train
   notes: Micro web framework for Java
   eval_role: heldout
+  ml_fold: 1
 - name: picocli
   url: https://github.com/remkop/picocli.git
   pinned_commit: 10509c0af89aa3254ca14ba90d9b3b7168e57994
@@ -238,7 +249,7 @@ repos:
   licence: Apache-2.0
   approx_loc: 60000
   domain: cli-framework
-  ml_split: unassigned
+  ml_split: weak_only
   notes: Java command line parser
   eval_role: dev
 - name: moshi
@@ -248,9 +259,10 @@ repos:
   licence: Apache-2.0
   approx_loc: 28000
   domain: serialization
-  ml_split: unassigned
+  ml_split: train
   notes: Modern JSON library for Android and Java
   eval_role: heldout
+  ml_fold: 2
 - name: retrofit
   url: https://github.com/square/retrofit.git
   pinned_commit: 6687f771fb795822061b247d556b82ec71768708
@@ -258,9 +270,10 @@ repos:
   licence: Apache-2.0
   approx_loc: 40000
   domain: http-client
-  ml_split: unassigned
+  ml_split: train
   notes: Type-safe HTTP client for Java
   eval_role: dev
+  ml_fold: 0
 - name: cobra
   url: https://github.com/spf13/cobra.git
   pinned_commit: adbc8813901bba65827259daa8e22ff94ec1f30e
@@ -268,7 +281,7 @@ repos:
   licence: Apache-2.0
   approx_loc: 15000
   domain: cli-framework
-  ml_split: unassigned
+  ml_split: test
   notes: Go CLI application framework
   eval_role: heldout
 - name: chi
@@ -278,9 +291,10 @@ repos:
   licence: MIT
   approx_loc: 11000
   domain: web-router
-  ml_split: unassigned
+  ml_split: train
   notes: Lightweight Go HTTP router
   eval_role: dev
+  ml_fold: 1
 - name: gin
   url: https://github.com/gin-gonic/gin.git
   pinned_commit: eb4d4b52e5a0cf794e915ac2a62f0b0e3c631fa8
@@ -288,7 +302,7 @@ repos:
   licence: MIT
   approx_loc: 22000
   domain: web-framework
-  ml_split: unassigned
+  ml_split: weak_only
   notes: Go HTTP web framework
   eval_role: heldout
 - name: testify
@@ -298,9 +312,10 @@ repos:
   licence: MIT
   approx_loc: 21000
   domain: testing-framework
-  ml_split: unassigned
+  ml_split: train
   notes: Go assertion and mocking toolkit
   eval_role: heldout
+  ml_fold: 0
 - name: zap
   url: https://github.com/uber-go/zap.git
   pinned_commit: 4892335e05f14bce8a98a69a577fcf3844a42623
@@ -308,9 +323,10 @@ repos:
   licence: MIT
   approx_loc: 28000
   domain: logging
-  ml_split: unassigned
+  ml_split: train
   notes: Structured high-performance Go logger
   eval_role: heldout
+  ml_fold: 3
 - name: viper
   url: https://github.com/spf13/viper.git
   pinned_commit: 528f7416c4b56a4948673984b190bf8713f0c3c4
@@ -318,9 +334,10 @@ repos:
   licence: MIT
   approx_loc: 12000
   domain: configuration
-  ml_split: unassigned
+  ml_split: train
   notes: Go configuration management
   eval_role: dev
+  ml_fold: 2
 - name: cjson
   url: https://github.com/DaveGamble/cJSON.git
   pinned_commit: 6d9f2443ab071f86e5d9b43025a40929ec41c46c
@@ -328,7 +345,7 @@ repos:
   licence: MIT
   approx_loc: 17000
   domain: json-parser
-  ml_split: unassigned
+  ml_split: weak_only
   notes: Ultralightweight ANSI C JSON parser
   eval_role: heldout
 - name: sds
@@ -338,7 +355,7 @@ repos:
   licence: BSD-2-Clause
   approx_loc: 2000
   domain: strings-library
-  ml_split: unassigned
+  ml_split: weak_only
   notes: Simple Dynamic Strings library for C
   eval_role: heldout
 - name: jansson
@@ -348,9 +365,10 @@ repos:
   licence: MIT
   approx_loc: 25000
   domain: json-parser
-  ml_split: unassigned
+  ml_split: train
   notes: C library for encoding, decoding, and manipulating JSON data
   eval_role: dev
+  ml_fold: 1
 - name: llhttp
   url: https://github.com/nodejs/llhttp.git
   pinned_commit: 2c4ac104bc4364883eef38c3ce0141be10409e4d
@@ -358,9 +376,10 @@ repos:
   licence: MIT
   approx_loc: 18000
   domain: http-parser
-  ml_split: unassigned
+  ml_split: train
   notes: Port of http_parser to llparse in C
   eval_role: dev
+  ml_fold: 0
 - name: libuv
   url: https://github.com/libuv/libuv.git
   pinned_commit: 38a2ba80088ef38d968cfbf05455adcedd35919f
@@ -368,7 +387,7 @@ repos:
   licence: MIT
   approx_loc: 75000
   domain: async-io
-  ml_split: unassigned
+  ml_split: test
   notes: Multi-platform support library with focus on asynchronous I/O
   eval_role: heldout
 - name: fmt
@@ -378,9 +397,10 @@ repos:
   licence: MIT
   approx_loc: 62000
   domain: formatting-library
-  ml_split: unassigned
+  ml_split: train
   notes: Fast C++ formatting library
   eval_role: heldout
+  ml_fold: 4
 - name: doctest
   url: https://github.com/doctest/doctest.git
   pinned_commit: d44d4f6e66232d716af82f00a063759e9d0e50d6
@@ -388,9 +408,10 @@ repos:
   licence: MIT
   approx_loc: 39000
   domain: testing-framework
-  ml_split: unassigned
+  ml_split: train
   notes: Single-header C++ testing framework
   eval_role: dev
+  ml_fold: 3
 - name: nlohmann-json
   url: https://github.com/nlohmann/json.git
   pinned_commit: 322063822f66533bb81ef8e938fd07e5f6394917
@@ -398,7 +419,7 @@ repos:
   licence: unverified
   approx_loc: 120000
   domain: json-parser
-  ml_split: unassigned
+  ml_split: weak_only
   notes: Modern C++ JSON library
   eval_role: heldout
 - name: spdlog
@@ -408,7 +429,7 @@ repos:
   licence: MIT
   approx_loc: 35000
   domain: logging
-  ml_split: unassigned
+  ml_split: test
   notes: Fast C++ logging library
   eval_role: heldout
 - name: yaml-cpp
@@ -418,6 +439,7 @@ repos:
   licence: MIT
   approx_loc: 28000
   domain: serialization
-  ml_split: unassigned
+  ml_split: train
   notes: YAML parser and emitter in C++
   eval_role: dev
+  ml_fold: 2

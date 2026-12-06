@@ -1,0 +1,6 @@
+Group,Key,PairsCount
+by_kind,commit_to_func,85
+by_kind,docstring_proxy,1103
+by_kind,test_to_target,1204
+by_split,train,1605
+by_split,weak_only,787

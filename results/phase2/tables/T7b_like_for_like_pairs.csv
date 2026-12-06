@@ -1,0 +1,6 @@
+ComparisonScope,Baseline,RepoSubset,MatchedRepos,RepoLensMedMs,BaselineMedMs,MedRatio
+symbols (parse+graph),tree_sitter_tags,42 all,42,2458.8,742.7,3.03x
+symbols (parse+graph),ctags,42 all,42,2458.8,168.3,16.34x
+regex symbol scan (parse+graph),ripgrep,42 all,42,2458.8,57.0,42.23x
+full graph+resolution+ranking,aider_style,42 all,42,2262.0,1204.6,2.5x
+Python call graph (full),pycg,2 Python dev,2,1489.3,24292.1,0.08x

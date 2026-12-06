@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering
+\caption{Retrieval Query Latency, Index Build Time, and Break-Even Queries vs Ripgrep}
+\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{System} & \textbf{RepoSubset} & \textbf{Measurements} & \textbf{MedIndexMs} & \textbf{P50\_ms} & \textbf{P95\_ms} & \textbf{P99\_ms} & \textbf{BreakEvenQueriesVsRg} \\
+\midrule
+B0 & 22 TRAINVAL & 990 & 5047.0 & 7.338 & 43.489 & 56.48 & 48 \\
+B1 & 22 TRAINVAL & 990 & 5047.0 & 0.193 & 1.756 & 3.117 & 45 \\
+B2 & 22 TRAINVAL & 990 & 5047.0 & 0.229 & 2.327 & 3.888 & 45 \\
+B3 & 22 TRAINVAL & 990 & 5047.0 & 0.48 & 3.225 & 5.668 & 45 \\
+B4 & 22 TRAINVAL & 990 & 5047.0 & 44.728 & 425.229 & 469.956 & 74 \\
+B4a & 22 TRAINVAL & 990 & 5047.0 & 13.716 & 119.963 & 140.285 & 51 \\
+ripgrep\_cli & 22 TRAINVAL & 22 & 0.0 & 113.67 & 166.52 & 534.39 & - \\
+\bottomrule
+\end{tabular}
+\end{table}

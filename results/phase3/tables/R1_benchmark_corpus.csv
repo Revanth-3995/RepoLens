@@ -1,0 +1,8 @@
+Language,SelectedRepos,TrainVal,Test,CodeLOC,Functions
+c,3,2,1,130439,2159
+cpp,4,3,1,233013,8082
+go,5,4,1,71656,1951
+java,5,4,1,236700,5786
+javascript,4,3,1,156382,1787
+python,5,3,2,164980,4084
+typescript,4,3,1,179675,1894
