@@ -156,7 +156,12 @@ def evaluate_final_preconditions(
         kappa_note = "pre-adjudicated final.jsonl"
         if rater_a_path and rater_b_path and rater_a_path.is_file() and rater_b_path.is_file():
             ag = compute_inter_rater_agreement(rater_a_path, rater_b_path)
-            kv = float(ag.get("cohen_kappa_weighted", 0.0))
+            kv = float(
+                ag.get(
+                    "weighted_kappa",
+                    ag.get("cohen_kappa_weighted", ag.get("cohen_kappa", 0.0)),
+                )
+            )
             kappa_ok = kv >= min_kappa
             kappa_note = f"kappa={kv:.3f}"
         labels_ok = (

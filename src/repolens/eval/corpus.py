@@ -139,7 +139,7 @@ def check_heldout_leakage(
         (
             name,
             re.compile(
-                rf"(?:corpus[/\\]repos[/\\]|tests[/\\]fixtures[/\\]){re.escape(name)}\b",
+                rf"(?:corpus[/\\]repos[/\\]|tests[/\\]fixtures[/\\]|bench[/\\]dbs[/\\]){re.escape(name)}\b",
                 re.IGNORECASE,
             ),
         )

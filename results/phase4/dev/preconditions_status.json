@@ -11,17 +11,17 @@
       "ok": false
     },
     {
-      "detail": "unsigned or hash mismatch (SIGNED='PENDING', expected='e96e416fbd55b663')",
+      "detail": "unsigned or hash mismatch (SIGNED='PENDING', expected='6728935dfecd463a')",
       "id": "analysis_plan_signed",
       "ok": false
     },
     {
-      "detail": "78 uncommitted path(s)",
+      "detail": "15 uncommitted path(s)",
       "id": "git_clean",
       "ok": false
     },
     {
-      "detail": "feature_version=1.0.0, schema=3a9df67f21f0853d, pool_cap=300",
+      "detail": "feature_version=1.0.1, schema=58a3ada6e322a016, pool_cap=300",
       "id": "feature_and_pool_config",
       "ok": true
     }

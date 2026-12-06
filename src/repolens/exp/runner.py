@@ -105,7 +105,7 @@ def _unsupervised_b2_b3_b4_per_query(
         "B1": "b1_bm25_score",
         "B2": "b2_bm25f_score",
         "B4": "graph_b4_ppr_score",
-        "B4a": "b4a_aider_file_ppr",
+        "B4a": "file_ppr",
     }
     for sname, col in proxy_cols.items():
         if sname in systems and systems[sname]:
@@ -1065,4 +1065,55 @@ def run_final_test_evaluation(
         "test_repos": sorted(ds_test.test_repos),
         "systems_summary": systems_table,
         "confirmatory_holm_family": holm,
+    }
+
+
+def run_x8_file_ppr(
+    ds_with_file_ppr: RankDataset,
+    *,
+    primary_learner: str = "lr",
+    n_resamples: int = 2000,
+    seed: int = DEFAULT_STATS_SEED,
+    cache_dir: Path | None = None,
+) -> dict[str, Any]:
+    """X8 exploratory comparison (O16): B6f (B6 + file_ppr) vs B7f (B7 + file_ppr)."""
+    has_fp = bool(ds_with_file_ppr.rows) and ("file_ppr" in ds_with_file_ppr.rows[0])
+    if not has_fp:
+        return {
+            "experiment": "X8",
+            "exploratory": True,
+            "available": False,
+            "reason": "file_ppr column absent; build dataset with include_file_ppr=True.",
+        }
+    cv_6 = run_nested_cv(
+        ds_with_file_ppr, system="B6", learners=(primary_learner,), seed=seed, cache_dir=cache_dir
+    )
+    cv_6f = run_nested_cv(
+        ds_with_file_ppr, system="B6f", learners=(primary_learner,), seed=seed, cache_dir=cache_dir
+    )
+    cv_7f = run_nested_cv(
+        ds_with_file_ppr, system="B7f", learners=(primary_learner,), seed=seed, cache_dir=cache_dir
+    )
+    pq_6 = cv_6["learners"][primary_learner]["oof_per_query"]
+    pq_6f = cv_6f["learners"][primary_learner]["oof_per_query"]
+    pq_7f = cv_7f["learners"][primary_learner]["oof_per_query"]
+    return {
+        "experiment": "X8",
+        "exploratory": True,
+        "available": True,
+        "primary_learner": primary_learner,
+        "b6_summary": _summarize_per_query(pq_6),
+        "b6f_summary": _summarize_per_query(pq_6f),
+        "b7f_summary": _summarize_per_query(pq_7f),
+        "b6f_vs_b6": compare_systems_paired(
+            "X8_B6f_vs_B6", "B6f", "B6", _paired_metric(pq_6f, pq_6), n_resamples=n_resamples, seed=seed
+        ),
+        "b7f_vs_b6f": compare_systems_paired(
+            "X8_B7f_vs_B6f",
+            "B7f",
+            "B6f",
+            _paired_metric(pq_7f, pq_6f),
+            n_resamples=n_resamples,
+            seed=seed,
+        ),
     }

@@ -12,26 +12,12 @@ from repolens.exp.guards import (
     check_final_test_lock,
     evaluate_final_preconditions,
     require_final_preconditions,
+    sign_analysis_plan,
 )
 from repolens.exp.report import generate_phase4_report
-from repolens.exp.runner import (
-    PRIMARY_EDGE_KINDS,
-    run_e1_main,
-    run_e2_controls,
-    run_e3_edge_kinds,
-    run_e4_degradation,
-    run_e5_stratification,
-    run_e6_pooling,
-    run_e7_dense_hybrid,
-    run_final_test_evaluation,
-    run_x1_x7_diagnostics,
-)
-from repolens.exp.stats import DEFAULT_STATS_SEED, compute_mde_power, simulate_statistics
-from repolens.exp.swebench_e9 import run_e9_swebench_transfer
 from repolens.qa.benchmark import qa_status_dashboard
-from repolens.rank.cv import fit_final_trainval_model, run_nested_cv
-from repolens.rank.dataset import RankDataset, build_rank_dataset
-from repolens.rank.learners import O10_LEARNERS
+
+DEFAULT_STATS_SEED = 20260101
 
 
 def _save_json(obj: Any, path: Path) -> None:
@@ -59,6 +45,14 @@ def register_exp_commands(exp_app: typer.Typer) -> None:
         )
         typer.echo(json.dumps(res, indent=2))
 
+    @exp_app.command("sign-plan")
+    def cmd_sign_plan(
+        plan: Path = typer.Option(Path("docs/ANALYSIS_PLAN.md"), "--plan"),
+    ) -> None:
+        """Stamp canonical SHA-256 `SIGNED:` trailer onto docs/ANALYSIS_PLAN.md."""
+        digest = sign_analysis_plan(plan)
+        typer.echo(json.dumps({"plan": str(plan), "signed_sha256": digest}, indent=2))
+
     @exp_app.command("power")
     def cmd_power(
         n_repos: int = typer.Option(22, "--repos"),
@@ -67,6 +61,8 @@ def register_exp_commands(exp_app: typer.Typer) -> None:
         sd_delta: float = typer.Option(0.18, "--sd-delta"),
         out: Path | None = typer.Option(None, "--out"),
     ) -> None:
+        from repolens.exp.stats import compute_mde_power
+
         res = compute_mde_power(
             n_repos=n_repos, queries_per_repo=queries_per_repo, icc=icc, sd_delta=sd_delta
         )
@@ -84,6 +80,8 @@ def register_exp_commands(exp_app: typer.Typer) -> None:
         seed: int = typer.Option(DEFAULT_STATS_SEED, "--seed"),
         out: Path = typer.Option(Path("results/phase4/dev/simulate_stats.json"), "--out"),
     ) -> None:
+        from repolens.exp.stats import simulate_statistics
+
         res = simulate_statistics(
             n_sims=n_sims,
             n_repos=n_repos,
@@ -102,6 +100,10 @@ def register_exp_commands(exp_app: typer.Typer) -> None:
         seed: int = typer.Option(DEFAULT_STATS_SEED, "--seed"),
         out: Path = typer.Option(Path("results/phase4/raw/cv.json"), "--out"),
     ) -> None:
+        from repolens.rank.cv import run_nested_cv
+        from repolens.rank.dataset import RankDataset
+        from repolens.rank.learners import O10_LEARNERS
+
         ds = RankDataset.load(dataset)
         res = run_nested_cv(ds, system=system, learners=O10_LEARNERS, seed=seed)
         _save_json(res, out)
@@ -116,6 +118,9 @@ def register_exp_commands(exp_app: typer.Typer) -> None:
         seed: int = typer.Option(DEFAULT_STATS_SEED, "--seed"),
         out: Path = typer.Option(Path("results/phase4/raw/e1.json"), "--out"),
     ) -> None:
+        from repolens.exp.runner import run_e1_main
+        from repolens.rank.dataset import RankDataset
+
         ds = RankDataset.load(dataset)
         res = run_e1_main(ds, n_resamples=resamples, seed=seed)
         _save_json(res, out)
@@ -138,6 +143,9 @@ def register_exp_commands(exp_app: typer.Typer) -> None:
         seed: int = typer.Option(DEFAULT_STATS_SEED, "--seed"),
         out: Path = typer.Option(Path("results/phase4/raw/e2.json"), "--out"),
     ) -> None:
+        from repolens.exp.runner import run_e2_controls
+        from repolens.rank.dataset import RankDataset
+
         ds = RankDataset.load(dataset)
         res = run_e2_controls(ds, primary_learner=learner, n_seeds=seeds, seed=seed)
         _save_json(res, out)
@@ -153,6 +161,9 @@ def register_exp_commands(exp_app: typer.Typer) -> None:
         seed: int = typer.Option(DEFAULT_STATS_SEED, "--seed"),
         out: Path = typer.Option(Path("results/phase4/raw/e3.json"), "--out"),
     ) -> None:
+        from repolens.exp.runner import PRIMARY_EDGE_KINDS, run_e3_edge_kinds
+        from repolens.rank.dataset import RankDataset, build_rank_dataset
+
         view_datasets: dict[str, RankDataset] = {
             "ALL": build_rank_dataset(
                 questions_path=questions,
@@ -191,6 +202,9 @@ def register_exp_commands(exp_app: typer.Typer) -> None:
         seed: int = typer.Option(DEFAULT_STATS_SEED, "--seed"),
         out: Path = typer.Option(Path("results/phase4/raw/e4.json"), "--out"),
     ) -> None:
+        from repolens.exp.runner import run_e4_degradation
+        from repolens.rank.dataset import RankDataset, build_rank_dataset
+
         ds_native = build_rank_dataset(
             questions_path=questions,
             qrels_path=qrels,
@@ -226,6 +240,9 @@ def register_exp_commands(exp_app: typer.Typer) -> None:
         seed: int = typer.Option(DEFAULT_STATS_SEED, "--seed"),
         out: Path = typer.Option(Path("results/phase4/raw/e5.json"), "--out"),
     ) -> None:
+        from repolens.exp.runner import run_e5_stratification
+        from repolens.rank.dataset import RankDataset
+
         ds = RankDataset.load(dataset)
         e1 = json.loads(e1_json.read_text(encoding="utf-8"))
         res = run_e5_stratification(e1, ds, seed=seed)
@@ -240,6 +257,9 @@ def register_exp_commands(exp_app: typer.Typer) -> None:
         seed: int = typer.Option(DEFAULT_STATS_SEED, "--seed"),
         out: Path = typer.Option(Path("results/phase4/raw/e6.json"), "--out"),
     ) -> None:
+        from repolens.exp.runner import run_e6_pooling
+        from repolens.rank.dataset import RankDataset
+
         dsp = RankDataset.load(dataset_primary)
         dsb = RankDataset.load(dataset_bm25only) if dataset_bm25only else None
         res = run_e6_pooling(dsp, ds_bm25only=dsb, primary_learner=learner, seed=seed)
@@ -253,6 +273,9 @@ def register_exp_commands(exp_app: typer.Typer) -> None:
         seed: int = typer.Option(DEFAULT_STATS_SEED, "--seed"),
         out: Path = typer.Option(Path("results/phase4/raw/e7.json"), "--out"),
     ) -> None:
+        from repolens.exp.runner import run_e7_dense_hybrid
+        from repolens.rank.dataset import RankDataset
+
         dsd = RankDataset.load(dataset_dense)
         res = run_e7_dense_hybrid(dsd, primary_learner=learner, seed=seed)
         _save_json(res, out)
@@ -267,6 +290,7 @@ def register_exp_commands(exp_app: typer.Typer) -> None:
         model_b7: Path | None = typer.Option(None, "--model-b7"),
         out: Path = typer.Option(Path("results/phase4/raw/e9.json"), "--out"),
     ) -> None:
+        from repolens.exp.swebench_e9 import run_e9_swebench_transfer
         from repolens.rank.learners import TrainedRanker
 
         m6 = TrainedRanker.load(model_b6) if model_b6 and model_b6.is_file() else None
@@ -289,6 +313,9 @@ def register_exp_commands(exp_app: typer.Typer) -> None:
         seed: int = typer.Option(DEFAULT_STATS_SEED, "--seed"),
         out: Path = typer.Option(Path("results/phase4/raw/x1_x7.json"), "--out"),
     ) -> None:
+        from repolens.exp.runner import run_x1_x7_diagnostics
+        from repolens.rank.dataset import RankDataset
+
         ds = RankDataset.load(dataset)
         wds = RankDataset.load(weak_dataset) if weak_dataset else None
         res = run_x1_x7_diagnostics(ds, primary_learner=learner, weak_dataset=wds, seed=seed)
@@ -312,6 +339,10 @@ def register_exp_commands(exp_app: typer.Typer) -> None:
         if not final:
             typer.echo("Refusing final-test without `--final`.", err=True)
             raise typer.Exit(code=2)
+        from repolens.exp.runner import run_e1_main, run_final_test_evaluation
+        from repolens.rank.cv import fit_final_trainval_model
+        from repolens.rank.dataset import build_rank_dataset
+
         try:
             require_final_preconditions(
                 splits_path=splits,
@@ -437,6 +468,9 @@ def register_exp_commands(exp_app: typer.Typer) -> None:
                 raise typer.Exit(code=2) from exc
 
         dev_dir = out_dir / "dev"
+        from repolens.exp.stats import simulate_statistics
+        from repolens.exp.swebench_e9 import run_e9_swebench_transfer
+
         sim = simulate_statistics(
             n_sims=120, n_repos=22, queries_per_repo=8, boot_resamples=300, seed=seed
         )

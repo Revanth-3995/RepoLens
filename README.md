@@ -1,111 +1,75 @@
 # RepoLens
 
-**RepoLens** is a deterministic, fully offline polyglot static code analysis tool that converts any codebase (git repository, folder, or single file) into a typed knowledge graph stored in SQLite.
+**RepoLens** is a deterministic, fully offline polyglot static code analysis, retrieval, and evidence-backed comprehension engine that turns any codebase (git repository, folder, or single file) into a typed SQLite knowledge graph.
 
-- **Zero LLMs, zero runtime network calls, zero execution of analyzed code.**
-- **Tier 0** (any text file) + **Tier 1** (`tree-sitter` for Python, JS/TS, Java, Go, C, C++, with Python `ast` enrichment).
-- **Phase 1 focus**: ingestion, parsing, unified Graph IR, SQLite (WAL) storage, CLI, instrumentation, and reproducible benchmarking.
+- **Zero LLMs anywhere:** retrieval, ranking, comprehension cards, and evidence statements use deterministic graph algorithms and fixed templates (`EXTRACTED_FACT` vs `STATIC_INFERENCE`).
+- **Zero runtime network calls:** all tree-sitter grammars, templates, UI assets, and optional local dense models run offline.
+- **Zero execution of analyzed code:** never imports, compiles, or runs target test suites.
+- **Reproducible by construction:** identical inputs and options yield identical `graph_hash`, rankings, evidence bundles, and feature hashes (`FEATURE_VERSION = 1.0.1`, SHA-256 prefix `58a3ada6e322a016`).
+
+---
 
 ## Quickstart
 
 ```bash
-uv sync --extra dev --extra eval
+# Install core + UI + ranking + evaluation extras
+uv sync --extra ui --extra rank --extra eval
+
+# Verify offline runtime & bundled tree-sitter grammars
 uv run repolens doctor
+uv run repolens version --verbose
+
+# Launch the interactive offline demo (tiny bundled multi-language sample repo)
+uv run repolens demo
+
+# Or index your own codebase and browse locally at http://127.0.0.1:8765
 uv run repolens index path/to/repo --out .repolens --providers native
-uv run repolens stats .repolens/repolens.db
+uv run repolens ui .repolens
 ```
 
-## Phase 2: Resolution, Complexity, Caching & RQ-A Evaluation
-
-Phase 2 adds deterministic Tier-2 resolution (`native`, `naive_name`, optional `pycg`), structural edges (Go `IMPLEMENTS`, `REFERENCES`, static `TESTS`), per-function cyclomatic metrics, parallel extraction (`--jobs auto|N`), incremental `ParseCache` (`--incremental`), and the offline evaluation suite (`repolens eval`).
-
-### Reproducing Phase 2 Offline
+### Multi-Level Comprehension & Retrieval CLI
 
 ```bash
-# 1. Verify runtime + all baseline tools (ripgrep, ctags, tree-sitter tags, lizard, radon, aider_style, pycg)
-uv run repolens doctor
-uv run repolens eval doctor
-uv run repolens eval guard
+# Multi-level explanation cards (line, function, file, module, project)
+uv run repolens explain .repolens --level project --format md
+uv run repolens explain .repolens --level function --target handle_api_call --format md
 
-# 2. Fetch pinned 42-repo corpus (network needed only during fetch)
-uv run python corpus/fetch.py
-
-# 3. Run dev-split check first (never inspects heldout)
-uv run repolens eval run-all --stage dev
-
-# 4. Run full 42-repo final evaluation & generate blind held-out annotation packages
-uv run repolens eval run-all --final --repeats 3
-
-# 5. Regenerate all paper tables (T1-T10 CSV+TeX), figures (F1-F7 PNG+PDF), MANIFEST.json, and FINDINGS.md
-uv run repolens eval report --stage final
+# Retrieval with deterministic O17 evidence bundles (B2/B3/B4/B4a/B6/B7)
+uv run repolens retrieve index --db .repolens/repolens.db
+uv run repolens retrieve query --db .repolens/repolens.db --query "authorize request" --system B4 --evidence md
+uv run repolens evidence bundle --db .repolens/repolens.db --query "authorize request" --format json
 ```
 
-## Phase 3: Retrieval, 41-Feature Store, QA Benchmark & RQ-B Harness
+---
 
-Phase 3 adds deterministic offline function-level retrieval (`B0`–`B5`), a frozen 41-feature candidate store (`repolens features`), degree-preserving edge views (`repolens graph shuffle`), human benchmark construction and split guardrails (`repolens qa`), and the RQ-B retrieval evaluation suite (`repolens eval retrieval`).
+## Language Support & Capabilities
 
-```bash
-# Deterministic benchmark selection (30 repos) & locked splits (TEST=8 heldout, TRAINVAL=22 5-fold, WEAK=12)
-uv run repolens qa select
-uv run repolens qa splits
-uv run repolens eval guard
+| Language | Tier | Extensions | Symbol & Control-Flow Extraction | Resolution Depth (`native`) | Key Known Limits |
+|---|---|---|---|---|---|
+| **Python** | Tier 1 | `.py`, `.pyi` | Tree-sitter + stdlib `ast` decorators, bases, docstrings | High (local bindings, imports, qualified names, stdlib tags) | Dynamic `getattr`/`importlib`, complex decorators |
+| **JavaScript** | Tier 1 | `.js`, `.jsx`, `.mjs`, `.cjs` | Tree-sitter functions, arrows, classes, methods, CJS/ESM | Medium (module/local bindings, heuristic fallback) | Dynamic property access, runtime bundlers |
+| **TypeScript** | Tier 1 | `.ts`, `.tsx` | Tree-sitter functions, interfaces, classes, JSX/TSX | Medium (typed/ESM imports, tsconfig aliases, fallback) | Complex conditional types, overload inference |
+| **Java** | Tier 1 | `.java` | Tree-sitter packages, classes, interfaces, parameterized signatures | Medium (package/import scope, arity matching) | Spring/DI wiring, reflection |
+| **Go** | Tier 1 | `.go` | Tree-sitter funcs, receiver methods, structs, structural `IMPLEMENTS` | High (same-package & import bindings) | Dynamic interface values, generated code |
+| **C** | Tier 1 | `.c`, `.h` | Tree-sitter definitions, structs, `#include`, headers, `compile_commands.json` | Best-effort (header/same-TU & unique name) | Preprocessor macros (`#define` expansion) |
+| **C++** | Tier 1 | `.cpp`, `.cc`, `.hpp`, `.hh` | Tree-sitter namespaces, classes, overloaded sigs, templates | Best-effort (qualified/local/header, high ambiguity in templates) | Templates, SFINAE, heavy macros |
+| **Any text** | Tier 0 | `*` | File metadata, LOC, gitignore-respecting discovery | File-level only | No symbol/edge graph edges |
 
-# Index & query offline retrieval baselines (B0..B4a + optional [dense] B5)
-uv run repolens retrieve index --db bench/dbs/click/repolens.db
-uv run repolens retrieve query --db bench/dbs/click/repolens.db --query "option callback validation" --system B4 --explain
+---
 
-# Extract frozen 41-feature candidate matrix across read-only edge views
-uv run repolens graph shuffle --db bench/dbs/click/repolens.db --seed 20260101
-uv run repolens features build --db bench/dbs/click/repolens.db --queries bench/questions/click.yaml --edge-view native --out feats.csv
+## Current Project Status & Scientific Integrity
 
-# Regenerate Phase 3 tables (R1-R7 CSV+TeX), figures, MANIFEST.json, and FINDINGS.md
-uv run repolens eval report --phase 3
-```
+- **Phase 1–2 (RQ-A Analysis & Efficiency):** Complete across 42 pinned repositories (85 golden assertions across 7 languages: 42 symbols, 17 imports, 26 calls). Held-out human edge annotations are pending external completion.
+- **Phase 3–4 (Retrieval & Learned Ranking RQ-B):** Fully built and tested in `DEV/SYNTHETIC` plumbing mode (`TEST = 8` held-out repos remain strictly locked under `bench/splits.json`, `bench/test_access.log` = 0 bytes). Final evaluation (`repolens exp final-test --final`) remains gated until human QA labels (`bench/labels/final.jsonl`) are completed and signed off in `docs/ANALYSIS_PLAN.md`.
+- **Phase 5 (Evidence Engine, E8 Audit, UI, Paper & Packaging):** Complete in BUILD/DEV mode:
+  - `O17` Evidence Engine (`src/repolens/evidence/`) validated against JSON Schema v1.0.0.
+  - `O18` E8 Evidence-Validity Audit (`repolens audit sample|pack|score`) generating offline blind HTML + JSONL dual-auditor packs on `TRAINVAL` OOF bundles only.
+  - Machine-generated paper macros & claim checks (`repolens paper numbers`, `repolens paper check`) in `paper/`.
 
-## Phase 4: Supervised Ranker, Controlled Experiments & Statistical Validation
+See [`REPRODUCE.md`](REPRODUCE.md) for offline reproduction steps (`make repro-small`, `make all-checks`, `repolens release build`).
 
-Phase 4 adds deterministic rankers (`lr`, `lgbm_gbdt`, `lgbm_ranker`, exploratory `lgbm_reg`) under `[rank]`, leak-proof dataset assembly (`repolens rank`), two-stage cluster bootstrap & Holm inference, controlled experiments `E1–E7` / `E9` / `X1–X7`, and strict Task F final-stage gates (`repolens exp`).
+---
 
-### Reproducing Phase 4 (`DEV / Plumbing Mode`)
+## License
 
-```bash
-uv sync --extra dev --extra eval --extra rank
-
-# Verify Monte Carlo Type-I/power calibration, MDE power, and precondition readiness
-uv run repolens exp simulate
-uv run repolens exp power
-uv run repolens exp check-preconditions
-
-# Run DEV plumbing & SWE-bench E9 audit (outputs marked non-scientific under results/phase4/dev/)
-uv run repolens exp run-all --stage dev
-uv run repolens exp report --phase 4 --stage dev
-```
-
-### How to Run `FINAL` Mode (Frozen Single-Shot `TEST` Evaluation)
-
-`repolens exp final-test --final` and `--stage final` **refuse to run** until all 5 Task F preconditions hold (`bench/FROZEN.lock` matches `bench/splits.json`, complete dual-annotated/adjudicated `bench/labels/final.jsonl` with `>=100` questions & `grade==2` & `kappa>=0.60`, signed SHA-256 in `docs/ANALYSIS_PLAN.md`, clean git tree, and frozen feature/pool hashes):
-
-```bash
-# 1. Verify preconditions before final execution
-uv run repolens exp check-preconditions
-
-# 2. Single-shot frozen TEST evaluation (writes results/phase4/final_test.lock)
-uv run repolens exp final-test --final
-
-# 3. Generate final camera-ready Phase 4 tables (T-B1..T-B15), figures (F-B1..F-B7), MANIFEST, FINDINGS
-uv run repolens exp report --phase 4 --stage final
-```
-
-## Documentation
-
-- [Architecture](docs/ARCHITECTURE.md)
-- [SQLite Schema](docs/SCHEMA.md)
-- [Language Support & Policies](docs/LANGUAGE_SUPPORT.md)
-- [Retrieval Architecture](docs/RETRIEVAL.md)
-- [Frozen 41-Feature Specification](docs/FEATURES.md)
-- [Supervised Ranking Architecture](docs/RANKING.md)
-- [Phase 4 Experiments & Statistics](docs/EXPERIMENTS.md)
-- [Pre-Registered Analysis Plan](docs/ANALYSIS_PLAN.md)
-- [Human Benchmark Guidelines](docs/BENCHMARK_GUIDELINES.md)
-- [Evaluation Protocol](docs/EVAL_PROTOCOL.md)
-- [Architecture Decision Records](docs/DECISIONS.md)
+**`OWNERS TO DECIDE`** — see [`LICENSE`](LICENSE) and [`THIRD_PARTY.md`](THIRD_PARTY.md).

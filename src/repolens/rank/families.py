@@ -2,7 +2,11 @@
 
 from __future__ import annotations
 
-from repolens.features.schema import FEATURE_NAMES, FROZEN_FEATURES
+from repolens.features.schema import (
+    EXPLORATORY_FILE_PPR_FEATURE,
+    FEATURE_NAMES,
+    FROZEN_FEATURES,
+)
 
 DENSE_POOL_FEATURES: tuple[str, ...] = ("dense_pool_cosine", "dense_pool_zscore")
 
@@ -12,6 +16,8 @@ BASE_FAMILIES: dict[str, tuple[str, ...]] = {
     "G": tuple(f.name for f in FROZEN_FEATURES if f.group == "typed_graph"),
     "R": tuple(f.name for f in FROZEN_FEATURES if f.group == "repo_context"),
     "D": DENSE_POOL_FEATURES,
+    # Exploratory X8 only (O16): Aider file-level PPR isolated outside frozen 41 features
+    "F": (EXPLORATORY_FILE_PPR_FEATURE,),
 }
 
 # Verify frozen partition sizes match Task B specification (8, 12, 14, 7) + 2 pool dense.
@@ -38,7 +44,12 @@ RESERVED_SYSTEMS: dict[str, tuple[str, ...]] = {
     "L+C+G": ("L", "C", "G"),
     "L+R+G": ("L", "R", "G"),
     "L+C+R+G": ("L", "C", "R", "G"),
+    # Exploratory X8 (O16)
+    "B6f": ("L", "C", "R", "F"),
+    "B7f": ("L", "C", "R", "G", "F"),
 }
+
+EXPLORATORY_SYSTEMS: tuple[str, ...] = ("B6f", "B7f")
 
 X2_ABLATION_GRID: tuple[str, ...] = (
     "L",
@@ -63,8 +74,8 @@ def resolve_system_families(system: str) -> tuple[str, ...]:
             f"Unknown ranker feature system '{system}'. "
             f"Valid: {sorted(RESERVED_SYSTEMS)} or '+' mix of {sorted(BASE_FAMILIES)}."
         )
-    # Canonical family ordering L, C, R, G, D
-    order = ("L", "C", "R", "G", "D")
+    # Canonical family ordering L, C, R, G, D, F
+    order = ("L", "C", "R", "G", "D", "F")
     return tuple(f for f in order if f in parts)
 
 
@@ -72,9 +83,10 @@ def features_for_system(system: str, *, normalized: bool = False) -> tuple[str, 
     """Return ordered feature names for `system` (raw or `norm_` prefixed)."""
     families = resolve_system_families(system)
     names: list[str] = []
+    extra = DENSE_POOL_FEATURES + (EXPLORATORY_FILE_PPR_FEATURE,)
     for fam in families:
         for col in BASE_FAMILIES[fam]:
-            if normalized and col in FEATURE_NAMES or normalized and col in DENSE_POOL_FEATURES:
+            if normalized and (col in FEATURE_NAMES or col in extra):
                 names.append(f"norm_{col}")
             else:
                 names.append(col)

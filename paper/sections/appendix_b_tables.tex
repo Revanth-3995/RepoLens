@@ -1,0 +1,23 @@
+\section{Supplementary Language and Import Resolution Summary}
+\label{sec:app_tables}
+
+Table~\ref{tab:lang_res} details per-language static call-site and import resolution shares across all \RLCorpusRepos{} repositories using the default \texttt{native} provider, alongside Spearman cyclomatic complexity correlation against \texttt{lizard}.
+
+\begin{table}[h]
+\centering
+\caption{Per-language \texttt{native} resolution shares (\%) and complexity Spearman $\rho$ across \RLCorpusRepos{} repositories.}
+\label{tab:lang_res}
+\begin{tabular}{lrrr}
+\toprule
+Language & Calls Resolved (\%) & Imports Resolved (\%) & CCN Spearman $\rho$ \\
+\midrule
+C & \RLCallsResCPct & \RLImpResCPct & \RLCompCRho \\
+C++ & \RLCallsResCppPct & \RLImpResCppPct & \RLCompCppRho \\
+Go & \RLCallsResGoPct & \RLImpResGoPct & \RLCompGoRho \\
+Java & \RLCallsResJavaPct & \RLImpResJavaPct & \RLCompJavaRho \\
+JavaScript & \RLCallsResJsPct & \RLImpResJsPct & \RLCompJsRho \\
+Python & \RLCallsResPyPct & \RLImpResPyPct & \RLCompPyRho \\
+TypeScript & \RLCallsResTsPct & \RLImpResTsPct & \RLCompTsRho \\
+\bottomrule
+\end{tabular}
+\end{table}

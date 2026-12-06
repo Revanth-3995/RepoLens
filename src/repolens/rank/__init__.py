@@ -1,15 +1,9 @@
 """Supervised retrieval ranker training, nested CV, and inference (Phase 4)."""
 
-from repolens.rank.cv import (
-    assert_repo_disjoint,
-    evaluate_predicted_queries,
-    fit_final_trainval_model,
-    predict_with_model,
-    run_nested_cv,
-    score_query_end_to_end,
-    select_primary_learner,
-)
-from repolens.rank.dataset import RankDataset, build_rank_dataset, load_feature_rows
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any
+
 from repolens.rank.families import (
     BASE_FAMILIES,
     DENSE_POOL_FEATURES,
@@ -19,15 +13,68 @@ from repolens.rank.families import (
     features_for_system,
     resolve_system_families,
 )
-from repolens.rank.learners import (
-    ALL_LEARNERS,
-    DEFAULT_SEED,
-    O10_LEARNERS,
-    TrainedRanker,
-    fit_learner,
-    hyperparameter_grid,
-    rows_to_matrix,
+
+if TYPE_CHECKING:
+    from repolens.rank.cv import (
+        assert_repo_disjoint,
+        evaluate_predicted_queries,
+        fit_final_trainval_model,
+        predict_with_model,
+        run_nested_cv,
+        score_query_end_to_end,
+        select_primary_learner,
+    )
+    from repolens.rank.dataset import RankDataset, build_rank_dataset, load_feature_rows
+    from repolens.rank.learners import (
+        ALL_LEARNERS,
+        DEFAULT_SEED,
+        O10_LEARNERS,
+        TrainedRanker,
+        fit_learner,
+        hyperparameter_grid,
+        rows_to_matrix,
+    )
+
+_CV_EXPORTS = frozenset(
+    {
+        "assert_repo_disjoint",
+        "evaluate_predicted_queries",
+        "fit_final_trainval_model",
+        "predict_with_model",
+        "run_nested_cv",
+        "score_query_end_to_end",
+        "select_primary_learner",
+    }
 )
+_DATASET_EXPORTS = frozenset({"RankDataset", "build_rank_dataset", "load_feature_rows"})
+_LEARNER_EXPORTS = frozenset(
+    {
+        "ALL_LEARNERS",
+        "DEFAULT_SEED",
+        "O10_LEARNERS",
+        "TrainedRanker",
+        "fit_learner",
+        "hyperparameter_grid",
+        "rows_to_matrix",
+    }
+)
+
+
+def __getattr__(name: str) -> Any:
+    """Lazy-load numpy/scikit-learn/lightgbm ranker submodules on demand (`A6` core purity)."""
+    if name in _CV_EXPORTS:
+        from repolens.rank import cv
+
+        return getattr(cv, name)
+    if name in _DATASET_EXPORTS:
+        from repolens.rank import dataset
+
+        return getattr(dataset, name)
+    if name in _LEARNER_EXPORTS:
+        from repolens.rank import learners
+
+        return getattr(learners, name)
+    raise AttributeError(f"module 'repolens.rank' has no attribute '{name}'")
 
 __all__ = [
     "ALL_LEARNERS",

@@ -7,16 +7,7 @@ from pathlib import Path
 
 import typer
 
-from repolens.rank.cv import (
-    fit_final_trainval_model,
-    run_nested_cv,
-    score_repo_queries_with_ranker,
-    select_primary_learner,
-)
-from repolens.rank.dataset import RankDataset, build_rank_dataset
-from repolens.rank.families import features_for_system
-from repolens.rank.learners import ALL_LEARNERS, DEFAULT_SEED, TrainedRanker
-from repolens.retrieve.dense import DEFAULT_DENSE_MODEL
+_DEFAULT_RANK_SEED = 20260101
 
 
 def register_rank_commands(rank_app: typer.Typer) -> None:
@@ -33,12 +24,14 @@ def register_rank_commands(rank_app: typer.Typer) -> None:
         pool_mode: str = typer.Option("primary", "--pool-mode"),
         features_dir: Path | None = typer.Option(None, "--features"),
         include_dense_pool: bool = typer.Option(False, "--dense-pool/--no-dense-pool"),
-        dense_model: str = typer.Option(DEFAULT_DENSE_MODEL, "--dense-model"),
+        dense_model: str = typer.Option("intfloat/e5-small-v2", "--dense-model"),
         allowed_splits: str = typer.Option("trainval", "--splits-filter"),
         weak: bool = typer.Option(False, "--weak/--no-weak"),
         final: bool = typer.Option(False, "--final"),
         source_tag: str = typer.Option("pilot", "--source-tag"),
     ) -> None:
+        from repolens.rank.dataset import build_rank_dataset
+
         splits_tuple = tuple(s.strip() for s in allowed_splits.split(",") if s.strip())
         ds = build_rank_dataset(
             questions_path=questions,
@@ -66,10 +59,19 @@ def register_rank_commands(rank_app: typer.Typer) -> None:
             "auto", "--learner", help="auto (O10 inner-CV winner), lr, lgbm_gbdt, lgbm_ranker, lgbm_reg"
         ),
         out_model: Path = typer.Option(Path("results/phase4/models/b7.json"), "--out-model"),
-        seed: int = typer.Option(DEFAULT_SEED, "--seed"),
+        seed: int = typer.Option(_DEFAULT_RANK_SEED, "--seed"),
         normalized: bool = typer.Option(False, "--normalized/--raw"),
         cache_dir: Path | None = typer.Option(Path("results/phase4/cache"), "--cache-dir"),
     ) -> None:
+        from repolens.rank.cv import (
+            fit_final_trainval_model,
+            run_nested_cv,
+            select_primary_learner,
+        )
+        from repolens.rank.dataset import RankDataset
+        from repolens.rank.families import features_for_system
+        from repolens.rank.learners import ALL_LEARNERS
+
         ds = RankDataset.load(dataset_path)
         chosen_learner = learner.lower()
         selection_info = None
@@ -109,6 +111,9 @@ def register_rank_commands(rank_app: typer.Typer) -> None:
         top_k: int = typer.Option(10, "--top-k"),
         explain: bool = typer.Option(False, "--explain/--no-explain"),
     ) -> None:
+        from repolens.rank.cv import score_repo_queries_with_ranker
+        from repolens.rank.learners import TrainedRanker
+
         db_file = db / "repolens.db" if db.is_dir() else db
         model = TrainedRanker.load(model_path)
         res = score_repo_queries_with_ranker(

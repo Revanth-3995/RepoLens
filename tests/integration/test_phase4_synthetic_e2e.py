@@ -282,6 +282,51 @@ def test_task_f_preconditions_all_5_negative_and_positive_gates(tmp_path: Path) 
     )
     assert ok["ready_for_final"] is True
 
+    # 1b. Rater agreement kappa check passes on agreeing raters and fails on disagreeing raters
+    ra_p = tmp_path / "rater_a.jsonl"
+    rb_p = tmp_path / "rater_b.jsonl"
+    rc_p = tmp_path / "rater_bad.jsonl"
+    ra_p.write_text(
+        "\n".join(
+            json.dumps({"qid": f"q{i}", "doc_id": f"d{i}", "relevance": i % 3}) for i in range(12)
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    rb_p.write_text(ra_p.read_text(encoding="utf-8"), encoding="utf-8")
+    rc_p.write_text(
+        "\n".join(
+            json.dumps({"qid": f"q{i}", "doc_id": f"d{i}", "relevance": (2 - (i % 3))})
+            for i in range(12)
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    assert (
+        evaluate_final_preconditions(
+            splits_path=splits_p,
+            frozen_lock_path=frozen_p,
+            final_labels_path=labels_p,
+            rater_a_path=ra_p,
+            rater_b_path=rb_p,
+            analysis_plan_path=plan_p,
+            check_git_clean=False,
+        )["ready_for_final"]
+        is True
+    )
+    assert (
+        "human_labels_complete"
+        in evaluate_final_preconditions(
+            splits_path=splits_p,
+            frozen_lock_path=frozen_p,
+            final_labels_path=labels_p,
+            rater_a_path=ra_p,
+            rater_b_path=rc_p,
+            analysis_plan_path=plan_p,
+            check_git_clean=False,
+        )["failed_checks"]
+    )
+
     # 2. Missing FROZEN.lock fails
     frozen_p.unlink()
     assert (

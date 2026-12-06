@@ -1,0 +1,1311 @@
+{
+  "feature_schema_hash": "58a3ada6e322a016",
+  "feature_schema_version": "1.0.1",
+  "golden_tests": {
+    "languages": 7,
+    "per_language": {
+      "c": {
+        "calls": 2,
+        "imports": 2,
+        "inherits": 0,
+        "symbols": 4
+      },
+      "cpp": {
+        "calls": 2,
+        "imports": 2,
+        "inherits": 0,
+        "symbols": 5
+      },
+      "go": {
+        "calls": 3,
+        "imports": 2,
+        "inherits": 0,
+        "symbols": 6
+      },
+      "java": {
+        "calls": 3,
+        "imports": 3,
+        "inherits": 0,
+        "symbols": 8
+      },
+      "javascript": {
+        "calls": 3,
+        "imports": 3,
+        "inherits": 0,
+        "symbols": 5
+      },
+      "python": {
+        "calls": 9,
+        "imports": 4,
+        "inherits": 0,
+        "symbols": 7
+      },
+      "typescript": {
+        "calls": 4,
+        "imports": 1,
+        "inherits": 0,
+        "symbols": 7
+      }
+    },
+    "total_assertions": 85,
+    "total_calls": 26,
+    "total_imports": 17,
+    "total_inherits": 0,
+    "total_symbols": 42
+  },
+  "mde_sensitivity_grid": [
+    {
+      "alpha": 0.016667,
+      "caution_message": "MDE=0.052 <= 0.07 NDCG@10 threshold; adequate sensitivity.",
+      "design_effect": 1.5,
+      "icc": 0.1,
+      "mde_ndcg10": 0.051737,
+      "n_effective": 88.0,
+      "n_queries_total": 132,
+      "n_repos": 22,
+      "power_target": 0.8,
+      "queries_per_repo": 6.0,
+      "sd_delta": 0.15,
+      "underpowered_caution": false
+    },
+    {
+      "alpha": 0.016667,
+      "caution_message": "MDE=0.048 <= 0.07 NDCG@10 threshold; adequate sensitivity.",
+      "design_effect": 1.7,
+      "icc": 0.1,
+      "mde_ndcg10": 0.0477,
+      "n_effective": 103.53,
+      "n_queries_total": 176,
+      "n_repos": 22,
+      "power_target": 0.8,
+      "queries_per_repo": 8.0,
+      "sd_delta": 0.15,
+      "underpowered_caution": false
+    },
+    {
+      "alpha": 0.016667,
+      "caution_message": "MDE=0.045 <= 0.07 NDCG@10 threshold; adequate sensitivity.",
+      "design_effect": 1.9,
+      "icc": 0.1,
+      "mde_ndcg10": 0.045104,
+      "n_effective": 115.79,
+      "n_queries_total": 220,
+      "n_repos": 22,
+      "power_target": 0.8,
+      "queries_per_repo": 10.0,
+      "sd_delta": 0.15,
+      "underpowered_caution": false
+    },
+    {
+      "alpha": 0.016667,
+      "caution_message": "MDE=0.062 <= 0.07 NDCG@10 threshold; adequate sensitivity.",
+      "design_effect": 1.5,
+      "icc": 0.1,
+      "mde_ndcg10": 0.062085,
+      "n_effective": 88.0,
+      "n_queries_total": 132,
+      "n_repos": 22,
+      "power_target": 0.8,
+      "queries_per_repo": 6.0,
+      "sd_delta": 0.18,
+      "underpowered_caution": false
+    },
+    {
+      "alpha": 0.016667,
+      "caution_message": "MDE=0.057 <= 0.07 NDCG@10 threshold; adequate sensitivity.",
+      "design_effect": 1.7,
+      "icc": 0.1,
+      "mde_ndcg10": 0.057239,
+      "n_effective": 103.53,
+      "n_queries_total": 176,
+      "n_repos": 22,
+      "power_target": 0.8,
+      "queries_per_repo": 8.0,
+      "sd_delta": 0.18,
+      "underpowered_caution": false
+    },
+    {
+      "alpha": 0.016667,
+      "caution_message": "MDE=0.054 <= 0.07 NDCG@10 threshold; adequate sensitivity.",
+      "design_effect": 1.9,
+      "icc": 0.1,
+      "mde_ndcg10": 0.054124,
+      "n_effective": 115.79,
+      "n_queries_total": 220,
+      "n_repos": 22,
+      "power_target": 0.8,
+      "queries_per_repo": 10.0,
+      "sd_delta": 0.18,
+      "underpowered_caution": false
+    },
+    {
+      "alpha": 0.016667,
+      "caution_message": "MDE=0.076 > 0.07 NDCG@10 threshold; sample underpowered for small gains.",
+      "design_effect": 1.5,
+      "icc": 0.1,
+      "mde_ndcg10": 0.075882,
+      "n_effective": 88.0,
+      "n_queries_total": 132,
+      "n_repos": 22,
+      "power_target": 0.8,
+      "queries_per_repo": 6.0,
+      "sd_delta": 0.22,
+      "underpowered_caution": true
+    },
+    {
+      "alpha": 0.016667,
+      "caution_message": "MDE=0.070 <= 0.07 NDCG@10 threshold; adequate sensitivity.",
+      "design_effect": 1.7,
+      "icc": 0.1,
+      "mde_ndcg10": 0.069959,
+      "n_effective": 103.53,
+      "n_queries_total": 176,
+      "n_repos": 22,
+      "power_target": 0.8,
+      "queries_per_repo": 8.0,
+      "sd_delta": 0.22,
+      "underpowered_caution": false
+    },
+    {
+      "alpha": 0.016667,
+      "caution_message": "MDE=0.066 <= 0.07 NDCG@10 threshold; adequate sensitivity.",
+      "design_effect": 1.9,
+      "icc": 0.1,
+      "mde_ndcg10": 0.066152,
+      "n_effective": 115.79,
+      "n_queries_total": 220,
+      "n_repos": 22,
+      "power_target": 0.8,
+      "queries_per_repo": 10.0,
+      "sd_delta": 0.22,
+      "underpowered_caution": false
+    },
+    {
+      "alpha": 0.016667,
+      "caution_message": "MDE=0.086 > 0.07 NDCG@10 threshold; sample underpowered for small gains.",
+      "design_effect": 1.5,
+      "icc": 0.1,
+      "mde_ndcg10": 0.086229,
+      "n_effective": 88.0,
+      "n_queries_total": 132,
+      "n_repos": 22,
+      "power_target": 0.8,
+      "queries_per_repo": 6.0,
+      "sd_delta": 0.25,
+      "underpowered_caution": true
+    },
+    {
+      "alpha": 0.016667,
+      "caution_message": "MDE=0.079 > 0.07 NDCG@10 threshold; sample underpowered for small gains.",
+      "design_effect": 1.7,
+      "icc": 0.1,
+      "mde_ndcg10": 0.079499,
+      "n_effective": 103.53,
+      "n_queries_total": 176,
+      "n_repos": 22,
+      "power_target": 0.8,
+      "queries_per_repo": 8.0,
+      "sd_delta": 0.25,
+      "underpowered_caution": true
+    },
+    {
+      "alpha": 0.016667,
+      "caution_message": "MDE=0.075 > 0.07 NDCG@10 threshold; sample underpowered for small gains.",
+      "design_effect": 1.9,
+      "icc": 0.1,
+      "mde_ndcg10": 0.075173,
+      "n_effective": 115.79,
+      "n_queries_total": 220,
+      "n_repos": 22,
+      "power_target": 0.8,
+      "queries_per_repo": 10.0,
+      "sd_delta": 0.25,
+      "underpowered_caution": true
+    }
+  ],
+  "o16_l6_feature_name": "query_token_coverage",
+  "phase2_and_3_closeout": {
+    "calls_final_by_lang": {
+      "c": {
+        "ambiguous": 1158,
+        "dynamic": 69,
+        "resolved": 15732,
+        "resolved_pct": 41.02,
+        "total": 38356,
+        "unresolved": 21397
+      },
+      "cpp": {
+        "ambiguous": 38551,
+        "dynamic": 468,
+        "resolved": 31759,
+        "resolved_pct": 18.49,
+        "total": 171725,
+        "unresolved": 100947
+      },
+      "go": {
+        "ambiguous": 8552,
+        "dynamic": 269,
+        "resolved": 12580,
+        "resolved_pct": 33.49,
+        "total": 37563,
+        "unresolved": 16162
+      },
+      "java": {
+        "ambiguous": 22129,
+        "dynamic": 1558,
+        "resolved": 27748,
+        "resolved_pct": 22.34,
+        "total": 124216,
+        "unresolved": 72781
+      },
+      "javascript": {
+        "ambiguous": 3070,
+        "dynamic": 597,
+        "resolved": 15749,
+        "resolved_pct": 21.3,
+        "total": 73943,
+        "unresolved": 54527
+      },
+      "python": {
+        "ambiguous": 9470,
+        "dynamic": 658,
+        "resolved": 22204,
+        "resolved_pct": 36.68,
+        "total": 60530,
+        "unresolved": 28198
+      },
+      "typescript": {
+        "ambiguous": 19832,
+        "dynamic": 545,
+        "resolved": 29614,
+        "resolved_pct": 18.53,
+        "total": 159854,
+        "unresolved": 109863
+      }
+    },
+    "complexity_final_by_lang": {
+      "c": {
+        "exact_match_rate": 0.927947,
+        "matched_functions": 4233,
+        "mean_abs_diff": 0.1476,
+        "spearman_rho": 0.97203
+      },
+      "cpp": {
+        "exact_match_rate": 0.935528,
+        "matched_functions": 20598,
+        "mean_abs_diff": 0.2411,
+        "spearman_rho": 0.906525
+      },
+      "go": {
+        "exact_match_rate": 0.972996,
+        "matched_functions": 5777,
+        "mean_abs_diff": 0.0639,
+        "spearman_rho": 0.948482
+      },
+      "java": {
+        "exact_match_rate": 0.831836,
+        "matched_functions": 17804,
+        "mean_abs_diff": 0.7604,
+        "spearman_rho": 0.768557
+      },
+      "javascript": {
+        "exact_match_rate": 0.916893,
+        "matched_functions": 3321,
+        "mean_abs_diff": 0.1376,
+        "spearman_rho": 0.888776
+      },
+      "python": {
+        "exact_match_rate": 0.947786,
+        "matched_functions": 15513,
+        "mean_abs_diff": 0.0776,
+        "spearman_rho": 0.947656
+      },
+      "typescript": {
+        "exact_match_rate": 0.882482,
+        "matched_functions": 8671,
+        "mean_abs_diff": 0.2438,
+        "spearman_rho": 0.845653
+      }
+    },
+    "d8_dev50_check": {
+      "rows": 50,
+      "status_reasons": {
+        "ambiguous": {
+          "OK": 5
+        },
+        "resolved": {
+          "OK": 16
+        },
+        "unresolved": {
+          "BUILTIN_OR_STDLIB": 5,
+          "EXTERNAL_PACKAGE": 4,
+          "MACRO": 2,
+          "NO_CANDIDATE": 15,
+          "PARSE_PARTIAL": 3
+        }
+      }
+    },
+    "efficiency": {
+      "baselines_median_rss_mb": {
+        "ctags": 7.76,
+        "lizard": 31.03,
+        "pycg": 70.26,
+        "radon": 36.2,
+        "ripgrep": 6.94,
+        "tree_sitter_tags": 34.86
+      },
+      "baselines_median_wall_ms": {
+        "aider_style": 1204.55,
+        "ctags": 168.3,
+        "lizard": 1066.14,
+        "pycg": 24292.07,
+        "radon": 667.16,
+        "ripgrep": 57.02,
+        "tree_sitter_tags": 742.67
+      },
+      "max_peak_rss_mb": 318.15,
+      "median_db_size_mb": 12.68,
+      "median_kb_per_kloc": 402.56,
+      "median_kloc_per_sec": 7.597,
+      "median_peak_rss_mb": 83.38,
+      "median_wall_ms": 2291.23,
+      "p95_wall_ms": 29448.06,
+      "phase1_median_wall_ms": 1356.21
+    },
+    "imports_final_by_lang": {
+      "c": {
+        "resolved": 941,
+        "resolved_pct": 37.73,
+        "total": 2494,
+        "unresolved": 1553
+      },
+      "cpp": {
+        "dynamic": 1,
+        "resolved": 1889,
+        "resolved_pct": 25.87,
+        "total": 7303,
+        "unresolved": 5413
+      },
+      "go": {
+        "ambiguous": 243,
+        "resolved": 50,
+        "resolved_pct": 2.4,
+        "total": 2086,
+        "unresolved": 1793
+      },
+      "java": {
+        "ambiguous": 3,
+        "resolved": 2268,
+        "resolved_pct": 19.17,
+        "total": 11829,
+        "unresolved": 9558
+      },
+      "javascript": {
+        "dynamic": 26,
+        "resolved": 1058,
+        "resolved_pct": 32.74,
+        "total": 3232,
+        "unresolved": 2148
+      },
+      "python": {
+        "ambiguous": 40,
+        "dynamic": 257,
+        "resolved": 4241,
+        "resolved_pct": 45.22,
+        "total": 9379,
+        "unresolved": 4841
+      },
+      "typescript": {
+        "dynamic": 174,
+        "resolved": 7029,
+        "resolved_pct": 75.3,
+        "total": 9335,
+        "unresolved": 2132
+      }
+    },
+    "incremental": {
+      "repos": [
+        {
+          "all_graph_hashes_identical": true,
+          "commits_tested": 20,
+          "median_full_wall_ms": 10789.98,
+          "median_incr_wall_ms": 9936.2,
+          "median_parse_ms": 371.02,
+          "repo": "click",
+          "speedup_ratio": 1.086
+        },
+        {
+          "all_graph_hashes_identical": true,
+          "commits_tested": 20,
+          "median_full_wall_ms": 3411.8,
+          "median_incr_wall_ms": 3453.99,
+          "median_parse_ms": 110.33,
+          "repo": "chi",
+          "speedup_ratio": 0.988
+        },
+        {
+          "all_graph_hashes_identical": true,
+          "commits_tested": 20,
+          "median_full_wall_ms": 9710.39,
+          "median_incr_wall_ms": 8451.94,
+          "median_parse_ms": 936.36,
+          "repo": "doctest",
+          "speedup_ratio": 1.149
+        }
+      ]
+    },
+    "jobs_scaling": {
+      "all_graph_hashes_identical_across_jobs": true,
+      "rows": 20
+    },
+    "phase3_c_cpp_and_method_audit": {
+      "by_kind_lang_shares": {
+        "calls": {
+          "c": {
+            "ambiguous": "1158 (3.0%)",
+            "dynamic": "69 (0.2%)",
+            "resolved": "15732 (41.0%)",
+            "total": 38356,
+            "unresolved": "21397 (55.8%)"
+          },
+          "cpp": {
+            "ambiguous": "38551 (22.4%)",
+            "dynamic": "468 (0.3%)",
+            "resolved": "31759 (18.5%)",
+            "total": 171725,
+            "unresolved": "100947 (58.8%)"
+          },
+          "go": {
+            "ambiguous": "8552 (22.8%)",
+            "dynamic": "269 (0.7%)",
+            "resolved": "12580 (33.5%)",
+            "total": 37563,
+            "unresolved": "16162 (43.0%)"
+          },
+          "java": {
+            "ambiguous": "22129 (17.8%)",
+            "dynamic": "1558 (1.3%)",
+            "resolved": "27748 (22.3%)",
+            "total": 124216,
+            "unresolved": "72781 (58.6%)"
+          },
+          "javascript": {
+            "ambiguous": "3070 (4.2%)",
+            "dynamic": "597 (0.8%)",
+            "resolved": "15749 (21.3%)",
+            "total": 73943,
+            "unresolved": "54527 (73.7%)"
+          },
+          "python": {
+            "ambiguous": "9470 (15.6%)",
+            "dynamic": "658 (1.1%)",
+            "resolved": "22204 (36.7%)",
+            "total": 60530,
+            "unresolved": "28198 (46.6%)"
+          },
+          "typescript": {
+            "ambiguous": "19832 (12.4%)",
+            "dynamic": "545 (0.3%)",
+            "resolved": "29614 (18.5%)",
+            "total": 159854,
+            "unresolved": "109863 (68.7%)"
+          }
+        },
+        "imports": {
+          "c": {
+            "resolved": "941 (37.7%)",
+            "total": 2494,
+            "unresolved": "1553 (62.3%)"
+          },
+          "cpp": {
+            "dynamic": "1 (0.0%)",
+            "resolved": "1889 (25.9%)",
+            "total": 7303,
+            "unresolved": "5413 (74.1%)"
+          },
+          "go": {
+            "ambiguous": "243 (11.6%)",
+            "resolved": "50 (2.4%)",
+            "total": 2086,
+            "unresolved": "1793 (86.0%)"
+          },
+          "java": {
+            "ambiguous": "3 (0.0%)",
+            "resolved": "2268 (19.2%)",
+            "total": 11829,
+            "unresolved": "9558 (80.8%)"
+          },
+          "javascript": {
+            "dynamic": "26 (0.8%)",
+            "resolved": "1058 (32.7%)",
+            "total": 3232,
+            "unresolved": "2148 (66.5%)"
+          },
+          "python": {
+            "ambiguous": "40 (0.4%)",
+            "dynamic": "257 (2.7%)",
+            "resolved": "4241 (45.2%)",
+            "total": 9379,
+            "unresolved": "4841 (51.6%)"
+          },
+          "typescript": {
+            "dynamic": "174 (1.9%)",
+            "resolved": "7029 (75.3%)",
+            "total": 9335,
+            "unresolved": "2132 (22.8%)"
+          }
+        },
+        "inherits": {
+          "c": {
+            "total": 2,
+            "unresolved": "2 (100.0%)"
+          },
+          "cpp": {
+            "ambiguous": "315 (20.3%)",
+            "resolved": "732 (47.1%)",
+            "total": 1554,
+            "unresolved": "507 (32.6%)"
+          },
+          "java": {
+            "ambiguous": "63 (15.6%)",
+            "resolved": "211 (52.2%)",
+            "total": 404,
+            "unresolved": "130 (32.2%)"
+          },
+          "javascript": {
+            "resolved": "39 (43.3%)",
+            "total": 90,
+            "unresolved": "51 (56.7%)"
+          },
+          "python": {
+            "ambiguous": "72 (4.7%)",
+            "resolved": "418 (27.2%)",
+            "total": 1537,
+            "unresolved": "1047 (68.1%)"
+          },
+          "typescript": {
+            "ambiguous": "11 (1.0%)",
+            "resolved": "1030 (90.3%)",
+            "total": 1141,
+            "unresolved": "100 (8.8%)"
+          }
+        }
+      },
+      "c_cpp_benchmark_coverage": [
+        {
+          "clean_parse_rate": 0.6863,
+          "clean_parsed": 35,
+          "code_files": 51,
+          "eval_role": "dev",
+          "functions_in_partial": 335,
+          "functions_total": 507,
+          "language": "c",
+          "partial_file_rate": 0.3137,
+          "partial_files": 16,
+          "partial_func_share": 0.6607,
+          "repo": "jansson"
+        },
+        {
+          "clean_parse_rate": 0.801,
+          "clean_parsed": 306,
+          "code_files": 382,
+          "eval_role": "heldout",
+          "functions_in_partial": 1965,
+          "functions_total": 3664,
+          "language": "c",
+          "partial_file_rate": 0.199,
+          "partial_files": 76,
+          "partial_func_share": 0.5363,
+          "repo": "libuv"
+        },
+        {
+          "clean_parse_rate": 0.913,
+          "clean_parsed": 21,
+          "code_files": 23,
+          "eval_role": "dev",
+          "functions_in_partial": 91,
+          "functions_total": 252,
+          "language": "c",
+          "partial_file_rate": 0.087,
+          "partial_files": 2,
+          "partial_func_share": 0.3611,
+          "repo": "llhttp"
+        },
+        {
+          "clean_parse_rate": 0.4254,
+          "clean_parsed": 77,
+          "code_files": 181,
+          "eval_role": "dev",
+          "functions_in_partial": 944,
+          "functions_total": 1328,
+          "language": "cpp",
+          "partial_file_rate": 0.5746,
+          "partial_files": 104,
+          "partial_func_share": 0.7108,
+          "repo": "doctest"
+        },
+        {
+          "clean_parse_rate": 0.5783,
+          "clean_parsed": 48,
+          "code_files": 83,
+          "eval_role": "heldout",
+          "functions_in_partial": 4706,
+          "functions_total": 5137,
+          "language": "cpp",
+          "partial_file_rate": 0.4217,
+          "partial_files": 35,
+          "partial_func_share": 0.9161,
+          "repo": "fmt"
+        },
+        {
+          "clean_parse_rate": 0.1899,
+          "clean_parsed": 30,
+          "code_files": 158,
+          "eval_role": "heldout",
+          "functions_in_partial": 2575,
+          "functions_total": 2651,
+          "language": "cpp",
+          "partial_file_rate": 0.8101,
+          "partial_files": 128,
+          "partial_func_share": 0.9713,
+          "repo": "spdlog"
+        },
+        {
+          "clean_parse_rate": 0.6961,
+          "clean_parsed": 213,
+          "code_files": 306,
+          "eval_role": "dev",
+          "functions_in_partial": 6070,
+          "functions_total": 9239,
+          "language": "cpp",
+          "partial_file_rate": 0.3039,
+          "partial_files": 93,
+          "partial_func_share": 0.657,
+          "repo": "yaml-cpp"
+        }
+      ],
+      "native_method_confidence": [
+        {
+          "confidence": "low",
+          "count": 300065,
+          "method": "raw_unresolved",
+          "status": "unresolved"
+        },
+        {
+          "confidence": "high",
+          "count": 133249,
+          "method": "import_binding",
+          "status": "unresolved"
+        },
+        {
+          "confidence": "low",
+          "count": 106833,
+          "method": "global_unique_name",
+          "status": "ambiguous"
+        },
+        {
+          "confidence": "low",
+          "count": 81936,
+          "method": "tests_by_name",
+          "status": "resolved"
+        },
+        {
+          "confidence": "low",
+          "count": 59260,
+          "method": "global_unique_name",
+          "status": "resolved"
+        },
+        {
+          "confidence": "medium",
+          "count": 36584,
+          "method": "tests_by_import",
+          "status": "resolved"
+        },
+        {
+          "confidence": "high",
+          "count": 34594,
+          "method": "import_binding",
+          "status": "resolved"
+        },
+        {
+          "confidence": "high",
+          "count": 33881,
+          "method": "local_binding",
+          "status": "resolved"
+        },
+        {
+          "confidence": "high",
+          "count": 23058,
+          "method": "tests_by_call",
+          "status": "resolved"
+        },
+        {
+          "confidence": "high",
+          "count": 21692,
+          "method": "qualified_name",
+          "status": "resolved"
+        },
+        {
+          "confidence": "medium",
+          "count": 12590,
+          "method": "same_header_decl",
+          "status": "resolved"
+        },
+        {
+          "confidence": "high",
+          "count": 11106,
+          "method": "self_this_member",
+          "status": "resolved"
+        },
+        {
+          "confidence": "high",
+          "count": 10584,
+          "method": "constructor",
+          "status": "resolved"
+        },
+        {
+          "confidence": "high",
+          "count": 6018,
+          "method": "local_binding",
+          "status": "ambiguous"
+        },
+        {
+          "confidence": "high",
+          "count": 4164,
+          "method": "local_binding",
+          "status": "dynamic"
+        },
+        {
+          "confidence": "high",
+          "count": 3336,
+          "method": "qualified_name",
+          "status": "ambiguous"
+        },
+        {
+          "confidence": "medium",
+          "count": 3291,
+          "method": "same_package",
+          "status": "resolved"
+        },
+        {
+          "confidence": "medium",
+          "count": 3027,
+          "method": "inherited_member",
+          "status": "resolved"
+        },
+        {
+          "confidence": "medium",
+          "count": 1276,
+          "method": "same_package",
+          "status": "ambiguous"
+        },
+        {
+          "confidence": "medium",
+          "count": 1210,
+          "method": "inherited_member",
+          "status": "ambiguous"
+        },
+        {
+          "confidence": "high",
+          "count": 1004,
+          "method": "self_this_member",
+          "status": "ambiguous"
+        },
+        {
+          "confidence": "high",
+          "count": 924,
+          "method": "import_binding",
+          "status": "ambiguous"
+        },
+        {
+          "confidence": "high",
+          "count": 458,
+          "method": "import_binding",
+          "status": "dynamic"
+        },
+        {
+          "confidence": "medium",
+          "count": 430,
+          "method": "same_header_decl",
+          "status": "ambiguous"
+        },
+        {
+          "confidence": "high",
+          "count": 392,
+          "method": "raw_unresolved",
+          "status": "unresolved"
+        },
+        {
+          "confidence": "medium",
+          "count": 286,
+          "method": "import_binding",
+          "status": "ambiguous"
+        },
+        {
+          "confidence": "medium",
+          "count": 72,
+          "method": "structural_method_set",
+          "status": "resolved"
+        }
+      ],
+      "partial_parse_after_by_role": {
+        "dev:c": 1,
+        "dev:cpp": 161,
+        "heldout:c": 31,
+        "heldout:cpp": 38,
+        "heldout:typescript": 4
+      },
+      "partial_parse_before_by_role": {
+        "dev:c": 22,
+        "dev:cpp": 699,
+        "heldout:c": 97,
+        "heldout:cpp": 257,
+        "heldout:typescript": 21
+      },
+      "pycg_dev_audit": [
+        {
+          "pycg_breakdown": [],
+          "repo": "click",
+          "total_calls": 7160
+        },
+        {
+          "pycg_breakdown": [
+            {
+              "count": 82,
+              "reason": "",
+              "status": "resolved"
+            }
+          ],
+          "repo": "pytest-dev",
+          "total_calls": 1835
+        }
+      ],
+      "repos_audited": 42
+    },
+    "phase3_retrieval_latencies": {
+      "B0": {
+        "p50_ms": 7.338,
+        "p95_ms": 43.489,
+        "p99_ms": 56.48,
+        "queries_measured": 990
+      },
+      "B1": {
+        "p50_ms": 0.193,
+        "p95_ms": 1.756,
+        "p99_ms": 3.117,
+        "queries_measured": 990
+      },
+      "B2": {
+        "p50_ms": 0.229,
+        "p95_ms": 2.327,
+        "p99_ms": 3.888,
+        "queries_measured": 990
+      },
+      "B3": {
+        "p50_ms": 0.48,
+        "p95_ms": 3.225,
+        "p99_ms": 5.668,
+        "queries_measured": 990
+      },
+      "B4": {
+        "p50_ms": 44.728,
+        "p95_ms": 425.229,
+        "p99_ms": 469.956,
+        "queries_measured": 990
+      },
+      "B4a": {
+        "p50_ms": 13.716,
+        "p95_ms": 119.963,
+        "p99_ms": 140.285,
+        "queries_measured": 990
+      },
+      "ripgrep_cli": {
+        "p50_ms": 113.67,
+        "p95_ms": 166.52,
+        "p99_ms": 534.39,
+        "queries_measured": 22
+      }
+    },
+    "repos_evaluated": 42,
+    "robustness_curve_summary": {
+      "10pct_by_kind": {
+        "mean_pagerank_rho": 0.986896,
+        "min_pagerank_rho": 0.961907
+      },
+      "10pct_by_status": {
+        "mean_pagerank_rho": 0.988493,
+        "min_pagerank_rho": 0.97017
+      },
+      "10pct_random": {
+        "mean_pagerank_rho": 0.988162,
+        "min_pagerank_rho": 0.960079
+      },
+      "25pct_by_kind": {
+        "mean_pagerank_rho": 0.967546,
+        "min_pagerank_rho": 0.909114
+      },
+      "25pct_by_status": {
+        "mean_pagerank_rho": 0.968814,
+        "min_pagerank_rho": 0.934707
+      },
+      "25pct_random": {
+        "mean_pagerank_rho": 0.962979,
+        "min_pagerank_rho": 0.917874
+      },
+      "50pct_by_kind": {
+        "mean_pagerank_rho": 0.932677,
+        "min_pagerank_rho": 0.841149
+      },
+      "50pct_by_status": {
+        "mean_pagerank_rho": 0.933712,
+        "min_pagerank_rho": 0.832017
+      },
+      "50pct_random": {
+        "mean_pagerank_rho": 0.921855,
+        "min_pagerank_rho": 0.814868
+      }
+    },
+    "symbols_final": {
+      "ctags": {
+        "baseline_coverage_of_repolens": 0.814482,
+        "matched": 74732,
+        "other": 101113,
+        "repolens_coverage_of_baseline": 0.739094,
+        "rl": 91754
+      },
+      "python_ast_oracle": {
+        "baseline_coverage_of_repolens": 0.991384,
+        "matched": 18181,
+        "other": 18181,
+        "repolens_coverage_of_baseline": 1.0,
+        "rl": 18339
+      },
+      "ripgrep": {
+        "baseline_coverage_of_repolens": 0.391024,
+        "matched": 35878,
+        "other": 40684,
+        "repolens_coverage_of_baseline": 0.88187,
+        "rl": 91754
+      },
+      "tree_sitter_tags": {
+        "baseline_coverage_of_repolens": 0.909988,
+        "matched": 83495,
+        "other": 88257,
+        "repolens_coverage_of_baseline": 0.946044,
+        "rl": 91754
+      }
+    },
+    "tests_final_by_lang": {
+      "c": {
+        "resolved": 4141
+      },
+      "cpp": {
+        "resolved": 3602
+      },
+      "go": {
+        "resolved": 5009
+      },
+      "java": {
+        "resolved": 22773
+      },
+      "javascript": {
+        "resolved": 2139
+      },
+      "python": {
+        "resolved": 80171
+      },
+      "typescript": {
+        "resolved": 23743
+      }
+    }
+  },
+  "synthetic_plumbing_benchmark": {
+    "e1_summary": [
+      {
+        "mrr_rel1": 0.377315,
+        "mrr_rel2": 0.338823,
+        "n_queries": 12,
+        "ndcg_10": 0.414676,
+        "pool_recall": 0.0,
+        "precision_5": 0.166667,
+        "recall_10": 0.708333,
+        "recall_20": 1.0,
+        "system": "B0"
+      },
+      {
+        "mrr_rel1": 0.349441,
+        "mrr_rel2": 0.108739,
+        "n_queries": 12,
+        "ndcg_10": 0.240175,
+        "pool_recall": 0.0,
+        "precision_5": 0.116667,
+        "recall_10": 0.625,
+        "recall_20": 1.0,
+        "system": "B1"
+      },
+      {
+        "mrr_rel1": 1.0,
+        "mrr_rel2": 0.641667,
+        "n_queries": 12,
+        "ndcg_10": 0.804769,
+        "pool_recall": 0.0,
+        "precision_5": 0.333333,
+        "recall_10": 1.0,
+        "recall_20": 1.0,
+        "system": "B2"
+      },
+      {
+        "mrr_rel1": 0.528409,
+        "mrr_rel2": 0.266243,
+        "n_queries": 12,
+        "ndcg_10": 0.405319,
+        "pool_recall": 0.0,
+        "precision_5": 0.166667,
+        "recall_10": 0.708333,
+        "recall_20": 1.0,
+        "system": "B3"
+      },
+      {
+        "mrr_rel1": 0.410218,
+        "mrr_rel2": 0.301389,
+        "n_queries": 12,
+        "ndcg_10": 0.418336,
+        "pool_recall": 0.0,
+        "precision_5": 0.166667,
+        "recall_10": 0.75,
+        "recall_20": 1.0,
+        "system": "B4"
+      },
+      {
+        "mrr_rel1": 1.0,
+        "mrr_rel2": 0.666667,
+        "n_queries": 12,
+        "ndcg_10": 0.864472,
+        "pool_recall": 0.0,
+        "precision_5": 0.4,
+        "recall_10": 1.0,
+        "recall_20": 1.0,
+        "system": "B4a"
+      },
+      {
+        "mrr_rel1": 0.840278,
+        "mrr_rel2": 0.533069,
+        "n_queries": 12,
+        "ndcg_10": 0.715102,
+        "pool_recall": 1.0,
+        "precision_5": 0.316667,
+        "recall_10": 1.0,
+        "recall_20": 1.0,
+        "system": "B6a"
+      },
+      {
+        "mrr_rel1": 0.701389,
+        "mrr_rel2": 0.537037,
+        "n_queries": 12,
+        "ndcg_10": 0.680049,
+        "pool_recall": 1.0,
+        "precision_5": 0.25,
+        "recall_10": 1.0,
+        "recall_20": 1.0,
+        "system": "B6"
+      },
+      {
+        "mrr_rel1": 0.75,
+        "mrr_rel2": 0.457113,
+        "n_queries": 12,
+        "ndcg_10": 0.642211,
+        "pool_recall": 1.0,
+        "precision_5": 0.3,
+        "recall_10": 0.916667,
+        "recall_20": 1.0,
+        "system": "B7a"
+      },
+      {
+        "mrr_rel1": 0.576389,
+        "mrr_rel2": 0.450962,
+        "n_queries": 12,
+        "ndcg_10": 0.595592,
+        "pool_recall": 1.0,
+        "precision_5": 0.3,
+        "recall_10": 0.916667,
+        "recall_20": 1.0,
+        "system": "B7"
+      }
+    ],
+    "e2_summary": {
+      "b6_ndcg10": 0.680049,
+      "b7_ndcg10": 0.595592,
+      "c1_mean_ndcg10": 0.65448,
+      "c1b_mean_ndcg10": 0.669721
+    },
+    "e3_summary": {
+      "all_ndcg10": 0.595592,
+      "b6_ndcg10": 0.680049,
+      "experiment": "E3",
+      "primary_learner": "lr",
+      "variants": [
+        {
+          "ci_vs_all": [
+            0.0,
+            0.0
+          ],
+          "ci_vs_b6": [
+            -0.180644,
+            -0.026627
+          ],
+          "delta_vs_all": 0.0,
+          "delta_vs_b6": -0.084457,
+          "mrr_rel1": 0.576389,
+          "mrr_rel2": 0.450962,
+          "n_queries": 12,
+          "ndcg_10": 0.595592,
+          "pool_recall": 1.0,
+          "precision_5": 0.3,
+          "recall_10": 0.916667,
+          "recall_20": 1.0,
+          "variant": "ALL"
+        }
+      ]
+    },
+    "e4_summary": {
+      "b6_ndcg10": 0.680049,
+      "conditions": [
+        {
+          "ci_vs_b6": [
+            -0.180644,
+            -0.026627
+          ],
+          "delta_vs_b6": -0.084457,
+          "mrr_rel1": 0.576389,
+          "mrr_rel2": 0.450962,
+          "n_queries": 12,
+          "ndcg_10": 0.595592,
+          "pool_recall": 1.0,
+          "precision_5": 0.3,
+          "recall_10": 0.916667,
+          "recall_20": 1.0,
+          "view": "dropout_0pct"
+        },
+        {
+          "ci_vs_b6": [
+            -0.156061,
+            0.047731
+          ],
+          "delta_vs_b6": -0.040042,
+          "mrr_rel1": 0.618056,
+          "mrr_rel2": 0.479597,
+          "n_queries": 12,
+          "ndcg_10": 0.640007,
+          "pool_recall": 1.0,
+          "precision_5": 0.316667,
+          "recall_10": 1.0,
+          "recall_20": 1.0,
+          "view": "dropout_20pct"
+        }
+      ],
+      "experiment": "E4",
+      "primary_learner": "lr"
+    },
+    "n_queries": 12,
+    "n_repos": 6,
+    "n_rows": 180,
+    "note": "NON-SCIENTIFIC synthetic plumbing run only; zero real human labels.",
+    "wall_ms": {
+      "e1": 5503.2,
+      "e2": 7974.39,
+      "e3": 4559.38,
+      "e4": 4468.23,
+      "lgbm_ranker_b7_fit_ms": 49.62,
+      "lgbm_ranker_b7_predict_ms": 15.12,
+      "x8": 3722.55
+    },
+    "x8_summary": {
+      "available": true,
+      "b6_summary": {
+        "mrr_rel1": 0.701389,
+        "mrr_rel2": 0.537037,
+        "n_queries": 12,
+        "ndcg_10": 0.680049,
+        "pool_recall": 1.0,
+        "precision_5": 0.25,
+        "recall_10": 1.0,
+        "recall_20": 1.0
+      },
+      "b6f_summary": {
+        "mrr_rel1": 1.0,
+        "mrr_rel2": 0.708333,
+        "n_queries": 12,
+        "ndcg_10": 0.881413,
+        "pool_recall": 1.0,
+        "precision_5": 0.4,
+        "recall_10": 1.0,
+        "recall_20": 1.0
+      },
+      "b6f_vs_b6": {
+        "boot_p_value": 0.019608,
+        "ci_high": 0.369079,
+        "ci_low": 0.048781,
+        "cohens_d_repo": 1.657705,
+        "hypothesis": "X8_B6f_vs_B6",
+        "mean_a": 0.881413,
+        "mean_b": 0.680049,
+        "mean_diff": 0.201364,
+        "n_queries": 12,
+        "n_repos": 6,
+        "rel_gain_pct": 29.61,
+        "repo_mean_diff": 0.201364,
+        "system_a": "B6f",
+        "system_b": "B6",
+        "wilcoxon_p_value": 0.03125
+      },
+      "b7f_summary": {
+        "mrr_rel1": 1.0,
+        "mrr_rel2": 0.666667,
+        "n_queries": 12,
+        "ndcg_10": 0.864472,
+        "pool_recall": 1.0,
+        "precision_5": 0.4,
+        "recall_10": 1.0,
+        "recall_20": 1.0
+      },
+      "b7f_vs_b6f": {
+        "boot_p_value": 0.84,
+        "ci_high": 0.050823,
+        "ci_low": -0.067764,
+        "cohens_d_repo": -0.221404,
+        "hypothesis": "X8_B7f_vs_B6f",
+        "mean_a": 0.864472,
+        "mean_b": 0.881413,
+        "mean_diff": -0.016941,
+        "n_queries": 12,
+        "n_repos": 6,
+        "rel_gain_pct": -1.922,
+        "repo_mean_diff": -0.016941,
+        "system_a": "B7f",
+        "system_b": "B6f",
+        "wilcoxon_p_value": 1.0
+      },
+      "experiment": "X8",
+      "exploratory": true,
+      "primary_learner": "lr"
+    }
+  },
+  "team_effort_estimates": {
+    "counts": {
+      "e8_bundles_plus_overlap": 188,
+      "est_pool_pairs": 8400,
+      "phase2_edge_annotations": 310,
+      "total_queries": 240,
+      "usability_pilot_sessions_optional": 12
+    },
+    "estimated_person_hours": {
+      "candidate_pooling_judgments": 49.0,
+      "core_required_total": 102.9,
+      "e8_validity_audit": 9.4,
+      "optional_usability_pilot": 5.0,
+      "overlap_and_adjudication": 18.2,
+      "phase2_gold_edge_annotations": 10.3,
+      "question_authoring": 16.0
+    }
+  }
+}

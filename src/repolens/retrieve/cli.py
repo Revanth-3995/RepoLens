@@ -157,8 +157,12 @@ def register_retrieve_commands(retrieve_app: typer.Typer) -> None:
         ),
         cache_dir: Path | None = typer.Option(None, "--cache-dir"),
         snapshot: str | None = typer.Option(None, "--snapshot"),
+        evidence: str = typer.Option("none", "--evidence", help="none | json | md"),
     ) -> None:
         """Query a repository snapshot interactively via any retrieval system or ranker."""
+        from repolens.evidence.builder import build_evidence_bundle
+        from repolens.evidence.render import render_bundle_markdown
+
         t0 = time.perf_counter()
         cdir = _default_cache_dir(db, cache_dir)
         with SQLiteStore(db) as store:
@@ -185,6 +189,30 @@ def register_retrieve_commands(retrieve_app: typer.Typer) -> None:
                 dense_model_id=model,
                 cache_dir=cdir,
             )
+            hits_list = scored[0]["hits"] if scored else []
+            if evidence in ("json", "md"):
+                bundles = [
+                    build_evidence_bundle(
+                        graph,
+                        idx,
+                        query_id="q_interactive",
+                        query_text=query,
+                        system=system,
+                        edge_view=edge_view,
+                        target_doc_id=str(h["doc_id"]),
+                        rank=int(h["rank"]),
+                        score=float(h["score"]),
+                        model_hash=rmodel.model_hash(),
+                        feature_contributions=h.get("explain"),
+                        learner_name=rmodel.learner,
+                    )
+                    for h in hits_list
+                ]
+                if evidence == "md":
+                    typer.echo("\n---\n".join(render_bundle_markdown(b) for b in bundles))
+                    return
+                typer.echo(json.dumps({"system": system, "bundles": bundles}, indent=2))
+                return
             typer.echo(
                 json.dumps(
                     {
@@ -192,7 +220,7 @@ def register_retrieve_commands(retrieve_app: typer.Typer) -> None:
                         "edge_view": edge_view,
                         "model_hash": rmodel.model_hash(),
                         "wall_ms": round((time.perf_counter() - t0) * 1000.0, 2),
-                        "hits": scored[0]["hits"] if scored else [],
+                        "hits": hits_list,
                     },
                     indent=2,
                 )
@@ -216,7 +244,7 @@ def register_retrieve_commands(retrieve_app: typer.Typer) -> None:
         hits, meta = run_system_query(
             system, idx, adj, "q_interactive", query, top_k=top_k, dense_index=didx, explain=explain
         )
-        rows = []
+        rows: list[dict[str, Any]] = []
         exp_map = meta.get("field_explanations", {})
         for h in hits:
             doc_i = idx.doc_idx_by_external[h.doc_id]
@@ -232,6 +260,27 @@ def register_retrieve_commands(retrieve_app: typer.Typer) -> None:
             if explain and doc_i in exp_map:
                 item["explain"] = exp_map[doc_i]
             rows.append(item)
+
+        if evidence in ("json", "md"):
+            bundles = [
+                build_evidence_bundle(
+                    graph,
+                    idx,
+                    query_id="q_interactive",
+                    query_text=query,
+                    system=system,
+                    edge_view=edge_view,
+                    target_doc_id=str(r["doc_id"]),
+                    rank=int(r["rank"]),
+                    score=float(r["score"]),
+                )
+                for r in rows
+            ]
+            if evidence == "md":
+                typer.echo("\n---\n".join(render_bundle_markdown(b) for b in bundles))
+                return
+            typer.echo(json.dumps({"system": system, "bundles": bundles}, indent=2))
+            return
 
         typer.echo(
             json.dumps(

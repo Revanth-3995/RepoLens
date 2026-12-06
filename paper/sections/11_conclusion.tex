@@ -1,0 +1,4 @@
+\section{Conclusion}
+\label{sec:conc}
+
+We have designed and implemented RepoLens, a deterministic, offline polyglot static analysis, retrieval, and evidence presentation pipeline built around a typed SQLite knowledge graph. Measurements across \RLCorpusRepos{} repositories validate fast indexing (\RLMedWallMs{} ms median), high symbol parity with \texttt{universal-ctags} (\RLSymCtagsCov{}\%) and \texttt{tree-sitter} tags (\RLSymTsCov{}\%), strong cyclomatic agreement with \texttt{lizard}, and bit-identical incremental and multi-worker reproducibility. The downstream supervised ranking suite, \texttt{O17} template evidence engine, \texttt{O18} audit harness, multi-level comprehension cards, and localhost Explorer UI are engineered and verified in build/dev mode; confirmatory RQ-B conclusions will follow external human labelling and locked held-out evaluation.

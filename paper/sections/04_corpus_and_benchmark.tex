@@ -1,0 +1,26 @@
+\section{Evaluation Corpus, Splits, and Pre-Registered Design}
+\label{sec:corpus}
+
+\subsection{Pinned Multi-Language Corpus and Split Discipline}
+The evaluation corpus pins \RLCorpusRepos{} repositories across all seven Tier-1 languages via exact git commit SHA-256 locks. From this set, \RLBenchRepos{} repositories satisfy size and parse-quality quotas for supervised QA benchmarking, leaving \RLWeakRepos{} repositories for auxiliary weak-supervision diagnostics. To prevent test leakage, repositories are cryptographically partitioned into \RLTrainvalRepos{} training/validation repositories (grouped into 5 stratified folds) and \RLTestRepos{} held-out test repositories in \texttt{bench/splits.json}. Every command enforces read guards logging any \texttt{TEST} access; prior to final evaluation, \texttt{bench/test\_access.log} contains 0 bytes.
+
+\subsection{Statistical Inference, Calibration, and Power Analysis}
+Following our pre-registered analysis plan (\texttt{docs/ANALYSIS\_PLAN.md}), confirmatory hypotheses $\{H_1, H_{1b}, H_{1c}\}$ compare \texttt{B7} against \texttt{B6}, \texttt{B3}, and \texttt{B4} using two-stage paired cluster bootstrap (resampling repositories, then queries within repositories, 10000 iterations) with Holm--Bonferroni adjustment~\cite{holm1979} ($\alpha = 0.05$). Table~\ref{tab:calib} summarizes our Monte Carlo simulation (\texttt{simulate\_stats.json}) checking Type-I error and statistical power across clustered queries.
+
+\begin{table}[t]
+\centering
+\caption{Monte Carlo calibration (120 simulations per regime; $\text{ICC}=0.10$, $\sigma=0.18$, 22 repos $\times$ 8 queries) and analytical MDE in NDCG@10 units.}
+\label{tab:calib}
+\begin{tabular}{lr}
+\toprule
+Metric & Value \\
+\midrule
+Cluster bootstrap null rejection rate ($H_0$) & \RLSimNullBootRej \\
+Paired Wilcoxon null rejection rate (sensitivity) & \RLSimNullWilRej \\
+Cluster bootstrap power (planted $\Delta=0.08$) & \RLSimPowerBootRej \\
+Analytical MDE ($\sigma_{\Delta}=0.18, q=8, \text{power}=0.80$) & \RLMdeBaseline \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We retain the two-stage cluster bootstrap as primary confirmatory inference because unclustered paired Wilcoxon tests exhibit mild anti-conservatism (\RLSimNullWilRej{} under the simulated null) due to within-repository correlation. Across the analytical sensitivity grid spanning $\sigma_\Delta \in \{0.15, 0.18, 0.22, 0.25\}$ and 6--10 queries per repository, MDE remains within the 0.07 NDCG@10 target at moderate variance ($\le 0.22$ with $\ge 8$ queries/repo).

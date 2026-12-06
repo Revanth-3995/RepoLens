@@ -87,6 +87,16 @@ def test_graph_shuffle_preserves_degrees_and_avoids_self_loops(tmp_path: Path) -
         new_loops = {e.id for e in view_b.edges if e.src == e.dst}
         assert new_loops.issubset(orig_loops)
 
-        # In-memory shuffle matches view too
+        # In-memory shuffle matches view too and genuinely rewires edges (non-vacuous check)
         mem = shuffle_edges_in_memory(orig_g.edges, seed=20260101)
         assert [(e.id, e.dst) for e in mem] == [(e.id, e.dst) for e in view_a.edges]
+        rewired_count = sum(
+            1
+            for a, b in zip(
+                sorted(orig_g.edges, key=lambda x: x.id),
+                sorted(view_b.edges, key=lambda x: x.id),
+                strict=True,
+            )
+            if a.dst != b.dst
+        )
+        assert rewired_count > 0, "Expected degree-preserving shuffle to rewire at least one edge"

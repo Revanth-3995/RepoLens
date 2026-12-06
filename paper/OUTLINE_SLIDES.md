@@ -1,0 +1,17 @@
+# RepoLens Defense & Presentation Slide Outline (15 Slides)
+
+1. **Title & Motivation** — Why developers and code comprehension tools need deterministic, offline, non-LLM evidence instead of opaque black-box retrieval or expensive dynamic execution (`01_introduction`, `C-001`..`C-005`).
+2. **Design Principles & Hard Constraints** — Zero LLMs, zero runtime network access, zero execution of target code, deterministic byte-coordinate Graph IR (`03_architecture`).
+3. **Polyglot Tier-0/1/2 Graph Architecture** — Ingestion, Tree-sitter adapters across 7 languages + Python stdlib `ast`, SQLite WAL schema v1–v3, incremental `ParseCache` (`03_architecture`, `arch_pipeline.pdf`).
+4. **Static Resolution Providers & Complexity** — Comparing `native`, `naive_name`, and isolated `PyCG`; structural edges (`TESTS`, `IMPLEMENTS`, `REFERENCES`) and AST cyclomatic complexity (`03_architecture`, `06_results_rqa`).
+5. **Corpus & Leakage-Proof Split Discipline** — 42 pinned repositories, 30-repo stratified benchmark (`TRAINVAL=22` across 5 folds, `TEST=8` cryptographic lock, `WEAK=12`), zero-test-access log (`04_corpus_and_benchmark`, `bench/splits.json`).
+6. **RQ-A Results: Symbol Parity & Complexity Agreement** — Coverage vs `universal-ctags`, `tree-sitter` tags, `ripgrep`, Python `ast`; Spearman complexity correlations against `lizard` across 7 languages (`06_results_rqa`).
+7. **RQ-A Results: Resolution Mix, Speed, RAM & Incrementality** — `2.29s` median indexing, DB compactness, `PyCG` micro-benchmark F1, incremental speedup, and `--jobs` determinism (`06_results_rqa`).
+8. **Offline Retrieval Baselines (`B0`–`B5`) & Frozen 41-Feature Store** — BM25F, graph PPR, file PPR, local `e5-small-v2`, `L(8)/C(12)/G(14)/R(7)` feature schema (`O16` lexical purity fix, hash `58a3ada6e322a016`) (`05_retrieval_and_features`).
+9. **Pre-Registered Statistical Design & Controls (`E1`–`E9`)** — Two-stage cluster bootstrap, Holm-Bonferroni (`H1, H1b, H1c`), placebo controls (`C1/C1b/C2`), edge degradation (`E4`), SWE-bench transfer (`E9`) (`04_corpus_and_benchmark`, `07_results_rqb`).
+10. **Monte Carlo Calibration & Statistical Power** — Empirical Type-I error (`simulate_stats.json`), sensitivity MDE grid across `(sd_delta, queries/repo)` (`04_corpus_and_benchmark`).
+11. **RQ-B & Diagnostic Results (Placeholder for Final Run)** — Summary of pending human-labelled `H1/H1b/H1c`, `E2` controls, `E3`/`E4` ablations, and `E9` transfer (`07_results_rqb` — three prepared discussion variants).
+12. **Deterministic O17 Evidence Bundles** — Two-tier BFS path selection, strict `EXTRACTED_FACT` vs `STATIC_INFERENCE` labeling, partial-parse & C/C++ capability caveats (`08_results_evidence_ui`, `evidence_example.pdf`).
+13. **E8 Evidence Validity Audit Protocol** — Stratified `TRAINVAL` OOF sampling (150 bundles, 25% dual-auditor overlap), blind offline HTML/JSONL audit pack, Wilson + cluster CIs + kappa (`08_results_evidence_ui`).
+14. **Multi-Level Comprehension Cards & Offline Explorer UI** — 5 card levels (`line..project`), Tarjan file cycles, localhost FastAPI + zero-CDN SVG viewer, XSS/path-traversal security & `<300ms` search budget (`08_results_evidence_ui`, `demo_ui_neighbourhood.pdf`).
+15. **Reproducibility, Limitations & Future Work** — Single-command regeneration (`repolens paper numbers|check`, `make repro-small`, `repolens release build`), threats to validity, and next roadmap (`09_threats_to_validity`, `10_reproducibility_ethics`, `11_conclusion`).

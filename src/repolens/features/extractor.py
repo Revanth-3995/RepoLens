@@ -10,7 +10,9 @@ from collections import deque
 from pathlib import Path
 from typing import Any
 
+from repolens.features.lexical import compute_lexical_context, lexical_features_for_doc
 from repolens.features.schema import (
+    EXPLORATORY_FILE_PPR_FEATURE,
     FEATURE_NAMES,
     FEATURE_VERSION,
     NORM_FEATURE_NAMES,
@@ -22,7 +24,6 @@ from repolens.retrieve.bm25 import RetrievalIndex
 from repolens.retrieve.pool import DEFAULT_POOL_CONFIG, PoolConfig, build_candidate_pool
 from repolens.retrieve.systems import (
     FunctionGraphAdj,
-    _max_norm_dict,
     _max_norm_list,
     score_b4a_aider_file_ppr,
 )
@@ -76,6 +77,7 @@ def extract_query_candidate_features(
     dense_index: Any | None = None,
     metric_by_node: dict[str, FunctionMetricsRecord] | None = None,
     node_by_id: dict[str, NodeRecord] | None = None,
+    include_file_ppr: bool = False,
 ) -> list[dict[str, Any]]:
     """Extract all 41 frozen raw + per-query min-max normalised features cleanly.
 
@@ -105,18 +107,21 @@ def extract_query_candidate_features(
     if not cands:
         return []
 
-    q_toks, q_counts, q_exact = index.tokenize_query(query_text)
-    q_unique = set(q_counts.keys())
-    n_q_unique = max(1, len(q_unique))
-    n_q_exact = max(1, len(q_exact))
-    q_low = query_text.strip().lower()
+    lex_ctx = compute_lexical_context(
+        index,
+        query_text=query_text,
+        candidate_indices=cands,
+        dense_scores=dense_scores,
+    )
+    q_counts = lex_ctx["q_counts"]
+    n_q_unique: int = lex_ctx["n_q_unique"]
+    q_low: str = lex_ctx["q_low"]
+    b2_raw: dict[int, float] = lex_ctx["b2_raw"]
+    b2_norm: dict[int, float] = lex_ctx["b2_norm"]
+    field_matched_cnt: dict[str, dict[int, int]] = lex_ctx["field_matched_cnt"]
 
-    # Precompute query-wide retrieval scores in O(postings)
-    b2_raw, _ = index.score_b2_bm25f(query_text, q_counts=q_counts)
-    b2_norm = _max_norm_dict(b2_raw)
-    b1_raw = index.score_b1_bm25(query_text, q_counts=q_counts)
-    b0_raw = index.score_b0_exact(query_text, q_exact=q_exact)
-    b4a_raw = score_b4a_aider_file_ppr(index, adj, query_text)
+    # Optional exploratory X8 file-level PPR (excluded from frozen 41 features per O16)
+    file_ppr_raw = score_b4a_aider_file_ppr(index, adj, query_text) if include_file_ppr else {}
 
     c1_map = index.score_single_field_bm25("identifier", q_counts)
     c2_map = index.score_single_field_bm25("docstring", q_counts)
@@ -137,23 +142,6 @@ def extract_query_candidate_features(
     pers = {idx: b2_norm[idx] for idx, _ in b2_ranked[:20] if b2_norm.get(idx, 0.0) > 0.0}
     ppr_raw = _max_norm_list(adj.pagerank(pers or None, alpha=0.85))
     seed_dists = _bfs_seed_distances(adj, top10_seeds, max_hops=3)
-
-    # Per-field matched term counts for candidates in O(|q| * |postings| intersected with cand_set)
-    cand_set = set(cands)
-    flat_matched_cnt: dict[int, int] = {}
-    field_matched_cnt: dict[str, dict[int, int]] = {
-        "identifier": {},
-        "docstring": {},
-        "filepath": {},
-    }
-    for term in q_unique:
-        for d_i, _ in index.flat_postings.get(term, ()):
-            if d_i in cand_set:
-                flat_matched_cnt[d_i] = flat_matched_cnt.get(d_i, 0) + 1
-        for fname in ("identifier", "docstring", "filepath"):
-            for d_i, _ in index.field_postings[fname].get(term, ()):
-                if d_i in cand_set:
-                    field_matched_cnt[fname][d_i] = field_matched_cnt[fname].get(d_i, 0) + 1
 
     # Cache per-file and per-class B2 summary statistics cleanly
     file_b2_stats: dict[str, tuple[float, float, float]] = {}
@@ -221,17 +209,9 @@ def extract_query_candidate_features(
             else 0.0
         )
 
+        lex_feats = lexical_features_for_doc(index, u, lex_ctx)
         feats = {
-            "b2_bm25f_score": float(b2_raw.get(u, 0.0)),
-            "b2_bm25f_norm": float(b2_norm.get(u, 0.0)),
-            "b1_bm25_score": float(b1_raw.get(u, 0.0)),
-            "b0_exact_score": float(b0_raw.get(u, 0.0)),
-            "dense_cosine": float(dense_scores.get(u, 0.0)) if dense_scores else 0.0,
-            "b4a_aider_file_ppr": float(b4a_raw.get(u, 0.0)),
-            "query_term_coverage": flat_matched_cnt.get(u, 0) / n_q_unique,
-            "query_id_exact_overlap": (
-                len(q_exact & index.doc_exact_idents[u]) / n_q_exact if q_exact else 0.0
-            ),
+            **lex_feats,
             "field_bm25_identifier": float(c1_map.get(u, 0.0)),
             "field_bm25_docstring": float(c2_map.get(u, 0.0)),
             "field_bm25_filepath": float(c3_map.get(u, 0.0)),
@@ -289,12 +269,21 @@ def extract_query_candidate_features(
     }
 
     combined_rows: list[dict[str, Any]] = []
+    file_ppr_norm = (
+        _min_max_norm_column([float(file_ppr_raw.get(u, 0.0)) for u in cands])
+        if include_file_ppr
+        else []
+    )
     for i, meta in enumerate(meta_rows):
         row = dict(meta)
         for fname in FEATURE_NAMES:
             row[fname] = round(raw_rows[i][fname], 8)
         for fname, norm_name in zip(FEATURE_NAMES, NORM_FEATURE_NAMES, strict=True):
             row[norm_name] = round(norm_cols[fname][i], 8)
+        if include_file_ppr:
+            u_doc = cands[i]
+            row[EXPLORATORY_FILE_PPR_FEATURE] = round(float(file_ppr_raw.get(u_doc, 0.0)), 8)
+            row[f"norm_{EXPLORATORY_FILE_PPR_FEATURE}"] = round(float(file_ppr_norm[i]), 8)
         combined_rows.append(row)
 
     return combined_rows

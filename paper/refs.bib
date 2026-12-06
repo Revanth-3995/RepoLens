@@ -1,0 +1,79 @@
+% Verified-only / TODO-VERIFY bibliography for RepoLens.
+% No author names, DOIs, venues, or page numbers were fabricated beyond facts
+% present in the workspace (pyproject.toml, docs/, results/).
+% Every item marked TODO-VERIFY is listed in paper/REFS_TODO.md.
+
+@misc{treesitter,
+  title = {Tree-sitter: An incremental parsing system for programming tools},
+  note = {Installed packages tree-sitter 0.25.2 and language grammars (MIT License). TODO-VERIFY: cite canonical upstream author, year, and URL}
+}
+
+@misc{ctags,
+  title = {Universal Ctags},
+  note = {Measured baseline CLI Universal Ctags 6.1.0 (v6.1.0), GPL-2.0. TODO-VERIFY: confirm canonical team citation, year, and URL}
+}
+
+@misc{ripgrep,
+  title = {ripgrep (rg)},
+  note = {Measured baseline CLI ripgrep 16.0.0, MIT/Unlicense. TODO-VERIFY: confirm author Andrew Gallant, year, and repository URL}
+}
+
+@misc{lizard,
+  title = {Lizard: Cyclomatic complexity analyzer},
+  note = {Measured baseline tool lizard 1.26.1, MIT License. TODO-VERIFY: confirm author Terry Yin, year, and repository URL}
+}
+
+@misc{radon,
+  title = {Radon: Python code metrics},
+  note = {Measured baseline tool radon 6.0.1, MIT License. TODO-VERIFY: confirm author Michele Lacchia, year, and repository URL}
+}
+
+@inproceedings{pycg,
+  title = {PyCG: Practical Call Graph Generation in Python},
+  note = {Evaluated baseline pycg 0.0.8 (Apache-2.0). TODO-VERIFY: confirm full author list (Vitalis Salis et al.), ICSE year, venue pages, and DOI}
+}
+
+@misc{aider,
+  title = {Aider Repository Map},
+  note = {Motivates file-level PageRank baseline B4a (reimplemented via networkx 3.7). TODO-VERIFY: confirm Aider authors, documentation URL, and access date}
+}
+
+@misc{e5small,
+  title = {intfloat/e5-small-v2 text embeddings},
+  note = {Used offline via sentence-transformers (MIT License) for dense retrieval baseline B5. TODO-VERIFY: confirm Liang Wang et al. citation, year, and HuggingFace commit/paper reference}
+}
+
+@inproceedings{lightgbm,
+  title = {LightGBM: A Highly Efficient Gradient Boosting Decision Tree},
+  note = {Installed package lightgbm >= 4.5.0 (MIT License) used for GBDT and LambdaMART rankers. TODO-VERIFY: confirm Guolin Ke et al., NeurIPS 2017 bibliographic fields}
+}
+
+@article{scikitlearn,
+  title = {Scikit-learn: Machine Learning in Python},
+  note = {Installed package scikit-learn >= 1.5.0 (BSD-3-Clause) used for logistic regression ranker. TODO-VERIFY: confirm Pedregosa et al., JMLR 2011 bibliographic fields}
+}
+
+@inproceedings{swebench,
+  title = {SWE-bench: Can Language Models Resolve Real-World GitHub Issues?},
+  note = {Referenced in docs/DECISIONS.md and Experiment E9 zero-shot transfer screening. TODO-VERIFY: confirm Jimenez et al., ICLR 2024 bibliographic fields}
+}
+
+@article{bm25,
+  title = {The Probabilistic Relevance Framework: BM25 and Beyond},
+  note = {Referenced conceptually for B1 BM25 and B2 BM25F field retrieval. TODO-VERIFY: confirm Robertson and Zaragoza, Foundations and Trends in Information Retrieval 2009 bibliographic fields}
+}
+
+@techreport{pagerank,
+  title = {The PageRank Citation Ranking: Bringing Order to the Web},
+  note = {Referenced for Personalized PageRank features G1/G2 and B4/B4a baselines. TODO-VERIFY: confirm Page, Brin, Motwani, and Winograd, Stanford InfoLab 1999 bibliographic fields}
+}
+
+@article{holm1979,
+  title = {A Simple Sequentially Rejective Multiple Test Procedure},
+  note = {Used for confirmatory family-wise error control across H1, H1b, and H1c. TODO-VERIFY: confirm Sture Holm, Scandinavian Journal of Statistics 1979 volume/pages}
+}
+
+@article{wilson1927,
+  title = {Probable Inference, the Law of Succession, and Statistical Inference},
+  note = {Used for binomial 95% confidence intervals in E8 validity audit scoring. TODO-VERIFY: confirm Edwin B. Wilson, JASA 1927 volume/pages}
+}

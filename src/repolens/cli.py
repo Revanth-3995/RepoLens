@@ -20,15 +20,20 @@ from repolens import __version__
 from repolens.adapters.base import SourceFile
 from repolens.adapters.registry import AdapterRegistry
 from repolens.adapters.ts_utils import get_grammar_versions
+from repolens.audit.cli import register_audit_commands
+from repolens.comprehend.cli import register_explain_command
 from repolens.config import DEFAULT_MAX_FILE_SIZE_BYTES, DEFAULT_RANDOM_SEED, IndexConfig
 from repolens.eval.cli import register_eval_commands
 from repolens.eval.corpus import check_heldout_leakage, load_manifest_roles
+from repolens.evidence.cli import register_evidence_commands
 from repolens.exp.cli import register_exp_commands
 from repolens.features.cli import register_features_commands
 from repolens.metrics.report import compare_bench_csvs, write_bench_csv
+from repolens.paper.cli import register_paper_commands
 from repolens.pipeline import index_codebase
 from repolens.qa.cli import register_qa_commands
 from repolens.rank.cli import register_rank_commands
+from repolens.release.cli import register_release_commands
 from repolens.resolve.base import ResolutionOptions
 from repolens.resolve.registry import ProviderRegistry, resolve_database
 from repolens.retrieve.cli import register_retrieve_commands
@@ -36,6 +41,7 @@ from repolens.store import SQLiteStore, get_snapshot_stats, search_symbols
 from repolens.store.degrade import degrade_snapshot_edges
 from repolens.store.queries import get_function_metrics_summary
 from repolens.store.views import shuffle_snapshot_edges
+from repolens.ui.cli import register_ui_commands
 
 app = typer.Typer(
     name="repolens",
@@ -49,6 +55,10 @@ features_app = typer.Typer(name="features", help="Frozen 41-feature candidate ma
 qa_app = typer.Typer(name="qa", help="Human-annotated retrieval benchmark & split guardrails.")
 rank_app = typer.Typer(name="rank", help="Supervised ranker dataset, CV training, and inference.")
 exp_app = typer.Typer(name="exp", help="Phase 4 controlled experiments, guards, and paper outputs.")
+evidence_app = typer.Typer(name="evidence", help="Deterministic evidence bundles and statistics.")
+audit_app = typer.Typer(name="audit", help="E8 evidence-validity audit sampling, packs, and scoring.")
+paper_app = typer.Typer(name="paper", help="Generate paper macros and run LaTeX claim/consistency audits.")
+release_app = typer.Typer(name="release", help="Reproducibility release bundle builder & env export.")
 eval_app = typer.Typer(name="eval", help="RQ-A/RQ-B evaluation harness and paper artifacts.")
 app.add_typer(providers_app, name="providers")
 app.add_typer(graph_app, name="graph")
@@ -57,12 +67,22 @@ app.add_typer(features_app, name="features")
 app.add_typer(qa_app, name="qa")
 app.add_typer(rank_app, name="rank")
 app.add_typer(exp_app, name="exp")
+app.add_typer(evidence_app, name="evidence")
+app.add_typer(audit_app, name="audit")
+app.add_typer(paper_app, name="paper")
+app.add_typer(release_app, name="release")
 app.add_typer(eval_app, name="eval")
 register_retrieve_commands(retrieve_app)
 register_features_commands(features_app)
 register_qa_commands(qa_app)
 register_rank_commands(rank_app)
 register_exp_commands(exp_app)
+register_evidence_commands(evidence_app)
+register_audit_commands(audit_app)
+register_paper_commands(paper_app)
+register_release_commands(release_app)
+register_explain_command(app)
+register_ui_commands(app)
 register_eval_commands(eval_app)
 
 
@@ -284,6 +304,37 @@ def cmd_symbols(
     with SQLiteStore(db) as store:
         matches = search_symbols(store, query=query, limit=limit, snapshot_id=snapshot)
     typer.echo(json.dumps(matches, indent=2))
+
+
+@app.command("version")
+def cmd_version(
+    verbose: bool = typer.Option(False, "--verbose", "-v", help="Show Python, schema, feature, grammar, and installed extra versions."),
+) -> None:
+    """Print RepoLens version and optional environment/schema metadata."""
+    if not verbose:
+        typer.echo(__version__)
+        return
+    from repolens.features.schema import FEATURE_VERSION, feature_schema_hash
+    from repolens.store.migrations import CURRENT_SCHEMA_VERSION
+
+    payload: dict[str, Any] = {
+        "repolens_version": __version__,
+        "python_version": platform.python_version(),
+        "platform": platform.platform(),
+        "sqlite_schema_version": CURRENT_SCHEMA_VERSION,
+        "feature_schema_version": FEATURE_VERSION,
+        "feature_schema_hash": feature_schema_hash(),
+        "grammar_versions": get_grammar_versions(),
+        "optional_packages": {},
+    }
+    for pkg in ("jsonschema", "fastapi", "uvicorn", "lightgbm", "scikit-learn", "sentence-transformers", "torch"):
+        try:
+            from importlib.metadata import version as pkg_version
+
+            payload["optional_packages"][pkg] = pkg_version(pkg)
+        except Exception:
+            payload["optional_packages"][pkg] = "not-installed"
+    typer.echo(json.dumps(payload, indent=2, sort_keys=True))
 
 
 @app.command("doctor")

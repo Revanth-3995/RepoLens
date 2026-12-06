@@ -100,3 +100,50 @@ def test_41_features_extraction_invariance_and_edge_view_sensitivity(tmp_path: P
     with csv_a.open("r", encoding="utf-8") as fh:
         cols = next(csv.reader(fh))
     assert len(cols) == 7 + 41 + 41
+
+
+def test_o16_no_graph_imports_in_lexical_module_and_l6_coverage(tmp_path: Path) -> None:
+    """O16: features/lexical.py has zero graph/edge imports and L6 equals distinct token coverage."""
+    lex_path = Path("src/repolens/features/lexical.py")
+    tree = ast.parse(lex_path.read_text(encoding="utf-8"))
+    banned_substrings = ("graph", "edge", "systems", "pagerank", "ppr", "store", "views")
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                assert not any(b in alias.name.lower() for b in banned_substrings), alias.name
+        elif isinstance(node, ast.ImportFrom) and node.module:
+            assert not any(b in node.module.lower() for b in banned_substrings), node.module
+
+    assert "query_token_coverage" in FEATURE_NAMES
+    assert "b4a_aider_file_ppr" not in FEATURE_NAMES
+
+    # Hand-computed L6 example on synthetic python fixture
+    repo = Path("tests/fixtures/python").resolve()
+    out = tmp_path / "o16_idx"
+    res = index_codebase(IndexConfig(target_path=repo, out_dir=out, providers=("native",)))
+    with SQLiteStore(res.db_path) as store:
+        graph = store.load_graph(provider="native")
+    idx, _ = RetrievalIndex.load_or_build(graph, cache_dir=out / "retrieval_cache")
+    adj = FunctionGraphAdj.build(graph, idx, edge_view="native")
+    doc0 = idx.docs[0]
+    # Pick 1 matching token (doc0.name) and 1 guaranteed missing token ('zzzzqxmissing')
+    qtext = f"{doc0.name} zzzzqxmissing"
+    rows = extract_query_candidate_features(
+        graph, idx, adj, query_id="q_hand", query_text=qtext, candidate_indices=[0]
+    )
+    assert len(rows) == 1
+    _toks, q_counts, _ex = idx.tokenize_query(qtext)
+    expected_cov = round(
+        sum(
+            1
+            for t in q_counts
+            if any(
+                any(d_i == 0 for d_i, _ in idx.field_postings[f].get(t, ()))
+                for f in ("identifier", "docstring", "filepath", "body")
+            )
+        )
+        / max(1, len(q_counts)),
+        8,
+    )
+    assert rows[0]["query_token_coverage"] == expected_cov
+    assert "file_ppr" not in rows[0]

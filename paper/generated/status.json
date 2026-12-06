@@ -1,0 +1,41 @@
+{
+  "by_section": {
+    "03_architecture": {
+      "pending": 0,
+      "verified": 3
+    },
+    "04_corpus_and_benchmark": {
+      "pending": 0,
+      "verified": 9
+    },
+    "05_retrieval_and_features": {
+      "pending": 0,
+      "verified": 2
+    },
+    "06_results_rqa": {
+      "pending": 1,
+      "verified": 43
+    },
+    "07_results_rqb": {
+      "pending": 5,
+      "verified": 2
+    },
+    "08_results_evidence_ui": {
+      "pending": 4,
+      "verified": 0
+    },
+    "appendix_c_guidelines": {
+      "pending": 0,
+      "verified": 5
+    }
+  },
+  "claims_register": "paper\\claims_register.csv",
+  "figures": {
+    "arch_pipeline_pdf": "paper\\figures\\arch_pipeline.pdf",
+    "evidence_example_pdf": "paper\\figures\\evidence_example.pdf"
+  },
+  "numbers_tex": "paper\\generated\\numbers.tex",
+  "pending_macros": 10,
+  "total_macros": 74,
+  "verified_macros": 64
+}

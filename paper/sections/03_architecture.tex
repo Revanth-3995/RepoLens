@@ -1,0 +1,20 @@
+\section{System Architecture}
+\label{sec:arch}
+
+Figure~\ref{fig:arch} illustrates the five-stage architecture of RepoLens. All stages enforce strict determinism: identical source bytes and CLI options yield identical graph hashes regardless of OS path separators, CRLF/LF line endings, worker thread counts (\texttt{--jobs}), or incremental cache state.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.98\textwidth]{figures/arch_pipeline.pdf}
+    \caption{End-to-end architecture of RepoLens across Phases 1--5.}
+    \label{fig:arch}
+\end{figure*}
+
+\subsection{Polyglot Ingestion and Graph IR (Phase 1)}
+Files are discovered with POSIX-normalized relative paths, `.gitignore` adherence, and raw-byte SHA-256 content digests. We partition files into two honesty tiers: \textbf{Tier 0} (file-level metrics only for arbitrary text files) and \textbf{Tier 1} (\texttt{tree-sitter} grammars~\cite{treesitter} for Python, JavaScript/JSX, TypeScript/TSX, Java, Go, C, and C++). For Python, stdlib \texttt{ast} enriches decorator, class-base, and docstring metadata, falling back cleanly to \texttt{tree-sitter} on syntax errors. Symbol and call-site spans store zero-based byte offsets for lossless source slicing, validated by \RLGoldAssertions{} golden assertions (\RLGoldSymbols{} symbols and \RLGoldCalls{} calls across seven languages). Schema \texttt{v1} stores nodes, edges, diagnostics, and immutable snapshot metadata in SQLite WAL mode.
+
+\subsection{Static Resolution, Complexity, and Views (Phase 2)}
+Migration \texttt{v2} adds \texttt{edge\_resolutions} and \texttt{function\_metrics} while preserving raw Phase~1 edges. Three deterministic providers refine unresolved call, import, inheritance, interface-implementation (\texttt{IMPLEMENTS}), and static test-linkage (\texttt{TESTS}) edges: (i) \texttt{native}, using intra-file bindings, import scoping, qualified-name resolution, and bounded fallback heuristics with confidence tiers (\texttt{high}, \texttt{medium}, \texttt{low}); (ii) \texttt{naive\_name}, resolving unambiguous global names only; and (iii) an isolated subprocess adapter wrapping \texttt{PyCG}~\cite{pycg} for Python. Cyclomatic complexity, maximum nesting depth, parameter counts, and branch counts are derived from declarative AST rules per language. Read-only SQL views support degree-preserving edge permutations and deterministic edge dropout.
+
+\subsection{Evidence Engine, Comprehension Cards, and Local Explorer UI (Phase 5)}
+Every statement emitted by the \texttt{O17} evidence engine is instantiated from fixed templates validated against JSON Schema draft~2020-12 (\texttt{v1.0.0}) and tagged as either \texttt{EXTRACTED\_FACT} (direct syntactic extraction or unambiguous high-confidence local/import binding) or \texttt{STATIC\_INFERENCE} (heuristic matching, PageRank hints, or learned ranker feature attribution). Path search prioritizes Tier~1 (\texttt{resolved}) paths of length $\le 3$ and falls back to Tier~2 (\texttt{possible}) paths with ambiguous candidate count $\le 3$, explicitly reporting \texttt{NO\_RESOLVED\_PATH} otherwise. Comprehension cards summarize \texttt{line}, \texttt{function}, \texttt{file}, \texttt{module} (including Tarjan strongly-connected file cycles), and \texttt{project} views, served locally on \texttt{127.0.0.1} via FastAPI with strict Content Security Policy headers, canonicalized path-traversal guards, zero external CDNs, and a vendored SVG neighbourhood graph viewer.

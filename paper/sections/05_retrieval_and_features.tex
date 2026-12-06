@@ -1,0 +1,11 @@
+\section{Retrieval Systems and Frozen 41-Feature Store}
+\label{sec:retrieval}
+
+RepoLens defines deterministic retrieval baselines sharing an identical code-aware tokenizer and SQLite-cached corpus index:
+\begin{itemize}
+    \item \textbf{B0} (\texttt{ripgrep}~\cite{ripgrep} exact/regex token overlap), \textbf{B1} (flat BM25), and \textbf{B2} (4-field BM25F~\cite{bm25} weighting identifiers, file paths, docstrings, and bodies).
+    \item \textbf{B3} (BM25F boosted by 1-hop typed graph neighbours) and \textbf{B4} (BM25F fused with Personalized PageRank~\cite{pagerank} seeded from top-10 BM25F hits).
+    \item \textbf{B4a} (Aider-style file-level PageRank propagation~\cite{aider}) and \textbf{B5} (local CPU dense embeddings via \texttt{intfloat/e5-small-v2}~\cite{e5small}).
+\end{itemize}
+
+For supervised learning-to-rank (Phase~4), candidates are pooled via an enlarged \texttt{A5} union pool ($K \le 300$) combining top BM25F, B2, exact symbol, and $\le 2$-hop structural neighbours, scored end-to-end with BM25F tail fallback for unpooled functions. Every candidate is described by 41 features under schema \RLFeatureSchemaVersion{} (hash \RLFeatureSchemaHash{}): 8 lexical features ($x_L$), 12 local structural/complexity features ($x_C$), 14 graph-topology features ($x_G$), and 7 repository-normalized relative rank features ($x_R$). An engineering audit (\texttt{O16}) identified that \texttt{L6} previously held file-level PageRank; schema \texttt{1.0.1} restores \texttt{L6} to pure lexical \texttt{query\_token\_coverage} so \textbf{B6} ($x_L + x_C + x_R$) contains zero graph signals, separating confirmatory comparisons (\textbf{B7} = $x_L + x_C + x_R + x_G$) cleanly from exploratory file-PPR variants (\textbf{X8}: \texttt{B6f}/\texttt{B7f}). Learned systems evaluate Logistic Regression~\cite{scikitlearn}, LightGBM GBDT, LightGBM LambdaMART, and LightGBM regression~\cite{lightgbm} under nested repository-grouped cross-validation.

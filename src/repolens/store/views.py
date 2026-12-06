@@ -53,7 +53,7 @@ def shuffle_edges_in_memory(edges: list[EdgeRecord], *, seed: int) -> list[EdgeR
                 continue
             u1, v1 = pairs[i]
             u2, v2 = pairs[j]
-            if u1 in (u2, v2) or v1 in (u2, v1):
+            if u1 in (u2, v2) or v1 in (u2, v2):
                 continue
             pairs[i] = (u1, v2)
             pairs[j] = (u2, v1)

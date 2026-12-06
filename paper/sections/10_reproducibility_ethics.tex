@@ -1,0 +1,4 @@
+\section{Reproducibility and Ethics}
+\label{sec:repro}
+
+RepoLens releases code, pinned commit locks (\texttt{corpus/manifest.lock.json}), frozen split locks (\texttt{bench/splits.json}), schema migrations (\texttt{v1}--\texttt{v3}), and automated claim-verification tooling (\texttt{repolens paper numbers}, \texttt{repolens paper check}). Released packages contain zero source files or raw snippets copied from analyzed benchmark repositories (\texttt{O22}). Every analysis command runs offline on consumer CPU hardware without querying remote APIs or executing untrusted repository code, reducing external compute and IP exposure risks.

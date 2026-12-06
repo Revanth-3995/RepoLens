@@ -1,0 +1,30 @@
+metric_id,phase,source_artifact,reported_location,reported_value,recomputed_value,match_status,notes
+sym_ctags_cov,Phase 2,results/phase2/raw/eval_symbols_final.json,FINDINGS.md & numbers.tex (\RLSymCtagsCov),73.9,73.9,MATCH,74732 / 101113 matched across 42 repos
+sym_ts_tags_cov,Phase 2,results/phase2/raw/eval_symbols_final.json,FINDINGS.md & numbers.tex (\RLSymTsCov),94.6,94.6,MATCH,83495 / 88257 matched
+sym_ripgrep_cov,Phase 2,results/phase2/raw/eval_symbols_final.json,FINDINGS.md & numbers.tex (\RLSymRgCov),88.2,88.2,MATCH,35878 / 40684 matched
+sym_py_ast_cov,Phase 2,results/phase2/raw/eval_symbols_final.json,FINDINGS.md & numbers.tex (\RLSymAstCov),100.0,100.0,MATCH,18181 / 18181 matched
+comp_lizard_rho,Phase 2,results/phase2/raw/eval_complexity_final.json,FINDINGS.md,0.880295,0.880295,MATCH,Spearman rho across n=75917 matched functions
+comp_radon_rho,Phase 2,results/phase2/raw/eval_complexity_final.json,FINDINGS.md,0.425162,0.425162,MATCH,Spearman rho across n=11827 matched Python functions
+eff_med_wall_ms,Phase 2,results/phase2/raw/eval_efficiency_final.json,numbers.tex (\RLMedWallMs),2291.2,2291.23,MATCH,Median across 42 pinned repos
+eff_med_kloc_s,Phase 2,results/phase2/raw/eval_efficiency_final.json,numbers.tex (\RLMedKlocPerSec),7.60,7.597,MATCH,Median KLOC/sec
+eff_med_rss_mb,Phase 2,results/phase2/raw/eval_efficiency_final.json,numbers.tex (\RLMedRssMb),83.4,83.38,MATCH,Median peak RSS MB
+eff_med_kb_kloc,Phase 2,results/phase2/raw/eval_efficiency_final.json,numbers.tex (\RLMedKbPerKloc),402.6,402.56,MATCH,Median DB size KB/KLOC
+pycg_native_f1,Phase 2,results/phase2/raw/eval_pycg_micro.json,FINDINGS.md & numbers.tex (\RLPycgNatFOne),0.929,0.928571,FIXED_IN_PART_C,Live re-run matched 0.928571; numbers.tex fixed from PENDING to 0.929
+pycg_tool_f1,Phase 2,results/phase2/raw/eval_pycg_micro.json,FINDINGS.md & numbers.tex (\RLPycgToolFOne),0.786,0.785714,FIXED_IN_PART_C,Live re-run matched 0.785714; numbers.tex fixed from PENDING to 0.786
+pycg_naive_f1,Phase 2,results/phase2/raw/eval_pycg_micro.json,FINDINGS.md & numbers.tex (\RLPycgNaiveFOne),0.750,0.750000,FIXED_IN_PART_C,Live re-run matched 0.75; numbers.tex fixed from PENDING to 0.750
+gold_assertions_total,Phase 1-2,tests/golden/*.json,README.md & numbers.tex (\RLGoldAssertions),85,85,MATCH,42 symbols + 17 imports + 26 calls = 85 across 7 langs
+bench_split_counts,Phase 3,bench/splits.json,numbers.tex & FINDINGS.md,"22 trainval / 8 test / 12 weak","22 / 8 / 12",MATCH,splits_sha256 verified valid
+dense_minilm_mrr10,Phase 3,results/phase3/dense_proxy_selection.json,D-3-06,0.6074,0.6074,MATCH,484 dev proxy queries; 22.7M params
+dense_bge_mrr10,Phase 3,results/phase3/dense_proxy_selection.json,D-3-06,0.6393,0.6393,MATCH,484 dev proxy queries; 33.4M params
+dense_e5_mrr10,Phase 3,results/phase3/dense_proxy_selection.json,D-3-06,0.6838,0.6838,MATCH,Selected smallest model within 0.02 MRR of best (33.4M MIT)
+weak_pairs_total,Phase 3,bench/weak/summary.json,R7_weak_supervision.csv & FINDINGS.md,2392,2392,MATCH,1605 train + 787 weak_only (85+1103+1204); 0 test repos
+swebench_e9_qualified,Phase 4,results/phase4/dev/e9.json,numbers.tex (\RLSweQualRepos / \RLSweQualInst),11 / 425,11 / 425,MATCH,Non-test Python repos <=350 KLOC
+sim_null_boot,Phase 4,results/phase4/dev/simulate_stats.json,numbers.tex (\RLSimNullBootRej),0.025,0.025,MATCH,120 sims ICC=0.10 cluster bootstrap rejection rate under H0
+sim_null_wilcoxon,Phase 4,results/phase4/dev/simulate_stats.json,numbers.tex (\RLSimNullWilRej),0.075,0.075,MATCH,Paired Wilcoxon rejection rate under H0 (anti-conservative)
+sim_power_boot,Phase 4,results/phase4/dev/simulate_stats.json,numbers.tex (\RLSimPowerBootRej),0.958,0.958,MATCH,Cluster bootstrap power at delta=0.08
+mde_baseline,Phase 4,results/phase4/dev/task0_phase5_closeout.json,numbers.tex (\RLMdeBaseline),0.057,0.057,MATCH,sd=0.18; q=8; power=0.80; 22 repos
+ndcg_manual_check,Phase 3,Formula check,EVAL_PROTOCOL.md / deck (3,0,2),0.9558,0.9558,MATCH,DCG=8.5000 / IDCG=8.8928 = 0.9558
+repro_v7_click,Cross-Cutting,bench/dbs/click/repolens.db,V7 reproduction,38d99c7aaf73...,38d99c7aaf73...,MATCH,nodes=2458; edges=14532 bit-identical from corpus/repos/click
+repro_v7_chi,Cross-Cutting,bench/dbs/chi/repolens.db,V7 reproduction,759116c5023a...,759116c5023a...,MATCH,nodes=792; edges=5956 bit-identical from corpus/repos/chi
+repro_v7_jansson,Cross-Cutting,bench/dbs/jansson/repolens.db,V7 reproduction,a93e207ddab0...,a93e207ddab0...,MATCH,nodes=1127; edges=6796 bit-identical from corpus/repos/jansson
+paper_check_macros,Phase 5,paper/generated/numbers.tex,repolens paper check,"64 verified, 10 pending","64 verified, 10 pending",FIXED_IN_PART_C,Was 61 verified / 13 pending before Part C generator.py PyCG fix

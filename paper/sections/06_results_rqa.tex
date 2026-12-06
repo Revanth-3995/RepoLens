@@ -1,0 +1,30 @@
+\section{Results: Analysis Fidelity and Efficiency (RQ-A)}
+\label{sec:rqa}
+
+\subsection{Symbol Parity and Cyclomatic Complexity Agreement}
+Across all \RLCorpusRepos{} pinned repositories, RepoLens extracts \RLSymCtagsCov{}\% of \texttt{universal-ctags} symbols, \RLSymTsCov{}\% of raw \texttt{tree-sitter} tags, \RLSymRgCov{}\% of \texttt{ripgrep} identifier candidates, and \RLSymAstCov{}\% of symbols recovered by Python's stdlib \texttt{ast} oracle. Against \texttt{lizard}, Spearman rank correlation on per-function cyclomatic complexity reaches $\rho = \RLCompPyRho$ in Python, $\RLCompGoRho$ in Go, $\RLCompCRho$ in C, $\RLCompCppRho$ in C++, $\RLCompJsRho$ in JavaScript, $\RLCompTsRho$ in TypeScript, and $\RLCompJavaRho$ in Java.
+
+\subsection{Resolution Coverage, Precision, and Structural Robustness}
+Static call resolution yields unambiguous intra-repository targets at varying rates across static vs.\ dynamic languages: \RLCallsResCPct{}\% (C), \RLCallsResPyPct{}\% (Python), \RLCallsResGoPct{}\% (Go), \RLCallsResJavaPct{}\% (Java), \RLCallsResJsPct{}\% (JavaScript), \RLCallsResTsPct{}\% (TypeScript), and \RLCallsResCppPct{}\% (C++, reflecting macro and template ambiguity). Human-adjudicated precision on held-out call samples remains \RLGoldCallsPrec{}. On the Python micro-benchmark comparing static call graphs against \texttt{PyCG}~\cite{pycg}, RepoLens \texttt{native} achieves $F_1 = \RLPycgNatFOne$ versus $\RLPycgToolFOne$ for \texttt{PyCG} and $\RLPycgNaiveFOne$ for \texttt{naive\_name}. Under simulated edge degradation, global PageRank rankings exhibit high stability ($\rho = \RLRobustTenPctRho$ at 10\% random edge loss; $\RLRobustFiftyPctRho$ at 50\% edge loss).
+
+\subsection{Indexing Speed, Memory, Storage, and Incrementality}
+Table~\ref{tab:eff} summarizes runtime resource measurements across all \RLCorpusRepos{} repositories. Full indexing (ingestion, parsing, resolution, and complexity metrics) completes in a median wall time of \RLMedWallMs{} ms (\RLMedKlocPerSec{} KLOC/s), requiring \RLMedRssMb{} MB median peak RSS and \RLMedDbMb{} MB median SQLite size (\RLMedKbPerKloc{} KB/KLOC). Git-history incremental re-indexing (\texttt{ParseCache}) preserves identical graph hashes across commits while achieving \RLIncrClickSpeedup{}$\times$ end-to-end speedup on \texttt{click} and \RLIncrDoctestSpeedup{}$\times$ on \texttt{doctest}. Multi-worker runs across 1--8 processes produce bit-identical graph hashes.
+
+\begin{table}[t]
+\centering
+\caption{Median indexing wall time across \RLCorpusRepos{} repositories (RepoLens vs.\ offline baselines).}
+\label{tab:eff}
+\begin{tabular}{lr}
+\toprule
+Tool / Configuration & Median Wall Time (ms) \\
+\midrule
+RepoLens Phase~1 (parse + IR) & \RLPhaseOneWallMs \\
+RepoLens Full (resolve + metrics) & \RLMedWallMs \\
+\texttt{ripgrep} (regex symbol scan) & \RLBaseRgMs \\
+\texttt{universal-ctags} (tags) & \RLBaseCtagsMs \\
+\texttt{tree-sitter} tags & \RLBaseTsMs \\
+\texttt{lizard} (complexity) & \RLBaseLizardMs \\
+\texttt{PyCG} (Python call graph) & \RLBasePycgMs \\
+\bottomrule
+\end{tabular}
+\end{table}

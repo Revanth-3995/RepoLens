@@ -154,12 +154,16 @@ def test_feature_families_partition_and_reserved_systems() -> None:
     assert len(BASE_FAMILIES["G"]) == 14
     assert len(BASE_FAMILIES["R"]) == 7
     assert len(BASE_FAMILIES["D"]) == 2
+    assert "b4a_aider_file_ppr" not in BASE_FAMILIES["L"]
+    assert "query_token_coverage" in BASE_FAMILIES["L"]
     assert len(features_for_system("B6")) == 27
     assert len(features_for_system("B7")) == 41
     assert len(features_for_system("B6a")) == 20
     assert len(features_for_system("B7a")) == 34
     assert len(features_for_system("B6d")) == 29
     assert len(features_for_system("B8")) == 43
+    assert len(features_for_system("B6f")) == 28
+    assert len(features_for_system("B7f")) == 42
     assert len(X2_ABLATION_GRID) == 8
     assert set(RESERVED_SYSTEMS["B7"]) == {"L", "C", "R", "G"}
 

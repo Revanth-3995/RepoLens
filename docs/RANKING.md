@@ -6,11 +6,11 @@ This document specifies the Phase 4 deterministic supervised ranking pipeline, c
 
 ## 1. Feature Family Partition & Reserved Systems (`O9`)
 
-Every candidate `(query, function)` pair inside a candidate pool has 41 frozen base features (`features/schema.py`, `FEATURE_VERSION = 1.0.0`) plus 2 optional pool-only dense similarity features (`D`):
+Every candidate `(query, function)` pair inside a candidate pool has 41 frozen base features (`features/schema.py`, `FEATURE_VERSION = 1.0.1`) plus 2 optional pool-only dense similarity features (`D`):
 
 | Family | Count | Features | Source & Notes |
 |---|---|---|---|
-| `L` (Lexical) | 8 | `b2_bm25f_score`, `b2_bm25f_norm`, `b1_bm25_score`, `b0_exact_score`, `dense_cosine`, `b4a_aider_file_ppr`, `query_term_coverage`, `query_id_exact_overlap` | Notice `dense_cosine == 0.0` unless full-repo dense cache is explicitly supplied; `b4a_aider_file_ppr` is already inside `L` so `B7 vs B6` isolates function-level typed graph value (`x_G`) above Aider-style file graphs |
+| `L` (Lexical) | 8 | `b2_bm25f_score`, `b2_bm25f_norm`, `b1_bm25_score`, `b0_exact_score`, `dense_cosine`, `query_token_coverage`, `query_term_coverage`, `query_id_exact_overlap` | Pure lexical signals (`features/lexical.py`, zero graph/edge imports per `O16`); `dense_cosine == 0.0` unless full-repo dense cache is explicitly supplied |
 | `C` (Code Field) | 12 | `field_bm25_{identifier,docstring,filepath,body}`, `{id,path,doc}_term_coverage`, `has_docstring`, `is_public_visibility`, `is_test_func`, `func_loc_code`, `exact_name_or_qname_hit` | Pure code/identifier/comment/file attributes, zero graph edges |
 | `R` (Repo Context) | 7 | `repo_file_func_count`, `repo_file_b2_mean`, `repo_file_b2_max`, `repo_class_b2_max`, `repo_file_is_test_ratio`, `repo_file_import_degree`, `repo_b2_rank_recip` | Within-file & within-class sibling BM25 context |
 | `G` (Typed Graph) | 14 | `graph_{in,out}_degree_calls`, `graph_{in,out}_degree_total`, `graph_global_pagerank`, `graph_b4_ppr_score`, `graph_seed_min_hops`, `graph_nbr_{mean,max}_bm25f`, `graph_{in,out}_calls_from/to_top20`, `graph_has_inherits_or_implements`, `func_cyclomatic_complexity`, `graph_unresolved_or_dyn_out` | Derived strictly from active `--edge-view` (`native`, `naive_name`, `pycg`, `kinds:...`, `degrade:...`) |
@@ -21,6 +21,7 @@ Reserved system configurations:
 - **`B7`** = `L + C + R + G` (`41` features — primary RepoLens typed-graph ranker)
 - **`B6a`** = `L + C` (`20`), **`B7a`** = `L + C + G` (`34`)
 - **`B6d`** = `L + C + R + D` (`29`), **`B8`** = `L + C + R + G + D` (`43`)
+- **`X8` Exploratory File-PPR Check (`O16`)**: `B6f = L + C + R + file_ppr` (`28`) and `B7f = L + C + R + G + file_ppr` (`42`), reported separately and labelled exploratory.
 - **`X2` 8-subset grid**: `{L, L+C, L+R, L+G, L+C+R, L+C+G, L+R+G, L+C+R+G}`
 
 ---

@@ -1,0 +1,59 @@
+version: "1.0.0"
+language: "en"
+allowed_labels:
+  - EXTRACTED_FACT
+  - STATIC_INFERENCE
+  - ML_PREDICTION
+  - OBSERVED
+statements:
+  definition:
+    label: EXTRACTED_FACT
+    template: "Function {qualified_name} ({language}) is defined in {file} lines {start_line}-{end_line} (bytes {start_byte}-{end_byte})."
+  containment:
+    label: EXTRACTED_FACT
+    template: "{child_kind} {child_name} is contained within {parent_kind} {parent_name} in {file}."
+  call_resolved:
+    label: STATIC_INFERENCE
+    template: "{src} calls {dst} at line {line} (status={status}, method={method}, confidence={confidence}, provider={provider})."
+  call_ambiguous:
+    label: STATIC_INFERENCE
+    template: "Possible call at line {line} from {src} to ambiguous target '{target_name}' ({candidate_count} candidates: {candidates_preview}; method={method}, confidence={confidence}, provider={provider})."
+  call_unresolved:
+    label: STATIC_INFERENCE
+    template: "Unresolved call from {src} to '{target_name}' at line {line} (status={status}, confidence={confidence}, provider={provider})."
+  import_edge:
+    label: STATIC_INFERENCE
+    template: "{src} imports {dst} at line {line} (status={status}, method={method}, confidence={confidence}, provider={provider})."
+  inherits_implements:
+    label: STATIC_INFERENCE
+    template: "{src} {rel_verb} {dst} at line {line} (status={status}, method={method}, confidence={confidence}, provider={provider})."
+  reference_edge:
+    label: STATIC_INFERENCE
+    template: "{src} references {dst} at line {line} (status={status}, method={method}, confidence={confidence}, provider={provider})."
+  test_link:
+    label: STATIC_INFERENCE
+    template: "Test {src} is statically linked to {dst} (status={status}, method={method}, confidence={confidence}, provider={provider})."
+  no_resolved_path:
+    label: STATIC_INFERENCE
+    template: "NO_RESOLVED_PATH: No resolved or low-ambiguity path (<=3 hops) found from top-10 B2 seeds to {target} under edge view '{edge_view}'; rank relies on non-path features."
+  lexical_match:
+    label: EXTRACTED_FACT
+    template: "Lexical match in fields [{fields_summary}]: matched stemmed query token(s) [{tokens}] (BM25F={bm25f_score})."
+  ml_attribution:
+    label: ML_PREDICTION
+    template: "Learned ranker ({system}, {learner}) scored {score}; top attributions: {top_features}; family totals: {family_totals}."
+  partial_file_warning:
+    label: EXTRACTED_FACT
+    template: "PARTIAL_PARSE WARNING: File {file} had parse status '{parse_status}'; extracted symbols or edges may be missing."
+  capability_caveat:
+    label: STATIC_INFERENCE
+    template: "CAPABILITY CAVEAT ({language}, resolution_depth={resolution_depth}): {caveat}."
+language_caveats:
+  python: "Static AST + tree-sitter binding resolution; dynamic exec/getattr/monkey-patching not executed."
+  javascript: "Partial resolution; dynamic CommonJS/prototype dispatch and bundler aliases may remain unresolved."
+  typescript: "TypeScript path/alias and module resolution without executing tsc runtime code."
+  java: "Static import/package/CHA resolution; reflection and bytecode weaving omitted."
+  go: "Package/receiver/interface static matching; reflection/cgo omitted."
+  c: "C macros and conditional compilation are not expanded by a preprocessor."
+  cpp: "C++ macros/templates and preprocessor conditionals are not expanded; header-heavy files may partial-parse."
+  text: "Tier 0 text-only indexing; no symbol or semantic edge resolution."

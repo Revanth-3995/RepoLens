@@ -9,6 +9,7 @@ PRAGMA journal_mode = WAL;
 PRAGMA synchronous = NORMAL;
 PRAGMA foreign_keys = ON;
 PRAGMA temp_store = MEMORY;
+PRAGMA cache_size = -64000;
 ```
 
 - **WAL mode** allows concurrent readers (e.g., `repolens stats` / `export` / `symbols`) without blocking.

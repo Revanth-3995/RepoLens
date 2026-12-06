@@ -25,8 +25,10 @@ Holm–Bonferroni step-down adjustment is applied across `{H1, H1b, H1c}` so fam
 
 - **`H2` (Interaction Contrast — Structural Gain Where Lexical Matching Is Weakest)**:
   `Delta_B7_B6` is larger on **non-identifier-bearing** queries than identifier-bearing queries, and larger on **multi-file** evidence questions (`>= 2` gold files) than single-file questions. Tested via cluster-bootstrap 95% CI on the interaction contrast `(Mean_nonid(B7 - B6) - Mean_id(B7 - B6))` and `(Mean_multifile(B7 - B6) - Mean_singlefile(B7 - B6))`.
-- **`H3` / Dense Marginal Value (`E7`)**:
+- **`H3_dense` / Dense Marginal Value (`E7`)**:
   Within the primary candidate pool (`O9`, dense scores computed strictly inside the pool to keep candidate generation fast & isolated), does `B8` (`B7 + 2 dense features`) still outperform `B6d` (`B6 + 2 dense features`)? Tested with cluster-bootstrap 95% CI on `Delta NDCG@10(B8 - B6d)`.
+- **`H3` (Evidence Validity Audit — `E8`, Descriptive Pre-Registered Protocol per `O18`)**:
+  Descriptive evaluation of deterministic evidence bundle factual accuracy on `150` sampled bundles (`min 100`) drawn strictly from `TRAINVAL` OOF top-3 `B7` results stratified by `language x path_length (1,2,3,none) x weakest_edge_confidence (high/medium/low) x tier (resolved/possible/none)`, with `25%` independent dual-auditor overlap. Dual-audited human verdicts on every edge (`CORRECT / WRONG_TARGET / NO_SUCH_EDGE / CANNOT_DETERMINE`) and template statement (`SUPPORTED / UNSUPPORTED / CANNOT_DETERMINE`) yield **edge precision** (overall and by method, confidence, language, edge kind), **path validity rate** (all edges `CORRECT`), **unsupported-statement rate**, **`NO_RESOLVED_PATH` rate**, Wilson 95% CIs, repo-cluster bootstrap CIs, and overlap $\kappa$. **No pass/fail threshold is pre-specified**; reported descriptively and compared against Phase 2 per-confidence calibration.
 - **`C1` / `C1b` Placebos (`E2`)**:
   Under `C1` (randomly permuting the 14 `x_G` features across candidates within each query using 5 fixed seeds while keeping the pool identical), the gain `Delta NDCG@10(C1 - B6)` must collapse toward `0`; similarly for `C1b` (shuffling across candidate pools).
 - **`E4` Degraded-Graph & Cross-Resolver Sensitivity**:
@@ -37,7 +39,7 @@ Holm–Bonferroni step-down adjustment is applied across `{H1, H1b, H1c}` so fam
 ## 2. Frozen System & Feature Definitions (`O9`)
 
 Feature vector families (41 base features frozen in Phase 3, `features/schema.py`, plus 2 pool-only dense features `D1, D2`):
-- **`L`** (`8`): `x_L` (`L1..L8`, BM25F, exact symbol/token/signature/qname matches, identifier Jaccard)
+- **`L`** (`8`): `x_L` (`L1..L8`, BM25F, flat BM25, exact symbol matches, `dense_cosine`, `query_token_coverage` per `O16` restoration, `query_term_coverage`, `query_id_exact_overlap`; pure lexical, zero graph/edge inputs)
 - **`C`** (`12`): `x_C` (`C1..C12`, code properties, LOC, complexity, parameter count, docstring, kind)
 - **`G`** (`14`): `x_G` (`G1..G14`, in/out call/import/inherit degrees, resolved call fraction, unweighted/weighted PPR, 1-hop/2-hop neighbourhood lexical maxima & totals)
 - **`R`** (`7`): `x_R` (`R1..R7`, repo-relative ranks & normalised candidate signals, BM25F margin over median/max)
@@ -53,6 +55,7 @@ Reserved systems:
   - `B6d` = `L + C + R + D` (29 features)
   - `B8` = `L + C + R + G + D` (43 features)
   - 8-subset family grid (`X2`): `{L, L+C, L+R, L+G, L+C+R, L+C+G, L+R+G, L+C+R+G}`
+  - Exploratory (`X8`, `O16`): `B6f = L + C + R + file_ppr` (`28`), `B7f = L + C + R + G + file_ppr` (`42`), reported separately as exploratory file-level graph sensitivity.
   - Controls: `C1` (5-seed `x_G` permutation within query), `C1b` (5-seed `x_G` permutation across pool + features), `C2` (`B7` trained/scored on `BM25F` top-100-only pool instead of `A5` union pool)
 
 ---
@@ -135,7 +138,7 @@ Inside 5-fold outer repo-grouped CV on the 22 `TRAINVAL` repos (4-fold inner gro
 
 ## 8. Deviations Log
 
-- *None at registration time.* Any deviation required during `--stage final` execution (including unfreezing `final_test.lock`) must be appended here and to `docs/DECISIONS.md` prior to reporting.
+- *Amends prior to signing (`O16`, `O18`)*: Restored `L6` to pure-lexical `query_token_coverage` and added exploratory `X8 = B6f / B7f` (`O16`); added pre-registered descriptive evidence-validity protocol `H3` (`E8`, `O18`) while renaming the `E7` dense contrast label to `H3_dense`. Any deviation required during `--stage final` execution (including unfreezing `final_test.lock`) must be appended here and to `docs/DECISIONS.md` prior to reporting.
 
 ---
 

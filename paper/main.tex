@@ -1,0 +1,48 @@
+% RepoLens Research Paper (Venue-Agnostic LaTeX Skeleton)
+\documentclass[11pt,twocolumn]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage[margin=0.75in]{geometry}
+
+% Highlight pending final/human values visibly until human annotation finishes
+\newcommand{\RLpending}[1]{\textcolor{red!70!black}{\textbf{[#1]}}}
+
+% Auto-generated empirical macros (`repolens paper numbers`)
+\input{generated/numbers.tex}
+
+\title{RepoLens: Deterministic Offline Polyglot Code Knowledge Graphs, Structural Retrieval, and Verifiable Evidence Bundles}
+\author{RepoLens BTech Project Team \\ \small (Author list, venue formatting, and final license: OWNERS TO DECIDE)}
+\date{December 2026 (Draft — Final Human Evaluation Pending)}
+
+\begin{document}
+\maketitle
+
+\input{sections/00_abstract}
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_architecture}
+\input{sections/04_corpus_and_benchmark}
+\input{sections/05_retrieval_and_features}
+\input{sections/06_results_rqa}
+\input{sections/07_results_rqb}
+\input{sections/08_results_evidence_ui}
+\input{sections/09_threats_to_validity}
+\input{sections/10_reproducibility_ethics}
+\input{sections/11_conclusion}
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\clearpage
+\appendix
+\input{sections/appendix_a_artifact}
+\input{sections/appendix_b_tables}
+\input{sections/appendix_c_guidelines}
+
+\end{document}

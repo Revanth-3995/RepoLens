@@ -1,0 +1,14 @@
+\section{Introduction}
+\label{sec:intro}
+
+Understanding an unfamiliar software repository requires answering grounded structural questions: where symbols are defined, how control and call paths cross module boundaries, and which functions carry relevant behaviour. Recent workflows often delegate these questions to remote LLMs or heavy build-time language servers. Both strategies pose practical barriers in air-gapped, security-sensitive, or resource-constrained settings, and neural summaries frequently blur extracted syntactic facts with heuristic guesses.
+
+RepoLens investigates an alternative operating point: a strictly offline, deterministic, non-executing static analysis pipeline paired with classical lexical and graph-augmented ranking. Rather than executing target code or invoking language models, RepoLens builds a persistent typed knowledge graph stored in SQLite (WAL mode) with byte-accurate source offsets and immutable content hashes. Every downstream output---retrieval scores, multi-level comprehension cards, and path-based evidence explanations---is derived from fixed algorithms and explicit provenance tags.
+
+We organize our investigation around two primary research questions:
+\begin{itemize}
+    \item \textbf{RQ-A (Analysis Fidelity and Efficiency):} How accurately and efficiently does an offline, LLM-free multi-language static analysis pipeline extract symbols, control-flow complexity, and resolved dependencies compared against established offline utilities (\texttt{universal-ctags}~\cite{ctags}, raw \texttt{tree-sitter} tags~\cite{treesitter}, \texttt{lizard}~\cite{lizard}, \texttt{radon}~\cite{radon}, \texttt{ripgrep}~\cite{ripgrep}, Aider-style PageRank~\cite{aider}, and \texttt{PyCG}~\cite{pycg})?
+    \item \textbf{RQ-B (Graph-Augmented Retrieval and Evidence Validity):} Does incorporating typed repository-graph features into a supervised ranker improve retrieval of evidence-bearing functions on unseen repositories relative to lexical-only and non-graph learned baselines; how much benefit persists under incomplete static edges; and how accurate are deterministic template-based evidence bundles under human audit?
+\end{itemize}
+
+This draft reports verified measurements for RQ-A across \RLCorpusRepos{} repositories and documents the pre-registered methodology, Monte Carlo calibration, statistical power analysis, evidence engine, and browser explorer interface built for RQ-B. Final human QA labels and held-out edge gold judgements remain \RLpending{pending human evaluation}.

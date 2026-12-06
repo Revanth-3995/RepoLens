@@ -217,6 +217,7 @@ def build_rank_dataset(
     pool_config: PoolConfig = DEFAULT_POOL_CONFIG,
     preextracted_features_path: Path | None = None,
     include_dense_pool: bool = False,
+    include_file_ppr: bool = False,
     dense_model_id: str = DEFAULT_DENSE_MODEL,
     dense_local_only: bool = True,
     allowed_splits: tuple[str, ...] = ("trainval",),
@@ -324,6 +325,7 @@ def build_rank_dataset(
                     dense_index=None,
                     metric_by_node=metric_by_node,
                     node_by_id=node_by_id,
+                    include_file_ppr=include_file_ppr,
                 )
 
             dense_feats: dict[str, tuple[float, float]] = {}
@@ -386,6 +388,7 @@ def build_rank_dataset(
         "pool_mode": pool_mode,
         "pool_cap": int(pool_config.max_candidates),
         "include_dense_pool": include_dense_pool,
+        "include_file_ppr": include_file_ppr,
         "dense_model_id": dense_model_id if include_dense_pool else None,
         "weak": weak,
         "pilot": pilot_flag,

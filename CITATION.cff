@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use RepoLens in your research, please cite this software using the metadata below. Note: author names, ORCIDs, venue, DOI, and license fields marked OWNERS TO DECIDE must be confirmed by project owners before publication."
+title: "RepoLens: Deterministic Offline Polyglot Code Knowledge Graph & Graph-Augmented Retrieval"
+type: software
+version: "0.1.0"
+date-released: "2026-12-06"
+license: "OWNERS TO DECIDE"
+repository-code: "https://github.com/Revanth-3995/RepoLens"
+authors:
+  - family-names: "OWNERS TO DECIDE"
+    given-names: "RepoLens BTech Project Team"
+keywords:
+  - static-analysis
+  - knowledge-graph
+  - code-retrieval
+  - tree-sitter
+  - offline-analysis
+  - reproducible-research

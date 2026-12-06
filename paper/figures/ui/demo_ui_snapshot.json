@@ -1,0 +1,493 @@
+{
+  "neighbourhood": {
+    "center_node_id": "bc089143796f6cb2ef6927f77af73830",
+    "depth": 2,
+    "edges": [
+      {
+        "confidence": "high",
+        "dst": "b46a24d4bfc39c3e7f250e9e66e8f692",
+        "edge_id": "3b4358ad5b51acf30af780b87d217067",
+        "id": "3b4358ad5b51acf30af780b87d217067:b46a24d4bfc39c3e7f250e9e66e8f692",
+        "kind": "calls",
+        "method": "local_binding",
+        "src": "bc089143796f6cb2ef6927f77af73830",
+        "status": "resolved"
+      },
+      {
+        "confidence": "high",
+        "dst": "af51e5ae0a428ecc95ae75c01b817d1f",
+        "edge_id": "f1168bc5b38aa563f973d5f0f0860972",
+        "id": "f1168bc5b38aa563f973d5f0f0860972:af51e5ae0a428ecc95ae75c01b817d1f",
+        "kind": "calls",
+        "method": "qualified_name",
+        "src": "bc089143796f6cb2ef6927f77af73830",
+        "status": "resolved"
+      },
+      {
+        "confidence": "high",
+        "dst": "233f2ab04b5bcbf53fc5a571dce57118",
+        "edge_id": "f5746945e6a2e55fcd566bbbca24cd70",
+        "id": "f5746945e6a2e55fcd566bbbca24cd70:233f2ab04b5bcbf53fc5a571dce57118",
+        "kind": "calls",
+        "method": "constructor",
+        "src": "bc089143796f6cb2ef6927f77af73830",
+        "status": "resolved"
+      }
+    ],
+    "max_nodes": 50,
+    "nodes": [
+      {
+        "file": "python/auth.py",
+        "id": "233f2ab04b5bcbf53fc5a571dce57118",
+        "is_center": false,
+        "kind": "function",
+        "label": "__init__",
+        "language": "python",
+        "qualified_name": "python.auth.TokenVerifier.__init__",
+        "start_line": 12
+      },
+      {
+        "file": "python/auth.py",
+        "id": "af51e5ae0a428ecc95ae75c01b817d1f",
+        "is_center": false,
+        "kind": "function",
+        "label": "verify",
+        "language": "python",
+        "qualified_name": "python.auth.TokenVerifier.verify",
+        "start_line": 15
+      },
+      {
+        "file": "python/auth.py",
+        "id": "b46a24d4bfc39c3e7f250e9e66e8f692",
+        "is_center": false,
+        "kind": "function",
+        "label": "digest_payload",
+        "language": "python",
+        "qualified_name": "python.auth.digest_payload",
+        "start_line": 23
+      },
+      {
+        "file": "python/auth.py",
+        "id": "bc089143796f6cb2ef6927f77af73830",
+        "is_center": true,
+        "kind": "function",
+        "label": "authorize_request",
+        "language": "python",
+        "qualified_name": "python.auth.authorize_request",
+        "start_line": 28
+      }
+    ],
+    "truncated": false
+  },
+  "playwright_screenshot_status": "skipped (playwright not installed)",
+  "project_card": {
+    "clean_parse_rate": 1.0,
+    "edges_total": 41,
+    "entry_point_candidates": [],
+    "facts": [
+      {
+        "label": "EXTRACTED_FACT",
+        "source_ref": {
+          "end_line": 1,
+          "file": "README.md",
+          "start_line": 1
+        },
+        "text": "Snapshot `demo_repo` indexes 5 files across 4 languages (clean_parse_rate=100.0%), containing 10 functions and 41 edges."
+      },
+      {
+        "label": "STATIC_INFERENCE",
+        "source_ref": {
+          "end_line": 1,
+          "file": "README.md",
+          "start_line": 1
+        },
+        "text": "Static test linkage covers 1/9 non-test functions (11.1%); median function cyclomatic complexity=1.5."
+      }
+    ],
+    "files_total": 5,
+    "graph_hash": "a7d1baa87d998d4686121e937ea6b91d2d505453675d1bd58f928168079195aa",
+    "languages": {
+      "go": {
+        "classes": 0,
+        "files": 1,
+        "functions": 2,
+        "loc_code": 13,
+        "tiers": [
+          1
+        ]
+      },
+      "javascript": {
+        "classes": 0,
+        "files": 1,
+        "functions": 2,
+        "loc_code": 10,
+        "tiers": [
+          1
+        ]
+      },
+      "markdown": {
+        "classes": 0,
+        "files": 1,
+        "functions": 0,
+        "loc_code": 3,
+        "tiers": [
+          0
+        ]
+      },
+      "python": {
+        "classes": 1,
+        "files": 2,
+        "functions": 6,
+        "loc_code": 37,
+        "tiers": [
+          1
+        ]
+      }
+    },
+    "level": "project",
+    "median_cyclomatic": 1.5,
+    "parse_status_counts": {
+      "parsed": 5
+    },
+    "production_functions_total": 9,
+    "resolution_dashboard": {
+      "calls": {
+        "resolved": 7,
+        "unresolved": 8
+      },
+      "contains": {
+        "resolved": 23
+      },
+      "imports": {
+        "unresolved": 2
+      },
+      "tests": {
+        "resolved": 1
+      }
+    },
+    "root_name": "demo_repo",
+    "static_test_linkage_coverage": 0.1111,
+    "tested_production_functions": 1,
+    "tier_counts": {
+      "0": 1,
+      "1": 4
+    },
+    "top_hubs": [
+      {
+        "cyclomatic": 1,
+        "file": "python/auth.py",
+        "node_id": "bc089143796f6cb2ef6927f77af73830",
+        "pagerank": 0.191754,
+        "qualified_name": "python.auth.authorize_request"
+      },
+      {
+        "cyclomatic": 2,
+        "file": "go/router.go",
+        "node_id": "dafc95b8874021553994bbc9416a1026",
+        "pagerank": 0.1,
+        "qualified_name": "go.DispatchRoute"
+      },
+      {
+        "cyclomatic": 3,
+        "file": "go/router.go",
+        "node_id": "487f2494ed5f92aaeab5eb8837a580f4",
+        "pagerank": 0.1,
+        "qualified_name": "go.validateRoute"
+      },
+      {
+        "cyclomatic": 3,
+        "file": "js/client.js",
+        "node_id": "d6cd66ad05fa297e3a566573220aaebe",
+        "pagerank": 0.1,
+        "qualified_name": "js/client.buildEndpoint"
+      },
+      {
+        "cyclomatic": 1,
+        "file": "js/client.js",
+        "node_id": "1fe2edbc257aec27822fbfb9b6545b82",
+        "pagerank": 0.1,
+        "qualified_name": "js/client.formatRequest"
+      },
+      {
+        "cyclomatic": 3,
+        "file": "python/service.py",
+        "node_id": "bc01a219ee219805b5fb64e301c5d32b",
+        "pagerank": 0.1,
+        "qualified_name": "python.service.handle_api_call"
+      },
+      {
+        "cyclomatic": 1,
+        "file": "python/service.py",
+        "node_id": "ba11b0d7362658ba1cab678764c48200",
+        "pagerank": 0.1,
+        "qualified_name": "python.service.test_authorize_request_demo"
+      },
+      {
+        "cyclomatic": 1,
+        "file": "python/auth.py",
+        "node_id": "233f2ab04b5bcbf53fc5a571dce57118",
+        "pagerank": 0.069415,
+        "qualified_name": "python.auth.TokenVerifier.__init__"
+      },
+      {
+        "cyclomatic": 4,
+        "file": "python/auth.py",
+        "node_id": "af51e5ae0a428ecc95ae75c01b817d1f",
+        "pagerank": 0.069415,
+        "qualified_name": "python.auth.TokenVerifier.verify"
+      },
+      {
+        "cyclomatic": 1,
+        "file": "python/auth.py",
+        "node_id": "b46a24d4bfc39c3e7f250e9e66e8f692",
+        "pagerank": 0.069415,
+        "qualified_name": "python.auth.digest_payload"
+      }
+    ],
+    "top_module_edges": []
+  },
+  "search_hit": {
+    "doc_id": "demo_repo@nogit:python/auth.py:python.auth.authorize_request:28",
+    "end_line": 33,
+    "evidence": {
+      "alternative_paths": [
+        [
+          {
+            "call_site_excerpt": "TokenVerifier()",
+            "call_site_file": "python/auth.py",
+            "call_site_line": 30,
+            "candidates": [
+              "python.auth.TokenVerifier.__init__"
+            ],
+            "confidence": "high",
+            "direction": "reverse",
+            "dst_label": "python.auth.TokenVerifier.__init__",
+            "dst_node_id": "233f2ab04b5bcbf53fc5a571dce57118",
+            "edge_id": "f5746945e6a2e55fcd566bbbca24cd70",
+            "is_ambiguous": false,
+            "kind": "calls",
+            "method": "constructor",
+            "provider": "native",
+            "src_label": "python.auth.authorize_request",
+            "src_node_id": "bc089143796f6cb2ef6927f77af73830",
+            "status": "resolved"
+          }
+        ]
+      ],
+      "bundle_id": "13c8e0e9c5a89025",
+      "caveats": [
+        "CAPABILITY CAVEAT (python, resolution_depth=full): Static AST + tree-sitter binding resolution; dynamic exec/getattr/monkey-patching not executed.."
+      ],
+      "edge_view": "native",
+      "graph_hash": "a7d1baa87d998d4686121e937ea6b91d2d505453675d1bd58f928168079195aa",
+      "lexical_match": {
+        "bm25f_score": 1.602567,
+        "matched_tokens_all": [
+          "author",
+          "token"
+        ],
+        "matched_tokens_by_field": {
+          "body": [
+            "author",
+            "token"
+          ],
+          "docstring": [
+            "author",
+            "token"
+          ],
+          "filepath": [],
+          "identifier": [
+            "author",
+            "token"
+          ]
+        }
+      },
+      "ml_attribution": null,
+      "model_hash": null,
+      "no_resolved_path": false,
+      "path_tier": "resolved",
+      "query_id": "q_ui",
+      "query_text": "authorize token",
+      "rank": 1,
+      "result": {
+        "body_excerpt": "def authorize_request(token: str, action: str) -> dict[str, str | bool]:\n    \"\"\"Authorize an action after validating the caller token.\"\"\"\n    verifier = TokenVerifier()\n    ok = verifier.verify(token)\n    sig = digest_payload(f\"{action}:{ok}\")\n    return {\"authorized\": ok, \"action\": action, \"sig\": sig[:12]}",
+        "body_line_count": 6,
+        "body_truncated": false,
+        "content_verified": true,
+        "doc_id": "demo_repo@nogit:python/auth.py:python.auth.authorize_request:28",
+        "end_byte": 1081,
+        "end_line": 33,
+        "file": "python/auth.py",
+        "language": "python",
+        "node_id": "bc089143796f6cb2ef6927f77af73830",
+        "parse_status": "parsed",
+        "qualified_name": "python.auth.authorize_request",
+        "resolution_depth": "full",
+        "start_byte": 773,
+        "start_line": 28
+      },
+      "schema_version": "1.0.0",
+      "score": 1.602567,
+      "seeds": [
+        {
+          "b2_score": 1.602567,
+          "doc_id": "demo_repo@nogit:python/auth.py:python.auth.authorize_request:28",
+          "node_id": "bc089143796f6cb2ef6927f77af73830",
+          "qualified_name": "python.auth.authorize_request",
+          "rank": 1
+        },
+        {
+          "b2_score": 1.44309,
+          "doc_id": "demo_repo@nogit:python/service.py:python.service.test_authorize_request_demo:19",
+          "node_id": "ba11b0d7362658ba1cab678764c48200",
+          "qualified_name": "python.service.test_authorize_request_demo",
+          "rank": 2
+        },
+        {
+          "b2_score": 1.13455,
+          "doc_id": "demo_repo@nogit:python/service.py:python.service.handle_api_call:9",
+          "node_id": "bc01a219ee219805b5fb64e301c5d32b",
+          "qualified_name": "python.service.handle_api_call",
+          "rank": 3
+        },
+        {
+          "b2_score": 0.634951,
+          "doc_id": "demo_repo@nogit:python/auth.py:python.auth.TokenVerifier.verify:15",
+          "node_id": "af51e5ae0a428ecc95ae75c01b817d1f",
+          "qualified_name": "python.auth.TokenVerifier.verify",
+          "rank": 4
+        },
+        {
+          "b2_score": 0.497341,
+          "doc_id": "demo_repo@nogit:python/auth.py:python.auth.TokenVerifier.__init__:12",
+          "node_id": "233f2ab04b5bcbf53fc5a571dce57118",
+          "qualified_name": "python.auth.TokenVerifier.__init__",
+          "rank": 5
+        }
+      ],
+      "selected_path": [
+        {
+          "call_site_excerpt": "verifier.verify(token)",
+          "call_site_file": "python/auth.py",
+          "call_site_line": 31,
+          "candidates": [
+            "python.auth.TokenVerifier.verify"
+          ],
+          "confidence": "high",
+          "direction": "reverse",
+          "dst_label": "python.auth.TokenVerifier.verify",
+          "dst_node_id": "af51e5ae0a428ecc95ae75c01b817d1f",
+          "edge_id": "f1168bc5b38aa563f973d5f0f0860972",
+          "is_ambiguous": false,
+          "kind": "calls",
+          "method": "qualified_name",
+          "provider": "native",
+          "src_label": "python.auth.authorize_request",
+          "src_node_id": "bc089143796f6cb2ef6927f77af73830",
+          "status": "resolved"
+        }
+      ],
+      "statements": [
+        {
+          "confidence": "high",
+          "fact_ids": [
+            "bc089143796f6cb2ef6927f77af73830"
+          ],
+          "fields": {
+            "end_byte": 1081,
+            "end_line": 33,
+            "file": "python/auth.py",
+            "language": "python",
+            "qualified_name": "python.auth.authorize_request",
+            "start_byte": 773,
+            "start_line": 28
+          },
+          "label": "EXTRACTED_FACT",
+          "statement_id": "st_001_definition",
+          "template_key": "definition",
+          "text": "Function python.auth.authorize_request (python) is defined in python/auth.py lines 28-33 (bytes 773-1081)."
+        },
+        {
+          "confidence": "high",
+          "fact_ids": [
+            "9bb9c08d50e094dac021f61e80e05fcc"
+          ],
+          "fields": {
+            "child_kind": "function",
+            "child_name": "authorize_request",
+            "file": "python/auth.py",
+            "parent_kind": "module",
+            "parent_name": "python.auth"
+          },
+          "label": "EXTRACTED_FACT",
+          "statement_id": "st_002_containment",
+          "template_key": "containment",
+          "text": "function authorize_request is contained within module python.auth in python/auth.py."
+        },
+        {
+          "confidence": "high",
+          "fact_ids": [
+            "demo_repo@nogit:python/auth.py:python.auth.authorize_request:28"
+          ],
+          "fields": {
+            "bm25f_score": 1.6026,
+            "fields_summary": "identifier(2), docstring(2), body(2)",
+            "tokens": "author, token"
+          },
+          "label": "EXTRACTED_FACT",
+          "statement_id": "st_003_lexical_match",
+          "template_key": "lexical_match",
+          "text": "Lexical match in fields [identifier(2), docstring(2), body(2)]: matched stemmed query token(s) [author, token] (BM25F=1.6026)."
+        },
+        {
+          "confidence": "high",
+          "fact_ids": [
+            "f1168bc5b38aa563f973d5f0f0860972"
+          ],
+          "fields": {
+            "confidence": "high",
+            "dst": "python.auth.TokenVerifier.verify",
+            "line": 31,
+            "method": "qualified_name",
+            "provider": "native",
+            "src": "python.auth.authorize_request",
+            "status": "resolved"
+          },
+          "label": "STATIC_INFERENCE",
+          "statement_id": "st_004_call_resolved",
+          "template_key": "call_resolved",
+          "text": "python.auth.authorize_request calls python.auth.TokenVerifier.verify at line 31 (status=resolved, method=qualified_name, confidence=high, provider=native)."
+        },
+        {
+          "confidence": "high",
+          "fact_ids": [
+            "bc089143796f6cb2ef6927f77af73830"
+          ],
+          "fields": {
+            "caveat": "Static AST + tree-sitter binding resolution; dynamic exec/getattr/monkey-patching not executed.",
+            "language": "python",
+            "resolution_depth": "full"
+          },
+          "label": "STATIC_INFERENCE",
+          "statement_id": "st_005_capability_caveat",
+          "template_key": "capability_caveat",
+          "text": "CAPABILITY CAVEAT (python, resolution_depth=full): Static AST + tree-sitter binding resolution; dynamic exec/getattr/monkey-patching not executed.."
+        }
+      ],
+      "system": "B2",
+      "template_hash": "8c7801dd465df91d",
+      "tokenizer_hash": "afd405e8c9a48154"
+    },
+    "evidence_markdown": "## #1 `python.auth.authorize_request` (score=1.602567, system=`B2`)\n- **File**: `python/auth.py:28-33` (bytes `773..1081`, verified=`True`)\n- **Language / Depth**: `python` (`resolution_depth=full`, `parse_status=parsed`)\n- **Path Tier**: `resolved` (`no_resolved_path=False`)\n- **Provenance**: `graph=a7d1baa87d99`, `tok=afd405e8c9a48154`, `tpl=8c7801dd465df91d`, `edge_view=native`\n\n### Template Statements\n- **[EXTRACTED_FACT | conf=high]** Function python.auth.authorize_request (python) is defined in python/auth.py lines 28-33 (bytes 773-1081).\n- **[EXTRACTED_FACT | conf=high]** function authorize_request is contained within module python.auth in python/auth.py.\n- **[EXTRACTED_FACT | conf=high]** Lexical match in fields [identifier(2), docstring(2), body(2)]: matched stemmed query token(s) [author, token] (BM25F=1.6026).\n- **[STATIC_INFERENCE | conf=high]** python.auth.authorize_request calls python.auth.TokenVerifier.verify at line 31 (status=resolved, method=qualified_name, confidence=high, provider=native).\n- **[STATIC_INFERENCE | conf=high]** CAPABILITY CAVEAT (python, resolution_depth=full): Static AST + tree-sitter binding resolution; dynamic exec/getattr/monkey-patching not executed..\n\n### Evidence Path\n1. `python.auth.authorize_request` -[calls (reverse, resolved, method=qualified_name, conf=high, provider=native)]-> `python.auth.TokenVerifier.verify` (python/auth.py:31)\n\n### Source Excerpt (first 6 line(s))\n```python\ndef authorize_request(token: str, action: str) -> dict[str, str | bool]:\n    \"\"\"Authorize an action after validating the caller token.\"\"\"\n    verifier = TokenVerifier()\n    ok = verifier.verify(token)\n    sig = digest_payload(f\"{action}:{ok}\")\n    return {\"authorized\": ok, \"action\": action, \"sig\": sig[:12]}\n```\n",
+    "file": "python/auth.py",
+    "language": "python",
+    "name": "authorize_request",
+    "node_id": "bc089143796f6cb2ef6927f77af73830",
+    "qualified_name": "python.auth.authorize_request",
+    "rank": 1,
+    "score": 1.602567,
+    "signature": "def authorize_request(token: str, action: str) -> dict[str, str | bool]",
+    "start_line": 28
+  },
+  "source": "src/repolens/demo_repo"
+}

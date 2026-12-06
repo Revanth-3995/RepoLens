@@ -1,0 +1,10 @@
+\section{Artifact Appendix}
+\label{sec:app_artifact}
+
+This manuscript is accompanied by a deterministic reproducibility package (\texttt{REPRODUCE.md}, \texttt{DATASHEET.md}, and \texttt{repolens release build}):
+\begin{itemize}
+    \item \textbf{Offline Verification:} \texttt{repolens doctor}, \texttt{repolens version --verbose}, and \texttt{repolens eval guard}.
+    \item \textbf{Metric & Macro Regeneration:} \texttt{repolens paper numbers} regenerates \texttt{paper/generated/numbers.tex}, \texttt{paper/claims\_register.csv}, and vector figures strictly from committed result files.
+    \item \textbf{Paper Integrity Audit:} \texttt{repolens paper check} asserts macro coverage, numeric-literal whitelisting, BibTeX key completeness, forbidden-word absence, and SHA-256 verification against \texttt{paper/claims\_register.csv}.
+    \item \textbf{Small Repro Subset:} \texttt{make repro-small} indexes bundled multi-language fixtures and validates retrieval, evidence bundles, comprehension cards, and UI endpoints end-to-end offline.
+\end{itemize}

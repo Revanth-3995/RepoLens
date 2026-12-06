@@ -1,0 +1,18 @@
+\section{Evidence Engine, Audit Design, and Explorer UI}
+\label{sec:evidence}
+
+\subsection{Deterministic Evidence Bundles (O17)}
+Figure~\ref{fig:evidence} shows a deterministic neighbourhood graph and instantiated template bundle generated offline from our bundled demonstration repository. Every bundle conforms to JSON Schema draft~2020-12 (\texttt{v1.0.0}) and separates raw extracted facts (\texttt{EXTRACTED\_FACT}) from heuristic resolution or ranker attribution (\texttt{STATIC\_INFERENCE}).
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.98\textwidth]{figures/ui/demo_ui_neighbourhood.pdf}
+    \caption{Deterministic O17 neighbourhood graph (left) and template-grounded evidence statements (right) served offline from the bundled demonstration repository.}
+    \label{fig:evidence}
+\end{figure*}
+
+\subsection{Pre-Registered Evidence Validity Audit (Experiment E8, O18)}
+Under amended hypothesis $H_3$, human auditors evaluate a stratified sample of 150 bundles drawn strictly from out-of-fold \texttt{TRAINVAL} predictions via self-contained blind offline HTML packs with 25\% dual-auditor overlap. Point estimates report 95\% Wilson~\cite{wilson1927} and repository-cluster bootstrap intervals alongside inter-rater $\kappa$: edge precision (\RLEeightEdgePrec{}), path validity (\RLEeightPathValid{}), unsupported statement rate (\RLEeightUnsupRate{}), and edge $\kappa$ (\RLEeightKappa{}). All audit outputs remain pending human evaluation.
+
+\subsection{Multi-Level Cards and Offline Browser UI}
+Automated integration tests confirm all five comprehension card levels across all seven supported languages, Tarjan cycle detection on circular module imports, strict CSP headers blocking external origins, canonical path-traversal rejection (HTTP 403), XSS-safe DOM rendering without \texttt{innerHTML}, and sub-300\,ms p95 search latency on mid-size repositories.

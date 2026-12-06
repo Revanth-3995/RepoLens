@@ -310,3 +310,103 @@
   - **Why**: Never triggers unrequested network clones during offline test/dev runs while automatically enabling zero-shot `B6`/`B7` transfer evaluation as soon as secondary clones exist.
   - **Impact**: Low — cleanly isolates secondary P2 scope from core P0/P1 benchmark pipelines.
   - **Reversibility**: Easy — configurable via `--max-kloc`, `--repos-cache`, and `--allow-download`.
+
+- **ID**: D-5-01
+  - **Ambiguity**: Correcting the unlogged Phase 3 deviation where `L6` stored `b4a_aider_file_ppr` (file-graph PageRank inside lexical family `x_L`), violating `B6` graph purity (`O16`).
+  - **Options considered**: (a) Leave `b4a_aider_file_ppr` inside `x_L` and redefine `B6`; (b) Restore `L6` in `src/repolens/features/schema.py` and isolated module `src/repolens/features/lexical.py` (zero graph/edge imports) to `query_token_coverage` (fraction of distinct stemmed query tokens in any field), bump `FEATURE_VERSION` to `1.0.1` (`feature_schema_hash` updated), keep `B4a` as stand-alone baseline, and add exploratory `X8 = B6f / B7f` (`file_ppr` column) cleanly outside frozen 41 features.
+  - **Decision**: Option (b) per owner decision `O16`.
+  - **How**: Extracted `features/lexical.py`, updated `features/schema.py`, `features/extractor.py`, `rank/families.py`, `exp/runner.py`, rebuilt feature caches, verified with AST zero-graph-import test and hand-computed `L6` unit test (`test_features.py`).
+  - **Why**: Zero real human labels exist yet, so cleanly purifying `x_L` guarantees `B7 vs B6` cleanly separates typed graph signal without file-graph contamination while `X8` still answers the file-graph ablation question exploratorily.
+  - **Impact**: High — invalidates pre-O16 `FEATURE_VERSION = 1.0.0` feature CSV caches and locks new `feature_schema_hash`.
+  - **Reversibility**: Easy while `labels/final.jsonl` does not exist; frozen once FINAL mode runs.
+
+- **ID**: D-5-02
+  - **Ambiguity**: Pre-registering Phase 5 Evidence Validity Audit (`E8`, hypothesis `H3` per `O18`) and handling Phase 4 statistical calibration notes (`Task 0.6`).
+  - **Options considered**: (a) Specify an arbitrary pass/fail edge precision cutoff for `H3`; (b) Register `H3` strictly descriptively (150 sampled top-3 `B7` `TRAINVAL` OOF bundles, 25% dual-auditor overlap, Wilson + cluster-bootstrap CIs, comparison to Phase 2 per-confidence calibration) in unsigned `docs/ANALYSIS_PLAN.md`, and designate two-stage cluster bootstrap as primary inference with per-repo Wilcoxon (7.5% under `H0`) as sensitivity-only in `docs/EVAL_PROTOCOL.md`.
+  - **Decision**: Option (b).
+  - **How**: Amended `docs/ANALYSIS_PLAN.md` (remaining `SIGNED: PENDING`), `docs/EVAL_PROTOCOL.md`, and `src/repolens/audit/`.
+  - **Why**: Avoids arbitrary post-hoc cutoffs on descriptive validity audits and preserves nominal Type-I error under repository clustering.
+  - **Impact**: High — governs Phase 5 `E8` scoring and Phase 4 confirmatory reporting.
+  - **Reversibility**: Easy prior to signing `docs/ANALYSIS_PLAN.md`.
+
+- **ID**: D-5-03
+  - **Ambiguity**: Choosing the graph visualization library for the local Explorer UI (`repolens ui` / `repolens demo`) under zero-CDN and offline packaging rules.
+  - **Options considered**: (a) Vendor minified Cytoscape/Sigma npm bundles; (b) Author an in-repo zero-dependency ES5/ES6 SVG neighbourhood renderer (`src/repolens/ui/static/graph.js`) with edge-status line dashes, kind colors, keyboard focus, and accessible edge table fallback.
+  - **Decision**: Option (b).
+  - **How**: Implemented `RepoLensGraph.renderNeighbourhoodGraph` alongside `async def` FastAPI routes with pure ASGI CSP middleware (`_OfflineCSPMiddleware`) and canonical path-traversal checks.
+  - **Why**: Eliminates external third-party JS licensing complexity and guarantees 100% offline zero-CDN execution with `<300ms` search budget (`test_ui.py`).
+  - **Impact**: Medium — self-contained static UI under `src/repolens/ui/static/`.
+  - **Reversibility**: Easy — UI static assets can be swapped independently of FastAPI endpoints.
+
+- **ID**: D-5-04
+  - **Ambiguity**: Automated FastAPI UI testing inside Windows environments where loopback `socket.socketpair()` calls inside `asyncio.new_event_loop()` block under network-restricted sandboxes.
+  - **Options considered**: (a) Skip UI integration tests inside restricted sandboxes; (b) Make FastAPI endpoints `async def` returning `Response(...)` cleanly and step ASGI 3.0 coroutines deterministically via `_SyncASGITestClient` (`tests/unit/test_ui.py` and `paper/scripts/capture_ui_artifacts.py`).
+  - **Decision**: Option (b).
+  - **How**: Converted UI endpoints in `src/repolens/ui/server.py` to non-blocking `async def` handlers cleanly exercising the full FastAPI routing, query validation, CSP middleware, and JSON serialization stack without socket creation.
+  - **Why**: Keeps all security, XSS, path-traversal, and `<300ms` search latency tests fast and runnable offline (`5 passed in 15.02s`).
+  - **Impact**: Low — tests real FastAPI app directly; live browser users still bind `127.0.0.1:8765` via `uvicorn`.
+  - **Reversibility**: Trivial.
+
+- **ID**: D-5-05
+  - **Ambiguity**: Generating paper figures, UI visuals, and bibliography entries when `pdflatex`/`latexmk`, `dot`, `playwright`, and `docker` are absent on the build host, while upholding zero hallucinated bibliography metadata.
+  - **Options considered**: (a) Leave `figures/` and `refs.bib` empty; (b) Generate vector PDF/PNG figures (`arch_pipeline.pdf`, `demo_ui_neighbourhood.pdf`, `evidence_example.pdf`) programmatically via `matplotlib`, document `Dockerfile` clearly as `UNTESTED`, and populate `paper/refs.bib` strictly from workspace docs with explicit `TODO-VERIFY` tags mirrored in `paper/REFS_TODO.md`.
+  - **Decision**: Option (b).
+  - **How**: Built `repolens paper numbers|check` verifying macros, claims hashes, citations, forbidden words, and numeric literals (`ok: true`, `0 errors`).
+  - **Why**: Ensures every artifact is machine-verified today without fabricating unverified bibliographic fields or faking unavailable LaTeX/Playwright/Docker runs.
+  - **Impact**: Medium — paper text compiles cleanly once owners fill `REFS_TODO.md` and run on a TeX host.
+  - **Reversibility**: Easy.
+
+- **ID**: D-5-06
+  - **Ambiguity**: Licensing and release packaging metadata while final legal license and human QA labels remain pending.
+  - **Options considered**: (a) Lock MIT license and non-draft release prematurely; (b) Mark `LICENSE` and `CITATION.cff` clearly `"OWNERS TO DECIDE"`, require `--draft` on `repolens release build` whenever `preconditions_status.json` is unsatisfied, and enforce `O22` exclusion of all `corpus/repos/` and `.db` files.
+  - **Decision**: Option (b).
+  - **How**: Implemented `src/repolens/release/builder.py` (`DATASHEET.md`, `SHA256SUMS.txt`, zip packaging) and `tests/unit/test_release.py`.
+  - **Why**: Protects legal and scientific governance prior to final owner sign-off.
+  - **Impact**: Low — reversible cleanly once license is chosen and final mode runs.
+  - **Reversibility**: Easy.
+
+
+- **ID**: D-5-07
+  - **Ambiguity**: Fixing the maslov-sneppen degree-preserving swap bug in `shuffle_edges_in_memory` (`src/repolens/store/views.py`) uncovered during Phase 3 independent audit (`P3-08`).
+  - **Options considered**: (a) Leave `v1 in (u2, v1)` (which always evaluated `True` and resulted in `0` rewired edges); (b) Replace with `if u1 == u2 or v1 == v2 or u1 == v2 or v1 == u2: continue` ensuring distinct non-no-op swaps without introducing self-loops, paired with a non-vacuous `rewired_count > 0` regression assertion in `tests/unit/test_views_v3.py`.
+  - **Decision**: Option (b).
+  - **How**: Fixed swap predicate in `src/repolens/store/views.py` and added explicit `rewired_count > 0` assertion in `tests/unit/test_views_v3.py`.
+  - **Why**: Prior `test_views_v3.py` passed vacuously with `rewired=0`; Phase 4 `E2` `shuffled` controls require genuine degree-preserving endpoint rewiring.
+  - **Impact**: High — fixes `shuffled` edge views (and notes pre-fix Phase 3 `shuffled` CSV caches under `results/phase3/` should be refreshed if reused statically).
+  - **Reversibility**: Easy.
+
+- **ID**: D-5-08
+  - **Ambiguity**: PyCG micro-benchmark macros `\RLPycgNatFOne`, `\RLPycgToolFOne`, and `\RLPycgNaiveFOne` emitted `PENDING` in `paper/generated/numbers.tex` because `src/repolens/paper/generator.py` queried `"summary_by_provider"` while `eval_pycg_micro.json` emits `"overall"`.
+  - **Options considered**: (a) Rename keys in raw Phase 2 JSON; (b) Support `"overall"` (with fallback to `"summary_by_provider"`) cleanly in `generator.py` and re-run `repolens paper numbers && repolens paper check`.
+  - **Decision**: Option (b).
+  - **How**: Updated `src/repolens/paper/generator.py` and added non-pending regression checks in `tests/unit/test_paper.py`.
+  - **Why**: Preserves immutable raw artifact hashes while surfacing real computed F1 scores (`0.929`, `0.786`, `0.750`).
+  - **Impact**: Medium — populates Section 6 (`06_results_rqa.tex`) PyCG micro-benchmark numbers cleanly.
+  - **Reversibility**: Easy.
+
+- **ID**: D-5-09
+  - **Ambiguity**: Core-only package import failure (`A6` / `[rank]` extras): `repolens.cli` and `repolens.evidence.builder` triggered eager top-level `lightgbm`, `sklearn`, and `numpy` imports via `repolens.rank.__init__`, `rank/cli.py`, and `exp/cli.py`.
+  - **Options considered**: (a) Require `[rank]` in core dependencies; (b) Switch `repolens/rank/__init__.py` to PEP 562 lazy `__getattr__` and defer heavy ML/stats imports into CLI command handlers so `doctor`, `index`, `stats`, `export`, `symbols`, `explain`, and `evidence` run with zero optional extras.
+  - **Decision**: Option (b).
+  - **How**: Updated `src/repolens/rank/__init__.py`, `src/repolens/rank/cli.py`, and `src/repolens/exp/cli.py`, verified via `tests/unit/test_packaging.py::test_core_cli_imports_without_optional_extras` blocking optional extras at import time.
+  - **Why**: Keeps core installation lean and faithful to `pyproject.toml` `[project.optional-dependencies]`.
+  - **Impact**: Medium — guarantees zero accidental hard dependency on ML/plotting/UI extras in core CLI.
+  - **Reversibility**: Easy.
+
+- **ID**: D-5-10
+  - **Ambiguity**: Inter-rater kappa key mismatch in `src/repolens/exp/guards.py` (`evaluate_final_preconditions` checked `"cohen_kappa_weighted"` whereas `compute_inter_rater_agreement` returns `"weighted_kappa"`) plus missing `repolens exp sign-plan` CLI subcommand referenced in `REPRODUCE.md`.
+  - **Options considered**: Read `"weighted_kappa"` first cleanly in `guards.py` (with backwards-compatible fallbacks), expose `repolens exp sign-plan` in `exp/cli.py`, and add dual-rater kappa pass/fail coverage to `tests/integration/test_phase4_synthetic_e2e.py`.
+  - **Decision**: Implemented cleanly in `guards.py`, `exp/cli.py`, and `test_phase4_synthetic_e2e.py`.
+  - **How**: Verified agreeing raters pass `human_labels_complete` and low-kappa raters fail cleanly.
+  - **Why**: Prevents `--stage final` preconditions from wrongly rejecting valid dual-rater human annotations.
+  - **Impact**: High — fixes Task F gate accuracy without modifying any thresholds or plans.
+  - **Reversibility**: Easy.
+
+- **ID**: D-5-11
+  - **Ambiguity**: Windows drive-relative path edge case (`C:secret.txt`) in `_safe_canonical_file` (`src/repolens/ui/server.py`) and hardening leakage/purity test coverage (`eval/corpus.py`, `test_features.py`).
+  - **Options considered**: Reject any Windows drive prefix via `ntpath.splitdrive(rel_path)[0]` (`403` Forbidden), include `bench/dbs/` inside `check_heldout_leakage`, and include `"store"` & `"views"` inside `test_o16` AST import ban.
+  - **Decision**: Applied all three hardening checks with regression coverage in `tests/unit/test_ui.py` and `tests/unit/test_features.py`.
+  - **How**: Verified `C:secret.txt` returns HTTP `403`.
+  - **Why**: Closes OS-specific path traversal and static guard holes cleanly.
+  - **Impact**: Low/Medium — strengthens security and leakage guarantees.
+  - **Reversibility**: Easy.

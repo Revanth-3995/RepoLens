@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RepoLens Offline Explorer</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <strong>RepoLens Explorer</strong>
+      <span class="pill offline-pill" id="health-pill">Connecting...</span>
+      <span class="pill" id="no-llm-pill">Offline · No LLM</span>
+    </div>
+    <form id="search-form" class="search-bar" role="search">
+      <input id="q-input" type="search" placeholder="Search functions, calls, or architecture (e.g., authorize token)..." aria-label="Search query" required>
+      <select id="system-select" aria-label="Retrieval system">
+        <option value="B2">B2 (BM25F)</option>
+        <option value="B3">B3 (1-hop)</option>
+        <option value="B4">B4 (Graph PPR)</option>
+        <option value="B4A">B4a (File PPR)</option>
+      </select>
+      <select id="view-select" aria-label="Edge view">
+        <option value="native">native</option>
+        <option value="naive_name">naive_name</option>
+        <option value="pycg">pycg</option>
+      </select>
+      <button type="submit">Search</button>
+    </form>
+  </header>
+
+  <main class="workspace">
+    <aside class="sidebar" aria-label="Repository tree">
+      <div class="panel-hdr">
+        <span>Files &amp; Symbols</span>
+        <button type="button" id="btn-project-card" class="small-btn">Project Overview</button>
+      </div>
+      <div id="tree-list" class="tree-list"></div>
+    </aside>
+
+    <section class="center-pane">
+      <nav class="tabs" role="tablist">
+        <button type="button" class="tab active" data-tab="evidence" role="tab">Search &amp; Evidence</button>
+        <button type="button" class="tab" data-tab="graph" role="tab">Graph Neighbourhood</button>
+        <button type="button" class="tab" data-tab="card" role="tab">Comprehension Card</button>
+        <button type="button" id="btn-export-md" class="small-btn right-btn">Export MD</button>
+        <button type="button" id="btn-export-json" class="small-btn">Export JSON</button>
+      </nav>
+      <div id="panel-evidence" class="tab-panel active">
+        <div id="search-meta" class="meta-line">Enter a query above or click any file in the left tree.</div>
+        <div id="results-list" class="results-list"></div>
+      </div>
+      <div id="panel-graph" class="tab-panel">
+        <div class="graph-controls">
+          <label>Depth: <select id="graph-depth"><option value="1" selected>1 hop</option><option value="2">2 hops</option><option value="3">3 hops</option></select></label>
+          <span class="legend"><i class="leg solid"></i> resolved · <i class="leg dashed"></i> ambiguous · <i class="leg dotted"></i> unresolved/dynamic</span>
+          <span id="graph-status" class="meta-line">Select a function to inspect its neighbourhood.</span>
+        </div>
+        <div id="graph-canvas" class="graph-canvas" tabindex="0" aria-label="Interactive function neighbourhood graph"></div>
+        <details class="graph-a11y">
+          <summary>Accessible Edge &amp; Node Table (Keyboard Fallback)</summary>
+          <div id="graph-table"></div>
+        </details>
+      </div>
+      <div id="panel-card" class="tab-panel">
+        <pre id="card-output" class="md-box">Loading project card...</pre>
+      </div>
+    </section>
+
+    <section class="source-pane" aria-label="Source code inspector">
+      <div class="panel-hdr">
+        <span id="source-title">Source Inspector</span>
+        <span id="parse-badge" class="pill hidden"></span>
+      </div>
+      <div id="partial-banner" class="warn-banner hidden"></div>
+      <div id="source-code" class="source-code">Click a search hit, node, or file to inspect source lines.</div>
+    </section>
+  </main>
+
+  <script src="/static/graph.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

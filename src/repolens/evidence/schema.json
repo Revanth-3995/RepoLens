@@ -1,0 +1,204 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RepoLensEvidenceBundle",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "bundle_id",
+    "query_id",
+    "query_text",
+    "system",
+    "edge_view",
+    "rank",
+    "score",
+    "graph_hash",
+    "tokenizer_hash",
+    "template_hash",
+    "model_hash",
+    "result",
+    "seeds",
+    "path_tier",
+    "selected_path",
+    "alternative_paths",
+    "no_resolved_path",
+    "lexical_match",
+    "statements",
+    "caveats"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "bundle_id": { "type": "string", "minLength": 8 },
+    "query_id": { "type": "string" },
+    "query_text": { "type": "string" },
+    "system": { "type": "string" },
+    "edge_view": { "type": "string" },
+    "rank": { "type": "integer", "minimum": 1 },
+    "score": { "type": "number" },
+    "graph_hash": { "type": "string" },
+    "tokenizer_hash": { "type": "string" },
+    "template_hash": { "type": "string" },
+    "model_hash": { "type": ["string", "null"] },
+    "result": {
+      "type": "object",
+      "required": [
+        "doc_id",
+        "node_id",
+        "qualified_name",
+        "language",
+        "file",
+        "start_line",
+        "end_line",
+        "start_byte",
+        "end_byte",
+        "body_excerpt",
+        "body_line_count",
+        "body_truncated",
+        "content_verified",
+        "parse_status",
+        "resolution_depth"
+      ],
+      "properties": {
+        "doc_id": { "type": "string" },
+        "node_id": { "type": "string" },
+        "qualified_name": { "type": "string" },
+        "language": { "type": "string" },
+        "file": { "type": "string" },
+        "start_line": { "type": "integer", "minimum": 1 },
+        "end_line": { "type": "integer", "minimum": 1 },
+        "start_byte": { "type": "integer", "minimum": 0 },
+        "end_byte": { "type": "integer", "minimum": 0 },
+        "body_excerpt": { "type": "string" },
+        "body_line_count": { "type": "integer", "minimum": 0, "maximum": 40 },
+        "body_truncated": { "type": "boolean" },
+        "content_verified": { "type": "boolean" },
+        "parse_status": { "type": "string" },
+        "resolution_depth": { "type": "string", "enum": ["full", "partial", "none"] }
+      }
+    },
+    "seeds": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": ["rank", "doc_id", "node_id", "qualified_name", "b2_score"],
+        "properties": {
+          "rank": { "type": "integer", "minimum": 1 },
+          "doc_id": { "type": "string" },
+          "node_id": { "type": "string" },
+          "qualified_name": { "type": "string" },
+          "b2_score": { "type": "number" }
+        }
+      }
+    },
+    "path_tier": { "type": "string", "enum": ["resolved", "possible", "none"] },
+    "no_resolved_path": { "type": "boolean" },
+    "selected_path": {
+      "type": "array",
+      "maxItems": 3,
+      "items": { "$ref": "#/$defs/evidenceEdge" }
+    },
+    "alternative_paths": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "array",
+        "maxItems": 3,
+        "items": { "$ref": "#/$defs/evidenceEdge" }
+      }
+    },
+    "lexical_match": {
+      "type": "object",
+      "required": ["bm25f_score", "matched_tokens_by_field", "matched_tokens_all"],
+      "properties": {
+        "bm25f_score": { "type": "number" },
+        "matched_tokens_by_field": {
+          "type": "object",
+          "additionalProperties": { "type": "array", "items": { "type": "string" } }
+        },
+        "matched_tokens_all": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "ml_attribution": {
+      "type": ["object", "null"],
+      "properties": {
+        "learner": { "type": "string" },
+        "top_contributions": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "required": ["feature", "family", "contribution"],
+            "properties": {
+              "feature": { "type": "string" },
+              "family": { "type": "string" },
+              "contribution": { "type": "number" }
+            }
+          }
+        },
+        "family_totals": {
+          "type": "object",
+          "additionalProperties": { "type": "number" }
+        }
+      }
+    },
+    "statements": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["statement_id", "template_key", "label", "confidence", "text", "fact_ids", "fields"],
+        "properties": {
+          "statement_id": { "type": "string" },
+          "template_key": { "type": "string" },
+          "label": { "type": "string", "enum": ["EXTRACTED_FACT", "STATIC_INFERENCE", "ML_PREDICTION"] },
+          "confidence": { "type": "string", "enum": ["high", "medium", "low"] },
+          "text": { "type": "string", "minLength": 1 },
+          "fact_ids": { "type": "array", "items": { "type": "string" } },
+          "fields": { "type": "object" }
+        }
+      }
+    },
+    "caveats": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "evidenceEdge": {
+      "type": "object",
+      "required": [
+        "edge_id",
+        "src_node_id",
+        "dst_node_id",
+        "src_label",
+        "dst_label",
+        "kind",
+        "direction",
+        "status",
+        "method",
+        "confidence",
+        "provider",
+        "is_ambiguous",
+        "candidates",
+        "call_site_file",
+        "call_site_line",
+        "call_site_excerpt"
+      ],
+      "properties": {
+        "edge_id": { "type": "string" },
+        "src_node_id": { "type": "string" },
+        "dst_node_id": { "type": ["string", "null"] },
+        "src_label": { "type": "string" },
+        "dst_label": { "type": "string" },
+        "kind": { "type": "string" },
+        "direction": { "type": "string", "enum": ["forward", "reverse"] },
+        "status": { "type": "string" },
+        "method": { "type": "string" },
+        "confidence": { "type": "string", "enum": ["high", "medium", "low"] },
+        "provider": { "type": "string" },
+        "is_ambiguous": { "type": "boolean" },
+        "candidates": { "type": "array", "items": { "type": "string" } },
+        "call_site_file": { "type": "string" },
+        "call_site_line": { "type": ["integer", "null"] },
+        "call_site_excerpt": { "type": "string" }
+      }
+    }
+  }
+}

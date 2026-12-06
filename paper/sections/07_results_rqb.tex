@@ -1,0 +1,27 @@
+\section{Results: Graph-Augmented Retrieval (RQ-B)}
+\label{sec:rqb}
+
+At the time of writing, human-authored QA queries and pooled relevance labels (\texttt{bench/labels/final.jsonl}) remain in progress; held-out test repositories (\texttt{TEST} = \RLTestRepos{}) stay sealed under cryptographic split enforcement. Table~\ref{tab:rqb_placeholder} displays the exact pre-registered primary outcomes populated once evaluation preconditions pass and \texttt{--stage final} executes.
+
+\begin{table}[t]
+\centering
+\caption{Pre-registered confirmatory RQ-B retrieval outcomes on held-out \texttt{TEST} repositories.}
+\label{tab:rqb_placeholder}
+\begin{tabular}{lr}
+\toprule
+Outcome Metric & Held-Out Result \\
+\midrule
+\texttt{B2} (4-field BM25F) NDCG@10 & \RLFinalBtwoNdcg \\
+\texttt{B6} ($L+C+R$, no graph) NDCG@10 & \RLFinalBsixNdcg \\
+\texttt{B7} ($L+C+R+G$, full graph) NDCG@10 & \RLFinalBsevenNdcg \\
+$H_1$ Paired $\Delta\text{NDCG@10}$ (\texttt{B7} $-$ \texttt{B6}) & \RLFinalHoneDelta \\
+Holm-adjusted $p$-value ($H_1$) & \RLFinalHonePval \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{External Transfer Screening (Experiment E9)}
+Zero-shot transfer screening on SWE-bench Verified~\cite{swebench} (under the $\le 350$ KLOC budget cap excluding \texttt{TEST} overlap) qualifies \RLSweQualInst{} problem instances spanning \RLSweQualRepos{} Python repositories, confirming no train/test leakage before final execution. Synthetic pipeline checks across \texttt{E1}--\texttt{E4} and exploratory \texttt{X8} (\texttt{B6f}/\texttt{B7f}) verify end-to-end deterministic serialization, CV training, and inference wiring without generating artificial scientific claims.
+
+% Owners: after `--stage final` completes, select the matching interpretation prose from
+% paper/discussion_variants/{positive,mixed,null}.tex based on the Table above.

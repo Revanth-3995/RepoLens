@@ -6,7 +6,8 @@ import hashlib
 import json
 from dataclasses import dataclass
 
-FEATURE_VERSION = "1.0.0"
+FEATURE_VERSION = "1.0.1"
+EXPLORATORY_FILE_PPR_FEATURE = "file_ppr"
 
 
 @dataclass(frozen=True, slots=True)
@@ -29,7 +30,10 @@ FROZEN_FEATURES: tuple[FeatureSpec, ...] = (
         "L5", "dense_cosine", "lexical", "Offline [dense] local cosine similarity (0.0 if absent)"
     ),
     FeatureSpec(
-        "L6", "b4a_aider_file_ppr", "lexical", "Aider-style file-graph Personalized PageRank blend"
+        "L6",
+        "query_token_coverage",
+        "lexical",
+        "Fraction of distinct stemmed query tokens found in any candidate field (O16)",
     ),
     FeatureSpec(
         "L7",

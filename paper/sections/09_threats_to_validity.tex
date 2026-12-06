@@ -1,0 +1,8 @@
+\section{Threats to Validity}
+\label{sec:threats}
+
+\textbf{Construct and Static Analysis Validity.} Tree-sitter-based static extraction cannot observe runtime reflection, dynamic imports (\texttt{getattr}, computed module paths), macro-heavy C/C++ preprocessor expansions, or framework dependency injection. Partial parses trigger explicit caveats in both SQLite diagnostics and evidence bundles rather than silent omission. For baseline \texttt{B5}, \texttt{intfloat/e5-small-v2}~\cite{e5small} provides general text embeddings rather than code-specific pretraining, which may conservatively underestimate dense neural retrieval relative to larger code-specific models (documented under \texttt{EVAL\_PROTOCOL.md}).
+
+\textbf{Internal Validity and Leakage Prevention.} Test-split isolation is enforced programmatically before dataset joins, sampling, and feature generation. Engineering audit \texttt{O16} caught and removed an implicit file-PageRank leak inside \texttt{L6}, restoring pure lexical feature parity for \texttt{B6}. Prior to final evaluation, zero held-out labels have been inspected or evaluated.
+
+\textbf{External and Statistical Conclusion Validity.} Although our 42-repository corpus spans seven languages, all repositories are open-source GitHub projects rather than proprietary enterprise monorepos. Two-stage cluster bootstrap guards against over-optimistic within-repository query correlation that inflates unclustered Wilcoxon rejection rates (\RLSimNullWilRej{} under the simulated null vs.\ \RLSimNullBootRej{} for cluster bootstrap).

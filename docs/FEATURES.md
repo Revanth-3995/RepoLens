@@ -1,4 +1,4 @@
-# RepoLens Frozen 41-Feature Specification (`FEATURE_VERSION = 1.0.0`)
+# RepoLens Frozen 41-Feature Specification (`FEATURE_VERSION = 1.0.1`)
 
 Every feature row corresponds to one `(query_id, candidate_doc_id)` pair inside the deterministic candidate pool (`M <= 300`). All 41 features are emitted both in raw units and as per-query min-max normalised values (`norm_<feature_name>` in `[0.0, 1.0]`).
 
@@ -19,7 +19,7 @@ Every feature row corresponds to one `(query_id, candidate_doc_id)` pair inside 
 | `L3` | `b1_bm25_score` | Unfielded Robertson-Walker BM25 over flattened document tokens | `0.0` if no token hits |
 | `L4` | `b0_exact_score` | Exact/qualified name, identifier token, and body literal match score | `0.0` if no literal match |
 | `L5` | `dense_cosine` | Cosine similarity from offline `[dense]` sentence-transformer index (`local_files_only=True`) | `0.0` when `--dense` omitted or `[dense]` unavailable |
-| `L6` | `b4a_aider_file_ppr` | Aider-style file-graph Personalized PageRank blended with `L2` (`(1-0.35)*L2 + 0.35*norm(FilePPR)`) | `0.0` if no seeds/hits |
+| `L6` | `query_token_coverage` | Fraction of distinct stemmed query tokens found in any candidate field (`O16` restored) | `0.0` |
 | `L7` | `query_term_coverage` | `\|matched_query_stems(flat)\| / max(1, \|query_stems\|)` | `0.0` |
 | `L8` | `query_id_exact_overlap` | `\|q_exact_idents ∩ doc_exact_idents\| / max(1, \|q_exact_idents\|)` | `0.0` if query has no identifiers |
 
