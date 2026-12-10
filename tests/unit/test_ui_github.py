@@ -1,0 +1,365 @@
+"""Unit and local-stub integration tests for GitHub intake, security redaction, hook blocking, and zipball fallback."""
+
+from __future__ import annotations
+
+import io
+import json
+import os
+import shutil
+import subprocess
+import threading
+import time
+import zipfile
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from typing import Any
+
+import pytest
+from tests.unit.test_ui_intake_security import (
+    _AsyncClientSyncBridge,
+    _fetch_csrf,
+    _wait_for_job,
+)
+
+from repolens.ui.intake import GitHubClient, IntakeError, parse_github_url
+from repolens.ui.security import GitHubTokenStore, SecretRedactor
+from repolens.ui.server import create_ui_app
+
+
+def test_parse_github_url_variants_and_rejections() -> None:
+    t1 = parse_github_url("octocat/hello-world")
+    assert (t1.owner, t1.repo, t1.ref, t1.subpath) == ("octocat", "hello-world", None, None)
+
+    t2 = parse_github_url("https://github.com/octocat/hello-world.git")
+    assert (t2.owner, t2.repo) == ("octocat", "hello-world")
+
+    t3 = parse_github_url("https://github.com/octocat/hello-world/tree/main/pkg/core")
+    assert (t3.owner, t3.repo, t3.ref, t3.subpath) == ("octocat", "hello-world", "main", "pkg/core")
+
+    sha = "a" * 40
+    t4 = parse_github_url(f"https://github.com/octocat/hello-world/commit/{sha}")
+    assert (t4.ref, t4.subpath) == (sha, None)
+
+    for bad in (
+        "",
+        "http://github.com/octocat/hello",
+        "https://gitlab.com/octocat/hello",
+        "https://user:ghp_secret@github.com/octocat/hello",
+        "--upload-pack=evil/repo",
+        "https://github.com/octocat/hello/tree/main/../../etc/passwd",
+        "https://github.com/octocat/hello/tree/-evilflag",
+    ):
+        with pytest.raises(IntakeError):
+            parse_github_url(bad)
+
+
+def test_real_git_shallow_clone_blocks_post_checkout_hooks(tmp_path: Path) -> None:
+    if shutil.which("git") is None:
+        pytest.skip("git executable not present on PATH")
+
+    work_src = tmp_path / "upstream_work"
+    work_src.mkdir()
+    (work_src / "service.py").write_text("def handle_req():\n    return 'ok'\n", encoding="utf-8")
+    (work_src / "sub").mkdir()
+    (work_src / "sub" / "mod.py").write_text("def helper():\n    return 2\n", encoding="utf-8")
+
+    env = {
+        **os.environ,
+        "GIT_AUTHOR_NAME": "Test",
+        "GIT_AUTHOR_EMAIL": "t@example.com",
+        "GIT_COMMITTER_NAME": "Test",
+        "GIT_COMMITTER_EMAIL": "t@example.com",
+    }
+    subprocess.run(["git", "-C", str(work_src), "init"], check=True, env=env, capture_output=True)
+    subprocess.run(["git", "-C", str(work_src), "add", "."], check=True, env=env, capture_output=True)
+    subprocess.run(["git", "-C", str(work_src), "commit", "-m", "init"], check=True, env=env, capture_output=True)
+    commit_sha = subprocess.run(
+        ["git", "-C", str(work_src), "rev-parse", "HEAD"],
+        check=True,
+        env=env,
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
+
+    bare = tmp_path / "bare.git"
+    subprocess.run(["git", "clone", "--bare", str(work_src), str(bare)], check=True, capture_output=True)
+
+    # Even if attacker ships hook templates or local hooks, empty hooksPath blocks execution
+    canary_hook_file = tmp_path / "HOOK_EXECUTED.txt"
+    hooks_dir = work_src / ".git" / "hooks"
+    hooks_dir.mkdir(parents=True, exist_ok=True)
+    hook_cmd = (
+        f"@echo off\r\necho PWNED > \"{canary_hook_file}\"\r\n"
+        if os.name == "nt"
+        else f"#!/bin/sh\necho PWNED > \"{canary_hook_file}\"\n"
+    )
+    hook_path = hooks_dir / "post-checkout"
+    hook_path.write_text(hook_cmd, encoding="utf-8")
+    if os.name != "nt":
+        os.chmod(hook_path, 0o755)
+
+    dest = tmp_path / "cloned_ws"
+    client = GitHubClient()
+    res = client.import_repository(
+        owner="local",
+        repo="testrepo",
+        dest_workspace=dest,
+        clone_url_override=bare.as_uri(),
+        allow_file_scheme=True,
+    )
+    assert res["git_commit"] == commit_sha
+    assert (dest / "service.py").is_file()
+    assert not canary_hook_file.exists()
+
+    # Subpath + exact SHA checkout also blocks hooks and scopes files cleanly
+    dest_sub = tmp_path / "cloned_sub"
+    res_sub = client.import_repository(
+        owner="local",
+        repo="testrepo",
+        dest_workspace=dest_sub,
+        ref=commit_sha,
+        subpath="sub",
+        clone_url_override=work_src.as_uri(),
+        allow_file_scheme=True,
+    )
+    assert res_sub["git_commit"] == commit_sha
+    assert (dest_sub / "mod.py").is_file()
+    assert not (dest_sub / "service.py").exists()
+    assert not canary_hook_file.exists()
+
+
+def _build_stub_zipball() -> bytes:
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr("acme-demo-1234567/app.py", "def run_server():\n    return True\n")
+        zf.writestr("acme-demo-1234567/README.md", "# Acme Demo\nVia zipball fallback.\n")
+    return buf.getvalue()
+
+
+class _FakeGitHubServer:
+    """Thread-safe local HTTP stub simulating GitHub REST API and zipball delivery."""
+
+    VALID_TOKEN = "github_pat_CANARY9876543210SECRET"
+
+    def __init__(self) -> None:
+        self.zip_bytes = _build_stub_zipball()
+        outer = self
+
+        class _Handler(BaseHTTPRequestHandler):
+            def log_message(self, format: str, *args: Any) -> None:  # noqa: A002
+                return
+
+            def _send_json(self, code: int, payload: Any, headers: dict[str, str] | None = None) -> None:
+                raw = json.dumps(payload).encode("utf-8")
+                self.send_response(code)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(raw)))
+                for hk, hv in (headers or {}).items():
+                    self.send_header(hk, hv)
+                self.end_headers()
+                self.wfile.write(raw)
+
+            def do_GET(self) -> None:
+                auth = self.headers.get("Authorization", "")
+                path = self.path.split("?", 1)[0]
+                if path == "/user":
+                    if auth != f"Bearer {outer.VALID_TOKEN}":
+                        self._send_json(401, {"message": "Bad credentials"})
+                        return
+                    self._send_json(200, {"login": "octo_tester", "name": "Octo Tester"})
+                    return
+                if path == "/user/repos":
+                    if auth != f"Bearer {outer.VALID_TOKEN}":
+                        self._send_json(401, {"message": "Unauthorized"})
+                        return
+                    self._send_json(
+                        200,
+                        [
+                            {
+                                "full_name": "acme/secret-repo",
+                                "owner": {"login": "acme"},
+                                "name": "secret-repo",
+                                "private": True,
+                                "default_branch": "main",
+                                "size": 42,
+                                "updated_at": "2026-03-01T00:00:00Z",
+                                "language": "Python",
+                            }
+                        ],
+                    )
+                    return
+                if path == "/repos/acme/secret-repo":
+                    if auth != f"Bearer {outer.VALID_TOKEN}":
+                        self._send_json(404, {"message": "Not Found"})
+                        return
+                    self._send_json(
+                        200,
+                        {
+                            "full_name": "acme/secret-repo",
+                            "private": True,
+                            "default_branch": "main",
+                            "size": 42,
+                        },
+                    )
+                    return
+                if path == "/repos/acme/secret-repo/branches":
+                    self._send_json(200, [{"name": "main"}, {"name": "dev"}])
+                    return
+                if path == "/repos/acme/secret-repo/tags":
+                    self._send_json(200, [{"name": "v1.0.0"}])
+                    return
+                if path.startswith("/repos/acme/secret-repo/git/trees/"):
+                    self._send_json(
+                        200,
+                        {
+                            "truncated": False,
+                            "tree": [{"path": "app.py", "type": "blob", "size": 32}],
+                        },
+                    )
+                    return
+                if path.startswith("/repos/acme/secret-repo/zipball/"):
+                    if auth != f"Bearer {outer.VALID_TOKEN}":
+                        self._send_json(404, {"message": "Not Found"})
+                        return
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/zip")
+                    self.send_header("Content-Length", str(len(outer.zip_bytes)))
+                    self.end_headers()
+                    self.wfile.write(outer.zip_bytes)
+                    return
+                if path == "/repos/acme/ratelimited":
+                    self._send_json(
+                        403,
+                        {"message": "API rate limit exceeded"},
+                        headers={"X-RateLimit-Remaining": "0", "X-RateLimit-Reset": "1799999999"},
+                    )
+                    return
+                if path == "/repos/acme/failing-clone":
+                    # Causes clone error even with secret registered in auth
+                    self._send_json(500, {"message": f"Server error for {outer.VALID_TOKEN}"})
+                    return
+                self._send_json(404, {"message": "Not Found"})
+
+        self.server = ThreadingHTTPServer(("127.0.0.1", 0), _Handler)
+        self.base_url = f"http://127.0.0.1:{self.server.server_port}"
+        self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
+
+    def __enter__(self) -> _FakeGitHubServer:
+        self.thread.start()
+        return self
+
+    def __exit__(self, *args: Any) -> None:
+        self.server.shutdown()
+        self.server.server_close()
+
+
+def test_github_api_zipball_fallback_and_zero_token_leakage(tmp_path: Path) -> None:
+    canary = _FakeGitHubServer.VALID_TOKEN
+    redactor = SecretRedactor()
+
+    with _FakeGitHubServer() as stub:
+        gh = GitHubClient(
+            api_base=stub.base_url,
+            web_base=stub.base_url,
+            git_executable="",  # Force stdlib zipball fallback!
+            redactor=redactor,
+        )
+        data_dir = tmp_path / "gh_data"
+        app = create_ui_app(data_dir=data_dir, github_client=gh)
+        client = _AsyncClientSyncBridge(app)
+        csrf = _fetch_csrf(client)
+        hdrs = {"X-RepoLens-CSRF": csrf}
+
+        # 1. Invalid token fails cleanly with 401
+        r_bad = client.post(
+            "/api/v1/intake/github/token",
+            headers=hdrs,
+            json={"token": "github_pat_WRONG_000000000"},
+        )
+        assert r_bad.status_code == 401
+
+        # 2. Rate-limit error reports reset timestamp
+        r_rl = client.post(
+            "/api/v1/intake/github/inspect",
+            headers=hdrs,
+            json={"url": "https://github.com/acme/ratelimited"},
+        )
+        assert r_rl.status_code == 429
+        assert "1799999999" in str(r_rl.json())
+
+        # 3. Valid token sign-in stored ONLY in server memory
+        r_ok = client.post(
+            "/api/v1/intake/github/token",
+            headers=hdrs,
+            json={"token": canary},
+        )
+        assert r_ok.status_code == 200
+        assert r_ok.json()["signed_in"] is True
+        assert canary not in r_ok.text
+
+        # 4. List private repos, inspect branches, preview tree
+        r_repos = client.get("/api/v1/intake/github/repos")
+        assert r_repos.status_code == 200
+        assert r_repos.json()["repos"][0]["full_name"] == "acme/secret-repo"
+
+        r_ins = client.post(
+            "/api/v1/intake/github/inspect",
+            headers=hdrs,
+            json={"url": "acme/secret-repo"},
+        )
+        assert r_ins.status_code == 200
+        assert "dev" in r_ins.json()["branches"]
+
+        r_tree = client.post(
+            "/api/v1/intake/github/tree",
+            headers=hdrs,
+            json={"owner": "acme", "repo": "secret-repo", "ref": "main"},
+        )
+        assert r_tree.status_code == 200
+        assert r_tree.json()["entries"][0]["path"] == "app.py"
+
+        # 5. Zipball import + index + /ask end-to-end
+        r_imp = client.post(
+            "/api/v1/intake/github/import",
+            headers=hdrs,
+            json={"url": "acme/secret-repo", "ref": "main"},
+        )
+        assert r_imp.status_code == 200
+        job = _wait_for_job(client, r_imp.json()["job"]["job_id"])
+        assert job["stage"] == "ready", job
+        pid = r_imp.json()["project"]["id"]
+
+        r_ask = client.post(
+            f"/api/v1/projects/{pid}/ask",
+            headers=hdrs,
+            json={"question": "where is run_server defined?"},
+        )
+        assert r_ask.status_code == 200
+        assert r_ask.json()["results"][0]["name"] == "run_server"
+
+        # 6. Sign out wipes token
+        r_out = client.post("/api/v1/intake/github/signout", headers=hdrs)
+        assert r_out.status_code == 200
+        assert client.get("/api/v1/intake/github/status").json()["signed_in"] is False
+
+        # 7. Even if upstream echoes token inside error body, Redactor strips it completely!
+        with pytest.raises(IntakeError) as exc_err:
+            gh.inspect_repo_refs("acme", "failing-clone", token=canary)
+        assert canary not in exc_err.value.message
+
+        # 8. Sweep EVERY file in data_dir + HTML + logs for canary token leakage
+        assert canary not in client.get("/").text
+        assert canary not in client.get(f"/api/v1/jobs/{job['job_id']}").text
+        for fp in data_dir.rglob("*"):
+            if fp.is_file():
+                blob = fp.read_bytes()
+                assert canary.encode("utf-8") not in blob, f"Canary token leaked into {fp}"
+
+
+def test_token_store_idle_ttl_expiry() -> None:
+    red = SecretRedactor()
+    store = GitHubTokenStore(red, idle_ttl_seconds=1)
+    sid = store.set_token(None, "ghp_TTL_TEST_99999999", user_login="ttl_user")
+    assert store.get_token(sid)[0] == "ghp_TTL_TEST_99999999"
+    time.sleep(1.15)
+    assert store.get_token(sid) == (None, None)

@@ -1,0 +1,215 @@
+/* Canonical RepoLens Design System Tokens — Shared across Website (/), Studio (/app), and Docs (/docs) */
+:root,
+html[data-theme="light"] {
+  color-scheme: light;
+  --brand-primary: #4f46e5;
+  --brand-primary-hover: #4338ca;
+  --brand-blue: #2563eb;
+  --brand-accent: #0891b2;
+  --brand-gradient: linear-gradient(135deg, #4f46e5, #2563eb);
+
+  --surface-page: #f8fafc;
+  --surface-panel: #f1f5f9;
+  --surface-card: #ffffff;
+  --surface-elevated: #e2e8f0;
+  --surface-rail: #edf2f7;
+  --surface-nav: rgba(248, 250, 252, 0.88);
+  --surface-code: #0f172a;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-dim: #64748b;
+  --text-code: #e2e8f0;
+
+  --border-subtle: rgba(15, 23, 42, 0.11);
+  --border-strong: rgba(15, 23, 42, 0.22);
+
+  --accent-soft: rgba(79, 70, 229, 0.1);
+  --accent-ink: #3730a3;
+  --cyan-soft: rgba(8, 145, 178, 0.1);
+
+  --status-success: #059669;
+  --status-success-bg: rgba(5, 150, 105, 0.11);
+  --status-warning: #b45309;
+  --status-warning-bg: rgba(217, 119, 6, 0.12);
+  --status-warning-border: rgba(217, 119, 6, 0.34);
+  --status-danger: #b91c1c;
+  --status-danger-bg: rgba(220, 38, 38, 0.1);
+  --status-danger-border: rgba(220, 38, 38, 0.32);
+
+  --llm-bg: rgba(109, 40, 217, 0.1);
+  --llm-fg: #5b21b6;
+  --highlight-line: #fef08a;
+  --banner-bg: #eef2ff;
+  --banner-border: rgba(79, 70, 229, 0.28);
+  --banner-fg: #312e81;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 20px 48px rgba(15, 23, 42, 0.11);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+
+  /* Mapped Aliases for Website (/ & /docs) + Studio (/app) */
+  --bg: var(--surface-page);
+  --surface: var(--surface-card);
+  --surface-alt: var(--surface-panel);
+  --rail-bg: var(--surface-rail);
+  --text: var(--text-primary);
+  --text-muted: var(--text-secondary);
+  --border: var(--border-strong);
+  --accent: var(--brand-primary);
+  --accent-hover: var(--brand-primary-hover);
+  --ok-bg: var(--status-success-bg);
+  --ok-fg: var(--status-success);
+  --warn-bg: var(--status-warning-bg);
+  --warn-fg: var(--status-warning);
+  --warn-border: var(--status-warning-border);
+  --err-bg: var(--status-danger-bg);
+  --err-fg: var(--status-danger);
+  --err-border: var(--status-danger-border);
+  --code-bg: #f1f5f9;
+  --code-fg: #0f172a;
+  --hl-line: var(--highlight-line);
+  --mode-llm-bg: var(--llm-bg);
+  --mode-llm-fg: var(--llm-fg);
+  --radius: var(--radius-md);
+
+  --s-bg: var(--surface-page);
+  --s-bg-alt: var(--surface-panel);
+  --s-surface: var(--surface-card);
+  --s-surface-2: var(--surface-panel);
+  --s-border: var(--border-subtle);
+  --s-border-strong: var(--border-strong);
+  --s-text: var(--text-primary);
+  --s-text-muted: var(--text-secondary);
+  --s-text-dim: var(--text-dim);
+  --s-accent: var(--brand-primary);
+  --s-accent-hover: var(--brand-primary-hover);
+  --s-accent-blue: var(--brand-blue);
+  --s-cyan: var(--brand-accent);
+  --s-ok: var(--status-success);
+  --s-ok-soft: var(--status-success-bg);
+  --s-warn: var(--status-warning);
+  --s-warn-soft: var(--status-warning-bg);
+  --s-accent-soft: var(--accent-soft);
+  --s-code-bg: var(--surface-code);
+  --s-shadow: var(--shadow-md);
+  --s-nav-bg: var(--surface-nav);
+  --s-radius: var(--radius-lg);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --brand-primary: #6366f1;
+  --brand-primary-hover: #818cf8;
+  --brand-blue: #3b82f6;
+  --brand-accent: #22d3ee;
+  --brand-gradient: linear-gradient(135deg, #6366f1, #3b82f6);
+
+  --surface-page: #050811;
+  --surface-panel: #090e1c;
+  --surface-card: #0d1425;
+  --surface-elevated: #121c33;
+  --surface-rail: #070b16;
+  --surface-nav: rgba(5, 8, 17, 0.86);
+  --surface-code: #070b16;
+
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-dim: #64748b;
+  --text-code: #e2e8f0;
+
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.28);
+
+  --accent-soft: rgba(99, 102, 241, 0.15);
+  --accent-ink: #a5b4fc;
+  --cyan-soft: rgba(34, 211, 238, 0.14);
+
+  --status-success: #34d399;
+  --status-success-bg: rgba(16, 185, 129, 0.15);
+  --status-warning: #fbbf24;
+  --status-warning-bg: rgba(245, 158, 11, 0.15);
+  --status-warning-border: rgba(245, 158, 11, 0.34);
+  --status-danger: #f87171;
+  --status-danger-bg: rgba(239, 68, 68, 0.15);
+  --status-danger-border: rgba(239, 68, 68, 0.34);
+
+  --llm-bg: rgba(139, 92, 246, 0.18);
+  --llm-fg: #ddd6fe;
+  --highlight-line: rgba(245, 158, 11, 0.18);
+  --banner-bg: rgba(99, 102, 241, 0.13);
+  --banner-border: rgba(99, 102, 241, 0.35);
+  --banner-fg: #e0e7ff;
+
+  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 24px 60px rgba(0, 0, 0, 0.55);
+
+  --bg: var(--surface-page);
+  --surface: var(--surface-card);
+  --surface-alt: var(--surface-panel);
+  --rail-bg: var(--surface-rail);
+  --text: var(--text-primary);
+  --text-muted: var(--text-secondary);
+  --border: var(--border-strong);
+  --accent: var(--brand-primary);
+  --accent-hover: var(--brand-primary-hover);
+  --ok-bg: var(--status-success-bg);
+  --ok-fg: var(--status-success);
+  --warn-bg: var(--status-warning-bg);
+  --warn-fg: var(--status-warning);
+  --warn-border: var(--status-warning-border);
+  --err-bg: var(--status-danger-bg);
+  --err-fg: var(--status-danger);
+  --err-border: var(--status-danger-border);
+  --code-bg: var(--surface-code);
+  --code-fg: var(--text-code);
+  --hl-line: var(--highlight-line);
+  --mode-llm-bg: var(--llm-bg);
+  --mode-llm-fg: var(--llm-fg);
+  --radius: var(--radius-md);
+
+  --s-bg: var(--surface-page);
+  --s-bg-alt: var(--surface-panel);
+  --s-surface: var(--surface-card);
+  --s-surface-2: var(--surface-elevated);
+  --s-border: var(--border-subtle);
+  --s-border-strong: var(--border-strong);
+  --s-text: var(--text-primary);
+  --s-text-muted: var(--text-secondary);
+  --s-text-dim: var(--text-dim);
+  --s-accent: var(--brand-primary);
+  --s-accent-hover: var(--brand-primary-hover);
+  --s-accent-blue: var(--brand-blue);
+  --s-cyan: var(--brand-accent);
+  --s-ok: var(--status-success);
+  --s-ok-soft: var(--status-success-bg);
+  --s-warn: var(--status-warning);
+  --s-warn-soft: var(--status-warning-bg);
+  --s-accent-soft: var(--accent-soft);
+  --s-code-bg: var(--surface-code);
+  --s-shadow: var(--shadow-md);
+  --s-nav-bg: var(--surface-nav);
+  --s-radius: var(--radius-lg);
+}
+
+/* Canonical Prism Mark SVG Tokens */
+.svg-prism-outer {
+  fill: none;
+  stroke: var(--brand-primary);
+  stroke-width: 2;
+}
+
+.svg-prism-core {
+  fill: var(--brand-accent);
+}
+
+.svg-prism-spoke {
+  stroke: var(--brand-accent);
+  stroke-width: 1.6;
+  opacity: 0.82;
+}

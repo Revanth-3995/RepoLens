@@ -84,7 +84,10 @@ def _tarjan_scc(nodes: list[str], adj: dict[str, set[str]]) -> list[list[str]]:
 
 
 def _resolve_file(graph: GraphIR, target: str) -> FileRecord:
-    norm = target.replace("\\", "/").lstrip("./")
+    norm = target.replace("\\", "/")
+    while norm.startswith("./"):
+        norm = norm[2:]
+    norm = norm.lstrip("/")
     for f in graph.files:
         if f.id == target or f.repo_rel_path == norm:
             return f

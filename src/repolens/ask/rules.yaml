@@ -1,0 +1,64 @@
+version: "1.0.0"
+intents:
+  - name: OVERVIEW
+    priority: 10
+    patterns:
+      - '(?i)^\s*(?:what\s+does\s+(?:this|the)\s+(?:project|repo|repository|codebase|app)\s+do|project\s+overview|overview|architecture|what\s+is\s+(?:this|the)\s+(?:project|repo|codebase)|where\s+does\s+(?:it|this|execution)\s+start|entry\s*points?|what\s+are\s+the\s+entry\s*points?|main\s+function|how\s+is\s+(?:this|the)\s+(?:project|repo|codebase)\s+structured)\s*[?!.]*\s*$'
+
+  - name: HOTSPOTS
+    priority: 20
+    sub_intents:
+      - sub: dead_candidates
+        patterns:
+          - '(?i)\b(?:dead\s+code(?:\s+candidates?)?|unused\s+functions?|uncalled\s+functions?|no\s+callers)\b'
+      - sub: untested
+        patterns:
+          - '(?i)\b(?:untested|without\s+tests?|not\s+tested|missing\s+tests?)\b'
+      - sub: called
+        patterns:
+          - '(?i)\b(?:most\s+called|highest\s+in[- ]degree|hubs?|hub\s+functions?|central\s+functions?)\b'
+      - sub: largest
+        patterns:
+          - '(?i)\b(?:largest|longest|biggest)\s+(?:functions?|methods?)\b'
+      - sub: complex
+        patterns:
+          - '(?i)\b(?:most\s+complex|highest\s+complexity|complex\s+functions?|hotspots?|cyclomatic)\b'
+
+  - name: TESTS
+    priority: 30
+    patterns:
+      - '(?i)^\s*(?:what\s+tests?\s+(?:cover|test|exercise)|which\s+tests?\s+(?:cover|test|exercise)|tests?\s+(?:for|covering)|test\s+coverage\s+(?:for|of))\s+(?P<target>.+?)\s*[?!.]*\s*$'
+      - '(?i)^\s*(?:is|are)\s+(?P<target>.+?)\s+(?:tested|covered(?:\s+by\s+tests?)?)\s*[?!.]*\s*$'
+
+  - name: IMPORTS
+    priority: 40
+    sub_patterns:
+      - sub: reverse
+        patterns:
+          - '(?i)^\s*(?:what|who|which\s+files?)\s+(?:imports?|depends?\s+on)\s+(?:module\s+|file\s+)?(?P<target>.+?)\s*[?!.]*\s*$'
+          - '(?i)^\s*(?:importers|dependents?)\s+of\s+(?:module\s+|file\s+)?(?P<target>.+?)\s*[?!.]*\s*$'
+      - sub: forward
+        patterns:
+          - '(?i)^\s*what\s+(?:does|do)\s+(?:file\s+|module\s+)?(?P<target>.+?)\s+import\s*[?!.]*\s*$'
+          - '(?i)^\s*imports?\s+of\s+(?:file\s+|module\s+)?(?P<target>.+?)\s*[?!.]*\s*$'
+
+  - name: CALLERS
+    priority: 50
+    patterns:
+      - '(?i)^\s*(?:who\s+calls|what\s+calls|callers?\s+of|where\s+is\s+(?P<target1>.+?)\s+(?:called|used|invoked|referenced)|usages?\s+of|references?\s+to)\s*(?P<target2>.*?)\s*[?!.]*\s*$'
+
+  - name: CALLEES
+    priority: 55
+    patterns:
+      - '(?i)^\s*(?:what\s+does\s+(?P<target>.+?)\s+(?:call|invoke|use|depend\s+on)|callees?\s+of|calls?\s+(?:from|inside|made\s+by)|dependencies\s+of)\s*(?P<target2>.*?)\s*[?!.]*\s*$'
+
+  - name: EXPLAIN
+    priority: 60
+    patterns:
+      - '(?i)^\s*(?:what\s+does\s+(?P<target>.+?)\s+do|explain|describe|summarize)\s*(?P<target2>.*?)\s*[?!.]*\s*$'
+
+  - name: DEFINE
+    priority: 70
+    patterns:
+      - '(?i)^\s*(?:where\s+is\s+(?:the\s+)?(?:function\s+|method\s+|class\s+|symbol\s+)?(?P<target>.+?)\s+(?:defined|implemented|located))\s*[?!.]*\s*$'
+      - '(?i)^\s*(?:where\s+is|find|show|locate|goto|jump\s+to|definition\s+of|define)\s+(?:the\s+)?(?:function\s+|method\s+|class\s+|symbol\s+)?(?P<target>.+?)\s*[?!.]*\s*$'

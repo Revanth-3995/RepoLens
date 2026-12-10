@@ -1,0 +1,2774 @@
+version: 1.0.0
+status: draft-needs-review
+reviewed_by: []
+questions:
+- id: IQ-001
+  category: python
+  requires_premise: lang:python
+  roles: &id002
+  - backend
+  - fullstack
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'Walk through how python works in this codebase and where its boundaries
+    are. (Focus #1)'
+  good_answer_points: &id001
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to python worked?
+  text: 'Walk through how python works in this codebase and where its boundaries are.
+    (Focus #1)'
+  difficulty: easy
+  model_answer_outline: *id001
+- id: IQ-002
+  category: python
+  requires_premise: lang:python
+  roles: *id002
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'What is a common pitfall with python and how would you prevent it? (Focus
+    #2)'
+  good_answer_points: &id003
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to python worked?
+  text: 'What is a common pitfall with python and how would you prevent it? (Focus
+    #2)'
+  difficulty: medium
+  model_answer_outline: *id003
+- id: IQ-003
+  category: python
+  requires_premise: lang:python
+  roles: *id002
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How does python behave under invalid or unexpected inputs? (Focus #3)'
+  good_answer_points: &id004
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to python worked?
+  text: 'How does python behave under invalid or unexpected inputs? (Focus #3)'
+  difficulty: hard
+  model_answer_outline: *id004
+- id: IQ-004
+  category: python
+  requires_premise: lang:python
+  roles: *id002
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'What trade-offs did you consider around python? (Focus #4)'
+  good_answer_points: &id005
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to python worked?
+  text: 'What trade-offs did you consider around python? (Focus #4)'
+  difficulty: easy
+  model_answer_outline: *id005
+- id: IQ-005
+  category: python
+  requires_premise: lang:python
+  roles: *id002
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How would you test python without flaky external dependencies? (Focus
+    #5)'
+  good_answer_points: &id006
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to python worked?
+  text: 'How would you test python without flaky external dependencies? (Focus #5)'
+  difficulty: medium
+  model_answer_outline: *id006
+- id: IQ-006
+  category: python
+  requires_premise: lang:python
+  roles: *id002
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'What happens to python when load increases 10x? (Focus #6)'
+  good_answer_points: &id007
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to python worked?
+  text: 'What happens to python when load increases 10x? (Focus #6)'
+  difficulty: hard
+  model_answer_outline: *id007
+- id: IQ-007
+  category: python
+  requires_premise: lang:python
+  roles: *id002
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How would you refactor python to make it easier to extend? (Focus #7)'
+  good_answer_points: &id008
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to python worked?
+  text: 'How would you refactor python to make it easier to extend? (Focus #7)'
+  difficulty: easy
+  model_answer_outline: *id008
+- id: IQ-008
+  category: python
+  requires_premise: lang:python
+  roles: *id002
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'Which failure mode in python is hardest to debug in production? (Focus
+    #8)'
+  good_answer_points: &id009
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to python worked?
+  text: 'Which failure mode in python is hardest to debug in production? (Focus #8)'
+  difficulty: medium
+  model_answer_outline: *id009
+- id: IQ-009
+  category: python
+  requires_premise: lang:python
+  roles: *id002
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How do you observe and measure python in production? (Focus #9)'
+  good_answer_points: &id010
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to python worked?
+  text: 'How do you observe and measure python in production? (Focus #9)'
+  difficulty: hard
+  model_answer_outline: *id010
+- id: IQ-010
+  category: python
+  requires_premise: lang:python
+  roles: *id002
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'Why is python structured the way it is rather than an inline helper?
+    (Focus #10)'
+  good_answer_points: &id011
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to python worked?
+  text: 'Why is python structured the way it is rather than an inline helper? (Focus
+    #10)'
+  difficulty: easy
+  model_answer_outline: *id011
+- id: IQ-011
+  category: python
+  requires_premise: lang:python
+  roles: *id002
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'What assumptions does python make about ordering or state? (Focus #11)'
+  good_answer_points: &id012
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to python worked?
+  text: 'What assumptions does python make about ordering or state? (Focus #11)'
+  difficulty: medium
+  model_answer_outline: *id012
+- id: IQ-012
+  category: python
+  requires_premise: lang:python
+  roles: *id002
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How would a teammate onboard onto the python code quickly? (Focus #12)'
+  good_answer_points: &id013
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to python worked?
+  text: 'How would a teammate onboard onto the python code quickly? (Focus #12)'
+  difficulty: hard
+  model_answer_outline: *id013
+- id: IQ-013
+  category: python
+  requires_premise: lang:python
+  roles: *id002
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'Where could silent errors hide in python? (Focus #13)'
+  good_answer_points: &id014
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to python worked?
+  text: 'Where could silent errors hide in python? (Focus #13)'
+  difficulty: easy
+  model_answer_outline: *id014
+- id: IQ-014
+  category: python
+  requires_premise: lang:python
+  roles: *id002
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'What security or data-integrity invariant must python preserve? (Focus
+    #14)'
+  good_answer_points: &id015
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to python worked?
+  text: 'What security or data-integrity invariant must python preserve? (Focus #14)'
+  difficulty: medium
+  model_answer_outline: *id015
+- id: IQ-015
+  category: python
+  requires_premise: lang:python
+  roles: *id002
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How does python interact with configuration and environment changes?
+    (Focus #15)'
+  good_answer_points: &id016
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to python worked?
+  text: 'How does python interact with configuration and environment changes? (Focus
+    #15)'
+  difficulty: hard
+  model_answer_outline: *id016
+- id: IQ-016
+  category: python
+  requires_premise: lang:python
+  roles: *id002
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'If you had one day to improve python, what would you change first? (Focus
+    #16)'
+  good_answer_points: &id017
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to python worked?
+  text: 'If you had one day to improve python, what would you change first? (Focus
+    #16)'
+  difficulty: easy
+  model_answer_outline: *id017
+- id: IQ-017
+  category: python
+  requires_premise: lang:python
+  roles: *id002
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How would you isolate python behind an interface or adapter? (Focus #17)'
+  good_answer_points: &id018
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to python worked?
+  text: 'How would you isolate python behind an interface or adapter? (Focus #17)'
+  difficulty: medium
+  model_answer_outline: *id018
+- id: IQ-018
+  category: python
+  requires_premise: lang:python
+  roles: *id002
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'What edge case in python would you add a regression test for? (Focus
+    #18)'
+  good_answer_points: &id019
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to python worked?
+  text: 'What edge case in python would you add a regression test for? (Focus #18)'
+  difficulty: hard
+  model_answer_outline: *id019
+- id: IQ-019
+  category: python
+  requires_premise: lang:python
+  roles: *id002
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How does python affect startup time, memory, or latency? (Focus #19)'
+  good_answer_points: &id020
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to python worked?
+  text: 'How does python affect startup time, memory, or latency? (Focus #19)'
+  difficulty: easy
+  model_answer_outline: *id020
+- id: IQ-020
+  category: python
+  requires_premise: lang:python
+  roles: *id002
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'Explain python to an interviewer in 60 seconds using concrete file/function
+    names. (Focus #20)'
+  good_answer_points: &id021
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to python worked?
+  text: 'Explain python to an interviewer in 60 seconds using concrete file/function
+    names. (Focus #20)'
+  difficulty: medium
+  model_answer_outline: *id021
+- id: IQ-021
+  category: javascript_ts
+  requires_premise: lang:javascript
+  roles: &id023
+  - frontend
+  - fullstack
+  - backend
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'Walk through how javascript ts works in this codebase and where its boundaries
+    are. (Focus #1)'
+  good_answer_points: &id022
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to javascript ts worked?
+  text: 'Walk through how javascript ts works in this codebase and where its boundaries
+    are. (Focus #1)'
+  difficulty: hard
+  model_answer_outline: *id022
+- id: IQ-022
+  category: javascript_ts
+  requires_premise: lang:javascript
+  roles: *id023
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'What is a common pitfall with javascript ts and how would you prevent
+    it? (Focus #2)'
+  good_answer_points: &id024
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to javascript ts worked?
+  text: 'What is a common pitfall with javascript ts and how would you prevent it?
+    (Focus #2)'
+  difficulty: easy
+  model_answer_outline: *id024
+- id: IQ-023
+  category: javascript_ts
+  requires_premise: lang:javascript
+  roles: *id023
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How does javascript ts behave under invalid or unexpected inputs? (Focus
+    #3)'
+  good_answer_points: &id025
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to javascript ts worked?
+  text: 'How does javascript ts behave under invalid or unexpected inputs? (Focus
+    #3)'
+  difficulty: medium
+  model_answer_outline: *id025
+- id: IQ-024
+  category: javascript_ts
+  requires_premise: lang:javascript
+  roles: *id023
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'What trade-offs did you consider around javascript ts? (Focus #4)'
+  good_answer_points: &id026
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to javascript ts worked?
+  text: 'What trade-offs did you consider around javascript ts? (Focus #4)'
+  difficulty: hard
+  model_answer_outline: *id026
+- id: IQ-025
+  category: javascript_ts
+  requires_premise: lang:javascript
+  roles: *id023
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How would you test javascript ts without flaky external dependencies?
+    (Focus #5)'
+  good_answer_points: &id027
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to javascript ts worked?
+  text: 'How would you test javascript ts without flaky external dependencies? (Focus
+    #5)'
+  difficulty: easy
+  model_answer_outline: *id027
+- id: IQ-026
+  category: javascript_ts
+  requires_premise: lang:javascript
+  roles: *id023
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'What happens to javascript ts when load increases 10x? (Focus #6)'
+  good_answer_points: &id028
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to javascript ts worked?
+  text: 'What happens to javascript ts when load increases 10x? (Focus #6)'
+  difficulty: medium
+  model_answer_outline: *id028
+- id: IQ-027
+  category: javascript_ts
+  requires_premise: lang:javascript
+  roles: *id023
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How would you refactor javascript ts to make it easier to extend? (Focus
+    #7)'
+  good_answer_points: &id029
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to javascript ts worked?
+  text: 'How would you refactor javascript ts to make it easier to extend? (Focus
+    #7)'
+  difficulty: hard
+  model_answer_outline: *id029
+- id: IQ-028
+  category: javascript_ts
+  requires_premise: lang:javascript
+  roles: *id023
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'Which failure mode in javascript ts is hardest to debug in production?
+    (Focus #8)'
+  good_answer_points: &id030
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to javascript ts worked?
+  text: 'Which failure mode in javascript ts is hardest to debug in production? (Focus
+    #8)'
+  difficulty: easy
+  model_answer_outline: *id030
+- id: IQ-029
+  category: javascript_ts
+  requires_premise: lang:javascript
+  roles: *id023
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How do you observe and measure javascript ts in production? (Focus #9)'
+  good_answer_points: &id031
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to javascript ts worked?
+  text: 'How do you observe and measure javascript ts in production? (Focus #9)'
+  difficulty: medium
+  model_answer_outline: *id031
+- id: IQ-030
+  category: javascript_ts
+  requires_premise: lang:javascript
+  roles: *id023
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'Why is javascript ts structured the way it is rather than an inline helper?
+    (Focus #10)'
+  good_answer_points: &id032
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to javascript ts worked?
+  text: 'Why is javascript ts structured the way it is rather than an inline helper?
+    (Focus #10)'
+  difficulty: hard
+  model_answer_outline: *id032
+- id: IQ-031
+  category: javascript_ts
+  requires_premise: lang:javascript
+  roles: *id023
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'What assumptions does javascript ts make about ordering or state? (Focus
+    #11)'
+  good_answer_points: &id033
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to javascript ts worked?
+  text: 'What assumptions does javascript ts make about ordering or state? (Focus
+    #11)'
+  difficulty: easy
+  model_answer_outline: *id033
+- id: IQ-032
+  category: javascript_ts
+  requires_premise: lang:javascript
+  roles: *id023
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How would a teammate onboard onto the javascript ts code quickly? (Focus
+    #12)'
+  good_answer_points: &id034
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to javascript ts worked?
+  text: 'How would a teammate onboard onto the javascript ts code quickly? (Focus
+    #12)'
+  difficulty: medium
+  model_answer_outline: *id034
+- id: IQ-033
+  category: javascript_ts
+  requires_premise: lang:javascript
+  roles: *id023
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'Where could silent errors hide in javascript ts? (Focus #13)'
+  good_answer_points: &id035
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to javascript ts worked?
+  text: 'Where could silent errors hide in javascript ts? (Focus #13)'
+  difficulty: hard
+  model_answer_outline: *id035
+- id: IQ-034
+  category: javascript_ts
+  requires_premise: lang:javascript
+  roles: *id023
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'What security or data-integrity invariant must javascript ts preserve?
+    (Focus #14)'
+  good_answer_points: &id036
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to javascript ts worked?
+  text: 'What security or data-integrity invariant must javascript ts preserve? (Focus
+    #14)'
+  difficulty: easy
+  model_answer_outline: *id036
+- id: IQ-035
+  category: javascript_ts
+  requires_premise: lang:javascript
+  roles: *id023
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How does javascript ts interact with configuration and environment changes?
+    (Focus #15)'
+  good_answer_points: &id037
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to javascript ts worked?
+  text: 'How does javascript ts interact with configuration and environment changes?
+    (Focus #15)'
+  difficulty: medium
+  model_answer_outline: *id037
+- id: IQ-036
+  category: javascript_ts
+  requires_premise: lang:javascript
+  roles: *id023
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'If you had one day to improve javascript ts, what would you change first?
+    (Focus #16)'
+  good_answer_points: &id038
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to javascript ts worked?
+  text: 'If you had one day to improve javascript ts, what would you change first?
+    (Focus #16)'
+  difficulty: hard
+  model_answer_outline: *id038
+- id: IQ-037
+  category: javascript_ts
+  requires_premise: lang:javascript
+  roles: *id023
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How would you isolate javascript ts behind an interface or adapter? (Focus
+    #17)'
+  good_answer_points: &id039
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to javascript ts worked?
+  text: 'How would you isolate javascript ts behind an interface or adapter? (Focus
+    #17)'
+  difficulty: easy
+  model_answer_outline: *id039
+- id: IQ-038
+  category: javascript_ts
+  requires_premise: lang:javascript
+  roles: *id023
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'What edge case in javascript ts would you add a regression test for?
+    (Focus #18)'
+  good_answer_points: &id040
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to javascript ts worked?
+  text: 'What edge case in javascript ts would you add a regression test for? (Focus
+    #18)'
+  difficulty: medium
+  model_answer_outline: *id040
+- id: IQ-039
+  category: javascript_ts
+  requires_premise: lang:javascript
+  roles: *id023
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How does javascript ts affect startup time, memory, or latency? (Focus
+    #19)'
+  good_answer_points: &id041
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to javascript ts worked?
+  text: 'How does javascript ts affect startup time, memory, or latency? (Focus #19)'
+  difficulty: hard
+  model_answer_outline: *id041
+- id: IQ-040
+  category: javascript_ts
+  requires_premise: lang:javascript
+  roles: *id023
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'Explain javascript ts to an interviewer in 60 seconds using concrete
+    file/function names. (Focus #20)'
+  good_answer_points: &id042
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to javascript ts worked?
+  text: 'Explain javascript ts to an interviewer in 60 seconds using concrete file/function
+    names. (Focus #20)'
+  difficulty: easy
+  model_answer_outline: *id042
+- id: IQ-041
+  category: architecture
+  requires_premise: general
+  roles: &id044
+  - backend
+  - fullstack
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'Walk through how architecture works in this codebase and where its boundaries
+    are. (Focus #1)'
+  good_answer_points: &id043
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to architecture worked?
+  text: 'Walk through how architecture works in this codebase and where its boundaries
+    are. (Focus #1)'
+  difficulty: medium
+  model_answer_outline: *id043
+- id: IQ-042
+  category: architecture
+  requires_premise: general
+  roles: *id044
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'What is a common pitfall with architecture and how would you prevent
+    it? (Focus #2)'
+  good_answer_points: &id045
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to architecture worked?
+  text: 'What is a common pitfall with architecture and how would you prevent it?
+    (Focus #2)'
+  difficulty: hard
+  model_answer_outline: *id045
+- id: IQ-043
+  category: architecture
+  requires_premise: general
+  roles: *id044
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How does architecture behave under invalid or unexpected inputs? (Focus
+    #3)'
+  good_answer_points: &id046
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to architecture worked?
+  text: 'How does architecture behave under invalid or unexpected inputs? (Focus #3)'
+  difficulty: easy
+  model_answer_outline: *id046
+- id: IQ-044
+  category: architecture
+  requires_premise: general
+  roles: *id044
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'What trade-offs did you consider around architecture? (Focus #4)'
+  good_answer_points: &id047
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to architecture worked?
+  text: 'What trade-offs did you consider around architecture? (Focus #4)'
+  difficulty: medium
+  model_answer_outline: *id047
+- id: IQ-045
+  category: architecture
+  requires_premise: general
+  roles: *id044
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How would you test architecture without flaky external dependencies?
+    (Focus #5)'
+  good_answer_points: &id048
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to architecture worked?
+  text: 'How would you test architecture without flaky external dependencies? (Focus
+    #5)'
+  difficulty: hard
+  model_answer_outline: *id048
+- id: IQ-046
+  category: architecture
+  requires_premise: general
+  roles: *id044
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'What happens to architecture when load increases 10x? (Focus #6)'
+  good_answer_points: &id049
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to architecture worked?
+  text: 'What happens to architecture when load increases 10x? (Focus #6)'
+  difficulty: easy
+  model_answer_outline: *id049
+- id: IQ-047
+  category: architecture
+  requires_premise: general
+  roles: *id044
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How would you refactor architecture to make it easier to extend? (Focus
+    #7)'
+  good_answer_points: &id050
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to architecture worked?
+  text: 'How would you refactor architecture to make it easier to extend? (Focus #7)'
+  difficulty: medium
+  model_answer_outline: *id050
+- id: IQ-048
+  category: architecture
+  requires_premise: general
+  roles: *id044
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'Which failure mode in architecture is hardest to debug in production?
+    (Focus #8)'
+  good_answer_points: &id051
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to architecture worked?
+  text: 'Which failure mode in architecture is hardest to debug in production? (Focus
+    #8)'
+  difficulty: hard
+  model_answer_outline: *id051
+- id: IQ-049
+  category: architecture
+  requires_premise: general
+  roles: *id044
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How do you observe and measure architecture in production? (Focus #9)'
+  good_answer_points: &id052
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to architecture worked?
+  text: 'How do you observe and measure architecture in production? (Focus #9)'
+  difficulty: easy
+  model_answer_outline: *id052
+- id: IQ-050
+  category: architecture
+  requires_premise: general
+  roles: *id044
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'Why is architecture structured the way it is rather than an inline helper?
+    (Focus #10)'
+  good_answer_points: &id053
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to architecture worked?
+  text: 'Why is architecture structured the way it is rather than an inline helper?
+    (Focus #10)'
+  difficulty: medium
+  model_answer_outline: *id053
+- id: IQ-051
+  category: architecture
+  requires_premise: general
+  roles: *id044
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'What assumptions does architecture make about ordering or state? (Focus
+    #11)'
+  good_answer_points: &id054
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to architecture worked?
+  text: 'What assumptions does architecture make about ordering or state? (Focus #11)'
+  difficulty: hard
+  model_answer_outline: *id054
+- id: IQ-052
+  category: architecture
+  requires_premise: general
+  roles: *id044
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How would a teammate onboard onto the architecture code quickly? (Focus
+    #12)'
+  good_answer_points: &id055
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to architecture worked?
+  text: 'How would a teammate onboard onto the architecture code quickly? (Focus #12)'
+  difficulty: easy
+  model_answer_outline: *id055
+- id: IQ-053
+  category: architecture
+  requires_premise: general
+  roles: *id044
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'Where could silent errors hide in architecture? (Focus #13)'
+  good_answer_points: &id056
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to architecture worked?
+  text: 'Where could silent errors hide in architecture? (Focus #13)'
+  difficulty: medium
+  model_answer_outline: *id056
+- id: IQ-054
+  category: architecture
+  requires_premise: general
+  roles: *id044
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'What security or data-integrity invariant must architecture preserve?
+    (Focus #14)'
+  good_answer_points: &id057
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to architecture worked?
+  text: 'What security or data-integrity invariant must architecture preserve? (Focus
+    #14)'
+  difficulty: hard
+  model_answer_outline: *id057
+- id: IQ-055
+  category: architecture
+  requires_premise: general
+  roles: *id044
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How does architecture interact with configuration and environment changes?
+    (Focus #15)'
+  good_answer_points: &id058
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to architecture worked?
+  text: 'How does architecture interact with configuration and environment changes?
+    (Focus #15)'
+  difficulty: easy
+  model_answer_outline: *id058
+- id: IQ-056
+  category: architecture
+  requires_premise: general
+  roles: *id044
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'If you had one day to improve architecture, what would you change first?
+    (Focus #16)'
+  good_answer_points: &id059
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to architecture worked?
+  text: 'If you had one day to improve architecture, what would you change first?
+    (Focus #16)'
+  difficulty: medium
+  model_answer_outline: *id059
+- id: IQ-057
+  category: architecture
+  requires_premise: general
+  roles: *id044
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How would you isolate architecture behind an interface or adapter? (Focus
+    #17)'
+  good_answer_points: &id060
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to architecture worked?
+  text: 'How would you isolate architecture behind an interface or adapter? (Focus
+    #17)'
+  difficulty: hard
+  model_answer_outline: *id060
+- id: IQ-058
+  category: architecture
+  requires_premise: general
+  roles: *id044
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'What edge case in architecture would you add a regression test for? (Focus
+    #18)'
+  good_answer_points: &id061
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to architecture worked?
+  text: 'What edge case in architecture would you add a regression test for? (Focus
+    #18)'
+  difficulty: easy
+  model_answer_outline: *id061
+- id: IQ-059
+  category: architecture
+  requires_premise: general
+  roles: *id044
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How does architecture affect startup time, memory, or latency? (Focus
+    #19)'
+  good_answer_points: &id062
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to architecture worked?
+  text: 'How does architecture affect startup time, memory, or latency? (Focus #19)'
+  difficulty: medium
+  model_answer_outline: *id062
+- id: IQ-060
+  category: architecture
+  requires_premise: general
+  roles: *id044
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'Explain architecture to an interviewer in 60 seconds using concrete file/function
+    names. (Focus #20)'
+  good_answer_points: &id063
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to architecture worked?
+  text: 'Explain architecture to an interviewer in 60 seconds using concrete file/function
+    names. (Focus #20)'
+  difficulty: hard
+  model_answer_outline: *id063
+- id: IQ-061
+  category: database
+  requires_premise: has_database
+  roles: &id065
+  - backend
+  - fullstack
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'Walk through how database works in this codebase and where its boundaries
+    are. (Focus #1)'
+  good_answer_points: &id064
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to database worked?
+  text: 'Walk through how database works in this codebase and where its boundaries
+    are. (Focus #1)'
+  difficulty: easy
+  model_answer_outline: *id064
+- id: IQ-062
+  category: database
+  requires_premise: has_database
+  roles: *id065
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'What is a common pitfall with database and how would you prevent it?
+    (Focus #2)'
+  good_answer_points: &id066
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to database worked?
+  text: 'What is a common pitfall with database and how would you prevent it? (Focus
+    #2)'
+  difficulty: medium
+  model_answer_outline: *id066
+- id: IQ-063
+  category: database
+  requires_premise: has_database
+  roles: *id065
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How does database behave under invalid or unexpected inputs? (Focus #3)'
+  good_answer_points: &id067
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to database worked?
+  text: 'How does database behave under invalid or unexpected inputs? (Focus #3)'
+  difficulty: hard
+  model_answer_outline: *id067
+- id: IQ-064
+  category: database
+  requires_premise: has_database
+  roles: *id065
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'What trade-offs did you consider around database? (Focus #4)'
+  good_answer_points: &id068
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to database worked?
+  text: 'What trade-offs did you consider around database? (Focus #4)'
+  difficulty: easy
+  model_answer_outline: *id068
+- id: IQ-065
+  category: database
+  requires_premise: has_database
+  roles: *id065
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How would you test database without flaky external dependencies? (Focus
+    #5)'
+  good_answer_points: &id069
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to database worked?
+  text: 'How would you test database without flaky external dependencies? (Focus #5)'
+  difficulty: medium
+  model_answer_outline: *id069
+- id: IQ-066
+  category: database
+  requires_premise: has_database
+  roles: *id065
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'What happens to database when load increases 10x? (Focus #6)'
+  good_answer_points: &id070
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to database worked?
+  text: 'What happens to database when load increases 10x? (Focus #6)'
+  difficulty: hard
+  model_answer_outline: *id070
+- id: IQ-067
+  category: database
+  requires_premise: has_database
+  roles: *id065
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How would you refactor database to make it easier to extend? (Focus #7)'
+  good_answer_points: &id071
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to database worked?
+  text: 'How would you refactor database to make it easier to extend? (Focus #7)'
+  difficulty: easy
+  model_answer_outline: *id071
+- id: IQ-068
+  category: database
+  requires_premise: has_database
+  roles: *id065
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'Which failure mode in database is hardest to debug in production? (Focus
+    #8)'
+  good_answer_points: &id072
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to database worked?
+  text: 'Which failure mode in database is hardest to debug in production? (Focus
+    #8)'
+  difficulty: medium
+  model_answer_outline: *id072
+- id: IQ-069
+  category: database
+  requires_premise: has_database
+  roles: *id065
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How do you observe and measure database in production? (Focus #9)'
+  good_answer_points: &id073
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to database worked?
+  text: 'How do you observe and measure database in production? (Focus #9)'
+  difficulty: hard
+  model_answer_outline: *id073
+- id: IQ-070
+  category: database
+  requires_premise: has_database
+  roles: *id065
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'Why is database structured the way it is rather than an inline helper?
+    (Focus #10)'
+  good_answer_points: &id074
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to database worked?
+  text: 'Why is database structured the way it is rather than an inline helper? (Focus
+    #10)'
+  difficulty: easy
+  model_answer_outline: *id074
+- id: IQ-071
+  category: database
+  requires_premise: has_database
+  roles: *id065
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'What assumptions does database make about ordering or state? (Focus #11)'
+  good_answer_points: &id075
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to database worked?
+  text: 'What assumptions does database make about ordering or state? (Focus #11)'
+  difficulty: medium
+  model_answer_outline: *id075
+- id: IQ-072
+  category: database
+  requires_premise: has_database
+  roles: *id065
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How would a teammate onboard onto the database code quickly? (Focus #12)'
+  good_answer_points: &id076
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to database worked?
+  text: 'How would a teammate onboard onto the database code quickly? (Focus #12)'
+  difficulty: hard
+  model_answer_outline: *id076
+- id: IQ-073
+  category: database
+  requires_premise: has_database
+  roles: *id065
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'Where could silent errors hide in database? (Focus #13)'
+  good_answer_points: &id077
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to database worked?
+  text: 'Where could silent errors hide in database? (Focus #13)'
+  difficulty: easy
+  model_answer_outline: *id077
+- id: IQ-074
+  category: database
+  requires_premise: has_database
+  roles: *id065
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'What security or data-integrity invariant must database preserve? (Focus
+    #14)'
+  good_answer_points: &id078
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to database worked?
+  text: 'What security or data-integrity invariant must database preserve? (Focus
+    #14)'
+  difficulty: medium
+  model_answer_outline: *id078
+- id: IQ-075
+  category: database
+  requires_premise: has_database
+  roles: *id065
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How does database interact with configuration and environment changes?
+    (Focus #15)'
+  good_answer_points: &id079
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to database worked?
+  text: 'How does database interact with configuration and environment changes? (Focus
+    #15)'
+  difficulty: hard
+  model_answer_outline: *id079
+- id: IQ-076
+  category: database
+  requires_premise: has_database
+  roles: *id065
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'If you had one day to improve database, what would you change first?
+    (Focus #16)'
+  good_answer_points: &id080
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to database worked?
+  text: 'If you had one day to improve database, what would you change first? (Focus
+    #16)'
+  difficulty: easy
+  model_answer_outline: *id080
+- id: IQ-077
+  category: database
+  requires_premise: has_database
+  roles: *id065
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How would you isolate database behind an interface or adapter? (Focus
+    #17)'
+  good_answer_points: &id081
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to database worked?
+  text: 'How would you isolate database behind an interface or adapter? (Focus #17)'
+  difficulty: medium
+  model_answer_outline: *id081
+- id: IQ-078
+  category: database
+  requires_premise: has_database
+  roles: *id065
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'What edge case in database would you add a regression test for? (Focus
+    #18)'
+  good_answer_points: &id082
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to database worked?
+  text: 'What edge case in database would you add a regression test for? (Focus #18)'
+  difficulty: hard
+  model_answer_outline: *id082
+- id: IQ-079
+  category: database
+  requires_premise: has_database
+  roles: *id065
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How does database affect startup time, memory, or latency? (Focus #19)'
+  good_answer_points: &id083
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to database worked?
+  text: 'How does database affect startup time, memory, or latency? (Focus #19)'
+  difficulty: easy
+  model_answer_outline: *id083
+- id: IQ-080
+  category: database
+  requires_premise: has_database
+  roles: *id065
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'Explain database to an interviewer in 60 seconds using concrete file/function
+    names. (Focus #20)'
+  good_answer_points: &id084
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to database worked?
+  text: 'Explain database to an interviewer in 60 seconds using concrete file/function
+    names. (Focus #20)'
+  difficulty: medium
+  model_answer_outline: *id084
+- id: IQ-081
+  category: api_security
+  requires_premise: has_network_or_api
+  roles: &id086
+  - backend
+  - fullstack
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'Walk through how api security works in this codebase and where its boundaries
+    are. (Focus #1)'
+  good_answer_points: &id085
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to api security worked?
+  text: 'Walk through how api security works in this codebase and where its boundaries
+    are. (Focus #1)'
+  difficulty: hard
+  model_answer_outline: *id085
+- id: IQ-082
+  category: api_security
+  requires_premise: has_network_or_api
+  roles: *id086
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'What is a common pitfall with api security and how would you prevent
+    it? (Focus #2)'
+  good_answer_points: &id087
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to api security worked?
+  text: 'What is a common pitfall with api security and how would you prevent it?
+    (Focus #2)'
+  difficulty: easy
+  model_answer_outline: *id087
+- id: IQ-083
+  category: api_security
+  requires_premise: has_network_or_api
+  roles: *id086
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How does api security behave under invalid or unexpected inputs? (Focus
+    #3)'
+  good_answer_points: &id088
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to api security worked?
+  text: 'How does api security behave under invalid or unexpected inputs? (Focus #3)'
+  difficulty: medium
+  model_answer_outline: *id088
+- id: IQ-084
+  category: api_security
+  requires_premise: has_network_or_api
+  roles: *id086
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'What trade-offs did you consider around api security? (Focus #4)'
+  good_answer_points: &id089
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to api security worked?
+  text: 'What trade-offs did you consider around api security? (Focus #4)'
+  difficulty: hard
+  model_answer_outline: *id089
+- id: IQ-085
+  category: api_security
+  requires_premise: has_network_or_api
+  roles: *id086
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How would you test api security without flaky external dependencies?
+    (Focus #5)'
+  good_answer_points: &id090
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to api security worked?
+  text: 'How would you test api security without flaky external dependencies? (Focus
+    #5)'
+  difficulty: easy
+  model_answer_outline: *id090
+- id: IQ-086
+  category: api_security
+  requires_premise: has_network_or_api
+  roles: *id086
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'What happens to api security when load increases 10x? (Focus #6)'
+  good_answer_points: &id091
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to api security worked?
+  text: 'What happens to api security when load increases 10x? (Focus #6)'
+  difficulty: medium
+  model_answer_outline: *id091
+- id: IQ-087
+  category: api_security
+  requires_premise: has_network_or_api
+  roles: *id086
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How would you refactor api security to make it easier to extend? (Focus
+    #7)'
+  good_answer_points: &id092
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to api security worked?
+  text: 'How would you refactor api security to make it easier to extend? (Focus #7)'
+  difficulty: hard
+  model_answer_outline: *id092
+- id: IQ-088
+  category: api_security
+  requires_premise: has_network_or_api
+  roles: *id086
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'Which failure mode in api security is hardest to debug in production?
+    (Focus #8)'
+  good_answer_points: &id093
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to api security worked?
+  text: 'Which failure mode in api security is hardest to debug in production? (Focus
+    #8)'
+  difficulty: easy
+  model_answer_outline: *id093
+- id: IQ-089
+  category: api_security
+  requires_premise: has_network_or_api
+  roles: *id086
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How do you observe and measure api security in production? (Focus #9)'
+  good_answer_points: &id094
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to api security worked?
+  text: 'How do you observe and measure api security in production? (Focus #9)'
+  difficulty: medium
+  model_answer_outline: *id094
+- id: IQ-090
+  category: api_security
+  requires_premise: has_network_or_api
+  roles: *id086
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'Why is api security structured the way it is rather than an inline helper?
+    (Focus #10)'
+  good_answer_points: &id095
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to api security worked?
+  text: 'Why is api security structured the way it is rather than an inline helper?
+    (Focus #10)'
+  difficulty: hard
+  model_answer_outline: *id095
+- id: IQ-091
+  category: api_security
+  requires_premise: has_network_or_api
+  roles: *id086
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'What assumptions does api security make about ordering or state? (Focus
+    #11)'
+  good_answer_points: &id096
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to api security worked?
+  text: 'What assumptions does api security make about ordering or state? (Focus #11)'
+  difficulty: easy
+  model_answer_outline: *id096
+- id: IQ-092
+  category: api_security
+  requires_premise: has_network_or_api
+  roles: *id086
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How would a teammate onboard onto the api security code quickly? (Focus
+    #12)'
+  good_answer_points: &id097
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to api security worked?
+  text: 'How would a teammate onboard onto the api security code quickly? (Focus #12)'
+  difficulty: medium
+  model_answer_outline: *id097
+- id: IQ-093
+  category: api_security
+  requires_premise: has_network_or_api
+  roles: *id086
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'Where could silent errors hide in api security? (Focus #13)'
+  good_answer_points: &id098
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to api security worked?
+  text: 'Where could silent errors hide in api security? (Focus #13)'
+  difficulty: hard
+  model_answer_outline: *id098
+- id: IQ-094
+  category: api_security
+  requires_premise: has_network_or_api
+  roles: *id086
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'What security or data-integrity invariant must api security preserve?
+    (Focus #14)'
+  good_answer_points: &id099
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to api security worked?
+  text: 'What security or data-integrity invariant must api security preserve? (Focus
+    #14)'
+  difficulty: easy
+  model_answer_outline: *id099
+- id: IQ-095
+  category: api_security
+  requires_premise: has_network_or_api
+  roles: *id086
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How does api security interact with configuration and environment changes?
+    (Focus #15)'
+  good_answer_points: &id100
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to api security worked?
+  text: 'How does api security interact with configuration and environment changes?
+    (Focus #15)'
+  difficulty: medium
+  model_answer_outline: *id100
+- id: IQ-096
+  category: api_security
+  requires_premise: has_network_or_api
+  roles: *id086
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'If you had one day to improve api security, what would you change first?
+    (Focus #16)'
+  good_answer_points: &id101
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to api security worked?
+  text: 'If you had one day to improve api security, what would you change first?
+    (Focus #16)'
+  difficulty: hard
+  model_answer_outline: *id101
+- id: IQ-097
+  category: api_security
+  requires_premise: has_network_or_api
+  roles: *id086
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How would you isolate api security behind an interface or adapter? (Focus
+    #17)'
+  good_answer_points: &id102
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to api security worked?
+  text: 'How would you isolate api security behind an interface or adapter? (Focus
+    #17)'
+  difficulty: easy
+  model_answer_outline: *id102
+- id: IQ-098
+  category: api_security
+  requires_premise: has_network_or_api
+  roles: *id086
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'What edge case in api security would you add a regression test for? (Focus
+    #18)'
+  good_answer_points: &id103
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to api security worked?
+  text: 'What edge case in api security would you add a regression test for? (Focus
+    #18)'
+  difficulty: medium
+  model_answer_outline: *id103
+- id: IQ-099
+  category: api_security
+  requires_premise: has_network_or_api
+  roles: *id086
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How does api security affect startup time, memory, or latency? (Focus
+    #19)'
+  good_answer_points: &id104
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to api security worked?
+  text: 'How does api security affect startup time, memory, or latency? (Focus #19)'
+  difficulty: hard
+  model_answer_outline: *id104
+- id: IQ-100
+  category: api_security
+  requires_premise: has_network_or_api
+  roles: *id086
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'Explain api security to an interviewer in 60 seconds using concrete file/function
+    names. (Focus #20)'
+  good_answer_points: &id105
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to api security worked?
+  text: 'Explain api security to an interviewer in 60 seconds using concrete file/function
+    names. (Focus #20)'
+  difficulty: easy
+  model_answer_outline: *id105
+- id: IQ-101
+  category: concurrency
+  requires_premise: has_async
+  roles: &id107
+  - backend
+  - fullstack
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'Walk through how concurrency works in this codebase and where its boundaries
+    are. (Focus #1)'
+  good_answer_points: &id106
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to concurrency worked?
+  text: 'Walk through how concurrency works in this codebase and where its boundaries
+    are. (Focus #1)'
+  difficulty: medium
+  model_answer_outline: *id106
+- id: IQ-102
+  category: concurrency
+  requires_premise: has_async
+  roles: *id107
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'What is a common pitfall with concurrency and how would you prevent it?
+    (Focus #2)'
+  good_answer_points: &id108
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to concurrency worked?
+  text: 'What is a common pitfall with concurrency and how would you prevent it? (Focus
+    #2)'
+  difficulty: hard
+  model_answer_outline: *id108
+- id: IQ-103
+  category: concurrency
+  requires_premise: has_async
+  roles: *id107
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How does concurrency behave under invalid or unexpected inputs? (Focus
+    #3)'
+  good_answer_points: &id109
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to concurrency worked?
+  text: 'How does concurrency behave under invalid or unexpected inputs? (Focus #3)'
+  difficulty: easy
+  model_answer_outline: *id109
+- id: IQ-104
+  category: concurrency
+  requires_premise: has_async
+  roles: *id107
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'What trade-offs did you consider around concurrency? (Focus #4)'
+  good_answer_points: &id110
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to concurrency worked?
+  text: 'What trade-offs did you consider around concurrency? (Focus #4)'
+  difficulty: medium
+  model_answer_outline: *id110
+- id: IQ-105
+  category: concurrency
+  requires_premise: has_async
+  roles: *id107
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How would you test concurrency without flaky external dependencies? (Focus
+    #5)'
+  good_answer_points: &id111
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to concurrency worked?
+  text: 'How would you test concurrency without flaky external dependencies? (Focus
+    #5)'
+  difficulty: hard
+  model_answer_outline: *id111
+- id: IQ-106
+  category: concurrency
+  requires_premise: has_async
+  roles: *id107
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'What happens to concurrency when load increases 10x? (Focus #6)'
+  good_answer_points: &id112
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to concurrency worked?
+  text: 'What happens to concurrency when load increases 10x? (Focus #6)'
+  difficulty: easy
+  model_answer_outline: *id112
+- id: IQ-107
+  category: concurrency
+  requires_premise: has_async
+  roles: *id107
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How would you refactor concurrency to make it easier to extend? (Focus
+    #7)'
+  good_answer_points: &id113
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to concurrency worked?
+  text: 'How would you refactor concurrency to make it easier to extend? (Focus #7)'
+  difficulty: medium
+  model_answer_outline: *id113
+- id: IQ-108
+  category: concurrency
+  requires_premise: has_async
+  roles: *id107
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'Which failure mode in concurrency is hardest to debug in production?
+    (Focus #8)'
+  good_answer_points: &id114
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to concurrency worked?
+  text: 'Which failure mode in concurrency is hardest to debug in production? (Focus
+    #8)'
+  difficulty: hard
+  model_answer_outline: *id114
+- id: IQ-109
+  category: concurrency
+  requires_premise: has_async
+  roles: *id107
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How do you observe and measure concurrency in production? (Focus #9)'
+  good_answer_points: &id115
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to concurrency worked?
+  text: 'How do you observe and measure concurrency in production? (Focus #9)'
+  difficulty: easy
+  model_answer_outline: *id115
+- id: IQ-110
+  category: concurrency
+  requires_premise: has_async
+  roles: *id107
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'Why is concurrency structured the way it is rather than an inline helper?
+    (Focus #10)'
+  good_answer_points: &id116
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to concurrency worked?
+  text: 'Why is concurrency structured the way it is rather than an inline helper?
+    (Focus #10)'
+  difficulty: medium
+  model_answer_outline: *id116
+- id: IQ-111
+  category: concurrency
+  requires_premise: has_async
+  roles: *id107
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'What assumptions does concurrency make about ordering or state? (Focus
+    #11)'
+  good_answer_points: &id117
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to concurrency worked?
+  text: 'What assumptions does concurrency make about ordering or state? (Focus #11)'
+  difficulty: hard
+  model_answer_outline: *id117
+- id: IQ-112
+  category: concurrency
+  requires_premise: has_async
+  roles: *id107
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How would a teammate onboard onto the concurrency code quickly? (Focus
+    #12)'
+  good_answer_points: &id118
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to concurrency worked?
+  text: 'How would a teammate onboard onto the concurrency code quickly? (Focus #12)'
+  difficulty: easy
+  model_answer_outline: *id118
+- id: IQ-113
+  category: concurrency
+  requires_premise: has_async
+  roles: *id107
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'Where could silent errors hide in concurrency? (Focus #13)'
+  good_answer_points: &id119
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to concurrency worked?
+  text: 'Where could silent errors hide in concurrency? (Focus #13)'
+  difficulty: medium
+  model_answer_outline: *id119
+- id: IQ-114
+  category: concurrency
+  requires_premise: has_async
+  roles: *id107
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'What security or data-integrity invariant must concurrency preserve?
+    (Focus #14)'
+  good_answer_points: &id120
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to concurrency worked?
+  text: 'What security or data-integrity invariant must concurrency preserve? (Focus
+    #14)'
+  difficulty: hard
+  model_answer_outline: *id120
+- id: IQ-115
+  category: concurrency
+  requires_premise: has_async
+  roles: *id107
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How does concurrency interact with configuration and environment changes?
+    (Focus #15)'
+  good_answer_points: &id121
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to concurrency worked?
+  text: 'How does concurrency interact with configuration and environment changes?
+    (Focus #15)'
+  difficulty: easy
+  model_answer_outline: *id121
+- id: IQ-116
+  category: concurrency
+  requires_premise: has_async
+  roles: *id107
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'If you had one day to improve concurrency, what would you change first?
+    (Focus #16)'
+  good_answer_points: &id122
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to concurrency worked?
+  text: 'If you had one day to improve concurrency, what would you change first? (Focus
+    #16)'
+  difficulty: medium
+  model_answer_outline: *id122
+- id: IQ-117
+  category: concurrency
+  requires_premise: has_async
+  roles: *id107
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How would you isolate concurrency behind an interface or adapter? (Focus
+    #17)'
+  good_answer_points: &id123
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to concurrency worked?
+  text: 'How would you isolate concurrency behind an interface or adapter? (Focus
+    #17)'
+  difficulty: hard
+  model_answer_outline: *id123
+- id: IQ-118
+  category: concurrency
+  requires_premise: has_async
+  roles: *id107
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'What edge case in concurrency would you add a regression test for? (Focus
+    #18)'
+  good_answer_points: &id124
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to concurrency worked?
+  text: 'What edge case in concurrency would you add a regression test for? (Focus
+    #18)'
+  difficulty: easy
+  model_answer_outline: *id124
+- id: IQ-119
+  category: concurrency
+  requires_premise: has_async
+  roles: *id107
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How does concurrency affect startup time, memory, or latency? (Focus
+    #19)'
+  good_answer_points: &id125
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to concurrency worked?
+  text: 'How does concurrency affect startup time, memory, or latency? (Focus #19)'
+  difficulty: medium
+  model_answer_outline: *id125
+- id: IQ-120
+  category: concurrency
+  requires_premise: has_async
+  roles: *id107
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'Explain concurrency to an interviewer in 60 seconds using concrete file/function
+    names. (Focus #20)'
+  good_answer_points: &id126
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to concurrency worked?
+  text: 'Explain concurrency to an interviewer in 60 seconds using concrete file/function
+    names. (Focus #20)'
+  difficulty: hard
+  model_answer_outline: *id126
+- id: IQ-121
+  category: testing
+  requires_premise: has_tests
+  roles: &id128
+  - backend
+  - frontend
+  - fullstack
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'Walk through how testing works in this codebase and where its boundaries
+    are. (Focus #1)'
+  good_answer_points: &id127
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to testing worked?
+  text: 'Walk through how testing works in this codebase and where its boundaries
+    are. (Focus #1)'
+  difficulty: easy
+  model_answer_outline: *id127
+- id: IQ-122
+  category: testing
+  requires_premise: has_tests
+  roles: *id128
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'What is a common pitfall with testing and how would you prevent it? (Focus
+    #2)'
+  good_answer_points: &id129
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to testing worked?
+  text: 'What is a common pitfall with testing and how would you prevent it? (Focus
+    #2)'
+  difficulty: medium
+  model_answer_outline: *id129
+- id: IQ-123
+  category: testing
+  requires_premise: has_tests
+  roles: *id128
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How does testing behave under invalid or unexpected inputs? (Focus #3)'
+  good_answer_points: &id130
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to testing worked?
+  text: 'How does testing behave under invalid or unexpected inputs? (Focus #3)'
+  difficulty: hard
+  model_answer_outline: *id130
+- id: IQ-124
+  category: testing
+  requires_premise: has_tests
+  roles: *id128
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'What trade-offs did you consider around testing? (Focus #4)'
+  good_answer_points: &id131
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to testing worked?
+  text: 'What trade-offs did you consider around testing? (Focus #4)'
+  difficulty: easy
+  model_answer_outline: *id131
+- id: IQ-125
+  category: testing
+  requires_premise: has_tests
+  roles: *id128
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How would you test testing without flaky external dependencies? (Focus
+    #5)'
+  good_answer_points: &id132
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to testing worked?
+  text: 'How would you test testing without flaky external dependencies? (Focus #5)'
+  difficulty: medium
+  model_answer_outline: *id132
+- id: IQ-126
+  category: testing
+  requires_premise: has_tests
+  roles: *id128
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'What happens to testing when load increases 10x? (Focus #6)'
+  good_answer_points: &id133
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to testing worked?
+  text: 'What happens to testing when load increases 10x? (Focus #6)'
+  difficulty: hard
+  model_answer_outline: *id133
+- id: IQ-127
+  category: testing
+  requires_premise: has_tests
+  roles: *id128
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How would you refactor testing to make it easier to extend? (Focus #7)'
+  good_answer_points: &id134
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to testing worked?
+  text: 'How would you refactor testing to make it easier to extend? (Focus #7)'
+  difficulty: easy
+  model_answer_outline: *id134
+- id: IQ-128
+  category: testing
+  requires_premise: has_tests
+  roles: *id128
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'Which failure mode in testing is hardest to debug in production? (Focus
+    #8)'
+  good_answer_points: &id135
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to testing worked?
+  text: 'Which failure mode in testing is hardest to debug in production? (Focus #8)'
+  difficulty: medium
+  model_answer_outline: *id135
+- id: IQ-129
+  category: testing
+  requires_premise: has_tests
+  roles: *id128
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How do you observe and measure testing in production? (Focus #9)'
+  good_answer_points: &id136
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to testing worked?
+  text: 'How do you observe and measure testing in production? (Focus #9)'
+  difficulty: hard
+  model_answer_outline: *id136
+- id: IQ-130
+  category: testing
+  requires_premise: has_tests
+  roles: *id128
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'Why is testing structured the way it is rather than an inline helper?
+    (Focus #10)'
+  good_answer_points: &id137
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to testing worked?
+  text: 'Why is testing structured the way it is rather than an inline helper? (Focus
+    #10)'
+  difficulty: easy
+  model_answer_outline: *id137
+- id: IQ-131
+  category: testing
+  requires_premise: has_tests
+  roles: *id128
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'What assumptions does testing make about ordering or state? (Focus #11)'
+  good_answer_points: &id138
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to testing worked?
+  text: 'What assumptions does testing make about ordering or state? (Focus #11)'
+  difficulty: medium
+  model_answer_outline: *id138
+- id: IQ-132
+  category: testing
+  requires_premise: has_tests
+  roles: *id128
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How would a teammate onboard onto the testing code quickly? (Focus #12)'
+  good_answer_points: &id139
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to testing worked?
+  text: 'How would a teammate onboard onto the testing code quickly? (Focus #12)'
+  difficulty: hard
+  model_answer_outline: *id139
+- id: IQ-133
+  category: testing
+  requires_premise: has_tests
+  roles: *id128
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'Where could silent errors hide in testing? (Focus #13)'
+  good_answer_points: &id140
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to testing worked?
+  text: 'Where could silent errors hide in testing? (Focus #13)'
+  difficulty: easy
+  model_answer_outline: *id140
+- id: IQ-134
+  category: testing
+  requires_premise: has_tests
+  roles: *id128
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'What security or data-integrity invariant must testing preserve? (Focus
+    #14)'
+  good_answer_points: &id141
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to testing worked?
+  text: 'What security or data-integrity invariant must testing preserve? (Focus #14)'
+  difficulty: medium
+  model_answer_outline: *id141
+- id: IQ-135
+  category: testing
+  requires_premise: has_tests
+  roles: *id128
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How does testing interact with configuration and environment changes?
+    (Focus #15)'
+  good_answer_points: &id142
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to testing worked?
+  text: 'How does testing interact with configuration and environment changes? (Focus
+    #15)'
+  difficulty: hard
+  model_answer_outline: *id142
+- id: IQ-136
+  category: testing
+  requires_premise: has_tests
+  roles: *id128
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'If you had one day to improve testing, what would you change first? (Focus
+    #16)'
+  good_answer_points: &id143
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to testing worked?
+  text: 'If you had one day to improve testing, what would you change first? (Focus
+    #16)'
+  difficulty: easy
+  model_answer_outline: *id143
+- id: IQ-137
+  category: testing
+  requires_premise: has_tests
+  roles: *id128
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How would you isolate testing behind an interface or adapter? (Focus
+    #17)'
+  good_answer_points: &id144
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to testing worked?
+  text: 'How would you isolate testing behind an interface or adapter? (Focus #17)'
+  difficulty: medium
+  model_answer_outline: *id144
+- id: IQ-138
+  category: testing
+  requires_premise: has_tests
+  roles: *id128
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'What edge case in testing would you add a regression test for? (Focus
+    #18)'
+  good_answer_points: &id145
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to testing worked?
+  text: 'What edge case in testing would you add a regression test for? (Focus #18)'
+  difficulty: hard
+  model_answer_outline: *id145
+- id: IQ-139
+  category: testing
+  requires_premise: has_tests
+  roles: *id128
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How does testing affect startup time, memory, or latency? (Focus #19)'
+  good_answer_points: &id146
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to testing worked?
+  text: 'How does testing affect startup time, memory, or latency? (Focus #19)'
+  difficulty: easy
+  model_answer_outline: *id146
+- id: IQ-140
+  category: testing
+  requires_premise: has_tests
+  roles: *id128
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'Explain testing to an interviewer in 60 seconds using concrete file/function
+    names. (Focus #20)'
+  good_answer_points: &id147
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to testing worked?
+  text: 'Explain testing to an interviewer in 60 seconds using concrete file/function
+    names. (Focus #20)'
+  difficulty: medium
+  model_answer_outline: *id147
+- id: IQ-141
+  category: code_quality
+  requires_premise: code_quality
+  roles: &id149
+  - backend
+  - frontend
+  - fullstack
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'Walk through how code quality works in this codebase and where its boundaries
+    are. (Focus #1)'
+  good_answer_points: &id148
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to code quality worked?
+  text: 'Walk through how code quality works in this codebase and where its boundaries
+    are. (Focus #1)'
+  difficulty: hard
+  model_answer_outline: *id148
+- id: IQ-142
+  category: code_quality
+  requires_premise: code_quality
+  roles: *id149
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'What is a common pitfall with code quality and how would you prevent
+    it? (Focus #2)'
+  good_answer_points: &id150
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to code quality worked?
+  text: 'What is a common pitfall with code quality and how would you prevent it?
+    (Focus #2)'
+  difficulty: easy
+  model_answer_outline: *id150
+- id: IQ-143
+  category: code_quality
+  requires_premise: code_quality
+  roles: *id149
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How does code quality behave under invalid or unexpected inputs? (Focus
+    #3)'
+  good_answer_points: &id151
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to code quality worked?
+  text: 'How does code quality behave under invalid or unexpected inputs? (Focus #3)'
+  difficulty: medium
+  model_answer_outline: *id151
+- id: IQ-144
+  category: code_quality
+  requires_premise: code_quality
+  roles: *id149
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'What trade-offs did you consider around code quality? (Focus #4)'
+  good_answer_points: &id152
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to code quality worked?
+  text: 'What trade-offs did you consider around code quality? (Focus #4)'
+  difficulty: hard
+  model_answer_outline: *id152
+- id: IQ-145
+  category: code_quality
+  requires_premise: code_quality
+  roles: *id149
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How would you test code quality without flaky external dependencies?
+    (Focus #5)'
+  good_answer_points: &id153
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to code quality worked?
+  text: 'How would you test code quality without flaky external dependencies? (Focus
+    #5)'
+  difficulty: easy
+  model_answer_outline: *id153
+- id: IQ-146
+  category: code_quality
+  requires_premise: code_quality
+  roles: *id149
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'What happens to code quality when load increases 10x? (Focus #6)'
+  good_answer_points: &id154
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to code quality worked?
+  text: 'What happens to code quality when load increases 10x? (Focus #6)'
+  difficulty: medium
+  model_answer_outline: *id154
+- id: IQ-147
+  category: code_quality
+  requires_premise: code_quality
+  roles: *id149
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How would you refactor code quality to make it easier to extend? (Focus
+    #7)'
+  good_answer_points: &id155
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to code quality worked?
+  text: 'How would you refactor code quality to make it easier to extend? (Focus #7)'
+  difficulty: hard
+  model_answer_outline: *id155
+- id: IQ-148
+  category: code_quality
+  requires_premise: code_quality
+  roles: *id149
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'Which failure mode in code quality is hardest to debug in production?
+    (Focus #8)'
+  good_answer_points: &id156
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to code quality worked?
+  text: 'Which failure mode in code quality is hardest to debug in production? (Focus
+    #8)'
+  difficulty: easy
+  model_answer_outline: *id156
+- id: IQ-149
+  category: code_quality
+  requires_premise: code_quality
+  roles: *id149
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How do you observe and measure code quality in production? (Focus #9)'
+  good_answer_points: &id157
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to code quality worked?
+  text: 'How do you observe and measure code quality in production? (Focus #9)'
+  difficulty: medium
+  model_answer_outline: *id157
+- id: IQ-150
+  category: code_quality
+  requires_premise: code_quality
+  roles: *id149
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'Why is code quality structured the way it is rather than an inline helper?
+    (Focus #10)'
+  good_answer_points: &id158
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to code quality worked?
+  text: 'Why is code quality structured the way it is rather than an inline helper?
+    (Focus #10)'
+  difficulty: hard
+  model_answer_outline: *id158
+- id: IQ-151
+  category: code_quality
+  requires_premise: code_quality
+  roles: *id149
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'What assumptions does code quality make about ordering or state? (Focus
+    #11)'
+  good_answer_points: &id159
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to code quality worked?
+  text: 'What assumptions does code quality make about ordering or state? (Focus #11)'
+  difficulty: easy
+  model_answer_outline: *id159
+- id: IQ-152
+  category: code_quality
+  requires_premise: code_quality
+  roles: *id149
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How would a teammate onboard onto the code quality code quickly? (Focus
+    #12)'
+  good_answer_points: &id160
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to code quality worked?
+  text: 'How would a teammate onboard onto the code quality code quickly? (Focus #12)'
+  difficulty: medium
+  model_answer_outline: *id160
+- id: IQ-153
+  category: code_quality
+  requires_premise: code_quality
+  roles: *id149
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'Where could silent errors hide in code quality? (Focus #13)'
+  good_answer_points: &id161
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to code quality worked?
+  text: 'Where could silent errors hide in code quality? (Focus #13)'
+  difficulty: hard
+  model_answer_outline: *id161
+- id: IQ-154
+  category: code_quality
+  requires_premise: code_quality
+  roles: *id149
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'What security or data-integrity invariant must code quality preserve?
+    (Focus #14)'
+  good_answer_points: &id162
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to code quality worked?
+  text: 'What security or data-integrity invariant must code quality preserve? (Focus
+    #14)'
+  difficulty: easy
+  model_answer_outline: *id162
+- id: IQ-155
+  category: code_quality
+  requires_premise: code_quality
+  roles: *id149
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How does code quality interact with configuration and environment changes?
+    (Focus #15)'
+  good_answer_points: &id163
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to code quality worked?
+  text: 'How does code quality interact with configuration and environment changes?
+    (Focus #15)'
+  difficulty: medium
+  model_answer_outline: *id163
+- id: IQ-156
+  category: code_quality
+  requires_premise: code_quality
+  roles: *id149
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'If you had one day to improve code quality, what would you change first?
+    (Focus #16)'
+  good_answer_points: &id164
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to code quality worked?
+  text: 'If you had one day to improve code quality, what would you change first?
+    (Focus #16)'
+  difficulty: hard
+  model_answer_outline: *id164
+- id: IQ-157
+  category: code_quality
+  requires_premise: code_quality
+  roles: *id149
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How would you isolate code quality behind an interface or adapter? (Focus
+    #17)'
+  good_answer_points: &id165
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to code quality worked?
+  text: 'How would you isolate code quality behind an interface or adapter? (Focus
+    #17)'
+  difficulty: easy
+  model_answer_outline: *id165
+- id: IQ-158
+  category: code_quality
+  requires_premise: code_quality
+  roles: *id149
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'What edge case in code quality would you add a regression test for? (Focus
+    #18)'
+  good_answer_points: &id166
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to code quality worked?
+  text: 'What edge case in code quality would you add a regression test for? (Focus
+    #18)'
+  difficulty: medium
+  model_answer_outline: *id166
+- id: IQ-159
+  category: code_quality
+  requires_premise: code_quality
+  roles: *id149
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'How does code quality affect startup time, memory, or latency? (Focus
+    #19)'
+  good_answer_points: &id167
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to code quality worked?
+  text: 'How does code quality affect startup time, memory, or latency? (Focus #19)'
+  difficulty: hard
+  model_answer_outline: *id167
+- id: IQ-160
+  category: code_quality
+  requires_premise: code_quality
+  roles: *id149
+  levels:
+  - intern
+  - entry
+  - mid
+  question: 'Explain code quality to an interviewer in 60 seconds using concrete file/function
+    names. (Focus #20)'
+  good_answer_points: &id168
+  - Cite concrete files/functions from the project rather than generic definitions.
+  - State one explicit trade-off and one failure mode.
+  follow_up: What metric or test would prove your change to code quality worked?
+  text: 'Explain code quality to an interviewer in 60 seconds using concrete file/function
+    names. (Focus #20)'
+  difficulty: easy
+  model_answer_outline: *id168

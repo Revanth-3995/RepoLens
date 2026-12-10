@@ -1,0 +1,84 @@
+version: "1.0.0"
+status: draft-needs-review
+reviewed_by: []
+categories:
+  file_io:
+    label: "File I/O"
+    patterns:
+      python: ["open(", ".read_text(", ".write_text(", ".read_bytes(", ".write_bytes(", "shutil.", "os.remove", "os.unlink", "os.rename", "os.makedirs", "pathlib.Path.open"]
+      javascript: ["fs.", "readFile", "writeFile", "createReadStream", "createWriteStream", "unlinkSync", "mkdirSync"]
+      typescript: ["fs.", "readFile", "writeFile", "createReadStream", "createWriteStream", "Deno.readTextFile", "Deno.writeTextFile"]
+      java: ["Files.", "FileInputStream", "FileOutputStream", "FileWriter", "BufferedReader", "PrintWriter", "File("]
+      go: ["os.Open", "os.Create", "os.ReadFile", "os.WriteFile", "os.Remove", "io.Copy", "ioutil."]
+      c: ["fopen(", "fclose(", "fread(", "fwrite(", "fprintf(", "remove(", "rename(", "open(", "write("]
+      cpp: ["std::ifstream", "std::ofstream", "std::fstream", "fopen(", "fwrite(", "std::filesystem::"]
+  network:
+    label: "Network / HTTP"
+    patterns:
+      python: ["requests.", "httpx.", "urllib.", "aiohttp.", "socket.", "smtplib."]
+      javascript: ["fetch(", "axios.", "http.", "https.", "net.", "WebSocket("]
+      typescript: ["fetch(", "axios.", "http.", "https.", "net.", "WebSocket("]
+      java: ["HttpClient", "HttpURLConnection", "RestTemplate", "WebClient", "Socket("]
+      go: ["http.Get", "http.Post", "http.NewRequest", "http.ListenAndServe", "net.Dial", "net.Listen"]
+      c: ["socket(", "connect(", "send(", "recv(", "curl_"]
+      cpp: ["socket(", "connect(", "asio::", "httplib::", "curl_"]
+  database:
+    label: "Database / ORM"
+    patterns:
+      python: [".execute(", ".executemany(", ".commit(", ".rollback(", "sqlite3.", "psycopg", "pymongo", "session.add", "session.query", "objects.filter", "objects.create"]
+      javascript: [".query(", ".execute(", "prisma.", "mongoose.", "knex(", "sequelize.", ".findOne(", ".insertOne("]
+      typescript: [".query(", ".execute(", "prisma.", "mongoose.", "knex(", "typeorm", ".findOne(", ".save("]
+      java: ["executeQuery", "executeUpdate", "prepareStatement", "EntityManager", "JdbcTemplate", ".save(", ".findBy"]
+      go: [".Query(", ".QueryRow(", ".Exec(", "sql.Open", "gorm.", "db.Create", "db.First"]
+      c: ["sqlite3_exec", "sqlite3_step", "PQexec", "mysql_query"]
+      cpp: ["sqlite3_exec", "sqlite3_step", "pqxx::", "mysql_"]
+  subprocess:
+    label: "Subprocess / Shell"
+    patterns:
+      python: ["subprocess.", "os.system(", "os.popen(", "eval(", "exec("]
+      javascript: ["child_process", "exec(", "execSync(", "spawn(", "spawnSync(", "eval("]
+      typescript: ["child_process", "exec(", "execSync(", "spawn(", "spawnSync(", "eval("]
+      java: ["Runtime.getRuntime().exec", "ProcessBuilder("]
+      go: ["exec.Command(", "os.StartProcess("]
+      c: ["system(", "popen(", "execv(", "execl(", "fork("]
+      cpp: ["system(", "popen(", "execv(", "std::system("]
+  env_config:
+    label: "Environment / Config"
+    patterns:
+      python: ["os.environ", "os.getenv(", "dotenv"]
+      javascript: ["process.env"]
+      typescript: ["process.env", "Deno.env"]
+      java: ["System.getenv(", "System.getProperty("]
+      go: ["os.Getenv(", "os.Setenv(", "os.LookupEnv("]
+      c: ["getenv(", "setenv("]
+      cpp: ["std::getenv(", "getenv("]
+  logging:
+    label: "Logging / Console Output"
+    patterns:
+      python: ["print(", "logging.", "logger."]
+      javascript: ["console.log", "console.error", "console.warn", "logger."]
+      typescript: ["console.log", "console.error", "console.warn", "logger."]
+      java: ["System.out.", "System.err.", "logger.", "LOG."]
+      go: ["fmt.Print", "log.Print", "log.Fatal", "slog.", "zap."]
+      c: ["printf(", "fprintf(stderr", "puts(", "perror("]
+      cpp: ["std::cout", "std::cerr", "printf(", "spdlog::"]
+  random_time:
+    label: "Time / Randomness"
+    patterns:
+      python: ["time.", "datetime.", "random.", "secrets.", "uuid."]
+      javascript: ["Date.now", "new Date(", "Math.random", "crypto.randomUUID", "setTimeout("]
+      typescript: ["Date.now", "new Date(", "Math.random", "crypto.randomUUID", "setTimeout("]
+      java: ["System.currentTimeMillis", "Instant.now", "new Random", "SecureRandom", "UUID.randomUUID"]
+      go: ["time.Now", "time.Sleep", "rand.Int", "crypto/rand"]
+      c: ["time(", "gettimeofday(", "rand(", "srand(", "sleep("]
+      cpp: ["std::chrono::", "std::time(", "std::rand(", "std::mt19937"]
+  concurrency:
+    label: "Concurrency / Async / Locks"
+    patterns:
+      python: ["threading.", "multiprocessing.", "asyncio.", ".acquire(", ".release("]
+      javascript: ["Promise.", "Worker(", "setInterval("]
+      typescript: ["Promise.", "Worker(", "setInterval("]
+      java: ["new Thread", "ExecutorService", "synchronized", "Lock.", "CompletableFuture"]
+      go: ["go ", "sync.Mutex", "sync.WaitGroup", "chan "]
+      c: ["pthread_create", "pthread_mutex_", "fork("]
+      cpp: ["std::thread", "std::mutex", "std::async", "std::lock_guard"]

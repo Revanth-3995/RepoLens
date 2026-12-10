@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="repolens-csrf" content="__REPOLENS_CSRF__" />
+  <meta name="repolens-config" content="__REPOLENS_CONFIG__" />
+  <title>RepoLens Documentation — CLI, Architecture, Security &amp; Studio Guide</title>
+  <script src="/static/theme.js"></script>
+  <link rel="stylesheet" href="/static/tokens.css" />
+  <link rel="stylesheet" href="/static/website.css" />
+</head>
+<body class="site-body">
+  <a class="skip-link" href="#docs-main">Skip to documentation</a>
+
+  <header class="site-header">
+    <nav class="site-nav container" aria-label="Primary Navigation">
+      <a class="brand-lockup" href="/" aria-label="RepoLens Home">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="26" height="26">
+            <polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" class="svg-prism-outer" />
+            <circle cx="14" cy="14" r="3.4" class="svg-prism-core" />
+          </svg>
+        </span>
+        <span class="brand-name">RepoLens</span>
+        <span class="brand-tag">Docs</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a class="nav-link" href="/">Product Home</a></li>
+        <li><a class="nav-link" href="#quickstart">Quickstart</a></li>
+        <li><a class="nav-link" href="#languages">Languages</a></li>
+        <li><a class="nav-link" href="#modes">Operating Modes</a></li>
+        <li><a class="nav-link" href="#security">Security</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button id="site-theme-btn" class="btn-icon" type="button" aria-label="Toggle color theme">
+          <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+            <circle cx="10" cy="10" r="4" fill="none" stroke="currentColor" stroke-width="1.7" />
+            <path d="M10 2v2M10 16v2M2 10h2M16 10h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+        </button>
+        <a class="btn-nav-primary" href="/app">Open Studio</a>
+        <button id="mobile-menu-toggle" class="btn-mobile-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Open menu">
+          <svg viewBox="0 0 22 22" width="20" height="20" aria-hidden="true">
+            <line x1="3" y1="6" x2="19" y2="6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            <line x1="3" y1="11" x2="19" y2="11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            <line x1="3" y1="16" x2="19" y2="16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div id="mobile-nav-drawer" class="mobile-drawer hidden" aria-label="Mobile Docs Navigation">
+      <a class="mobile-link" href="/">Product Home</a>
+      <a class="mobile-link" href="#quickstart">Quickstart</a>
+      <a class="mobile-link" href="#languages">Languages</a>
+      <a class="mobile-link" href="#modes">Operating Modes</a>
+      <a class="mobile-link" href="#security">Security</a>
+      <div class="mobile-drawer-ctas">
+        <a class="btn btn-primary" href="/app">Open Studio</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="docs-main" class="container docs-hub-wrap">
+    <aside class="docs-aside" aria-label="Documentation Sections">
+      <div class="docs-aside-group">
+        <h4>Getting Started</h4>
+        <a href="#quickstart">Quickstart &amp; CLI</a>
+        <a href="#workspaces">Studio Workspaces</a>
+      </div>
+      <div class="docs-aside-group">
+        <h4>Engine</h4>
+        <a href="#languages">7 Language Adapters</a>
+        <a href="#pipeline">GraphIR &amp; Storage</a>
+        <a href="#modes">3 Operating Modes</a>
+      </div>
+      <div class="docs-aside-group">
+        <h4>Safety &amp; Runtime</h4>
+        <a href="#security">Security &amp; Offline Lock</a>
+        <a href="/app?tab=wiki">Documentation Explorer -&gt;</a>
+      </div>
+    </aside>
+
+    <article class="docs-article">
+      <div class="section-head">
+        <span class="section-kicker">REPOLENS DOCUMENTATION HUB</span>
+        <h1>Technical Reference &amp; Studio Guide</h1>
+        <p class="section-sub">Offline-first codebase indexing, intelligent search engines, Repository Documentation, change impact analysis, and strict CSP controls.</p>
+      </div>
+
+      <section id="quickstart" class="docs-block">
+        <h2>Quickstart &amp; CLI Entrypoints</h2>
+        <p>Run the web interface or execute indexing and comprehension passes directly from your terminal:</p>
+        <pre class="mini-pre"># Verify offline grammars and runtime adapters
+uv run repolens doctor
+
+# Launch RepoLens Product Site (/) and Studio (/app)
+uv run repolens ui
+
+# Launch strict offline mode (disables GitHub &amp; Ollama)
+uv run repolens ui --offline --port 8765
+
+# Index a local repository and open Studio directly
+uv run repolens index path/to/repo --out .repolens --providers native
+uv run repolens ui .repolens</pre>
+      </section>
+
+      <section id="workspaces" class="docs-block">
+        <h2>Studio Workspaces (<code>/app</code>)</h2>
+        <div class="docs-cards-grid">
+          <div class="docs-mini-card">
+            <h3>Explore</h3>
+            <p>Project Overview, Architecture Layer &amp; Request Flow SVG Diagrams, Interactive Call Neighbourhood Graph, and Project Cards.</p>
+            <a class="text-cta" href="/app">Open Explore -&gt;</a>
+          </div>
+          <div class="docs-mini-card">
+            <h3>Search &amp; Contextual Q&amp;A</h3>
+            <p>Deterministic Contextual Q&amp;A with saved sessions, metadata-filtered Hybrid Code Retrieval, and Search Quality Evaluation across ranking engines.</p>
+            <a class="text-cta" href="/app?tab=search-rag">Open Code Search -&gt;</a>
+          </div>
+          <div class="docs-mini-card">
+            <h3>Repository Documentation</h3>
+            <p>Interactive Documentation Explorer with Documentation Structure / Dependency-Based Ordering and 5 Documentation Generator templates (including Structured Code Documentation).</p>
+            <a class="text-cta" href="/app?tab=wiki">Open Documentation Explorer -&gt;</a>
+          </div>
+          <div class="docs-mini-card">
+            <h3>Change Impact &amp; Health</h3>
+            <p>Multi-hop Change Impact Analysis, High-Risk Files, Documentation Change Tracking with outdated doc flags, and static health checks.</p>
+            <a class="text-cta" href="/app?tab=impact">Open Impact Analysis -&gt;</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="languages" class="docs-block">
+        <h2>Supported Languages</h2>
+        <p>Tree-sitter concrete syntax grammars execute purely locally inside prebuilt wheels without network access:</p>
+        <div class="compare-table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Language</th>
+                <th>Extensions</th>
+                <th>Extraction &amp; Resolution</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Python</td><td><code>.py</code>, <code>.pyi</code></td><td>Decorators, class bases, docstrings, local &amp; qualified calls/imports</td></tr>
+              <tr><td>JavaScript</td><td><code>.js</code>, <code>.jsx</code>, <code>.mjs</code>, <code>.cjs</code></td><td>Functions, classes, arrows, CJS/ESM imports &amp; call heuristic fallback</td></tr>
+              <tr><td>TypeScript</td><td><code>.ts</code>, <code>.tsx</code></td><td>Typed interfaces, classes, JSX/TSX, tsconfig path aliases</td></tr>
+              <tr><td>Java</td><td><code>.java</code></td><td>Packages, classes, interfaces, parameterized methods &amp; call arity</td></tr>
+              <tr><td>Go</td><td><code>.go</code></td><td>Funcs, receiver methods, structs, structural <code>IMPLEMENTS</code></td></tr>
+              <tr><td>C / C++</td><td><code>.c</code>, <code>.h</code>, <code>.cpp</code>, <code>.hpp</code></td><td>Definitions, namespaces, structs, <code>#include</code> headers &amp; unique fallback</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="pipeline" class="docs-block">
+        <h2>GraphIR &amp; Storage Guarantees</h2>
+        <ul>
+          <li><strong><code>repolens.db</code> (Schema v3):</strong> Immutable snapshot tables for files, AST nodes, typed resolved/ambiguous edges, complexity metrics, and versioned feature extraction (<code>FEATURE_VERSION = 1.0.2</code>).</li>
+          <li><strong><code>learn.db</code> (Schema v2):</strong> Separate mutable project store for lesson study state, spaced-repetition quiz attempts, review findings statuses, and persistent Ask chat sessions.</li>
+        </ul>
+      </section>
+
+      <section id="modes" class="docs-block">
+        <h2>Three Explicit Operating Modes</h2>
+        <ol>
+          <li><strong>Mode 1 — Deterministic Static (Default):</strong> Zero models. Pure Tree-sitter AST, call/import graph, Repository Documentation, Change Impact Analysis, and Security heuristics.</li>
+          <li><strong>Mode 2 — Hybrid Code Retrieval:</strong> Search Ranking Engine combining exact matching (<code>B0</code>), fielded BM25F (<code>B2</code>), 1-hop graph boost (<code>B3</code>), PageRank (<code>B4</code>), and optional offline dense embeddings (<code>B5</code>).</li>
+          <li><strong>Mode 3 — Local AI Mode (Opt-In Ollama):</strong> Strictly optional narrative synthesis routed to localhost Ollama with configurable temperature, context length, and AI prompt templates.</li>
+        </ol>
+      </section>
+
+      <section id="security" class="docs-block">
+        <h2>Security &amp; Offline Architecture</h2>
+        <ul>
+          <li>Loopback-only binding by default (<code>127.0.0.1</code>); remote hosts require explicit <code>--allow-remote</code> token auth.</li>
+          <li>Strict <code>Content-Security-Policy</code>: no external CDNs, no inline scripts/styles, zero <code>innerHTML</code> in frontend JS.</li>
+          <li>All mutations require per-session <code>X-RepoLens-CSRF</code> headers; source reader enforces canonical containment preventing symlink/ADS/path traversal escapes.</li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <span>RepoLens Documentation · Works offline directly from your local instance.</span>
+      <a class="text-cta" href="/app">Open RepoLens Studio -&gt;</a>
+    </div>
+  </footer>
+
+  <script src="/static/website.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1120 @@
+{
+  "calls_corpus_42": {
+    "method_counts": {
+      "constructor": 10584,
+      "global_unique_name": 138028,
+      "import_binding": 124391,
+      "inherited_member": 4237,
+      "local_binding": 39801,
+      "qualified_name": 22407,
+      "raw_unresolved": 298064,
+      "same_header_decl": 11998,
+      "same_package": 4567,
+      "self_this_member": 12110
+    },
+    "provider_comparison": {
+      "naive_name": {
+        "ambiguous": 136370,
+        "resolved": 108737,
+        "unresolved": 421080
+      },
+      "native": {
+        "ambiguous": 102762,
+        "dynamic": 4164,
+        "resolved": 155386,
+        "unresolved": 403875
+      }
+    },
+    "reason_counts": {
+      "BUILTIN_OR_STDLIB": 62430,
+      "DYNAMIC_IMPORT": 464,
+      "EVAL_OR_EXEC": 19,
+      "EXTERNAL_PACKAGE": 91768,
+      "FUNCTION_POINTER_OR_CALLBACK": 964,
+      "MACRO": 58993,
+      "NO_CANDIDATE": 155604,
+      "PARSE_PARTIAL": 20337,
+      "REFLECTION": 965,
+      "TEMPLATE_OR_GENERIC": 14743,
+      "THIS_REBINDING": 1752
+    },
+    "status_pct": {
+      "ambiguous": 15.43,
+      "dynamic": 0.63,
+      "resolved": 23.32,
+      "unresolved": 60.62
+    },
+    "status_totals": {
+      "ambiguous": 102762,
+      "dynamic": 4164,
+      "resolved": 155386,
+      "unresolved": 403875
+    },
+    "total_calls": 666187
+  },
+  "complexity_agreement": {
+    "pooled_official": {
+      "summary_by_language_lizard": {
+        "c": {
+          "exact_match_rate": 0.927947,
+          "matched_functions": 4233,
+          "mean_abs_diff": 0.1476,
+          "spearman_rho": 0.97203
+        },
+        "cpp": {
+          "exact_match_rate": 0.935528,
+          "matched_functions": 20598,
+          "mean_abs_diff": 0.2411,
+          "spearman_rho": 0.906525
+        },
+        "go": {
+          "exact_match_rate": 0.972996,
+          "matched_functions": 5777,
+          "mean_abs_diff": 0.0639,
+          "spearman_rho": 0.948482
+        },
+        "java": {
+          "exact_match_rate": 0.831836,
+          "matched_functions": 17804,
+          "mean_abs_diff": 0.7604,
+          "spearman_rho": 0.768557
+        },
+        "javascript": {
+          "exact_match_rate": 0.916893,
+          "matched_functions": 3321,
+          "mean_abs_diff": 0.1376,
+          "spearman_rho": 0.888776
+        },
+        "python": {
+          "exact_match_rate": 0.947786,
+          "matched_functions": 15513,
+          "mean_abs_diff": 0.0776,
+          "spearman_rho": 0.947656
+        },
+        "typescript": {
+          "exact_match_rate": 0.882482,
+          "matched_functions": 8671,
+          "mean_abs_diff": 0.2438,
+          "spearman_rho": 0.845653
+        }
+      },
+      "summary_tools": {
+        "lizard": {
+          "exact_match_rate": 0.909269,
+          "matched_functions": 75917,
+          "mean_abs_diff": 0.3066,
+          "spearman_rho": 0.880295
+        },
+        "radon": {
+          "exact_match_rate": 0.485415,
+          "matched_functions": 11827,
+          "mean_abs_diff": 1.2598,
+          "spearman_rho": 0.425162
+        }
+      }
+    },
+    "repo_weighted_bootstrap_lizard_by_lang": {
+      "c": {
+        "exact_match_rate": {
+          "ci_high": 0.956548,
+          "ci_low": 0.888251,
+          "mean": 0.922324,
+          "median": 0.927739,
+          "n_repos": 5
+        },
+        "mean_abs_diff": {
+          "ci_high": 0.30416,
+          "ci_low": 0.0712,
+          "mean": 0.17148,
+          "median": 0.1538,
+          "n_repos": 5
+        },
+        "spearman_rho": {
+          "ci_high": 0.994743,
+          "ci_low": 0.893864,
+          "mean": 0.955448,
+          "median": 0.989583,
+          "n_repos": 5
+        }
+      },
+      "cpp": {
+        "exact_match_rate": {
+          "ci_high": 0.953878,
+          "ci_low": 0.905373,
+          "mean": 0.926887,
+          "median": 0.916475,
+          "n_repos": 5
+        },
+        "mean_abs_diff": {
+          "ci_high": 0.3865,
+          "ci_low": 0.10492,
+          "mean": 0.23684,
+          "median": 0.2095,
+          "n_repos": 5
+        },
+        "spearman_rho": {
+          "ci_high": 0.932655,
+          "ci_low": 0.868218,
+          "mean": 0.898267,
+          "median": 0.905739,
+          "n_repos": 5
+        }
+      },
+      "go": {
+        "exact_match_rate": {
+          "ci_high": 0.988713,
+          "ci_low": 0.916878,
+          "mean": 0.960249,
+          "median": 0.98073,
+          "n_repos": 6
+        },
+        "mean_abs_diff": {
+          "ci_high": 0.24085,
+          "ci_low": 0.0183,
+          "mean": 0.098783,
+          "median": 0.02545,
+          "n_repos": 6
+        },
+        "spearman_rho": {
+          "ci_high": 0.978944,
+          "ci_low": 0.845548,
+          "mean": 0.929364,
+          "median": 0.964317,
+          "n_repos": 6
+        }
+      },
+      "java": {
+        "exact_match_rate": {
+          "ci_high": 0.992876,
+          "ci_low": 0.77547,
+          "mean": 0.918848,
+          "median": 0.990041,
+          "n_repos": 6
+        },
+        "mean_abs_diff": {
+          "ci_high": 1.027833,
+          "ci_low": 0.010133,
+          "mean": 0.35195,
+          "median": 0.0192,
+          "n_repos": 6
+        },
+        "spearman_rho": {
+          "ci_high": 0.994386,
+          "ci_low": 0.716664,
+          "mean": 0.898995,
+          "median": 0.985499,
+          "n_repos": 6
+        }
+      },
+      "javascript": {
+        "exact_match_rate": {
+          "ci_high": 0.936303,
+          "ci_low": 0.879345,
+          "mean": 0.907334,
+          "median": 0.900285,
+          "n_repos": 7
+        },
+        "mean_abs_diff": {
+          "ci_high": 0.184229,
+          "ci_low": 0.0926,
+          "mean": 0.139057,
+          "median": 0.1623,
+          "n_repos": 7
+        },
+        "spearman_rho": {
+          "ci_high": 0.924035,
+          "ci_low": 0.846842,
+          "mean": 0.887714,
+          "median": 0.898818,
+          "n_repos": 7
+        }
+      },
+      "python": {
+        "exact_match_rate": {
+          "ci_high": 0.954726,
+          "ci_low": 0.938182,
+          "mean": 0.946293,
+          "median": 0.945686,
+          "n_repos": 7
+        },
+        "mean_abs_diff": {
+          "ci_high": 0.085543,
+          "ci_low": 0.064286,
+          "mean": 0.075043,
+          "median": 0.0745,
+          "n_repos": 7
+        },
+        "spearman_rho": {
+          "ci_high": 0.966431,
+          "ci_low": 0.92385,
+          "mean": 0.944891,
+          "median": 0.941165,
+          "n_repos": 7
+        }
+      },
+      "typescript": {
+        "exact_match_rate": {
+          "ci_high": 0.921758,
+          "ci_low": 0.869448,
+          "mean": 0.895069,
+          "median": 0.888514,
+          "n_repos": 6
+        },
+        "mean_abs_diff": {
+          "ci_high": 0.304383,
+          "ci_low": 0.156083,
+          "mean": 0.225867,
+          "median": 0.20345,
+          "n_repos": 6
+        },
+        "spearman_rho": {
+          "ci_high": 0.893767,
+          "ci_low": 0.801432,
+          "mean": 0.841936,
+          "median": 0.822184,
+          "n_repos": 6
+        }
+      }
+    },
+    "repo_weighted_bootstrap_lizard_overall": {
+      "exact_match_rate": {
+        "ci_high": 0.944196,
+        "ci_low": 0.901781,
+        "mean": 0.925391,
+        "median": 0.939628,
+        "n_repos": 42
+      },
+      "mean_abs_diff": {
+        "ci_high": 0.29351,
+        "ci_low": 0.107167,
+        "mean": 0.18095,
+        "median": 0.0938,
+        "n_repos": 42
+      },
+      "spearman_rho": {
+        "ci_high": 0.935291,
+        "ci_low": 0.873969,
+        "mean": 0.907585,
+        "median": 0.9402,
+        "n_repos": 42
+      }
+    },
+    "repo_weighted_bootstrap_radon_python": {
+      "exact_match_rate": {
+        "ci_high": 0.512776,
+        "ci_low": 0.278855,
+        "mean": 0.424986,
+        "median": 0.491429,
+        "n_repos": 7
+      },
+      "mean_abs_diff": {
+        "ci_high": 1.300171,
+        "ci_low": 0.6758,
+        "mean": 1.045286,
+        "median": 1.2597,
+        "n_repos": 7
+      },
+      "spearman_rho": {
+        "ci_high": 0.507094,
+        "ci_low": 0.241712,
+        "mean": 0.389932,
+        "median": 0.428765,
+        "n_repos": 7
+      }
+    }
+  },
+  "imports_corpus_42": {
+    "resolved_imports": 17476,
+    "resolved_pct": 38.28,
+    "total_imports": 45658
+  },
+  "n_resamples": 10000,
+  "pycg_micro": {
+    "naive_name": {
+      "f1": 0.75,
+      "fn": 6.0,
+      "fp": 0.0,
+      "precision": 1.0,
+      "recall": 0.6,
+      "tp": 9.0
+    },
+    "native": {
+      "f1": 0.928571,
+      "fn": 2.0,
+      "fp": 0.0,
+      "precision": 1.0,
+      "recall": 0.866667,
+      "tp": 13.0
+    },
+    "pycg": {
+      "f1": 0.785714,
+      "fn": 4.0,
+      "fp": 2.0,
+      "precision": 0.846154,
+      "recall": 0.733333,
+      "tp": 11.0
+    }
+  },
+  "robustness_curve_summary": {
+    "10pct_by_kind": {
+      "mean_pagerank_rho": 0.986896,
+      "min_pagerank_rho": 0.961907
+    },
+    "10pct_by_status": {
+      "mean_pagerank_rho": 0.988493,
+      "min_pagerank_rho": 0.97017
+    },
+    "10pct_random": {
+      "mean_pagerank_rho": 0.988162,
+      "min_pagerank_rho": 0.960079
+    },
+    "25pct_by_kind": {
+      "mean_pagerank_rho": 0.967546,
+      "min_pagerank_rho": 0.909114
+    },
+    "25pct_by_status": {
+      "mean_pagerank_rho": 0.968814,
+      "min_pagerank_rho": 0.934707
+    },
+    "25pct_random": {
+      "mean_pagerank_rho": 0.962979,
+      "min_pagerank_rho": 0.917874
+    },
+    "50pct_by_kind": {
+      "mean_pagerank_rho": 0.932677,
+      "min_pagerank_rho": 0.841149
+    },
+    "50pct_by_status": {
+      "mean_pagerank_rho": 0.933712,
+      "min_pagerank_rho": 0.832017
+    },
+    "50pct_random": {
+      "mean_pagerank_rho": 0.921855,
+      "min_pagerank_rho": 0.814868
+    }
+  },
+  "seed": 20260101,
+  "source_inputs": [
+    "results/phase2/raw/eval_symbols_final.json",
+    "results/phase2/raw/eval_complexity_final.json",
+    "results/phase2/raw/eval_calls_final.json",
+    "results/phase2/raw/eval_imports_final.json",
+    "results/phase2/raw/eval_tests_final.json",
+    "results/phase2/raw/eval_pycg_micro.json",
+    "results/phase2/raw/eval_robustness_final.json"
+  ],
+  "symbol_parity_by_language_ci": {
+    "ctags": {
+      "c": {
+        "baseline_cov_of_repolens": {
+          "ci_high": 0.846363,
+          "ci_low": 0.730253,
+          "n_repos": 5,
+          "sum_den": 5361,
+          "sum_num": 4445,
+          "value": 0.829136
+        },
+        "jaccard": {
+          "ci_high": 0.681638,
+          "ci_low": 0.579327,
+          "n_repos": 5,
+          "sum_den": 7423,
+          "sum_num": 4445,
+          "value": 0.598814
+        },
+        "repolens_cov_of_baseline": {
+          "ci_high": 0.863248,
+          "ci_low": 0.650477,
+          "n_repos": 5,
+          "sum_den": 6507,
+          "sum_num": 4445,
+          "value": 0.68311
+        }
+      },
+      "cpp": {
+        "baseline_cov_of_repolens": {
+          "ci_high": 0.798917,
+          "ci_low": 0.650172,
+          "n_repos": 5,
+          "sum_den": 29545,
+          "sum_num": 22563,
+          "value": 0.763683
+        },
+        "jaccard": {
+          "ci_high": 0.591257,
+          "ci_low": 0.418446,
+          "n_repos": 5,
+          "sum_den": 41714,
+          "sum_num": 22563,
+          "value": 0.540898
+        },
+        "repolens_cov_of_baseline": {
+          "ci_high": 0.700369,
+          "ci_low": 0.559742,
+          "n_repos": 5,
+          "sum_den": 34732,
+          "sum_num": 22563,
+          "value": 0.649631
+        }
+      },
+      "go": {
+        "baseline_cov_of_repolens": {
+          "ci_high": 0.94968,
+          "ci_low": 0.90093,
+          "n_repos": 6,
+          "sum_den": 6292,
+          "sum_num": 5830,
+          "value": 0.926573
+        },
+        "jaccard": {
+          "ci_high": 0.836611,
+          "ci_low": 0.778447,
+          "n_repos": 6,
+          "sum_den": 7238,
+          "sum_num": 5830,
+          "value": 0.805471
+        },
+        "repolens_cov_of_baseline": {
+          "ci_high": 0.880641,
+          "ci_low": 0.840683,
+          "n_repos": 6,
+          "sum_den": 6776,
+          "sum_num": 5830,
+          "value": 0.86039
+        }
+      },
+      "java": {
+        "baseline_cov_of_repolens": {
+          "ci_high": 0.940318,
+          "ci_low": 0.786904,
+          "n_repos": 6,
+          "sum_den": 20725,
+          "sum_num": 17477,
+          "value": 0.843281
+        },
+        "jaccard": {
+          "ci_high": 0.934116,
+          "ci_low": 0.60176,
+          "n_repos": 6,
+          "sum_den": 25225,
+          "sum_num": 17477,
+          "value": 0.692844
+        },
+        "repolens_cov_of_baseline": {
+          "ci_high": 0.995117,
+          "ci_low": 0.705806,
+          "n_repos": 6,
+          "sum_den": 21977,
+          "sum_num": 17477,
+          "value": 0.79524
+        }
+      },
+      "javascript": {
+        "baseline_cov_of_repolens": {
+          "ci_high": 0.833147,
+          "ci_low": 0.670848,
+          "n_repos": 7,
+          "sum_den": 2992,
+          "sum_num": 2287,
+          "value": 0.764372
+        },
+        "jaccard": {
+          "ci_high": 0.552008,
+          "ci_low": 0.105617,
+          "n_repos": 7,
+          "sum_den": 9283,
+          "sum_num": 2287,
+          "value": 0.246364
+        },
+        "repolens_cov_of_baseline": {
+          "ci_high": 0.687332,
+          "ci_low": 0.108053,
+          "n_repos": 7,
+          "sum_den": 8578,
+          "sum_num": 2287,
+          "value": 0.266612
+        }
+      },
+      "python": {
+        "baseline_cov_of_repolens": {
+          "ci_high": 1.0,
+          "ci_low": 0.977035,
+          "n_repos": 7,
+          "sum_den": 18339,
+          "sum_num": 18234,
+          "value": 0.994274
+        },
+        "jaccard": {
+          "ci_high": 0.999771,
+          "ci_low": 0.976588,
+          "n_repos": 7,
+          "sum_den": 18346,
+          "sum_num": 18234,
+          "value": 0.993895
+        },
+        "repolens_cov_of_baseline": {
+          "ci_high": 0.999921,
+          "ci_low": 0.999449,
+          "n_repos": 7,
+          "sum_den": 18241,
+          "sum_num": 18234,
+          "value": 0.999616
+        }
+      },
+      "typescript": {
+        "baseline_cov_of_repolens": {
+          "ci_high": 0.638078,
+          "ci_low": 0.204639,
+          "n_repos": 6,
+          "sum_den": 8500,
+          "sum_num": 3896,
+          "value": 0.458353
+        },
+        "jaccard": {
+          "ci_high": 0.603594,
+          "ci_low": 0.200806,
+          "n_repos": 6,
+          "sum_den": 8906,
+          "sum_num": 3896,
+          "value": 0.437458
+        },
+        "repolens_cov_of_baseline": {
+          "ci_high": 0.951392,
+          "ci_low": 0.877882,
+          "n_repos": 6,
+          "sum_den": 4302,
+          "sum_num": 3896,
+          "value": 0.905625
+        }
+      }
+    },
+    "python_ast_oracle": {
+      "python": {
+        "baseline_cov_of_repolens": {
+          "ci_high": 0.998361,
+          "ci_low": 0.975523,
+          "n_repos": 7,
+          "sum_den": 18339,
+          "sum_num": 18181,
+          "value": 0.991384
+        },
+        "jaccard": {
+          "ci_high": 0.998382,
+          "ci_low": 0.974776,
+          "n_repos": 7,
+          "sum_den": 18339,
+          "sum_num": 18181,
+          "value": 0.991384
+        },
+        "repolens_cov_of_baseline": {
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "n_repos": 7,
+          "sum_den": 18181,
+          "sum_num": 18181,
+          "value": 1.0
+        }
+      }
+    },
+    "ripgrep": {
+      "c": {
+        "baseline_cov_of_repolens": {
+          "ci_high": 0.058342,
+          "ci_low": 0.029858,
+          "n_repos": 5,
+          "sum_den": 5361,
+          "sum_num": 186,
+          "value": 0.034695
+        },
+        "jaccard": {
+          "ci_high": 0.059952,
+          "ci_low": 0.025278,
+          "n_repos": 5,
+          "sum_den": 6372,
+          "sum_num": 186,
+          "value": 0.02919
+        },
+        "repolens_cov_of_baseline": {
+          "ci_high": 0.666667,
+          "ci_low": 0.117719,
+          "n_repos": 5,
+          "sum_den": 1197,
+          "sum_num": 186,
+          "value": 0.155388
+        }
+      },
+      "cpp": {
+        "baseline_cov_of_repolens": {
+          "ci_high": 0.166134,
+          "ci_low": 0.130845,
+          "n_repos": 5,
+          "sum_den": 29545,
+          "sum_num": 4597,
+          "value": 0.155593
+        },
+        "jaccard": {
+          "ci_high": 0.162539,
+          "ci_low": 0.125975,
+          "n_repos": 5,
+          "sum_den": 30382,
+          "sum_num": 4597,
+          "value": 0.151307
+        },
+        "repolens_cov_of_baseline": {
+          "ci_high": 0.919832,
+          "ci_low": 0.756757,
+          "n_repos": 5,
+          "sum_den": 5434,
+          "sum_num": 4597,
+          "value": 0.84597
+        }
+      },
+      "go": {
+        "baseline_cov_of_repolens": {
+          "ci_high": 0.979422,
+          "ci_low": 0.948017,
+          "n_repos": 6,
+          "sum_den": 6292,
+          "sum_num": 6069,
+          "value": 0.964558
+        },
+        "jaccard": {
+          "ci_high": 0.971151,
+          "ci_low": 0.946069,
+          "n_repos": 6,
+          "sum_den": 6321,
+          "sum_num": 6069,
+          "value": 0.960133
+        },
+        "repolens_cov_of_baseline": {
+          "ci_high": 0.999098,
+          "ci_low": 0.990478,
+          "n_repos": 6,
+          "sum_den": 6098,
+          "sum_num": 6069,
+          "value": 0.995244
+        }
+      },
+      "java": {
+        "baseline_cov_of_repolens": {
+          "ci_high": 0.170299,
+          "ci_low": 0.010255,
+          "n_repos": 6,
+          "sum_den": 20725,
+          "sum_num": 2087,
+          "value": 0.1007
+        },
+        "jaccard": {
+          "ci_high": 0.16968,
+          "ci_low": 0.010199,
+          "n_repos": 6,
+          "sum_den": 20758,
+          "sum_num": 2087,
+          "value": 0.10054
+        },
+        "repolens_cov_of_baseline": {
+          "ci_high": 1.061611,
+          "ci_low": 0.977778,
+          "n_repos": 6,
+          "sum_den": 2120,
+          "sum_num": 2087,
+          "value": 0.984434
+        }
+      },
+      "javascript": {
+        "baseline_cov_of_repolens": {
+          "ci_high": 0.504425,
+          "ci_low": 0.293725,
+          "n_repos": 7,
+          "sum_den": 2992,
+          "sum_num": 1045,
+          "value": 0.349265
+        },
+        "jaccard": {
+          "ci_high": 0.488939,
+          "ci_low": 0.27451,
+          "n_repos": 7,
+          "sum_den": 3131,
+          "sum_num": 1045,
+          "value": 0.333759
+        },
+        "repolens_cov_of_baseline": {
+          "ci_high": 0.979505,
+          "ci_low": 0.803091,
+          "n_repos": 7,
+          "sum_den": 1184,
+          "sum_num": 1045,
+          "value": 0.882601
+        }
+      },
+      "python": {
+        "baseline_cov_of_repolens": {
+          "ci_high": 1.0,
+          "ci_low": 0.997119,
+          "n_repos": 7,
+          "sum_den": 18339,
+          "sum_num": 18309,
+          "value": 0.998364
+        },
+        "jaccard": {
+          "ci_high": 0.996184,
+          "ci_low": 0.976462,
+          "n_repos": 7,
+          "sum_den": 18529,
+          "sum_num": 18309,
+          "value": 0.988127
+        },
+        "repolens_cov_of_baseline": {
+          "ci_high": 0.996246,
+          "ci_low": 0.979029,
+          "n_repos": 7,
+          "sum_den": 18499,
+          "sum_num": 18309,
+          "value": 0.989729
+        }
+      },
+      "typescript": {
+        "baseline_cov_of_repolens": {
+          "ci_high": 0.593161,
+          "ci_low": 0.183908,
+          "n_repos": 6,
+          "sum_den": 8500,
+          "sum_num": 3585,
+          "value": 0.421765
+        },
+        "jaccard": {
+          "ci_high": 0.481648,
+          "ci_low": 0.135057,
+          "n_repos": 6,
+          "sum_den": 11067,
+          "sum_num": 3585,
+          "value": 0.323936
+        },
+        "repolens_cov_of_baseline": {
+          "ci_high": 0.755952,
+          "ci_low": 0.335314,
+          "n_repos": 6,
+          "sum_den": 6152,
+          "sum_num": 3585,
+          "value": 0.582737
+        }
+      }
+    },
+    "tree_sitter_tags": {
+      "c": {
+        "baseline_cov_of_repolens": {
+          "ci_high": 0.844139,
+          "ci_low": 0.735123,
+          "n_repos": 5,
+          "sum_den": 5361,
+          "sum_num": 4432,
+          "value": 0.826711
+        },
+        "jaccard": {
+          "ci_high": 0.791523,
+          "ci_low": 0.535027,
+          "n_repos": 5,
+          "sum_den": 7723,
+          "sum_num": 4432,
+          "value": 0.57387
+        },
+        "repolens_cov_of_baseline": {
+          "ci_high": 0.959732,
+          "ci_low": 0.597004,
+          "n_repos": 5,
+          "sum_den": 6794,
+          "sum_num": 4432,
+          "value": 0.65234
+        }
+      },
+      "cpp": {
+        "baseline_cov_of_repolens": {
+          "ci_high": 0.930802,
+          "ci_low": 0.847225,
+          "n_repos": 5,
+          "sum_den": 29545,
+          "sum_num": 26807,
+          "value": 0.907328
+        },
+        "jaccard": {
+          "ci_high": 0.862628,
+          "ci_low": 0.779178,
+          "n_repos": 5,
+          "sum_den": 32001,
+          "sum_num": 26807,
+          "value": 0.837693
+        },
+        "repolens_cov_of_baseline": {
+          "ci_high": 0.924976,
+          "ci_low": 0.89493,
+          "n_repos": 5,
+          "sum_den": 29263,
+          "sum_num": 26807,
+          "value": 0.916071
+        }
+      },
+      "go": {
+        "baseline_cov_of_repolens": {
+          "ci_high": 0.891714,
+          "ci_low": 0.818415,
+          "n_repos": 6,
+          "sum_den": 6292,
+          "sum_num": 5368,
+          "value": 0.853147
+        },
+        "jaccard": {
+          "ci_high": 0.893052,
+          "ci_low": 0.818976,
+          "n_repos": 6,
+          "sum_den": 6290,
+          "sum_num": 5368,
+          "value": 0.853418
+        },
+        "repolens_cov_of_baseline": {
+          "ci_high": 1.000991,
+          "ci_low": 1.0,
+          "n_repos": 6,
+          "sum_den": 5366,
+          "sum_num": 5368,
+          "value": 1.000373
+        }
+      },
+      "java": {
+        "baseline_cov_of_repolens": {
+          "ci_high": 0.996053,
+          "ci_low": 0.985836,
+          "n_repos": 6,
+          "sum_den": 20725,
+          "sum_num": 20494,
+          "value": 0.988854
+        },
+        "jaccard": {
+          "ci_high": 0.997189,
+          "ci_low": 0.987419,
+          "n_repos": 6,
+          "sum_den": 20671,
+          "sum_num": 20494,
+          "value": 0.991437
+        },
+        "repolens_cov_of_baseline": {
+          "ci_high": 1.008054,
+          "ci_low": 1.0,
+          "n_repos": 6,
+          "sum_den": 20440,
+          "sum_num": 20494,
+          "value": 1.002642
+        }
+      },
+      "javascript": {
+        "baseline_cov_of_repolens": {
+          "ci_high": 0.933377,
+          "ci_low": 0.709933,
+          "n_repos": 7,
+          "sum_den": 2992,
+          "sum_num": 2394,
+          "value": 0.800134
+        },
+        "jaccard": {
+          "ci_high": 0.933605,
+          "ci_low": 0.709933,
+          "n_repos": 7,
+          "sum_den": 2992,
+          "sum_num": 2394,
+          "value": 0.800134
+        },
+        "repolens_cov_of_baseline": {
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "n_repos": 7,
+          "sum_den": 2394,
+          "sum_num": 2394,
+          "value": 1.0
+        }
+      },
+      "python": {
+        "baseline_cov_of_repolens": {
+          "ci_high": 1.0,
+          "ci_low": 0.999583,
+          "n_repos": 7,
+          "sum_den": 18339,
+          "sum_num": 18335,
+          "value": 0.999782
+        },
+        "jaccard": {
+          "ci_high": 1.0,
+          "ci_low": 0.999586,
+          "n_repos": 7,
+          "sum_den": 18339,
+          "sum_num": 18335,
+          "value": 0.999782
+        },
+        "repolens_cov_of_baseline": {
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "n_repos": 7,
+          "sum_den": 18335,
+          "sum_num": 18335,
+          "value": 1.0
+        }
+      },
+      "typescript": {
+        "baseline_cov_of_repolens": {
+          "ci_high": 0.803303,
+          "ci_low": 0.428005,
+          "n_repos": 6,
+          "sum_den": 8500,
+          "sum_num": 5665,
+          "value": 0.666471
+        },
+        "jaccard": {
+          "ci_high": 0.802877,
+          "ci_low": 0.424849,
+          "n_repos": 6,
+          "sum_den": 8500,
+          "sum_num": 5665,
+          "value": 0.666471
+        },
+        "repolens_cov_of_baseline": {
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "n_repos": 6,
+          "sum_den": 5665,
+          "sum_num": 5665,
+          "value": 1.0
+        }
+      }
+    }
+  },
+  "symbol_parity_overall_ci": {
+    "ctags": {
+      "baseline_cov_of_repolens": {
+        "ci_high": 0.869074,
+        "ci_low": 0.75647,
+        "n_repos": 42,
+        "sum_den": 91754,
+        "sum_num": 74732,
+        "value": 0.814482
+      },
+      "jaccard": {
+        "ci_high": 0.723092,
+        "ci_low": 0.55666,
+        "n_repos": 42,
+        "sum_den": 118135,
+        "sum_num": 74732,
+        "value": 0.632598
+      },
+      "repolens_cov_of_baseline": {
+        "ci_high": 0.82727,
+        "ci_low": 0.65643,
+        "n_repos": 42,
+        "sum_den": 101113,
+        "sum_num": 74732,
+        "value": 0.739094
+      }
+    },
+    "python_ast_oracle": {
+      "baseline_cov_of_repolens": {
+        "ci_high": 0.998381,
+        "ci_low": 0.975102,
+        "n_repos": 7,
+        "sum_den": 18339,
+        "sum_num": 18181,
+        "value": 0.991384
+      },
+      "jaccard": {
+        "ci_high": 0.998381,
+        "ci_low": 0.97534,
+        "n_repos": 7,
+        "sum_den": 18339,
+        "sum_num": 18181,
+        "value": 0.991384
+      },
+      "repolens_cov_of_baseline": {
+        "ci_high": 1.0,
+        "ci_low": 1.0,
+        "n_repos": 7,
+        "sum_den": 18181,
+        "sum_num": 18181,
+        "value": 1.0
+      }
+    },
+    "ripgrep": {
+      "baseline_cov_of_repolens": {
+        "ci_high": 0.56714,
+        "ci_low": 0.256041,
+        "n_repos": 42,
+        "sum_den": 91754,
+        "sum_num": 35878,
+        "value": 0.391024
+      },
+      "jaccard": {
+        "ci_high": 0.538057,
+        "ci_low": 0.243399,
+        "n_repos": 42,
+        "sum_den": 96560,
+        "sum_num": 35878,
+        "value": 0.371562
+      },
+      "repolens_cov_of_baseline": {
+        "ci_high": 0.952692,
+        "ci_low": 0.779692,
+        "n_repos": 42,
+        "sum_den": 40684,
+        "sum_num": 35878,
+        "value": 0.88187
+      }
+    },
+    "tree_sitter_tags": {
+      "baseline_cov_of_repolens": {
+        "ci_high": 0.942852,
+        "ci_low": 0.860358,
+        "n_repos": 42,
+        "sum_den": 91754,
+        "sum_num": 83495,
+        "value": 0.909988
+      },
+      "jaccard": {
+        "ci_high": 0.9211,
+        "ci_low": 0.796699,
+        "n_repos": 42,
+        "sum_den": 96516,
+        "sum_num": 83495,
+        "value": 0.86509
+      },
+      "repolens_cov_of_baseline": {
+        "ci_high": 0.987219,
+        "ci_low": 0.891481,
+        "n_repos": 42,
+        "sum_den": 88257,
+        "sum_num": 83495,
+        "value": 0.946044
+      }
+    }
+  },
+  "tests_corpus_42": {
+    "by_language": {
+      "c": {
+        "resolved": 4141
+      },
+      "cpp": {
+        "resolved": 3602
+      },
+      "go": {
+        "resolved": 5009
+      },
+      "java": {
+        "resolved": 22773
+      },
+      "javascript": {
+        "resolved": 2139
+      },
+      "python": {
+        "resolved": 80171
+      },
+      "typescript": {
+        "resolved": 23743
+      }
+    },
+    "total_tests": 141578
+  }
+}

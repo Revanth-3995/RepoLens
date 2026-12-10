@@ -1,0 +1,159 @@
+version: "1.0.0"
+status: draft-needs-review
+reviewed_by: []
+rules:
+  - id: DEP-001
+    title: "Circular import cycle (SCC)"
+    category: dependency
+    severity: major
+    confidence: high
+    languages: [python, javascript, typescript, java, go, c, cpp]
+    detector: { kind: import_cycles }
+    why_it_matters: "Mutual imports between files create initialization-order bugs and tight coupling."
+    how_to_improve: "Extract shared interfaces/types into a lower-level module so dependencies form a DAG."
+    interview_angle: "How do you break a circular dependency between two modules?"
+    false_positive_notes: "Type-only `TYPE_CHECKING` imports in Python remain static dependencies."
+    concepts: [solid-principles, monolith-vs-microservices]
+
+  - id: DEP-002
+    title: "Upward layer dependency"
+    category: dependency
+    severity: minor
+    confidence: medium
+    languages: [python, javascript, typescript, java, go, c, cpp]
+    detector: { kind: upward_layer_dep }
+    why_it_matters: "Data or domain modules importing API/presentation modules invert clean layering."
+    how_to_improve: "Depend on abstractions/interfaces or pass data DTOs down from the handler."
+    interview_angle: "Why should data-access layers not depend on HTTP/controller layers?"
+    false_positive_notes: "Heuristic layer inference relies on file naming and framework imports."
+    concepts: [design-patterns, solid-principles]
+
+  - id: DEP-003
+    title: "Central hub function with no static tests"
+    category: dependency
+    severity: major
+    confidence: medium
+    languages: [python, javascript, typescript, java, go, c, cpp]
+    detector: { kind: untested_hub, min_callers: 3 }
+    why_it_matters: "A frequently called function without static test links carries high regression risk."
+    how_to_improve: "Add focused unit tests covering normal, boundary, and error paths."
+    interview_angle: "How do you prioritize which functions to test first in an untested codebase?"
+    false_positive_notes: "Static test links may miss dynamic test discovery or external integration tests."
+    concepts: [testing-pyramid]
+
+  - id: DEP-004
+    title: "High fan-in function without documentation"
+    category: dependency
+    severity: info
+    confidence: high
+    languages: [python, javascript, typescript, java, go, c, cpp]
+    detector: { kind: undocumented_hub, min_callers: 3 }
+    why_it_matters: "Core shared functions without docstrings force callers to read the implementation every time."
+    how_to_improve: "Document expected inputs, return values, and error contracts concisely."
+    interview_angle: "What belongs in a public function contract vs inline comments?"
+    false_positive_notes: "Self-explanatory one-line adapters may need minimal documentation."
+    concepts: [solid-principles]
+
+  - id: DEP-005
+    title: "Unused import candidate"
+    category: dependency
+    severity: info
+    confidence: medium
+    languages: [python, javascript, typescript, java, go]
+    detector: { kind: unused_import }
+    why_it_matters: "Unused imports add startup overhead and clutter module dependencies."
+    how_to_improve: "Remove unreferenced imports unless intentionally re-exported."
+    interview_angle: "Why can side-effect imports sometimes look unused to static checks?"
+    false_positive_notes: "Re-exports in `__init__.py` or side-effect registrations (e.g., DB drivers) may trigger."
+    concepts: [git-workflows]
+
+  - id: DEP-006
+    title: "Dead-code candidate (no resolved callers found)"
+    category: dependency
+    severity: info
+    confidence: low
+    languages: [python, javascript, typescript, java, go, c, cpp]
+    detector: { kind: dead_candidates }
+    why_it_matters: "No resolved callers found; may be used dynamically, via reflection, or as an external library entry point."
+    how_to_improve: "Verify if the symbol is part of a public API or invoked dynamically before deleting."
+    interview_angle: "Why can static call graphs never prove a function is dead in dynamic languages?"
+    false_positive_notes: "Callbacks, framework routes, CLI commands, and library exports often have zero static callers."
+    concepts: [testing-pyramid]
+
+  - id: DEP-007
+    title: "Unreachable statement after return/raise/throw"
+    category: dependency
+    severity: minor
+    confidence: medium
+    languages: [python, javascript, typescript, java, go, c, cpp]
+    detector: { kind: unreachable_after_return }
+    why_it_matters: "Statements immediately following an unconditional return/raise inside the same block never run."
+    how_to_improve: "Remove dead trailing statements or fix the enclosing branch condition."
+    interview_angle: "How do static analyzers detect unreachable code?"
+    false_positive_notes: "Function hoisting in JS or labelled blocks may look similar."
+    concepts: [testing-pyramid]
+
+  - id: ERR-001
+    title: "Bare except / catch-all clause"
+    category: error_handling
+    severity: major
+    confidence: high
+    languages: [python, javascript, typescript, java]
+    detector: { kind: line_regex, pattern: "^\\s*(?:except\\s*:|catch\\s*(?:\\(\\s*(?:Throwable|Exception|any)\\b|\\{\\s*\\}))" }
+    why_it_matters: "Catching every exception masks bugs, interrupts (`KeyboardInterrupt`), and unexpected failures."
+    how_to_improve: "Catch specific expected exception classes and let unexpected errors surface."
+    interview_angle: "Why is bare `except:` dangerous in production services?"
+    false_positive_notes: "Top-level daemon supervisor loops may catch broadly if they log and re-raise or exit."
+    concepts: [error-handling-retries]
+
+  - id: ERR-002
+    title: "Swallowed exception (empty or pass-only handler)"
+    category: error_handling
+    severity: major
+    confidence: medium
+    languages: [python, javascript, typescript, java]
+    detector: { kind: empty_catch_except }
+    why_it_matters: "Silently ignoring errors hides failures and corrupts downstream state."
+    how_to_improve: "Log the failure with context, return a typed error/fallback, or re-raise."
+    interview_angle: "When is suppressing an exception acceptable, and how should it be documented?"
+    false_positive_notes: "Best-effort cleanup (`unlink(missing_ok)`) is clearer with explicit API flags."
+    concepts: [error-handling-retries, observability]
+
+  - id: ERR-003
+    title: "Generic Exception raised directly"
+    category: error_handling
+    severity: info
+    confidence: high
+    languages: [python, javascript, typescript, java]
+    detector: { kind: line_regex, pattern: "\\b(?:raise\\s+Exception\\(|throw\\s+new\\s+(?:Error|Exception)\\()" }
+    why_it_matters: "Raising untyped base exceptions prevents callers from handling specific failure modes cleanly."
+    how_to_improve: "Define or raise domain-specific exception/error types."
+    interview_angle: "How do custom error hierarchies improve API error handling?"
+    false_positive_notes: "Small prototypes or internal scripts often use base Error/Exception."
+    concepts: [error-handling-retries, http-rest]
+
+  - id: ERR-004
+    title: "Resource opened without context manager / try-with-resources"
+    category: error_handling
+    severity: minor
+    confidence: medium
+    languages: [python, java]
+    detector: { kind: resource_without_cleanup }
+    why_it_matters: "File handles or streams opened without `with` / `try-with-resources` leak on exceptions."
+    how_to_improve: "Wrap resource acquisition in `with open(...)` (Python) or `try (...)` (Java)."
+    interview_angle: "How do RAII, `with`, and `defer` guarantee cleanup on exceptions?"
+    false_positive_notes: "Factories returning an open stream to a caller intentionally omit local `with`."
+    concepts: [error-handling-retries]
+
+  - id: ERR-005
+    title: "Unused function parameter"
+    category: dependency
+    severity: info
+    confidence: medium
+    languages: [python, javascript, typescript, java, go]
+    detector: { kind: unused_param }
+    why_it_matters: "Unused parameters confuse callers unless required by an interface signature."
+    how_to_improve: "Prefix intentionally unused parameters with `_` (or remove if not part of an interface)."
+    interview_angle: "When should you keep an unused parameter with `_` vs remove it?"
+    false_positive_notes: "Interface implementations and framework callbacks often mandate fixed signatures."
+    concepts: [solid-principles]

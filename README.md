@@ -3,7 +3,7 @@
 **RepoLens** is a deterministic, fully offline polyglot static code analysis, retrieval, and evidence-backed comprehension engine that turns any codebase (git repository, folder, or single file) into a typed SQLite knowledge graph.
 
 - **Zero LLMs anywhere:** retrieval, ranking, comprehension cards, and evidence statements use deterministic graph algorithms and fixed templates (`EXTRACTED_FACT` vs `STATIC_INFERENCE`).
-- **Zero runtime network calls:** all tree-sitter grammars, templates, UI assets, and optional local dense models run offline.
+- **Zero runtime network calls in core analysis/Q&A:** all tree-sitter grammars, templates, UI assets, and optional local dense models run offline. Optional GitHub repository import in the product UI runs only when explicitly clicked (disabled via `repolens ui --offline` or `REPOLENS_OFFLINE=1`).
 - **Zero execution of analyzed code:** never imports, compiles, or runs target test suites.
 - **Reproducible by construction:** identical inputs and options yield identical `graph_hash`, rankings, evidence bundles, and feature hashes (`FEATURE_VERSION = 1.0.2`, SHA-256 prefix `81860d5e8db45b9e`).
 
@@ -19,10 +19,15 @@ uv sync --extra ui --extra rank --extra eval
 uv run repolens doctor
 uv run repolens version --verbose
 
-# Launch the interactive offline demo (tiny bundled multi-language sample repo)
+# Launch the product UI Landing page (upload / local folder / optional GitHub / demo)
+uv run repolens ui
+
+# Or launch strictly offline (disables GitHub import) or open a project directly
+uv run repolens ui --offline
+uv run repolens ui --path path/to/repo
 uv run repolens demo
 
-# Or index your own codebase and browse locally at http://127.0.0.1:8765
+# Or index from CLI and browse directly
 uv run repolens index path/to/repo --out .repolens --providers native
 uv run repolens ui .repolens
 ```
@@ -65,6 +70,9 @@ uv run repolens evidence bundle --db .repolens/repolens.db --query "authorize re
   - `O17` Evidence Engine (`src/repolens/evidence/`) validated against JSON Schema v1.0.0.
   - `O18` E8 Evidence-Validity Audit (`repolens audit sample|pack|score`) generating offline blind HTML + JSONL dual-auditor packs on `TRAINVAL` OOF bundles only.
   - Machine-generated paper macros & claim checks (`repolens paper numbers`, `repolens paper check`) in `paper/`.
+
+- **Phase 6 (Product UI & Deterministic Q&A Workspace):**
+  - Landing page (`repolens ui` with zero args), three intake pipelines (Upload folder/zip, Local folder/file in-place, optional click-triggered GitHub public/private import), background job progress screen, and deterministic rule-and-template Q&A workspace (`src/repolens/ask/`, `/api/v1/*`, zero LLMs). See [`docs/UI_GUIDE.md`](docs/UI_GUIDE.md), [`docs/UI_API.md`](docs/UI_API.md), and [`docs/SECURITY.md`](docs/SECURITY.md).
 
 See [`REPRODUCE.md`](REPRODUCE.md) for offline reproduction steps (`make repro-small`, `make all-checks`, `repolens release build`).
 
