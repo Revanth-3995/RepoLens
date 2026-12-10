@@ -2057,7 +2057,11 @@
 
     el("btn-try-demo").addEventListener("click", async () => {
       const res = await apiFetch("/api/v1/projects/demo", { method: "POST" });
-      startJobMonitor(res.project, res.job);
+      if (res && res.job) {
+        startJobMonitor(res.project, res.job);
+      } else if (res && res.project) {
+        await openProject(res.project.id);
+      }
     });
     el("btn-clear-projects").addEventListener("click", async () => {
       await apiFetch("/api/v1/projects/clear", { method: "POST" });
@@ -2349,11 +2353,16 @@
     });
 
     if (reqDemo) {
-      setView("landing", { replace: true });
       try {
         const res = await apiFetch("/api/v1/projects/demo", { method: "POST" });
-        if (res && res.project && res.job) {
-          startJobMonitor(res.project, res.job, { autoTab: reqTab || "overview" });
+        if (res && res.project) {
+          if (res.job) {
+            setView("landing", { replace: true });
+            startJobMonitor(res.project, res.job, { autoTab: reqTab || "overview" });
+            return;
+          }
+          await openProject(res.project.id, { replace: true });
+          switchWorkspaceTab(reqTab || "overview", { replace: true });
           return;
         }
       } catch (_err) {

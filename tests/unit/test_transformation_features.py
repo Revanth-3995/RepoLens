@@ -357,7 +357,9 @@ def test_public_website_studio_docs_and_github_routes(tmp_path: Path) -> None:
 
     r_root = tc.get("/")
     assert r_root.status_code == 200
-    assert "Your codebase is more than a collection of files" in r_root.text
+    assert "Your codebase has a story." in r_root.text
+    assert 'id="hero-system-svg"' in r_root.text
+    assert 'id="showcase"' in r_root.text
     assert "repolens-csrf" in r_root.text
     assert not re.search(r"https?://", r_root.text)
 

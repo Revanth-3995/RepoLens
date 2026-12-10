@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="repolens-csrf" content="__REPOLENS_CSRF__" />
   <meta name="repolens-config" content="__REPOLENS_CONFIG__" />
-  <title>RepoLens — Understand Your Entire Codebase. Offline. Deterministic.</title>
+  <title>RepoLens — Codebase Intelligence for Developers</title>
   <script src="/static/theme.js"></script>
   <link rel="stylesheet" href="/static/tokens.css" />
   <link rel="stylesheet" href="/static/website.css" />
 </head>
 <body class="site-body">
-  <a class="skip-link" href="#main-content">Skip to content</a>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- SECTION 1 — STICKY NAVIGATION BAR -->
+  <!-- 1. NAVIGATION BAR -->
   <header class="site-header" id="top">
     <nav class="site-nav container" aria-label="Primary Navigation">
       <a class="brand-lockup" href="/" aria-label="RepoLens Home">
@@ -27,14 +27,11 @@
           </svg>
         </span>
         <span class="brand-name">RepoLens</span>
-        <span class="brand-tag">Offline AST</span>
       </a>
 
       <ul class="nav-links" id="desktop-nav-links">
-        <li><a class="nav-link" href="#product" data-nav="product">Product</a></li>
-        <li><a class="nav-link" href="#features" data-nav="features">Features</a></li>
+        <li><a class="nav-link" href="#showcase" data-nav="showcase">Product</a></li>
         <li><a class="nav-link" href="#how-it-works" data-nav="how-it-works">How It Works</a></li>
-        <li><a class="nav-link" href="#architecture" data-nav="architecture">Architecture</a></li>
         <li><a class="nav-link" href="#compare" data-nav="compare">Compare</a></li>
         <li><a class="nav-link" href="/docs">Documentation</a></li>
       </ul>
@@ -58,10 +55,8 @@
     </nav>
 
     <div id="mobile-nav-drawer" class="mobile-drawer hidden" aria-label="Mobile Navigation">
-      <a class="mobile-link" href="#product">Product</a>
-      <a class="mobile-link" href="#features">Features</a>
+      <a class="mobile-link" href="#showcase">Product</a>
       <a class="mobile-link" href="#how-it-works">How It Works</a>
-      <a class="mobile-link" href="#architecture">Architecture</a>
       <a class="mobile-link" href="#compare">Compare</a>
       <a class="mobile-link" href="/docs">Documentation</a>
       <div class="mobile-drawer-ctas">
@@ -71,992 +66,508 @@
   </header>
 
   <main id="main-content">
-    <!-- SECTION 2 — HERO -->
+    <!-- SECTION 1 — HERO -->
     <section class="hero-section">
       <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="hero-spotlight" aria-hidden="true"></div>
+
       <div class="container hero-grid">
         <div class="hero-copy">
           <div class="eyebrow">
             <span class="eyebrow-dot" aria-hidden="true"></span>
-            <code>CODEBASE INTELLIGENCE · OFFLINE-FIRST · DEVELOPER-FOCUSED</code>
+            <span>CODEBASE INTELLIGENCE FOR DEVELOPERS</span>
           </div>
+
           <h1 class="hero-title">
-            Your codebase is more than a collection of files.
-            <span class="hero-title-accent">Understand the whole system.</span>
+            Your codebase has a story.
+            <span class="hero-title-accent">Discover how everything connects.</span>
           </h1>
-          <p class="hero-tagline">
-            Understand your entire codebase. Not just the code you're looking at.
-          </p>
+
           <p class="hero-desc">
-            RepoLens transforms unfamiliar repositories into navigable, explainable engineering systems. Explore architecture, trace dependencies, generate documentation, investigate code changes, and uncover hidden relationships — all from one intelligent workspace.
+            RepoLens turns complex repositories into understandable systems. Explore architecture, uncover dependencies, find code context, and understand what your changes could affect — all in one workspace.
           </p>
 
           <div class="hero-cta-row">
             <a class="btn btn-primary btn-lg" href="/app?demo=1">
-              <span>Try Sample Demo</span>
-              <span aria-hidden="true">-&gt;</span>
+              <span>Explore RepoLens</span>
+              <span class="btn-arrow" aria-hidden="true">-&gt;</span>
             </a>
             <a class="btn btn-ghost btn-lg" href="#how-it-works">See how it works</a>
-            <a id="hero-active-studio-pill" class="studio-live-pill hidden" href="/app"></a>
           </div>
 
-          <ul class="trust-strip" aria-label="Core engineering guarantees">
-            <li class="trust-pill">
-              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><polyline points="3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span>Deterministic by default</span>
-            </li>
-            <li class="trust-pill">
-              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
-              <span>Works offline</span>
-            </li>
-            <li class="trust-pill">
-              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5" /><line x1="4" y1="4" x2="12" y2="12" stroke="currentColor" stroke-width="1.5" /></svg>
-              <span>No mandatory LLM</span>
-            </li>
-            <li class="trust-pill">
-              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.8l5 2v4c0 3.2-2.1 5.6-5 6.4-2.9-.8-5-3.2-5-6.4v-4l5-2z" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
-              <span>Repository stays under your control</span>
-            </li>
+          <a id="hero-active-studio-pill" class="studio-live-pill hidden" href="/app"></a>
+
+          <ul class="trust-strip" aria-label="Core principles">
+            <li>Offline-first</li>
+            <li>Deterministic by default</li>
+            <li>No mandatory AI</li>
+            <li>Built for developers</li>
           </ul>
         </div>
 
-        <!-- Living Custom SVG System Visualization -->
-        <div class="hero-visual-card">
-          <div class="visual-card-header">
-            <span class="dot-status"></span>
-            <span class="visual-header-title">Live Repository Intelligence Graph</span>
-            <span class="visual-header-hint">Hover or click any capability node</span>
-          </div>
+        <!-- Custom Interactive Codebase Constellation -->
+        <div class="hero-visual-panel" aria-label="Interactive repository constellation">
+          <div class="hero-canvas-frame">
+            <div class="hero-canvas-chrome">
+              <span class="chrome-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="chrome-label">System Map · Interactive</span>
+              <span class="chrome-badge">Hover any node</span>
+            </div>
 
-          <div class="hero-svg-wrap">
-            <svg id="hero-system-svg" class="hero-svg" viewBox="0 0 540 430" role="img" aria-label="Interactive diagram showing a central repository knowledge graph connected to architecture map, dependency graph, documentation, source files, impact analysis, and hybrid search">
-              <!-- Ambient rings -->
-              <circle cx="270" cy="215" r="95" class="hero-orbit-ring" />
-              <circle cx="270" cy="215" r="165" class="hero-orbit-ring hero-orbit-outer" />
+            <svg id="hero-system-svg" class="hero-svg" viewBox="0 0 560 420" role="img" aria-label="Central repository hub connected to Source Files, Architecture, Dependencies, Documentation, Change Impact, and Code Search">
+              <defs>
+                <radialGradient id="heroHubGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="currentColor" stop-opacity="0.28" />
+                  <stop offset="100%" stop-color="currentColor" stop-opacity="0" />
+                </radialGradient>
+              </defs>
 
-              <!-- Cross-links between satellites -->
-              <path d="M128 96 Q270 120 412 96" class="hero-sub-edge" />
-              <path d="M82 215 Q175 180 270 215" class="hero-edge-line" data-node-edge="files" />
-              <path d="M458 215 Q365 180 270 215" class="hero-edge-line" data-node-edge="impact" />
-              <path d="M128 96 Q195 162 270 215" class="hero-edge-line hero-pulse-path" data-node-edge="arch" />
-              <path d="M412 96 Q345 162 270 215" class="hero-edge-line hero-pulse-path" data-node-edge="deps" />
-              <path d="M128 334 Q195 268 270 215" class="hero-edge-line hero-pulse-path" data-node-edge="docs" />
-              <path d="M412 334 Q345 268 270 215" class="hero-edge-line hero-pulse-path" data-node-edge="search" />
-              <path d="M128 334 Q270 368 412 334" class="hero-sub-edge" />
-              <path d="M412 96 Q448 155 458 215" class="hero-sub-edge" />
+              <!-- Subtle concentric orbital guides -->
+              <circle cx="280" cy="210" r="88" class="orbit-ring" />
+              <circle cx="280" cy="210" r="168" class="orbit-ring orbit-ring-outer" />
 
-              <!-- Central Core Node -->
-              <g class="hero-core-group" data-hero-node="core" tabindex="0">
-                <circle cx="270" cy="215" r="56" class="hero-core-glow" />
-                <circle cx="270" cy="215" r="46" class="hero-core-circle" />
-                <text x="270" y="207" text-anchor="middle" class="hero-core-kicker">SQLITE v3</text>
-                <text x="270" y="224" text-anchor="middle" class="hero-core-label">GraphIR Core</text>
-                <text x="270" y="239" text-anchor="middle" class="hero-core-sub">7-Lang AST</text>
+              <!-- Cross-links between capabilities -->
+              <path d="M116 112 Q280 78 444 112" class="hero-link-dim" data-link="source arch" />
+              <path d="M116 308 Q280 342 444 308" class="hero-link-dim" data-link="deps docs" />
+              <path d="M90 210 Q100 156 116 112" class="hero-link-dim" data-link="source impact" />
+              <path d="M470 210 Q460 264 444 308" class="hero-link-dim" data-link="arch docs search" />
+
+              <!-- Primary spokes from Central Repository -->
+              <path d="M280 210 Q188 156 116 112" class="hero-link" data-link="core source" />
+              <path d="M280 210 Q372 156 444 112" class="hero-link" data-link="core arch" />
+              <path d="M280 210 Q182 210 90 210" class="hero-link" data-link="core impact" />
+              <path d="M280 210 Q378 210 470 210" class="hero-link" data-link="core search" />
+              <path d="M280 210 Q188 264 116 308" class="hero-link" data-link="core deps" />
+              <path d="M280 210 Q372 264 444 308" class="hero-link" data-link="core docs" />
+
+              <!-- Central Hub Node -->
+              <g class="hero-node hero-node-core is-selected" data-node="core" tabindex="0" role="button" aria-label="Central Repository Hub">
+                <circle cx="280" cy="210" r="62" class="node-core-halo" />
+                <circle cx="280" cy="210" r="47" class="node-core-circle" />
+                <text x="280" y="206" text-anchor="middle" class="node-core-title">Repository</text>
+                <text x="280" y="222" text-anchor="middle" class="node-core-sub">Connected Map</text>
               </g>
 
-              <!-- 6 Connected Nodes -->
-              <g class="hero-sat-node is-active" data-hero-node="arch" tabindex="0">
-                <rect x="44" y="64" width="166" height="58" rx="12" class="hero-sat-box" />
-                <text x="60" y="88" class="hero-sat-title">Architecture Map</text>
-                <text x="60" y="106" class="hero-sat-sub">Layers · Flows · Artifacts</text>
+              <!-- Outer Node 1: Source Files -->
+              <g class="hero-node" data-node="source" tabindex="0" role="button" aria-label="Source Files">
+                <rect x="44" y="88" width="136" height="48" rx="10" class="node-pill" />
+                <circle cx="62" cy="112" r="4.5" class="node-dot dot-indigo" />
+                <text x="76" y="109" class="node-title">Source Files</text>
+                <text x="76" y="124" class="node-meta">Files, symbols &amp; blocks</text>
               </g>
 
-              <g class="hero-sat-node" data-hero-node="deps" tabindex="0">
-                <rect x="330" y="64" width="166" height="58" rx="12" class="hero-sat-box" />
-                <text x="346" y="88" class="hero-sat-title">Dependency Graph</text>
-                <text x="346" y="106" class="hero-sat-sub">Imports · Calls · Cycles</text>
+              <!-- Outer Node 2: Architecture -->
+              <g class="hero-node" data-node="arch" tabindex="0" role="button" aria-label="Architecture">
+                <rect x="380" y="88" width="136" height="48" rx="10" class="node-pill" />
+                <circle cx="398" cy="112" r="4.5" class="node-dot dot-cyan" />
+                <text x="412" y="109" class="node-title">Architecture</text>
+                <text x="412" y="124" class="node-meta">Layers &amp; request flows</text>
               </g>
 
-              <g class="hero-sat-node" data-hero-node="files" tabindex="0">
-                <rect x="14" y="186" width="136" height="58" rx="12" class="hero-sat-box" />
-                <text x="28" y="210" class="hero-sat-title">Source Files</text>
-                <text x="28" y="228" class="hero-sat-sub">Symbols · Line Spans</text>
+              <!-- Outer Node 3: Change Impact -->
+              <g class="hero-node" data-node="impact" tabindex="0" role="button" aria-label="Change Impact">
+                <rect x="16" y="186" width="140" height="48" rx="10" class="node-pill" />
+                <circle cx="34" cy="210" r="4.5" class="node-dot dot-amber" />
+                <text x="48" y="207" class="node-title">Change Impact</text>
+                <text x="48" y="222" class="node-meta">Risk &amp; affected callers</text>
               </g>
 
-              <g class="hero-sat-node" data-hero-node="impact" tabindex="0">
-                <rect x="390" y="186" width="136" height="58" rx="12" class="hero-sat-box" />
-                <text x="404" y="210" class="hero-sat-title">Impact Analysis</text>
-                <text x="404" y="228" class="hero-sat-sub">Downstream Dependents</text>
+              <!-- Outer Node 4: Code Search -->
+              <g class="hero-node" data-node="search" tabindex="0" role="button" aria-label="Code Search">
+                <rect x="404" y="186" width="140" height="48" rx="10" class="node-pill" />
+                <circle cx="422" cy="210" r="4.5" class="node-dot dot-cyan" />
+                <text x="436" y="207" class="node-title">Code Search</text>
+                <text x="436" y="222" class="node-meta">Context &amp; evidence</text>
               </g>
 
-              <g class="hero-sat-node" data-hero-node="docs" tabindex="0">
-                <rect x="44" y="308" width="166" height="58" rx="12" class="hero-sat-box" />
-                <text x="60" y="332" class="hero-sat-title">Repository Docs</text>
-                <text x="60" y="350" class="hero-sat-sub">Modules · Change Scan</text>
+              <!-- Outer Node 5: Dependencies -->
+              <g class="hero-node" data-node="deps" tabindex="0" role="button" aria-label="Dependencies">
+                <rect x="44" y="284" width="136" height="48" rx="10" class="node-pill" />
+                <circle cx="62" cy="308" r="4.5" class="node-dot dot-indigo" />
+                <text x="76" y="305" class="node-title">Dependencies</text>
+                <text x="76" y="320" class="node-meta">Imports &amp; call chains</text>
               </g>
 
-              <g class="hero-sat-node" data-hero-node="search" tabindex="0">
-                <rect x="330" y="308" width="166" height="58" rx="12" class="hero-sat-box" />
-                <text x="346" y="332" class="hero-sat-title">Intelligent Search</text>
-                <text x="346" y="350" class="hero-sat-sub">BM25F · Ranker · Evidence</text>
+              <!-- Outer Node 6: Documentation -->
+              <g class="hero-node" data-node="docs" tabindex="0" role="button" aria-label="Documentation">
+                <rect x="380" y="284" width="136" height="48" rx="10" class="node-pill" />
+                <circle cx="398" cy="308" r="4.5" class="node-dot dot-green" />
+                <text x="412" y="305" class="node-title">Documentation</text>
+                <text x="412" y="320" class="node-meta">Source-linked pages</text>
               </g>
             </svg>
-          </div>
 
-          <div class="hero-inspector-bar" id="hero-node-readout">
-            <span class="pill-badge pill-cyan" id="hero-readout-tag">Architecture Map</span>
-            <span class="hero-readout-text" id="hero-readout-desc">Infers system layers, traces CLI/HTTP call chains, and maps build/CI artifacts from statically resolved symbols.</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 3 — THE PROBLEM STORYTELLING -->
-    <section class="site-section section-alt" id="problems">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-kicker">THE ENGINEERING GAP</span>
-          <h2>The hardest part of software engineering isn't always writing code. It's understanding the code that already exists.</h2>
-          <p class="section-sub">Before you ship a change, onboard onto a legacy service, or refactor a core abstraction, every team hits the same five blind spots.</p>
-        </div>
-
-        <div class="problem-grid">
-          <article class="problem-card reveal">
-            <div class="problem-graphic" aria-hidden="true">
-              <svg viewBox="0 0 120 64" width="120" height="64">
-                <rect x="10" y="10" width="26" height="14" rx="3" class="pg-node" />
-                <rect x="52" y="8" width="24" height="12" rx="3" class="pg-node-dim" />
-                <rect x="52" y="26" width="24" height="12" rx="3" class="pg-node-dim" />
-                <rect x="86" y="42" width="26" height="14" rx="3" class="pg-node-dim" />
-                <path d="M36 17h16M36 17l16 15M76 32l10 17" class="pg-dashed" />
-                <text x="95" y="22" class="pg-mark">?</text>
-              </svg>
+            <div class="hero-readout" id="hero-node-readout">
+              <span class="readout-tag" id="hero-readout-tag">Connected System</span>
+              <span class="readout-text" id="hero-readout-desc">Every module, symbol, dependency, doc, and risk signal linked from one local map.</span>
+              <a class="readout-link" id="hero-readout-link" href="/app?demo=1">Open Demo -&gt;</a>
             </div>
-            <h3>1. The unfamiliar repository</h3>
-            <p>You open a repository with hundreds of files. Where do execution flows begin, and which modules actually matter?</p>
-          </article>
-
-          <article class="problem-card reveal">
-            <div class="problem-graphic" aria-hidden="true">
-              <svg viewBox="0 0 120 64" width="120" height="64">
-                <circle cx="24" cy="32" r="10" class="pg-warn" />
-                <circle cx="64" cy="14" r="6" class="pg-node" />
-                <circle cx="64" cy="32" r="6" class="pg-node" />
-                <circle cx="64" cy="50" r="6" class="pg-node" />
-                <circle cx="102" cy="14" r="5" class="pg-warn-dot" />
-                <circle cx="102" cy="50" r="5" class="pg-warn-dot" />
-                <path d="M34 30L58 15M34 32L58 32M34 34L58 49M70 14h27M70 50h27" class="pg-line" />
-              </svg>
-            </div>
-            <h3>2. Hidden dependencies</h3>
-            <p>A small signature edit in one helper silently ripples across callers, handlers, and tests in parts of the system you never expected.</p>
-          </article>
-
-          <article class="problem-card reveal">
-            <div class="problem-graphic" aria-hidden="true">
-              <svg viewBox="0 0 120 64" width="120" height="64">
-                <rect x="14" y="14" width="38" height="36" rx="5" class="pg-node" />
-                <line x1="22" y1="26" x2="44" y2="26" class="pg-line" />
-                <line x1="22" y1="34" x2="40" y2="34" class="pg-line" />
-                <rect x="70" y="14" width="38" height="36" rx="5" class="pg-node-warn" />
-                <line x1="78" y1="26" x2="98" y2="26" class="pg-dashed" />
-                <path d="M52 32h18" class="pg-broken" />
-              </svg>
-            </div>
-            <h3>3. Documentation drift</h3>
-            <p>Static READMEs and wikis describe what the architecture used to look like months ago — disconnected from the code on disk today.</p>
-          </article>
-
-          <article class="problem-card reveal">
-            <div class="problem-graphic" aria-hidden="true">
-              <svg viewBox="0 0 120 64" width="120" height="64">
-                <rect x="10" y="10" width="32" height="24" rx="4" class="pg-node-dim" />
-                <rect x="44" y="20" width="32" height="24" rx="4" class="pg-node" />
-                <rect x="78" y="30" width="32" height="24" rx="4" class="pg-node-dim" />
-                <path d="M26 38c0 12 24 14 34 8M94 26c0-10-18-14-30-8" class="pg-dashed" />
-              </svg>
-            </div>
-            <h3>4. Context switching</h3>
-            <p>Tracing a single feature means bouncing endlessly between search hits, import statements, call sites, tests, and architecture notes.</p>
-          </article>
-
-          <article class="problem-card reveal">
-            <div class="problem-graphic" aria-hidden="true">
-              <svg viewBox="0 0 120 64" width="120" height="64">
-                <circle cx="60" cy="32" r="13" class="pg-warn" />
-                <circle cx="20" cy="14" r="5" class="pg-node" />
-                <circle cx="20" cy="50" r="5" class="pg-node" />
-                <circle cx="100" cy="14" r="5" class="pg-node" />
-                <circle cx="100" cy="50" r="5" class="pg-node" />
-                <circle cx="60" cy="8" r="4" class="pg-node" />
-                <path d="M24 16l24 12M24 48l24-12M96 16L72 28M96 48L72 36M60 12v7" class="pg-line" />
-              </svg>
-            </div>
-            <h3>5. Fragile systems</h3>
-            <p>High-fan-in core files accumulate complexity and weak test coverage, yet identifying those bottlenecks by hand is error-prone.</p>
-          </article>
-
-          <article class="problem-card problem-bridge reveal">
-            <div class="bridge-inner">
-              <span class="pill-badge pill-indigo">ONE DETERMINISTIC GRAPH</span>
-              <h3>RepoLens connects the dots.</h3>
-              <p>Every file, symbol, import, caller, doc page, and change-risk score links together in a single queryable workspace.</p>
-              <a class="text-cta" href="#demo">Try interactive workspace -&gt;</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 4 — PRODUCT SHOWCASE (A THROUGH G) -->
-    <section class="site-section" id="product">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-kicker">INSIDE REPOLENS STUDIO</span>
-          <h2>Stop guessing how unfamiliar code works.</h2>
-          <p class="section-sub">Seven integrated engineering workflows — powered by deterministic static analysis across 7 languages, structured around how developers actually investigate software.</p>
-        </div>
-
-        <div class="showcase-stack">
-          <!-- Showcase A -->
-          <article class="showcase-row reveal">
-            <div class="showcase-copy">
-              <span class="showcase-step">01 · EXPLORE YOUR CODEBASE</span>
-              <h3>Go from thousands of files to a clear understanding of your system.</h3>
-              <p>Browse collapsible directory hierarchies stripped of build/vendor noise, inspect parsed classes and functions with cyclomatic complexity, and jump directly to highlighted line spans with Ctrl+K Quick Open.</p>
-              <ul class="benefit-list">
-                <li><strong>Deterministic Overview:</strong> Immediate entry points, language breakdown, and top architectural PageRank hubs.</li>
-                <li><strong>One-Click Source Inspector:</strong> Never lose your place while tracing across directories.</li>
-              </ul>
-              <a class="text-cta" href="/app">Open Explorer in Studio -&gt;</a>
-            </div>
-            <div class="showcase-preview" data-showcase="explorer">
-              <div class="preview-chrome">
-                <span class="chrome-dots"><i></i><i></i><i></i></span>
-                <span class="chrome-title">Explorer · Prod Filter · 7-Language Symbols</span>
-              </div>
-              <div class="preview-split-mini">
-                <div class="mini-tree">
-                  <button class="mini-tree-item is-selected" type="button" data-explore-file="server">src/repolens/ui/server.py</button>
-                  <button class="mini-tree-item" type="button" data-explore-file="wiki">src/repolens/comprehend/wiki.py</button>
-                  <button class="mini-tree-item" type="button" data-explore-file="hybrid">src/repolens/ask/hybrid_rag.py</button>
-                  <button class="mini-tree-item" type="button" data-explore-file="impact">src/repolens/learn/impact.py</button>
-                </div>
-                <div class="mini-code-pane" id="sc-explorer-code">
-                  <div class="mini-code-head">
-                    <span id="sc-explorer-badge">src/repolens/ui/server.py · python</span>
-                    <span class="pill-mini">L572-L598</span>
-                  </div>
-                  <pre class="mini-pre" id="sc-explorer-pre">def create_ui_app(...) -&gt; FastAPI:
-    store = ProjectStore(resolved_data_dir)
-    state = _ServerState(store=store, ...)
-    # Deterministic GraphIR + Hybrid Search + Studio UI</pre>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Showcase B -->
-          <article class="showcase-row showcase-alt reveal">
-            <div class="showcase-copy">
-              <span class="showcase-step">02 · UNDERSTAND ARCHITECTURE</span>
-              <h3>See the architecture hidden inside your source code.</h3>
-              <p>RepoLens infers system layers, resolves cross-file imports and call edges, detects circular dependencies via Tarjan SCC, traces CLI and HTTP handlers, and catalogs CI/Docker manifests automatically.</p>
-              <ul class="benefit-list">
-                <li><strong>Orthogonal Layer Diagrams:</strong> Click any architectural band to inspect participating folders and files.</li>
-                <li><strong>Request Flow Tracer:</strong> Follow execution chains from routes into domain logic and side effects.</li>
-              </ul>
-              <a class="text-cta" href="/app?tab=arch">Explore Architecture View -&gt;</a>
-            </div>
-            <div class="showcase-preview">
-              <div class="preview-chrome">
-                <span class="chrome-dots"><i></i><i></i><i></i></span>
-                <span class="chrome-title">Layer Dependency Map · Select a layer to highlight</span>
-              </div>
-              <div class="arch-mini-stage">
-                <div class="arch-layer-pills" role="group" aria-label="Architecture Layer Selector">
-                  <button class="layer-chip is-selected" type="button" data-layer-pick="api">API / UI</button>
-                  <button class="layer-chip" type="button" data-layer-pick="domain">Comprehension &amp; RAG</button>
-                  <button class="layer-chip" type="button" data-layer-pick="graph">GraphIR &amp; Parsers</button>
-                  <button class="layer-chip" type="button" data-layer-pick="store">SQLite Storage</button>
-                </div>
-                <svg class="mini-arch-svg" viewBox="0 0 460 190" aria-hidden="true">
-                  <path d="M115 48H145M230 48H260M345 48H375" class="arch-flow-arrow" />
-                  <path d="M115 48 Q230 125 385 130" class="arch-flow-sub" />
-                  <g class="arch-band" data-band="api">
-                    <rect x="16" y="20" width="98" height="56" rx="8" class="arch-box arch-box-active" />
-                    <text x="65" y="45" text-anchor="middle" class="arch-lbl">API / UI</text>
-                    <text x="65" y="61" text-anchor="middle" class="arch-sub">FastAPI · Studio</text>
-                  </g>
-                  <g class="arch-band" data-band="domain">
-                    <rect x="145" y="20" width="85" height="56" rx="8" class="arch-box" />
-                    <text x="187" y="45" text-anchor="middle" class="arch-lbl">Engines</text>
-                    <text x="187" y="61" text-anchor="middle" class="arch-sub">Wiki · RAG</text>
-                  </g>
-                  <g class="arch-band" data-band="graph">
-                    <rect x="260" y="20" width="85" height="56" rx="8" class="arch-box" />
-                    <text x="302" y="45" text-anchor="middle" class="arch-lbl">GraphIR</text>
-                    <text x="302" y="61" text-anchor="middle" class="arch-sub">AST · Calls</text>
-                  </g>
-                  <g class="arch-band" data-band="store">
-                    <rect x="375" y="20" width="70" height="132" rx="8" class="arch-box" />
-                    <text x="410" y="80" text-anchor="middle" class="arch-lbl">SQLite</text>
-                    <text x="410" y="98" text-anchor="middle" class="arch-sub">Schema v3</text>
-                  </g>
-                  <rect x="16" y="104" width="329" height="48" rx="8" class="arch-obs-box" />
-                  <text x="28" y="125" class="arch-obs-title" id="sc-arch-caption-title">Layer: API / UI Surface</text>
-                  <text x="28" y="142" class="arch-obs-sub" id="sc-arch-caption-sub">Exposes deterministic HTTP routes &amp; CSP-safe Studio workflows over local indexes.</text>
-                </svg>
-              </div>
-            </div>
-          </article>
-
-          <!-- Showcase C -->
-          <article class="showcase-row reveal">
-            <div class="showcase-copy">
-              <span class="showcase-step">03 · CHANGE IMPACT ANALYSIS</span>
-              <h3>Before you change a file, understand what depends on it.</h3>
-              <p>Identify high-risk files before they surprise your release. Trace multi-hop downstream callers and importers, compare signature vs body diffs against your indexed snapshot, and surface exact covering tests and outdated documentation pages.</p>
-              <ul class="benefit-list">
-                <li><strong>Know What Might Break:</strong> Trace direct and transitive callers up to 6 dependency hops outward.</li>
-                <li><strong>Documentation Change Tracking:</strong> Flag altered function signatures and outdated documentation sections immediately.</li>
-              </ul>
-              <a class="text-cta" href="/app?tab=impact">Open Change Impact Analysis -&gt;</a>
-            </div>
-            <div class="showcase-preview">
-              <div class="preview-chrome">
-                <span class="chrome-dots"><i></i><i></i><i></i></span>
-                <span class="chrome-title">Change Impact &amp; Outdated Documentation Simulator</span>
-              </div>
-              <div class="impact-sim-wrap">
-                <div class="impact-toggle-row">
-                  <button class="layer-chip is-selected" type="button" data-impact-state="before">Before Edit (Clean)</button>
-                  <button class="layer-chip" type="button" data-impact-state="after">After Signature Edit on core.py</button>
-                </div>
-                <div class="impact-metrics-row" id="sc-impact-panel">
-                  <div class="impact-stat">
-                    <span class="impact-stat-val" id="sc-imp-status">Clean</span>
-                    <span class="impact-stat-lbl">Disk vs Index</span>
-                  </div>
-                  <div class="impact-stat">
-                    <span class="impact-stat-val" id="sc-imp-hops">0 impacted</span>
-                    <span class="impact-stat-lbl">2-Hop Dependents</span>
-                  </div>
-                  <div class="impact-stat">
-                    <span class="impact-stat-val" id="sc-imp-docs">0 outdated</span>
-                    <span class="impact-stat-lbl">Docs Flagged</span>
-                  </div>
-                </div>
-                <p class="impact-sim-note" id="sc-imp-detail">All indexed files match on-disk SHA-256 hashes. No documentation drift detected.</p>
-              </div>
-            </div>
-          </article>
-
-          <!-- Showcase D -->
-          <article class="showcase-row showcase-alt reveal">
-            <div class="showcase-copy">
-              <span class="showcase-step">04 · REPOSITORY DOCUMENTATION &amp; GENERATION</span>
-              <h3>Turn source code into documentation developers can actually navigate.</h3>
-              <p>Convert raw directory trees into hierarchical, dependency-ordered repository documentation with in-app outline navigation, offline HTML exports, Backstage TechDocs bundles, and 5 Documentation Generator templates connected to verified source lines.</p>
-              <ul class="benefit-list">
-                <li><strong>Documentation That Stays Connected:</strong> Every module page cites live symbols, line spans, and coupling edges.</li>
-                <li><strong>Structured Code Documentation:</strong> Generate Summary, Logic, and Architectural Impact blocks without altering files on disk.</li>
-              </ul>
-              <a class="text-cta" href="/app?tab=wiki">Open Documentation Explorer -&gt;</a>
-            </div>
-            <div class="showcase-preview">
-              <div class="preview-chrome">
-                <span class="chrome-dots"><i></i><i></i><i></i></span>
-                <span class="chrome-title">Source Tree -&gt; Repository Documentation &amp; Generator Templates</span>
-              </div>
-              <div class="docs-sim-wrap">
-                <div class="arch-layer-pills">
-                  <button class="layer-chip is-selected" type="button" data-doc-tpl="readme">System README</button>
-                  <button class="layer-chip" type="button" data-doc-tpl="wiki">Module Documentation</button>
-                  <button class="layer-chip" type="button" data-doc-tpl="file_block">Structured File Doc</button>
-                  <button class="layer-chip" type="button" data-doc-tpl="diff_commit">Code Change Commit</button>
-                </div>
-                <pre class="mini-pre docs-sim-pre" id="sc-docs-pre"># RepoLens — System Overview &amp; Developer Guide
-&gt; Generated offline from deterministic static analysis.
-
-## Entry Points &amp; High-Risk Files
-- src/repolens/ui/server.py (Direct dependants: 14 | Max CCN: 28)
-- Links verified directly to parsed AST spans.</pre>
-              </div>
-            </div>
-          </article>
-
-          <!-- Showcase E -->
-          <article class="showcase-row reveal">
-            <div class="showcase-copy">
-              <span class="showcase-step">05 · INTELLIGENT CODE SEARCH</span>
-              <h3>Find the context behind the code, not just matching keywords.</h3>
-              <p>Combine exact identifier matching, fielded BM25F over symbol names/signatures/docstrings, 1-hop graph expansion, and PageRank via the Search Ranking Engine — complete with Search Result Explanation badges and persistent Contextual Q&amp;A threads.</p>
-              <ul class="benefit-list">
-                <li><strong>Search Result Explanation:</strong> Inspect why every snippet ranked, filtered by language, directory, or symbol kind.</li>
-                <li><strong>Search Quality Evaluation:</strong> Compare Hit@K, MRR, and latency across search strategies right inside Studio.</li>
-              </ul>
-              <a class="text-cta" href="/app?tab=search-rag">Open Intelligent Code Search -&gt;</a>
-            </div>
-            <div class="showcase-preview">
-              <div class="preview-chrome">
-                <span class="chrome-dots"><i></i><i></i><i></i></span>
-                <span class="chrome-title">Search Ranking Engine · Contribution Breakdown</span>
-              </div>
-              <div class="rag-bars-wrap">
-                <div class="rag-hit-head">
-                  <code>search · query: "authorize_request"</code>
-                  <span class="pill-mini pill-mini-ok">Ranked #1</span>
-                </div>
-                <div class="rag-channel-row">
-                  <span>B0 Exact Identifier</span>
-                  <div class="rag-meter"><span class="rag-fill w-90"></span></div>
-                  <code>+0.42</code>
-                </div>
-                <div class="rag-channel-row">
-                  <span>B2 Fielded BM25F (sym + sig)</span>
-                  <div class="rag-meter"><span class="rag-fill w-78"></span></div>
-                  <code>+0.34</code>
-                </div>
-                <div class="rag-channel-row">
-                  <span>B3 1-Hop Caller Boost</span>
-                  <div class="rag-meter"><span class="rag-fill w-64"></span></div>
-                  <code>+0.21</code>
-                </div>
-                <div class="rag-channel-row">
-                  <span>B4 Function PageRank</span>
-                  <div class="rag-meter"><span class="rag-fill w-48"></span></div>
-                  <code>+0.12</code>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Showcase F -->
-          <article class="showcase-row showcase-alt reveal">
-            <div class="showcase-copy">
-              <span class="showcase-step">06 · LEARN THE CODEBASE</span>
-              <h3>Make unfamiliar systems easier to learn.</h3>
-              <p>Follow dependency-ordered guided reading paths, use predict-first symbol walkthroughs, test mental models with spaced-repetition quizzes, map building blocks to system design drills, and generate architecture interview walkthroughs grounded in your own repo.</p>
-              <ul class="benefit-list">
-                <li><strong>Structured Onboarding:</strong> Estimated reading times and persistent local progress stored in SQLite.</li>
-                <li><strong>Architecture &amp; Interview Prep:</strong> Explain-back verification scored deterministically against AST facts.</li>
-              </ul>
-              <a class="text-cta" href="/app?tab=learn">Explore Learning Workspace -&gt;</a>
-            </div>
-            <div class="showcase-preview">
-              <div class="preview-chrome">
-                <span class="chrome-dots"><i></i><i></i><i></i></span>
-                <span class="chrome-title">Learning Path · System Design · Interview Prep</span>
-              </div>
-              <div class="learn-mini-list">
-                <div class="learn-mini-item">
-                  <span class="step-num">1</span>
-                  <div>
-                    <strong>Trace Entry Points First</strong>
-                    <p>Start at CLI / HTTP routes before diving into leaf helpers.</p>
-                  </div>
-                </div>
-                <div class="learn-mini-item">
-                  <span class="step-num">2</span>
-                  <div>
-                    <strong>Predict-First Function Lesson</strong>
-                    <p>Inspect call edges, side effects, and complexity before reading bodies.</p>
-                  </div>
-                </div>
-                <div class="learn-mini-item">
-                  <span class="step-num">3</span>
-                  <div>
-                    <strong>Codebase-Grounded Design Prompts</strong>
-                    <p>Map actual detected stores, queues, and hubs into architecture walkthroughs.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Showcase G -->
-          <article class="showcase-row reveal">
-            <div class="showcase-copy">
-              <span class="showcase-step">07 · OPTIONAL LOCAL AI</span>
-              <h3>Bring local AI into your workflow. Keep it optional.</h3>
-              <p>Operating modes remain cleanly separated: Deterministic Static Analysis and Hybrid Code Retrieval work 100% offline with zero models running. When you want narrative synthesis, explicitly switch to Local AI Mode using Ollama with configurable context windows, temperature, and AI prompt templates.</p>
-              <ul class="benefit-list">
-                <li><strong>Available Model Detection:</strong> Probes localhost model tags with parameter size and quantization details.</li>
-                <li><strong>Strict Offline Lock:</strong> Passing <code>--offline</code> enforces zero outbound network or local AI calls.</li>
-              </ul>
-              <a class="text-cta" href="/app?tab=models">Open Model Configuration -&gt;</a>
-            </div>
-            <div class="showcase-preview">
-              <div class="preview-chrome">
-                <span class="chrome-dots"><i></i><i></i><i></i></span>
-                <span class="chrome-title">Explicit Operating Modes · Toggle to Compare</span>
-              </div>
-              <div class="modes-preview-wrap">
-                <div class="arch-layer-pills">
-                  <button class="layer-chip is-selected" type="button" data-mode-pick="static">1. Static Analysis</button>
-                  <button class="layer-chip" type="button" data-mode-pick="hybrid">2. Hybrid Code Retrieval</button>
-                  <button class="layer-chip" type="button" data-mode-pick="ollama">3. Local AI Mode</button>
-                </div>
-                <div class="mode-status-card" id="sc-mode-card">
-                  <strong id="sc-mode-title">Mode 1: Deterministic Static Analysis (Default · Zero AI)</strong>
-                  <p id="sc-mode-desc">Tree-sitter AST graph, Repository Documentation, Change Impact Analysis, and Security Findings operate 100% deterministically with identical hashes across runs.</p>
-                  <div class="mode-badges" id="sc-mode-badges">
-                    <span class="pill-mini pill-mini-ok">Offline Ready</span>
-                    <span class="pill-mini">Zero GPU Required</span>
-                    <span class="pill-mini">Bit-Reproducible</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 5 — INTERACTIVE PRODUCT DEMONSTRATION -->
-    <section class="site-section section-alt" id="demo">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-kicker">INTERACTIVE PRODUCT DEMO</span>
-          <h2>Experience how RepoLens connects an entire codebase.</h2>
-          <p class="section-sub">
-            Switch between real intelligence views on the bundled <code>src/repolens/demo_repo</code> sample repository (Python · Go · JavaScript), or launch the real RepoLens Studio on your own code.
-          </p>
-        </div>
-
-        <div class="demo-studio-frame reveal">
-          <div class="demo-frame-bar">
-            <div class="demo-frame-left">
-              <span class="chrome-dots"><i></i><i></i><i></i></span>
-              <span class="sample-badge">Sample Repository: demo_repo (Python · Go · JS)</span>
-            </div>
-            <div class="demo-tab-strip" role="tablist" aria-label="Interactive Product Demo Views">
-              <button class="demo-tab is-active" type="button" role="tab" aria-selected="true" data-demo-tab="explore">Explorer &amp; Source</button>
-              <button class="demo-tab" type="button" role="tab" aria-selected="false" data-demo-tab="arch">Architecture</button>
-              <button class="demo-tab" type="button" role="tab" aria-selected="false" data-demo-tab="impact">Impact Analysis</button>
-              <button class="demo-tab" type="button" role="tab" aria-selected="false" data-demo-tab="wiki">Documentation</button>
-              <button class="demo-tab" type="button" role="tab" aria-selected="false" data-demo-tab="rag">Hybrid Search</button>
-            </div>
-            <button id="btn-launch-real-demo" class="btn btn-primary btn-sm" type="button">Launch Real Demo in Studio -&gt;</button>
-          </div>
-
-          <div class="demo-frame-body" id="demo-stage">
-            <!-- Rendered cleanly by website.js with zero HTML string injection -->
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 6 — GRAPHICAL COMPARISON -->
-    <section class="site-section" id="compare">
+    <!-- SECTION 2 — THE PROBLEM & REPOLENS'S VALUE -->
+    <section class="site-section section-subtle" id="problem">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-kicker">WHY REPOLENS EXISTS</span>
-          <h2>Code assistance is not the same as codebase understanding.</h2>
-          <p class="section-sub">Prompting a snippet window cannot replace a persistent, cross-file graph of your entire repository.</p>
+          <span class="section-kicker">THE CHALLENGE</span>
+          <h2>Understanding an existing codebase shouldn't feel like detective work.</h2>
         </div>
 
-        <!-- Visual 3-Track Workflow Comparison Diagram -->
-        <div class="compare-tracks reveal">
-          <div class="track-card">
-            <div class="track-header">
-              <span class="track-kicker">TRADITIONAL</span>
-              <h3>Manual Exploration</h3>
-            </div>
-            <ol class="track-flow">
-              <li><span>Developer</span></li>
-              <li class="flow-sep" aria-hidden="true">-&gt;</li>
-              <li><span>grep / Search files</span></li>
-              <li class="flow-sep" aria-hidden="true">-&gt;</li>
-              <li><span>Open definitions</span></li>
-              <li class="flow-sep" aria-hidden="true">-&gt;</li>
-              <li><span>Trace imports manually</span></li>
-              <li class="flow-sep" aria-hidden="true">-&gt;</li>
-              <li><span>Fragile mental model</span></li>
-            </ol>
+        <div class="problem-split reveal">
+          <div class="problem-list">
+            <article class="problem-item">
+              <span class="problem-num" aria-hidden="true">01</span>
+              <div>
+                <h3>Lost in files?</h3>
+                <p>Hundreds of files, unfamiliar modules, and no clear starting point.</p>
+              </div>
+            </article>
+
+            <article class="problem-item">
+              <span class="problem-num" aria-hidden="true">02</span>
+              <div>
+                <h3>Unsure what depends on what?</h3>
+                <p>A small change can affect parts of the system you didn't expect.</p>
+              </div>
+            </article>
+
+            <article class="problem-item">
+              <span class="problem-num" aria-hidden="true">03</span>
+              <div>
+                <h3>Documentation out of sync?</h3>
+                <p>The code evolves, but documentation doesn't always keep up.</p>
+              </div>
+            </article>
+
+            <article class="problem-item">
+              <span class="problem-num" aria-hidden="true">04</span>
+              <div>
+                <h3>Missing the bigger picture?</h3>
+                <p>Understanding one feature means jumping between files, definitions, and dependencies.</p>
+              </div>
+            </article>
           </div>
 
-          <div class="track-card">
-            <div class="track-header">
-              <span class="track-kicker">PROBABILISTIC</span>
-              <h3>Generic AI Assistant</h3>
+          <div class="convergence-card">
+            <div class="convergence-head">
+              <span class="convergence-kicker">THE SHIFT</span>
+              <h3>RepoLens brings the pieces together.</h3>
+              <p>Scattered files, imports, callers, and documentation converge into one clear view of how your software actually fits together.</p>
             </div>
-            <ol class="track-flow">
-              <li><span>Prompt</span></li>
-              <li class="flow-sep" aria-hidden="true">-&gt;</li>
-              <li><span>Truncated context window</span></li>
-              <li class="flow-sep" aria-hidden="true">-&gt;</li>
-              <li><span>Generated text response</span></li>
-            </ol>
-            <p class="track-note">Quality depends on which files happened to fit in prompt context.</p>
-          </div>
 
-          <div class="track-card track-card-featured">
-            <div class="track-header">
-              <span class="track-kicker track-kicker-accent">DETERMINISTIC ENGINE</span>
-              <h3>RepoLens Studio</h3>
-            </div>
-            <ol class="track-flow">
-              <li><span>Repository</span></li>
-              <li class="flow-sep" aria-hidden="true">-&gt;</li>
-              <li><span>AST &amp; Graph Analysis</span></li>
-              <li class="flow-sep" aria-hidden="true">-&gt;</li>
-              <li><span>Architecture + Deps + Docs + Impact + Search</span></li>
-              <li class="flow-sep" aria-hidden="true">-&gt;</li>
-              <li><span>Explainable Understanding</span></li>
-            </ol>
-          </div>
-        </div>
+            <svg class="convergence-svg" viewBox="0 0 440 230" role="img" aria-label="Fragmented files, searches, imports, and docs converging into one connected RepoLens workspace">
+              <!-- Scattered Left Fragments -->
+              <g class="frag-group">
+                <rect x="16" y="24" width="112" height="32" rx="7" class="frag-box" />
+                <text x="72" y="44" text-anchor="middle" class="frag-txt">Unfamiliar files</text>
 
-        <!-- Fair & Accurate 10-Row Comparison Table -->
-        <div class="compare-table-wrap reveal">
-          <table class="compare-table">
-            <thead>
-              <tr>
-                <th>Capability</th>
-                <th>Manual Exploration</th>
-                <th>Generic AI Assistant</th>
-                <th class="col-repolens">RepoLens</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Repository-wide exploration</td>
-                <td>Manual</td>
-                <td>Depends on tool / context</td>
-                <td class="col-repolens">Core workflow</td>
-              </tr>
-              <tr>
-                <td>Architecture discovery</td>
-                <td>Manual</td>
-                <td>Often prompt / context dependent</td>
-                <td class="col-repolens">Deterministic analysis</td>
-              </tr>
-              <tr>
-                <td>Dependency mapping</td>
-                <td>Manual</td>
-                <td>Varies by tool</td>
-                <td class="col-repolens">Built-in analysis</td>
-              </tr>
-              <tr>
-                <td>Change impact analysis</td>
-                <td>Manual</td>
-                <td>Varies by tool</td>
-                <td class="col-repolens">Built-in analysis</td>
-              </tr>
-              <tr>
-                <td>Source-linked documentation</td>
-                <td>Manual</td>
-                <td>Tool dependent</td>
-                <td class="col-repolens">Supported</td>
-              </tr>
-              <tr>
-                <td>Outdated documentation detection</td>
-                <td>Manual</td>
-                <td>Not generally guaranteed</td>
-                <td class="col-repolens">Supported</td>
-              </tr>
-              <tr>
-                <td>Offline-first operation</td>
-                <td>Yes</td>
-                <td>Usually tool dependent</td>
-                <td class="col-repolens">Yes</td>
-              </tr>
-              <tr>
-                <td>Mandatory cloud AI</td>
-                <td>No</td>
-                <td>Often applicable</td>
-                <td class="col-repolens">No</td>
-              </tr>
-              <tr>
-                <td>Explainable retrieval</td>
-                <td>Manual</td>
-                <td>Varies</td>
-                <td class="col-repolens">Supported</td>
-              </tr>
-              <tr>
-                <td>Optional local LLM</td>
-                <td>Manual setup</td>
-                <td>Tool dependent</td>
-                <td class="col-repolens">Ollama integration</td>
-              </tr>
-            </tbody>
-          </table>
+                <rect x="28" y="72" width="112" height="32" rx="7" class="frag-box" />
+                <text x="84" y="92" text-anchor="middle" class="frag-txt">Hidden callers</text>
+
+                <rect x="14" y="122" width="116" height="32" rx="7" class="frag-box" />
+                <text x="72" y="142" text-anchor="middle" class="frag-txt">Scattered imports</text>
+
+                <rect x="26" y="172" width="114" height="32" rx="7" class="frag-box" />
+                <text x="83" y="192" text-anchor="middle" class="frag-txt">Drifting docs</text>
+              </g>
+
+              <!-- Converging Curves into Prism -->
+              <path d="M128 40 C175 40 185 115 224 115" class="conv-path" />
+              <path d="M140 88 C180 88 190 115 224 115" class="conv-path" />
+              <path d="M130 138 C178 138 188 115 224 115" class="conv-path" />
+              <path d="M140 188 C182 188 192 115 224 115" class="conv-path" />
+
+              <!-- Central RepoLens Prism Hub -->
+              <polygon points="244,87 268,101 268,129 244,143 220,129 220,101" class="conv-prism" />
+              <circle cx="244" cy="115" r="5" class="conv-prism-dot" />
+
+              <!-- Beam out into Connected Workspace -->
+              <path d="M268 115 L302 115" class="conv-beam" />
+              <rect x="302" y="42" width="124" height="146" rx="12" class="conv-result" />
+              <text x="364" y="68" text-anchor="middle" class="conv-result-title">Connected View</text>
+              <line x1="318" y1="80" x2="410" y2="80" class="conv-sep" />
+              <rect x="318" y="92" width="92" height="20" rx="5" class="conv-chip" />
+              <text x="364" y="106" text-anchor="middle" class="conv-chip-txt">Architecture</text>
+              <rect x="318" y="120" width="92" height="20" rx="5" class="conv-chip" />
+              <text x="364" y="134" text-anchor="middle" class="conv-chip-txt">Dependencies</text>
+              <rect x="318" y="148" width="92" height="20" rx="5" class="conv-chip" />
+              <text x="364" y="162" text-anchor="middle" class="conv-chip-txt">Docs &amp; Impact</text>
+            </svg>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 7 — HOW IT WORKS (4-STEP FLOW) -->
-    <section class="site-section section-alt" id="how-it-works">
+    <!-- SECTION 3 — INTERACTIVE PRODUCT SHOWCASE -->
+    <section class="site-section" id="showcase">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="section-kicker">WORKFLOW</span>
-          <h2>From local directory to complete system clarity in four steps.</h2>
+        <div class="section-head section-head-center reveal">
+          <span class="section-kicker">ONE UNIFIED WORKSPACE</span>
+          <h2>Show your codebase as a system, not a folder tree.</h2>
+          <p class="section-sub">Switch between the core views below — every screen in this preview maps directly to the live RepoLens Studio.</p>
         </div>
 
-        <ol class="steps-flow reveal">
-          <li class="step-card">
-            <span class="step-badge">01</span>
-            <h3>Connect your repository</h3>
-            <p>Point RepoLens at any local folder, upload a workspace archive, or import via git — while respecting ignore patterns.</p>
-            <div class="step-micro"><code>folder · zip · local path · git</code></div>
+        <div class="showcase-shell reveal">
+          <!-- Left Capability Switcher (3 Clear Pillars) -->
+          <div class="pillar-tabs" role="tablist" aria-label="Product capabilities">
+            <button class="pillar-tab active" type="button" role="tab" aria-selected="true" data-pillar="explore">
+              <span class="pillar-step">01</span>
+              <div class="pillar-copy">
+                <strong>Explore</strong>
+                <span class="pillar-lead">See how your software is structured.</span>
+                <ul class="pillar-bullets">
+                  <li>Repository exploration</li>
+                  <li>Architecture layers</li>
+                  <li>Dependency navigation</li>
+                  <li>Source inspection</li>
+                </ul>
+              </div>
+            </button>
+
+            <button class="pillar-tab" type="button" role="tab" aria-selected="false" data-pillar="analyze">
+              <span class="pillar-step">02</span>
+              <div class="pillar-copy">
+                <strong>Analyze</strong>
+                <span class="pillar-lead">Know what matters before making a change.</span>
+                <ul class="pillar-bullets">
+                  <li>Change impact analysis</li>
+                  <li>High-risk files</li>
+                  <li>Dependency relationships</li>
+                  <li>Documentation changes</li>
+                </ul>
+              </div>
+            </button>
+
+            <button class="pillar-tab" type="button" role="tab" aria-selected="false" data-pillar="understand">
+              <span class="pillar-step">03</span>
+              <div class="pillar-copy">
+                <strong>Understand</strong>
+                <span class="pillar-lead">Find answers and make your codebase easier to navigate.</span>
+                <ul class="pillar-bullets">
+                  <li>Documentation generation</li>
+                  <li>Repository documentation</li>
+                  <li>Intelligent code search</li>
+                  <li>Contextual explanations</li>
+                </ul>
+              </div>
+            </button>
+          </div>
+
+          <!-- Right Realistic Studio Application Preview -->
+          <div class="studio-preview-window" aria-live="polite">
+            <div class="preview-topbar">
+              <div class="preview-title-cluster">
+                <span class="chrome-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="preview-brand">RepoLens Studio</span>
+                <span class="preview-sep">/</span>
+                <span class="preview-breadcrumb" id="preview-breadcrumb">Sample Repo · Explore / Architecture</span>
+              </div>
+              <a id="preview-studio-cta" class="btn btn-primary btn-sm" href="/app?demo=1&tab=arch">
+                Open Explore in Studio -&gt;
+              </a>
+            </div>
+
+            <div class="preview-body" id="showcase-stage">
+              <!-- Populated deterministically by website.js (safe DOM APIs, zero innerHTML) -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4 — HOW IT WORKS (4 SIMPLE STEPS) -->
+    <section class="site-section section-subtle" id="how-it-works">
+      <div class="container">
+        <div class="section-head section-head-center reveal">
+          <span class="section-kicker">HOW IT WORKS</span>
+          <h2>From repository to understanding. In four steps.</h2>
+        </div>
+
+        <ol class="timeline-grid reveal">
+          <li class="timeline-step">
+            <div class="timeline-marker"><span>1</span></div>
+            <h3>Open</h3>
+            <p>Choose a repository from your local machine.</p>
           </li>
-          <li class="step-card">
-            <span class="step-badge">02</span>
-            <h3>Build repository intelligence</h3>
-            <p>Tree-sitter grammars extract definitions, imports, call edges, complexity metrics, and fielded BM25F + PageRank indexes.</p>
-            <div class="step-micro"><code>Tree-sitter -&gt; GraphIR -&gt; SQLite v3</code></div>
+
+          <li class="timeline-step">
+            <div class="timeline-marker"><span>2</span></div>
+            <h3>Analyze</h3>
+            <p>RepoLens maps files, symbols, architecture, and dependencies.</p>
           </li>
-          <li class="step-card">
-            <span class="step-badge">03</span>
-            <h3>Explore your software system</h3>
-            <p>Navigate architecture layers, Repository Documentation, search score explanations, guided lessons, and inspect exact source lines side-by-side.</p>
-            <div class="step-micro"><code>Architecture · Docs · Code Search</code></div>
+
+          <li class="timeline-step">
+            <div class="timeline-marker"><span>3</span></div>
+            <h3>Explore</h3>
+            <p>Navigate your codebase, search for context, and understand how everything connects.</p>
           </li>
-          <li class="step-card">
-            <span class="step-badge">04</span>
-            <h3>Make better engineering decisions</h3>
-            <p>Trace downstream change impact, inspect high-risk files, verify covering tests, and catch outdated documentation before shipping.</p>
-            <div class="step-micro"><code>Change Impact · Diff Tracking · Health</code></div>
+
+          <li class="timeline-step">
+            <div class="timeline-marker"><span>4</span></div>
+            <h3>Act with confidence</h3>
+            <p>Investigate changes, identify risks, and keep documentation useful.</p>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- SECTION 8 — ARCHITECTURE & PRIVACY -->
-    <section class="site-section" id="architecture">
+    <!-- SECTION 5 — COMPARISON -->
+    <section class="site-section" id="compare">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="section-kicker">SYSTEM ARCHITECTURE &amp; TRUST</span>
-          <h2>Deep repository intelligence. Without handing your code to the cloud.</h2>
-          <p class="section-sub">Your core pipeline runs strictly inside your local process with CSP-hardened assets and deterministic SQLite persistence.</p>
+        <div class="section-head section-head-center reveal">
+          <span class="section-kicker">DIFFERENTIATION</span>
+          <h2>More than code assistance. A better way to understand software.</h2>
+          <p class="section-sub">Different tools solve different problems. RepoLens focuses on understanding the entire codebase.</p>
         </div>
 
-        <div class="arch-pipeline-card reveal">
-          <svg class="pipeline-svg" viewBox="0 0 980 280" role="img" aria-label="Architecture diagram showing Local Repository through Language Adapters, Parsing and Symbol Extraction, Dependency and Graph Analysis, Deterministic Intelligence Engine, SQLite Project Data, and RepoLens Studio, with Optional Local Ollama as an isolated opt-in component">
-            <!-- Main horizontal spine connectors -->
-            <path d="M126 105h32M272 105h32M428 105h32M596 105h32M756 105h32" class="pipe-arrow" />
-            <!-- Branch to Studio & Optional Ollama -->
-            <path d="M692 142v42H540" class="pipe-arrow" />
-            <path d="M510 142v42" class="pipe-dashed-opt" />
+        <!-- Compact 3-Approach Workflow Visual -->
+        <div class="approach-grid reveal">
+          <article class="approach-card">
+            <span class="approach-tag">MANUAL WORKFLOW</span>
+            <h3>Manual code exploration</h3>
+            <p>Developer searches through files, follows imports, opens definitions, and manually builds a mental model.</p>
+            <div class="approach-flow">
+              <span>Files</span><i>-&gt;</i><span>Search</span><i>-&gt;</i><span>Definitions</span><i>-&gt;</i><span>Dependencies</span><i>-&gt;</i><span>Mental Model</span>
+            </div>
+          </article>
 
-            <g class="pipe-node">
-              <rect x="12" y="68" width="114" height="74" rx="10" class="pipe-box" />
-              <text x="69" y="99" text-anchor="middle" class="pipe-title">Local Repo</text>
-              <text x="69" y="119" text-anchor="middle" class="pipe-sub">Python · Go · JS/TS</text>
-              <text x="69" y="133" text-anchor="middle" class="pipe-sub">Java · C · C++</text>
-            </g>
+          <article class="approach-card">
+            <span class="approach-tag">ASSISTED CHAT</span>
+            <h3>General-purpose AI coding assistants</h3>
+            <p>Ask questions and receive help shaped by whichever repository context is in scope.</p>
+            <div class="approach-flow">
+              <span>Prompt</span><i>-&gt;</i><span>Available Context</span><i>-&gt;</i><span>AI Response</span>
+            </div>
+          </article>
 
-            <g class="pipe-node">
-              <rect x="158" y="68" width="114" height="74" rx="10" class="pipe-box" />
-              <text x="215" y="99" text-anchor="middle" class="pipe-title">Adapters</text>
-              <text x="215" y="119" text-anchor="middle" class="pipe-sub">Tree-sitter CST</text>
-              <text x="215" y="133" text-anchor="middle" class="pipe-sub">Symbol Extractor</text>
-            </g>
-
-            <g class="pipe-node">
-              <rect x="304" y="68" width="124" height="74" rx="10" class="pipe-box" />
-              <text x="366" y="99" text-anchor="middle" class="pipe-title">Graph Analysis</text>
-              <text x="366" y="119" text-anchor="middle" class="pipe-sub">Calls &amp; Imports</text>
-              <text x="366" y="133" text-anchor="middle" class="pipe-sub">CCN &amp; PageRank</text>
-            </g>
-
-            <g class="pipe-node">
-              <rect x="460" y="68" width="136" height="74" rx="10" class="pipe-box pipe-box-accent" />
-              <text x="528" y="96" text-anchor="middle" class="pipe-title">Intelligence</text>
-              <text x="528" y="116" text-anchor="middle" class="pipe-sub">Docs · Change Impact</text>
-              <text x="528" y="132" text-anchor="middle" class="pipe-sub">BM25F · Ranking</text>
-            </g>
-
-            <g class="pipe-node">
-              <rect x="628" y="68" width="128" height="74" rx="10" class="pipe-box" />
-              <text x="692" y="99" text-anchor="middle" class="pipe-title">SQLite Store</text>
-              <text x="692" y="119" text-anchor="middle" class="pipe-sub">repolens.db (v3)</text>
-              <text x="692" y="133" text-anchor="middle" class="pipe-sub">learn.db (v2)</text>
-            </g>
-
-            <g class="pipe-node">
-              <rect x="788" y="68" width="176" height="74" rx="10" class="pipe-box pipe-box-studio" />
-              <text x="876" y="99" text-anchor="middle" class="pipe-title">RepoLens Studio</text>
-              <text x="876" y="119" text-anchor="middle" class="pipe-sub">6 Workspaces · CLI</text>
-              <text x="876" y="133" text-anchor="middle" class="pipe-sub">Zero-CDN CSP UI</text>
-            </g>
-
-            <!-- Isolated Opt-In Ollama box -->
-            <g class="pipe-node">
-              <rect x="310" y="186" width="246" height="68" rx="10" class="pipe-box-opt" />
-              <text x="433" y="213" text-anchor="middle" class="pipe-title-opt">Optional Local AI (Ollama)</text>
-              <text x="433" y="232" text-anchor="middle" class="pipe-sub">Strictly Opt-In · Never Required · Disabled via --offline</text>
-            </g>
-          </svg>
+          <article class="approach-card approach-card-featured">
+            <span class="approach-tag approach-tag-accent">SYSTEM UNDERSTANDING</span>
+            <h3>RepoLens</h3>
+            <p>Analyzes the repository into a connected, navigable understanding of structure, impact, and docs.</p>
+            <div class="approach-flow">
+              <span>Repository</span><i>-&gt;</i><span>Codebase Analysis</span><i>-&gt;</i><span>Architecture + Deps + Docs + Impact</span>
+            </div>
+          </article>
         </div>
 
-        <div class="trust-pillars reveal">
-          <div class="pillar-item">
-            <h3>Offline-first architecture</h3>
-            <p>All Tree-sitter grammars, retrieval indexes, diagrams, and static UI bundles ship locally with zero remote CDN fetches.</p>
+        <!-- Compact Product Category Comparison Table -->
+        <div class="compare-table-card reveal">
+          <div class="compare-table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Capability</th>
+                  <th class="col-repolens">RepoLens</th>
+                  <th>Sourcegraph <small>Code Search &amp; Nav</small></th>
+                  <th>DeepWiki <small>AI Repo Wikis</small></th>
+                  <th>AI Code Editors <small>e.g., Cursor / Copilot</small></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Architecture exploration</td>
+                  <td class="col-repolens"><span class="badge-yes">Built-in</span></td>
+                  <td>Graph &amp; Insights (enterprise)</td>
+                  <td>AI-generated diagrams</td>
+                  <td>Varies by tool</td>
+                </tr>
+                <tr>
+                  <td>Dependency &amp; caller tracing</td>
+                  <td class="col-repolens"><span class="badge-yes">Cross-file static</span></td>
+                  <td>LSP &amp; precise navigation</td>
+                  <td>Wiki-assisted links</td>
+                  <td>Depends on workspace index</td>
+                </tr>
+                <tr>
+                  <td>Change impact before edit</td>
+                  <td class="col-repolens"><span class="badge-yes">Built-in k-hop &amp; diff</span></td>
+                  <td>Search &amp; Batch Changes</td>
+                  <td>Not primary focus</td>
+                  <td>Varies by configuration</td>
+                </tr>
+                <tr>
+                  <td>Repository documentation</td>
+                  <td class="col-repolens"><span class="badge-yes">Deterministic + source-linked</span></td>
+                  <td>Symbol hover &amp; docs</td>
+                  <td>AI-generated wikis</td>
+                  <td>Chat &amp; inline summaries</td>
+                </tr>
+                <tr>
+                  <td>Code search</td>
+                  <td class="col-repolens"><span class="badge-yes">Hybrid deterministic</span></td>
+                  <td>Trigram &amp; structural</td>
+                  <td>Conversational Q&amp;A</td>
+                  <td>Semantic &amp; cloud index</td>
+                </tr>
+                <tr>
+                  <td>Offline-first on local machine</td>
+                  <td class="col-repolens"><span class="badge-yes">Native zero-cloud</span></td>
+                  <td>Self-hosted server cluster</td>
+                  <td>Cloud web service</td>
+                  <td>Requires cloud models</td>
+                </tr>
+                <tr>
+                  <td>Mandatory AI required</td>
+                  <td class="col-repolens"><span class="badge-yes">No (local AI optional)</span></td>
+                  <td>No (AI assistant optional)</td>
+                  <td>Yes</td>
+                  <td>Yes</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
-          <div class="pillar-item">
-            <h3>Deterministic core analysis</h3>
-            <p>Core parsing, graph resolution, PageRank hubs, and feature extraction yield repeatable hashes across identical inputs.</p>
-          </div>
-          <div class="pillar-item">
-            <h3>No execution of target code</h3>
-            <p>RepoLens parses source statically — it never imports, compiles, or runs untrusted target repository scripts or tests.</p>
-          </div>
-          <div class="pillar-item">
-            <h3>Explicit model boundary</h3>
-            <p>Optional Ollama synthesis only queries your configured localhost runtime when Mode 3 is enabled and never during offline mode.</p>
+          <div class="compare-source-bar">
+            <span>Evaluated from official product docs: <code>sourcegraph.com</code>, <code>deepwiki.com</code>, <code>cursor.com</code>, <code>github.com</code>.</span>
+            <a class="text-cta" href="/docs#comparison-sources">Methodology &amp; full technical specs -&gt;</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 9 — CATEGORIZED FEATURE MATRIX -->
-    <section class="site-section section-alt" id="features">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-kicker">FEATURE MATRIX</span>
-          <h2>Everything needed to map, analyze, document, and learn a codebase.</h2>
-        </div>
-
-        <div class="matrix-grid reveal">
-          <article class="matrix-card">
-            <div class="matrix-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8" /><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
-            </div>
-            <h3>Understand</h3>
-            <ul>
-              <li>Repository exploration</li>
-              <li>Architecture discovery</li>
-              <li>Dependency graphs</li>
-              <li>Symbol navigation</li>
-            </ul>
-          </article>
-
-          <article class="matrix-card">
-            <div class="matrix-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 3l8 4v6c0 4.5-3.4 7.8-8 9-4.6-1.2-8-4.5-8-9V7l8-4z" fill="none" stroke="currentColor" stroke-width="1.8" /></svg>
-            </div>
-            <h3>Analyze</h3>
-            <ul>
-              <li>Change impact analysis</li>
-              <li>High-risk files</li>
-              <li>Code change impact</li>
-              <li>Health &amp; security checks</li>
-              <li>Outdated documentation detection</li>
-            </ul>
-          </article>
-
-          <article class="matrix-card">
-            <div class="matrix-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20"><rect x="4" y="3" width="16" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.8" /><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
-            </div>
-            <h3>Document</h3>
-            <ul>
-              <li>README generator</li>
-              <li>Documentation templates</li>
-              <li>Repository documentation</li>
-              <li>Source-linked pages</li>
-              <li>Documentation export</li>
-            </ul>
-          </article>
-
-          <article class="matrix-card">
-            <div class="matrix-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 7h16M4 12h12M4 17h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
-            </div>
-            <h3>Search</h3>
-            <ul>
-              <li>Hybrid retrieval</li>
-              <li>Metadata filtering</li>
-              <li>Ranking explainability</li>
-              <li>Saved conversations</li>
-            </ul>
-          </article>
-
-          <article class="matrix-card">
-            <div class="matrix-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z" fill="none" stroke="currentColor" stroke-width="1.8" /><path d="M8 7h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
-            </div>
-            <h3>Learn</h3>
-            <ul>
-              <li>Repository learning</li>
-              <li>Architecture learning</li>
-              <li>Interview preparation</li>
-              <li>System design preparation</li>
-            </ul>
-          </article>
-
-          <article class="matrix-card">
-            <div class="matrix-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20"><rect x="3" y="8" width="18" height="8" rx="4" fill="none" stroke="currentColor" stroke-width="1.8" /><circle cx="9" cy="12" r="2" fill="currentColor" /></svg>
-            </div>
-            <h3>Extend</h3>
-            <ul>
-              <li>Optional Ollama</li>
-              <li>Model discovery</li>
-              <li>Configurable inference</li>
-              <li>Strict offline operation</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 10 — FINAL CALL TO ACTION -->
+    <!-- SECTION 6 — FINAL CTA & FOOTER -->
     <section class="site-section cta-band">
+      <div class="cta-constellation" aria-hidden="true">
+        <svg viewBox="0 0 800 220" class="cta-bg-svg">
+          <circle cx="150" cy="110" r="3" />
+          <circle cx="290" cy="54" r="3" />
+          <circle cx="510" cy="60" r="3" />
+          <circle cx="650" cy="116" r="3" />
+          <circle cx="400" cy="176" r="4" />
+          <path d="M150 110 L290 54 L510 60 L650 116 L400 176 L150 110 M290 54 L400 176 M510 60 L400 176" />
+        </svg>
+      </div>
       <div class="container cta-inner reveal">
-        <span class="section-kicker">READY LOCALLY AT 127.0.0.1</span>
-        <h2>Your next repository shouldn't feel like a mystery.</h2>
+        <h2>The next time you open a repository, know exactly where to begin.</h2>
         <p class="cta-sub">
-          Explore your software system, understand how its pieces connect, and make changes with confidence.
+          Explore the architecture. Understand the relationships. Make changes with confidence.
         </p>
         <div class="cta-buttons">
           <a class="btn btn-primary btn-lg" href="/app">Launch RepoLens -&gt;</a>
-          <a class="btn btn-secondary btn-lg" href="/github" target="_blank" rel="noopener noreferrer">Explore the source on GitHub</a>
+          <a class="btn btn-secondary btn-lg" href="/github" target="_blank" rel="noopener noreferrer">Explore on GitHub</a>
         </div>
-        <p class="cta-signoff">Understand more. Navigate better. Build with confidence.</p>
       </div>
     </section>
   </main>
 
-  <!-- SECTION 11 — FOOTER -->
   <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-brand">
+    <div class="container footer-row">
+      <div class="footer-brand-line">
         <a class="brand-lockup" href="/">
           <span class="brand-name">RepoLens</span>
-          <span class="brand-tag">Offline AST</span>
         </a>
-        <p>Deterministic, offline-first codebase intelligence platform. Connects architecture, dependencies, documentation, search, and change impact without requiring an LLM.</p>
+        <span class="footer-sep">·</span>
+        <span class="footer-note">Offline-first codebase intelligence. Runs locally on your repository.</span>
       </div>
 
-      <div class="footer-col">
-        <h4>Product</h4>
-        <ul>
-          <li><a href="#product">Capabilities</a></li>
-          <li><a href="#demo">Interactive Demo</a></li>
-          <li><a href="#compare">Comparison</a></li>
-          <li><a href="#how-it-works">How It Works</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4>Studio</h4>
-        <ul>
-          <li><a href="/app">Open RepoLens Studio</a></li>
-          <li><a href="/app?tab=wiki">Documentation Explorer</a></li>
-          <li><a href="/app?tab=impact">Change Impact Analysis</a></li>
-          <li><a href="/app?tab=search-rag">Intelligent Code Search</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4>Engineering</h4>
-        <ul>
-          <li><a href="/docs">Documentation</a></li>
-          <li><a href="#architecture">Architecture &amp; Privacy</a></li>
-          <li><a href="#features">Feature Matrix</a></li>
-          <li><a href="/github" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="container footer-bottom">
-      <span>Privacy &amp; Offline-First: Core analysis executes locally with no mandatory cloud AI.</span>
-      <span>© 2026 RepoLens Contributors · Open-Source Developer Tooling</span>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="/app">Studio</a>
+        <a href="/app?demo=1">Sample Demo</a>
+        <a href="/docs">Documentation</a>
+        <a href="/docs#comparison-sources">Sources</a>
+        <a href="/github" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
     </div>
   </footer>
 

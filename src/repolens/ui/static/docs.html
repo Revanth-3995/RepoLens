@@ -72,10 +72,11 @@
         <a href="#workspaces">Studio Workspaces</a>
       </div>
       <div class="docs-aside-group">
-        <h4>Engine</h4>
-        <a href="#languages">7 Language Adapters</a>
-        <a href="#pipeline">GraphIR &amp; Storage</a>
-        <a href="#modes">3 Operating Modes</a>
+        <h4>Engine &amp; Architecture</h4>
+        <a href="#languages">Supported Languages</a>
+        <a href="#pipeline">System Pipeline &amp; Storage</a>
+        <a href="#modes">Three Operating Modes</a>
+        <a href="#comparison-sources">Comparison Methodology</a>
       </div>
       <div class="docs-aside-group">
         <h4>Safety &amp; Runtime</h4>
@@ -159,10 +160,14 @@ uv run repolens ui .repolens</pre>
       </section>
 
       <section id="pipeline" class="docs-block">
-        <h2>GraphIR &amp; Storage Guarantees</h2>
+        <h2>System Pipeline &amp; Storage Guarantees</h2>
+        <p>RepoLens processes repositories locally in four deterministic stages without importing or executing target repository code:</p>
+        <pre class="mini-pre">Local Repository -&gt; Tree-sitter Parsing -&gt; Dependency &amp; Call Graph -&gt; SQLite Index -&gt; RepoLens Studio
+                                                                         +- Optional Local AI (Opt-In Ollama)</pre>
         <ul>
-          <li><strong><code>repolens.db</code> (Schema v3):</strong> Immutable snapshot tables for files, AST nodes, typed resolved/ambiguous edges, complexity metrics, and versioned feature extraction (<code>FEATURE_VERSION = 1.0.2</code>).</li>
-          <li><strong><code>learn.db</code> (Schema v2):</strong> Separate mutable project store for lesson study state, spaced-repetition quiz attempts, review findings statuses, and persistent Ask chat sessions.</li>
+          <li><strong><code>repolens.db</code> (Schema v3):</strong> Immutable snapshot tables for files, AST nodes, typed resolved/ambiguous edges, cyclomatic complexity, and versioned feature extraction (<code>FEATURE_VERSION = 1.0.2</code>).</li>
+          <li><strong><code>learn.db</code> (Schema v2):</strong> Separate mutable project store for lesson progress, spaced-repetition quiz attempts, review findings statuses, and persistent Q&amp;A sessions.</li>
+          <li><strong>Zero Execution of Target Code:</strong> Static AST parsing reads source files only; it never compiles, imports, or executes untrusted project scripts or test suites.</li>
         </ul>
       </section>
 
@@ -181,6 +186,17 @@ uv run repolens ui .repolens</pre>
           <li>Loopback-only binding by default (<code>127.0.0.1</code>); remote hosts require explicit <code>--allow-remote</code> token auth.</li>
           <li>Strict <code>Content-Security-Policy</code>: no external CDNs, no inline scripts/styles, zero <code>innerHTML</code> in frontend JS.</li>
           <li>All mutations require per-session <code>X-RepoLens-CSRF</code> headers; source reader enforces canonical containment preventing symlink/ADS/path traversal escapes.</li>
+        </ul>
+      </section>
+
+      <section id="comparison-sources" class="docs-block">
+        <h2>Product Comparison Notes &amp; Public Sources</h2>
+        <p>The product comparison on the home page summarizes public capabilities across distinct categories of developer tools:</p>
+        <ul>
+          <li><strong>Sourcegraph</strong> (<code>sourcegraph.com</code>): Multi-repository trigram and structural code search, LSP/SCIP precise code navigation, Batch Changes, and self-hosted enterprise deployment.</li>
+          <li><strong>DeepWiki</strong> (<code>deepwiki.com</code> / <code>docs.devin.ai</code>): Cloud service generating AI repository documentation, interactive architecture diagrams, and conversational Q&amp;A.</li>
+          <li><strong>AI Code Editors &amp; Assistants</strong> (e.g., Cursor <code>cursor.com</code>, GitHub Copilot <code>github.com</code>): IDE-integrated AST/vector workspace indexing and cloud AI chat/editing with configurable privacy controls.</li>
+          <li><strong>RepoLens</strong> (this project): Single-machine, offline-first codebase intelligence workspace combining static AST parsing, dependency &amp; change impact analysis, deterministic documentation, hybrid search, and optional localhost Ollama synthesis.</li>
         </ul>
       </section>
     </article>
