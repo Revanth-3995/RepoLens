@@ -277,7 +277,7 @@ def analyze_findings(
                     dup_func_pairs[n1.id] = (n2, jac)
 
     if "duplicate_blocks" in rule_kinds:
-        window = 8
+        window = max(1, int(next((r["detector"].get("window", 8) for r in rules if r["detector"]["kind"] == "duplicate_blocks"), 8)))
         seen_win: dict[str, tuple[str, int]] = {}
         for f in sorted(files_by_id.values(), key=lambda x: x.repo_rel_path):
             lns = [ln.strip() for ln in file_lines.get(f.id, [])]
@@ -438,7 +438,7 @@ def analyze_findings(
 
         elif kind == "upward_layer_dep" and layers_info:
             for obs in layers_info.get("observations", []):
-                src_path = obs.get("from_file", "")
+                src_path = obs.get("src_file") or obs.get("from_file", "")
                 f = next((x for x in graph.files if x.repo_rel_path == src_path), None)
                 if f:
                     _emit(
@@ -447,8 +447,8 @@ def analyze_findings(
                         1,
                         1,
                         src_path,
-                        f"{src_path} -> {obs.get('to_file', '')}",
-                        str(obs.get("text", "Layer dependency observation")),
+                        f"{src_path} -> {obs.get('dst_file') or obs.get('to_file', '')}",
+                        str(obs.get("observation") or obs.get("text", "Layer dependency observation")),
                     )
 
         elif kind == "module_missing_tests":

@@ -1,6 +1,6 @@
 # RepoLens Product UI Guide
 
-RepoLens provides an offline-first browser interface (`repolens ui`) for indexing codebases and asking deterministic, evidence-backed questions with **zero LLMs / zero generative AI**.
+RepoLens provides an offline-first browser interface (`repolens ui`) for indexing codebases and asking deterministic, evidence-backed questions with deterministic analysis and optional local AI.
 
 ## 1. Launching the UI
 
@@ -53,10 +53,14 @@ Non-loopback binding (`--host 0.0.0.0`) is refused unless `--allow-remote` is pa
 ## 3. Indexing Progress Screen & Workspace
 
 - During indexing, RepoLens polls `/api/v1/jobs/{job_id}` every `500 ms` showing stage (`fetching → scanning → parsing → resolving → building_search_index → computing_overview → ready`), file counters, elapsed time, ETA, collapsible redacted logs, and a **Cancel** button.
-- Inside the **Workspace**:
-  - **Left pane**: filterable Files & Symbols tree (`partial` parse indicator shown).
-  - **Ask tab**: plain-English input + deterministic example chips generated from the active repository's graph. Displays `"How I read your question: ..."`, a `"Search instead"` override button, interactive disambiguation when a symbol name matches multiple targets, templated factual statements (`Observed in source` / `Inferred by static analysis` / `Ranked by learned model` with technical tooltips), verified source excerpts, expandable O17 evidence bundles, caveats, and follow-up chips.
-  - **Overview tab**: project languages, clean parse rate, entry-point heuristic candidates, and PageRank hub functions.
-  - **Graph tab**: offline SVG neighbourhood explorer (`1-hop` / `2-hop`, status filters, <= 300 nodes + edge list fallback).
-  - **Cards tab**: deterministic Project, Module, File, Function, and Line comprehension cards.
-  - **Right pane**: line-numbered Source Inspector with highlighted spans and partial-parse banners.
+## 4. Studio navigation
+
+- **Overview** opens after indexing and summarizes the repository, entry points and important functions.
+- **Explore** provides the file tree, architecture and dependency graph. Open a source reference to inspect the full file with the referenced lines highlighted.
+- **Ask** accepts repository questions and searches. Follow evidence links to inspect source and return to the conversation.
+- **Analyze** groups impact and quality tools. Expand the available options for detailed analysis.
+- **Docs** and **Learn** provide documentation generation, browsing, lessons and practice.
+- Use **Ctrl+K** or **Cmd+K** to find files, symbols and destinations. Use Escape to close the palette.
+- Settings contains repository preferences and optional local AI. Deterministic workflows work without a model.
+
+Opening a local folder indexes it in place. Uploading a folder or archive creates a managed copy. Removing a local project leaves its source folder intact.

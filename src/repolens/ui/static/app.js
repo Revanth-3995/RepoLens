@@ -15,6 +15,8 @@
   }
 
   const NOISE_RE = /(^|\/)(corpus|tests\/fixtures|\.repolens_demo|\.repolens|\.repolens_ui_state)(\/|$)/;
+  // Temporary presentation flag: hides AI & Config UI entry points while keeping backend intact.
+  const SHOW_AI_CONFIG_UI = false;
 
   const state = {
     projectId: BOOT_CFG.initial_project_id || null,
@@ -35,6 +37,9 @@
     sessionTarget: null,
     lastResultNodeId: null,
     treeData: null,
+    knownFilePaths: new Set(),
+    knownBasenameMap: new Map(),
+    sourceRenderToken: 0,
     treeFilterMode: "prod",
     expandedFolders: new Set(["src", "src/repolens"]),
     historyEnabled: false,
@@ -49,6 +54,7 @@
   };
 
   const WORKSPACE_CTX_META = {
+    "explore-hub": { group: "Explore", title: "Explore Repository", desc: "Choose a view to understand structure, architecture, and dependencies" },
     overview: { group: "Explore", title: "Overview", desc: "Deterministic repository summary, entry points, and PageRank hubs" },
     arch: { group: "Explore", title: "Architecture", desc: "Layer dependency maps, HTTP/CLI request flows, and build artifacts" },
     graph: { group: "Explore", title: "Dependency Graph", desc: "Interactive call and import neighbourhood explorer" },
@@ -59,12 +65,14 @@
     docs: { group: "Understand", title: "Documentation Generator", desc: "System README, Module Documentation, Structured Code Docs, and Change Reports" },
     impact: { group: "Analyze", title: "Change Impact Analysis", desc: "High-risk files, dependency impact trace, code change impact, and outdated docs detection" },
     improve: { group: "Analyze", title: "Health & Security", desc: "Declarative static rule findings, checklist, and SARIF/Markdown export" },
+    "learn-hub": { group: "Learn", title: "Learn This Codebase", desc: "Guided learning paths, interactive lessons, quizzes, and interview prep" },
     learn: { group: "Learn", title: "Guided Path", desc: "Ordered repository learning path with local persistent progress" },
     read: { group: "Learn", title: "Lessons & Read", desc: "Predict-first line, file, class, and function walkthroughs" },
     practice: { group: "Learn", title: "Practice Quiz", desc: "Adaptive spaced-repetition quiz items grounded in indexed AST facts" },
     interview: { group: "Learn", title: "Interview Prep", desc: "Role-calibrated repository walkthroughs and explain-back verification" },
     design: { group: "Learn", title: "System Design", desc: "Detected architectural building blocks mapped to system design drills" },
-    models: { group: "AI & Configure", title: "Local AI Engine", desc: "Operating modes, local model configuration, prompt templates, and search engines" },
+    settings: { group: "Settings", title: "Settings", desc: "Workspace actions, appearance, search behavior, and advanced configuration" },
+    models: { group: "Settings", title: "Settings", desc: "Workspace actions, appearance, search behavior, and advanced configuration" },
   };
 
   function el(id) {
@@ -130,6 +138,115 @@
   }
 
   // Safe DOM formatter for inline backticks, bold spans & file:line references (zero DOM HTML injection!)
+  const KNOWN_FILE_EXT_RE = /\.(?:py|pyi|js|jsx|mjs|cjs|ts|tsx|java|go|c|h|cpp|hpp|cc|hh|rs|rb|php|cs|kt|swift|sql|sh|bash|zsh|ps1|md|mdx|rst|txt|yaml|yml|json|toml|ini|cfg|conf|css|scss|html|htm|xml|svg|lock|cmake)$/i;
+  const KNOWN_SPECIAL_FILES = new Set(["dockerfile", "makefile", "procfile", "rakefile", "gemfile"]);
+
+  function indexKnownRepoFiles(files) {
+    const exact = new Set();
+    const baseCounts = new Map();
+    const baseFirst = new Map();
+    for (const f of files || []) {
+      const p = String(f.path || "").replace(/\\/g, "/").replace(/^\.\//, "").replace(/^\/+/, "");
+      if (!p) continue;
+      exact.add(p);
+      const base = p.split("/").pop();
+      if (base) {
+        baseCounts.set(base, (baseCounts.get(base) || 0) + 1);
+        if (!baseFirst.has(base)) baseFirst.set(base, p);
+      }
+    }
+    const uniqueBase = new Map();
+    for (const [b, cnt] of baseCounts.entries()) {
+      if (cnt === 1) uniqueBase.set(b, baseFirst.get(b));
+    }
+    state.knownFilePaths = exact;
+    state.knownBasenameMap = uniqueBase;
+  }
+
+  function resolveKnownRepoFile(candidate) {
+    const raw = String(candidate || "").trim().replace(/\\/g, "/").replace(/^\.\//, "").replace(/^\/+/, "");
+    if (!raw) return null;
+    if (state.knownFilePaths.has(raw)) return raw;
+    if (!raw.includes("/") && state.knownBasenameMap.has(raw)) {
+      const baseLow = raw.toLowerCase();
+      if (KNOWN_FILE_EXT_RE.test(raw) || KNOWN_SPECIAL_FILES.has(baseLow)) {
+        return state.knownBasenameMap.get(raw);
+      }
+    }
+    return null;
+  }
+
+  function makeFileRefBtn(filePath, startLine, endLine, displayTxt) {
+    const isLineMode = startLine !== null && startLine !== undefined;
+    const btn = make("button", {
+      cls: "btn-link file-ref-link",
+      type: "button",
+      text: displayTxt || (isLineMode ? `${filePath}:${startLine}${endLine && endLine !== startLine ? `-${endLine}` : ""}` : filePath),
+      title: isLineMode ? `Open ${filePath} at line ${startLine}` : `Open complete file ${filePath}`,
+    });
+    btn.addEventListener("click", () => {
+      if (isLineMode) {
+        const ln = Number(startLine || 1);
+        const lnEnd = Number(endLine || ln);
+        openSource(filePath, Math.max(1, ln - 4), lnEnd + 18, ln, lnEnd);
+      } else {
+        openSource(filePath, null, null, null, null);
+      }
+    });
+    return btn;
+  }
+
+  function appendTextWithPlainFileRefs(parent, txt, onFileRef) {
+    if (!txt) return;
+    if (typeof onFileRef !== "function") {
+      parent.appendChild(document.createTextNode(txt));
+      return;
+    }
+    const pathRe = /(https?:\/\/[^\s)]+)|([A-Za-z0-9_./-]+\.[A-Za-z0-9]{1,10}(?::(\d+)(?:-(\d+))?)?)/g;
+    let last = 0;
+    let m;
+    while ((m = pathRe.exec(txt)) !== null) {
+      if (m.index > last) {
+        parent.appendChild(document.createTextNode(txt.slice(last, m.index)));
+      }
+      if (m[1]) {
+        parent.appendChild(document.createTextNode(m[0]));
+      } else {
+        const fullTok = m[0];
+        const rawPath = fullTok.replace(/:(\d+)(?:-(\d+))?$/, "");
+        const resolved = resolveKnownRepoFile(rawPath);
+        if (m[3] && (resolved || rawPath.includes("/"))) {
+          const targetPath = resolved || rawPath;
+          const ln = Number(m[3] || 1);
+          const lnEnd = Number(m[4] || ln);
+          const btn = make("button", {
+            cls: "btn-link file-ref-link",
+            type: "button",
+            text: fullTok,
+            title: `Open ${targetPath} at line ${ln}`,
+          });
+          btn.addEventListener("click", () => onFileRef(targetPath, Math.max(1, ln - 4), lnEnd + 18, ln, lnEnd));
+          parent.appendChild(btn);
+        } else if (!m[3] && resolved) {
+          const btn = make("button", {
+            cls: "btn-link file-ref-link",
+            type: "button",
+            text: fullTok,
+            title: `Open complete file ${resolved}`,
+          });
+          btn.addEventListener("click", () => onFileRef(resolved, null, null, null, null));
+          parent.appendChild(btn);
+        } else {
+          parent.appendChild(document.createTextNode(fullTok));
+        }
+      }
+      last = m.index + m[0].length;
+    }
+    if (last < txt.length) {
+      parent.appendChild(document.createTextNode(txt.slice(last)));
+    }
+  }
+
   function appendFormattedInline(parent, text, onFileRef) {
     const raw = String(text || "");
     const re = /(`[^`]+`|\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\.md\))/g;
@@ -137,17 +254,33 @@
     let m;
     while ((m = re.exec(raw)) !== null) {
       if (m.index > last) {
-        parent.appendChild(document.createTextNode(raw.slice(last, m.index)));
+        appendTextWithPlainFileRefs(parent, raw.slice(last, m.index), onFileRef);
       }
       const tok = m[0];
       if (tok.startsWith("`") && tok.endsWith("`")) {
         const inner = tok.slice(1, -1);
         const refMatch = inner.match(/^([A-Za-z0-9_./-]+\.[A-Za-z0-9]+):(\d+)(?:-(\d+))?$/);
+        const resolvedOnly = !refMatch ? resolveKnownRepoFile(inner) : null;
         if (refMatch && typeof onFileRef === "function") {
-          const btn = make("button", { cls: "btn-link", type: "button", text: inner });
+          const targetPath = resolveKnownRepoFile(refMatch[1]) || refMatch[1];
+          const btn = make("button", {
+            cls: "btn-link file-ref-link",
+            type: "button",
+            text: inner,
+            title: `Open ${targetPath} at line ${refMatch[2]}`,
+          });
           const ln = Number(refMatch[2] || 1);
           const lnEnd = Number(refMatch[3] || ln);
-          btn.addEventListener("click", () => onFileRef(refMatch[1], Math.max(1, ln - 4), lnEnd + 18, ln, lnEnd));
+          btn.addEventListener("click", () => onFileRef(targetPath, Math.max(1, ln - 4), lnEnd + 18, ln, lnEnd));
+          parent.appendChild(btn);
+        } else if (resolvedOnly && typeof onFileRef === "function") {
+          const btn = make("button", {
+            cls: "btn-link file-ref-link",
+            type: "button",
+            text: inner,
+            title: `Open complete file ${resolvedOnly}`,
+          });
+          btn.addEventListener("click", () => onFileRef(resolvedOnly, null, null, null, null));
           parent.appendChild(btn);
         } else {
           parent.appendChild(make("code", { text: inner }));
@@ -167,7 +300,7 @@
       last = m.index + tok.length;
     }
     if (last < raw.length) {
-      parent.appendChild(document.createTextNode(raw.slice(last)));
+      appendTextWithPlainFileRefs(parent, raw.slice(last), onFileRef);
     }
   }
 
@@ -427,6 +560,9 @@
       desc: "Deterministic offline repository analysis",
     };
     if (el("ctx-project-crumb")) el("ctx-project-crumb").textContent = state.projectName || state.projectId || "Repository";
+    const primary = ["overview", "explore-hub", "ask", "improve", "impact", "docs", "learn-hub"].includes(tabName);
+    el("ctx-group-crumb")?.classList.toggle("hidden", primary);
+    el("ctx-group-sep")?.classList.toggle("hidden", primary);
     if (el("ctx-group-crumb")) el("ctx-group-crumb").textContent = info.group;
     if (el("ctx-tool-crumb")) el("ctx-tool-crumb").textContent = info.title;
     if (el("ctx-tool-desc")) el("ctx-tool-desc").textContent = info.desc;
@@ -438,6 +574,7 @@
     el("view-progress").classList.toggle("hidden", mode !== "progress");
     el("view-workspace").classList.toggle("hidden", mode !== "workspace");
     el("workspace-top-meta").classList.toggle("hidden", mode !== "workspace");
+    el("btn-settings-top")?.classList.toggle("hidden", mode !== "workspace");
     document.body.classList.toggle("in-workspace", mode === "workspace");
     if (!opts || !opts.skipHistory) {
       syncStudioUrl(Boolean(opts && opts.replace));
@@ -446,15 +583,20 @@
 
   // Activity Rail + Sub-tab Switcher
   const ACTIVITY_DEFAULT_TAB = {
-    explore: "overview",
+    overview: "overview",
+    explore: "arch",
     ask: "ask",
     docs: "wiki",
     impact: "impact",
     learn: "learn",
-    models: "models",
+    settings: "settings",
   };
 
   function activateActivity(actName, targetTabOverride) {
+    if (actName === "models") {
+      actName = "settings";
+      targetTabOverride = "settings";
+    }
     state.activeActivity = actName;
     for (const ab of document.querySelectorAll(".activity-btn")) {
       ab.classList.toggle("active", ab.dataset.activity === actName);
@@ -466,7 +608,32 @@
     switchWorkspaceTab(chosenTab);
   }
 
+  function updateTabBarAndBackNav(grp, tabName) {
+    const tabBar = el("studio-tab-bar");
+    const hideTabBar = grp === "overview" || grp === "settings";
+    if (tabBar) tabBar.classList.toggle("hidden", hideTabBar);
+
+    const backBar = el("subview-back-bar");
+    const backBtn = el("btn-subview-back");
+    const backHint = el("subview-back-hint");
+    if (backBar && backBtn) {
+      const isExploreSub = false;
+      const isLearnSub = false;
+      backBar.classList.toggle("hidden", !(isExploreSub || isLearnSub));
+      if (isExploreSub) {
+        backBtn.textContent = "← Back to Explore";
+        if (backHint) backHint.textContent = (WORKSPACE_CTX_META[tabName] || {}).title || "";
+      } else if (isLearnSub) {
+        backBtn.textContent = "← Back to Learn";
+        if (backHint) backHint.textContent = (WORKSPACE_CTX_META[tabName] || {}).title || "";
+      }
+    }
+  }
+
   function switchWorkspaceTab(tabName, opts) {
+    if (tabName === "models") {
+      tabName = "settings";
+    }
     let targetBtn = document.querySelector(`button.tab-btn[data-tab='${tabName}']`);
     if (!targetBtn) {
       if (tabName) showToast(`Unknown view "${tabName}" — showing Overview`);
@@ -485,6 +652,8 @@
         }
       }
       state.activeTab = tabName;
+      setSourcePeek(false);
+      if (el("view-workspace")) el("view-workspace").dataset.task = grp || "overview";
       for (const b of document.querySelectorAll(".tab-btn")) {
         b.classList.toggle("active", b === targetBtn);
       }
@@ -493,6 +662,7 @@
         panel.classList.toggle("active", isTarget);
         panel.classList.toggle("hidden", !isTarget);
       }
+      updateTabBarAndBackNav(grp, tabName);
       updateWorkspaceContextBar(tabName);
       if (tabName === "graph") loadNeighbourhood();
       if (tabName === "cards") loadCardView();
@@ -510,17 +680,23 @@
     state.ollamaModel = healthLike.ollama_model || (healthLike.ollama && healthLike.ollama.selected_model) || null;
 
     const pill = el("mode-indicator-pill");
+    const settingsBadge = el("settings-mode-badge");
+    let pillCls = "pill pill-safe";
+    let pillText = "Static · Zero AI";
+    if (state.operatingMode === "local_llm" && state.ollamaModel) {
+      pillCls = "pill pill-llm";
+      pillText = `Local AI · ${state.ollamaModel}`;
+    } else if (state.operatingMode === "retrieval") {
+      pillCls = "pill pill-info";
+      pillText = "Hybrid Search";
+    }
     if (pill) {
-      if (state.operatingMode === "local_llm" && state.ollamaModel) {
-        pill.className = "pill pill-llm";
-        pill.textContent = `Local AI · ${state.ollamaModel}`;
-      } else if (state.operatingMode === "retrieval") {
-        pill.className = "pill pill-info";
-        pill.textContent = "Hybrid Search";
-      } else {
-        pill.className = "pill pill-safe";
-        pill.textContent = "Static · Zero AI";
-      }
+      pill.className = pillCls;
+      pill.textContent = pillText;
+    }
+    if (settingsBadge) {
+      settingsBadge.className = pillCls;
+      settingsBadge.textContent = pillText;
     }
     el("btn-ask-ollama")?.classList.toggle("hidden", !state.ollamaEnabled);
     el("btn-docs-polish")?.classList.toggle("hidden", !state.ollamaEnabled);
@@ -546,6 +722,7 @@
     try {
       const data = await apiFetch("/api/v1/projects");
       state.projects = data.projects || [];
+      if (el("btn-clear-projects")) el("btn-clear-projects").disabled = !state.projects.length;
       el("disk-usage-label").textContent = `Managed disk usage: ${formatBytes(data.total_disk_bytes || 0)}`;
       renderRecentProjects();
       syncTopProjectSwitcher();
@@ -560,7 +737,7 @@
     const readyProjects = (state.projects || []).filter((p) => p.status === "ready");
     if (resumeBtn) {
       if (readyProjects.length) {
-        resumeBtn.textContent = `Resume ${readyProjects[0].name} ->`;
+        resumeBtn.textContent = `Resume ${readyProjects[0].name} →`;
         resumeBtn.classList.remove("hidden");
       } else {
         resumeBtn.classList.add("hidden");
@@ -583,34 +760,45 @@
     const container = el("recent-projects-list");
     clearEl(container);
     if (!state.projects.length) {
-      container.appendChild(
+      const empty = make("div", { cls: "proj-empty-state" });
+      empty.appendChild(
         make("p", {
           cls: "small-note",
-          text: "No recent projects yet. Upload a codebase, open a local folder, connect GitHub, or try the demo.",
+          text: "No indexed repositories yet. Explore the bundled sample above, upload a project folder/archive, or index a local directory below.",
         })
       );
+      container.appendChild(empty);
       return;
     }
 
     for (const p of state.projects) {
-      const card = make("div", { cls: "proj-card" });
-      const head = make("div", { cls: "card-head" });
-      head.appendChild(make("strong", { text: p.name }));
-      head.appendChild(make("span", { cls: "pill pill-muted", text: p.source_type }));
+      const card = make("article", { cls: "proj-card" });
+
+      const head = make("div", { cls: "proj-card-head" });
+      const titleWrap = make("div", { cls: "proj-card-title-wrap" });
+      titleWrap.appendChild(make("strong", { cls: "proj-card-title", text: p.name, title: p.name }));
+      head.appendChild(titleWrap);
+      head.appendChild(make("span", { cls: "pill pill-source", text: p.source_type || "local" }));
       card.appendChild(head);
 
       const langs = p.languages || [];
-      const langSummary = langs.length > 5 ? `${langs.slice(0, 4).join(", ")} +${langs.length - 4}` : langs.join(", ");
-      const meta = make("div", {
-        cls: "small-note",
-        text: `${langSummary || "no languages"} · ${p.files_count || 0} files · ${p.functions_count || 0} functions · ${formatBytes(p.disk_bytes)}`,
-        title: langs.join(", "),
-      });
-      card.appendChild(meta);
+      const langSummary = langs.length > 4 ? `${langs.slice(0, 3).join(", ")} +${langs.length - 3}` : langs.join(", ");
+      const metrics = make("div", { cls: "proj-card-metrics", title: langs.join(", ") });
+      metrics.appendChild(make("span", { cls: "proj-stat-lang", text: langSummary || "polyglot" }));
+      metrics.appendChild(make("span", { cls: "proj-stat-dot", text: "·" }));
+      metrics.appendChild(make("span", { cls: "proj-stat", text: `${(p.files_count || 0).toLocaleString()} files` }));
+      metrics.appendChild(make("span", { cls: "proj-stat-dot", text: "·" }));
+      metrics.appendChild(make("span", { cls: "proj-stat", text: `${(p.functions_count || 0).toLocaleString()} functions` }));
+      metrics.appendChild(make("span", { cls: "proj-stat-dot", text: "·" }));
+      metrics.appendChild(make("span", { cls: "proj-stat", text: formatBytes(p.disk_bytes) }));
+      card.appendChild(metrics);
 
-      if (p.source_detail) {
-        card.appendChild(make("div", { cls: "small-note", text: p.source_detail }));
-      }
+      const pathLabel =
+        p.source_detail ||
+        (p.source_type === "demo" ? "Bundled sample repository (src/repolens/demo_repo)" : "Local managed snapshot");
+      const pathBox = make("div", { cls: "proj-card-path", text: pathLabel, title: pathLabel });
+      card.appendChild(pathBox);
+
       if (p.schema_mismatch) {
         card.appendChild(
           make("div", {
@@ -620,10 +808,12 @@
         );
       }
 
-      const row = make("div", { cls: "btn-row" });
-      const btnOpen = make("button", { cls: "btn-primary", text: "Open", type: "button" });
+      const actions = make("div", { cls: "proj-card-actions" });
+      const btnOpen = make("button", { cls: "btn-primary proj-open-btn", text: "Open workspace", type: "button" });
       btnOpen.addEventListener("click", () => openProject(p.id));
-      const btnRen = make("button", { cls: "btn-secondary", text: "Rename", type: "button" });
+
+      const secGroup = make("div", { cls: "proj-card-sec-actions" });
+      const btnRen = make("button", { cls: "btn-secondary proj-sec-btn", text: "Rename", type: "button" });
       btnRen.addEventListener("click", async () => {
         const nextName = window.prompt("Rename project:", p.name);
         if (!nextName || !nextName.trim()) return;
@@ -634,15 +824,17 @@
         });
         await refreshProjects();
       });
-      const btnDel = make("button", { cls: "btn-secondary", text: "Delete", type: "button" });
+      const btnDel = make("button", { cls: "btn-secondary proj-sec-btn btn-danger-ghost", text: "Delete", type: "button" });
       btnDel.addEventListener("click", async () => {
+        if (!window.confirm(`Delete the indexed project "${p.name}" and its saved data? Local source files will be preserved.`)) return;
         await apiFetch(`/api/v1/projects/${encodeURIComponent(p.id)}`, { method: "DELETE" });
         if (state.projectId === p.id) state.projectId = null;
         await refreshProjects();
       });
 
-      row.append(btnOpen, btnRen, btnDel);
-      card.appendChild(row);
+      secGroup.append(btnRen, btnDel);
+      actions.append(btnOpen, secGroup);
+      card.appendChild(actions);
       container.appendChild(card);
     }
   }
@@ -675,6 +867,8 @@
     state.askTurns = [];
     state.activeChatId = null;
     state.currentSource = { file: "", startLine: 1, endLine: 160, lines: [] };
+    el("view-workspace")?.classList.add("hide-right");
+    el("pane-right")?.classList.remove("drawer-open");
     updateSourceButtons();
     renderAskThread();
     await refreshProjects();
@@ -724,6 +918,19 @@
     el("upload-preview-box").classList.remove("hidden");
     el("upload-summary-text").textContent =
       `Uploading ${keptCnt.toLocaleString()} file(s) (${formatBytes(keptBytes)}). Skipped ${skippedCnt.toLocaleString()} heavy/ignored file(s).`;
+  }
+
+  async function collectDirectoryFiles(dirHandle, prefix, out) {
+    for await (const entry of dirHandle.values()) {
+      const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
+      if (entry.kind === "directory") {
+        if ([".git", "node_modules", ".venv", "venv", "__pycache__", ".pytest_cache"].includes(entry.name)) continue;
+        await collectDirectoryFiles(entry, rel, out);
+      } else if (entry.kind === "file") {
+        const file = await entry.getFile();
+        out.push({ relPath: rel, file });
+      }
+    }
   }
 
   function handleSelectedFolderFiles(fileList) {
@@ -834,54 +1041,130 @@
 
   function applyOfflineBanner(offline, reason) {
     el("offline-pill").classList.toggle("hidden", !offline);
+    const ghCard = el("card-github");
+    if (!ghCard) return;
     if (offline) {
-      el("card-github").classList.add("card-disabled");
-      el("gh-enabled-body").classList.add("hidden");
-      el("gh-disabled-banner").classList.remove("hidden");
-      el("gh-disabled-banner").textContent = reason || "GitHub import is disabled in offline mode.";
-      el("gh-mode-badge").textContent = "Disabled (offline)";
+      ghCard.classList.add("card-disabled");
+      el("gh-enabled-body")?.classList.add("hidden");
+      const banner = el("gh-disabled-banner");
+      if (banner) {
+        banner.classList.remove("hidden");
+        banner.textContent = reason || "GitHub import is disabled in offline mode.";
+        const fallback = make("button", { cls: "btn-secondary", type: "button", text: "Use ZIP upload" });
+        fallback.addEventListener("click", () => document.querySelector('[data-intake-source="upload"]')?.click());
+        banner.appendChild(fallback);
+      }
+      const badge = el("gh-mode-badge");
+      if (badge) badge.textContent = "Disabled (offline)";
     } else {
-      el("card-github").classList.remove("card-disabled");
-      el("gh-enabled-body").classList.remove("hidden");
-      el("gh-disabled-banner").classList.add("hidden");
+      ghCard.classList.remove("card-disabled");
+      el("gh-enabled-body")?.classList.remove("hidden");
+      el("gh-disabled-banner")?.classList.add("hidden");
     }
   }
 
+  let ghOAuthConfigured = false;
+  let ghRepoPage = 1;
+
+  function handleGitHubOAuthRedirectParams() {
+    const qp = new URLSearchParams(window.location.search || "");
+    const ghErr = qp.get("gh_error");
+    const ghConn = qp.get("gh_connected");
+    if (!ghErr && !ghConn) return;
+    if (ghErr) {
+      const msgMap = {
+        access_denied: "GitHub authorization was cancelled.",
+        invalid_state: "GitHub sign-in session expired or could not be verified. Please try again.",
+        oauth_not_configured: "GitHub OAuth is not configured on this server (set REPOLENS_GITHUB_CLIENT_ID and REPOLENS_GITHUB_CLIENT_SECRET), or use an access token below.",
+      };
+      showError("gh-error", msgMap[ghErr] || `GitHub authentication failed (${ghErr}).`);
+      if (ghErr === "oauth_not_configured") {
+        const patDet = el("gh-pat-fallback");
+        if (patDet) patDet.open = true;
+      }
+    } else if (ghConn) {
+      showError("gh-error", "");
+    }
+    qp.delete("gh_error");
+    qp.delete("gh_connected");
+    const cleanQs = qp.toString();
+    const nextUrl = window.location.pathname + (cleanQs ? `?${cleanQs}` : "");
+    window.history.replaceState(window.history.state, "", nextUrl);
+  }
+
   async function refreshGitHubAuthStatus() {
-    if (BOOT_CFG.offline) return;
+    if (BOOT_CFG.offline || !el("card-github")) return;
+    handleGitHubOAuthRedirectParams();
     try {
       const st = await apiFetch("/api/v1/intake/github/status");
+      ghOAuthConfigured = Boolean(st.oauth_configured);
       const signed = Boolean(st.signed_in);
-      el("gh-signed-out-box").classList.toggle("hidden", signed);
-      el("gh-signed-in-box").classList.toggle("hidden", !signed);
+      el("gh-signed-out-box")?.classList.toggle("hidden", signed);
+      el("gh-signed-in-box")?.classList.toggle("hidden", !signed);
+      if (!signed) {
+        el("gh-ref-panel")?.classList.add("hidden");
+      }
       if (signed) {
-        el("gh-user-login").textContent = st.user_login || "authenticated";
-        await loadGitHubUserRepos();
+        const loginEl = el("gh-user-login");
+        if (loginEl) loginEl.textContent = `@${st.user_login || "authenticated"}`;
+        ghRepoPage = 1;
+        await loadGitHubUserRepos(false);
       }
     } catch (_err) {
       /* ignore */
     }
   }
 
-  async function loadGitHubUserRepos() {
-    const q = el("input-gh-repo-filter").value.trim();
+  async function loadGitHubUserRepos(append = false) {
+    const q = (el("input-gh-repo-filter")?.value || "").trim();
+    const vis = (el("gh-visibility-filter")?.value || "all").trim();
     const list = el("gh-repos-list");
-    clearEl(list);
+    const moreBtn = el("btn-gh-load-more");
+    if (!list) return;
+    if (!append) {
+      ghRepoPage = 1;
+      clearEl(list);
+    }
     try {
-      const res = await apiFetch(`/api/v1/intake/github/repos?q=${encodeURIComponent(q)}`);
-      for (const r of res.repos || []) {
+      const res = await apiFetch(
+        `/api/v1/intake/github/repos?q=${encodeURIComponent(q)}&visibility=${encodeURIComponent(vis)}&page=${ghRepoPage}&per_page=20`
+      );
+      const repos = res.repos || [];
+      if (!append && repos.length === 0) {
+        list.appendChild(make("li", { cls: "small-note", text: "No matching repositories found." }));
+      }
+      for (const r of repos) {
         const li = make("li");
-        const btn = make("button", {
-          cls: "btn-link",
-          type: "button",
-          text: `${r.full_name} [${r.private ? "private" : "public"}] (${r.default_branch})`,
-        });
+        const btn = make("button", { cls: "gh-repo-item", type: "button" });
+        const head = make("div", { cls: "gh-repo-head" });
+        head.appendChild(make("span", { cls: "gh-repo-name", text: r.full_name }));
+        head.appendChild(
+          make("span", {
+            cls: r.private ? "pill pill-warn" : "pill pill-safe",
+            text: r.private ? "Private" : "Public",
+          })
+        );
+        btn.appendChild(head);
+        if (r.description) {
+          btn.appendChild(make("span", { cls: "gh-repo-desc", text: r.description }));
+        }
+        const meta = make("div", { cls: "gh-repo-meta-row" });
+        if (r.owner) meta.appendChild(make("span", { text: `Owner: ${r.owner}` }));
+        if (r.language) meta.appendChild(make("span", { text: r.language }));
+        if (r.updated_at) {
+          const dt = r.updated_at.slice(0, 10);
+          meta.appendChild(make("span", { text: `Updated ${dt}` }));
+        }
+        btn.appendChild(meta);
         btn.addEventListener("click", () => {
           el("input-gh-url").value = r.full_name;
           inspectGitHubUrl();
         });
         li.appendChild(btn);
         list.appendChild(li);
+      }
+      if (moreBtn) {
+        moreBtn.classList.toggle("hidden", !res.has_more);
       }
     } catch (err) {
       showError("gh-error", err.message);
@@ -890,9 +1173,9 @@
 
   async function inspectGitHubUrl() {
     showError("gh-error", "");
-    const raw = el("input-gh-url").value.trim();
+    const raw = (el("input-gh-url")?.value || "").trim();
     if (!raw) {
-      showError("gh-error", "Paste a GitHub repository URL or owner/repo first.");
+      showError("gh-error", "Select a GitHub repository first.");
       return;
     }
     try {
@@ -901,20 +1184,27 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ url: raw }),
       });
-      el("gh-ref-panel").classList.remove("hidden");
-      el("gh-repo-meta").textContent = `${info.full_name} · ${(info.size_kb / 1024).toFixed(1)} MB · ${info.private ? "private" : "public"}`;
+      el("gh-signed-in-box")?.classList.add("hidden");
+      el("gh-ref-panel")?.classList.remove("hidden");
+      if (el("gh-confirm-name")) el("gh-confirm-name").textContent = info.full_name || `${info.owner}/${info.repo}`;
+      if (el("gh-confirm-vis")) {
+        el("gh-confirm-vis").textContent = info.private ? "Private" : "Public";
+        el("gh-confirm-vis").className = info.private ? "pill pill-warn" : "pill pill-safe";
+      }
+      if (el("gh-repo-meta")) {
+        el("gh-repo-meta").textContent = `Owner: ${info.owner} · Default branch: ${info.default_branch} · Size: ${(info.size_kb / 1024).toFixed(1)} MB`;
+      }
       const sel = el("gh-branch-select");
       clearEl(sel);
       const refs = Array.from(new Set([info.parsed_ref, info.default_branch].concat(info.branches || [], info.tags || []))).filter(Boolean);
       for (const r of refs) {
         const opt = make("option", { text: r });
         opt.value = r;
-        if (r === info.parsed_ref) opt.selected = true;
+        if (r === (info.parsed_ref || info.default_branch)) opt.selected = true;
         sel.appendChild(opt);
       }
       sel.dataset.owner = info.owner;
       sel.dataset.repo = info.repo;
-      el("gh-tree-preview").classList.add("hidden");
     } catch (err) {
       showError("gh-error", err.message);
     }
@@ -949,8 +1239,8 @@
         clearInterval(state.pollTimer);
         state.pollTimer = null;
         await refreshProjects();
-        if (job.stage === "ready" && state.pendingAutoTab) {
-          const tgtTab = state.pendingAutoTab;
+        if (job.stage === "ready") {
+          const tgtTab = state.pendingAutoTab || "overview";
           state.pendingAutoTab = null;
           await openProject(state.projectId, { replace: true });
           switchWorkspaceTab(tgtTab, { replace: true });
@@ -967,7 +1257,8 @@
   function renderJobState(job) {
     el("prog-stage-badge").textContent = job.stage;
     el("prog-status-msg").textContent = job.status_message || "";
-    el("prog-bar-fill").style.width = `${Math.max(5, Number(job.percent || 0))}%`;
+    el("prog-bar-fill").style.width = `${job.stage === "ready" ? 100 : Math.max(5, Number(job.percent || 0))}%`;
+    el("btn-prog-cancel").classList.toggle("hidden", Boolean(job.finished || ["ready", "failed", "cancelled"].includes(job.stage)));
     el("prog-counters").textContent =
       `Seen ${job.files_seen || 0} · Parsed ${job.files_parsed || 0} · Partial ${job.files_partial || 0} · Skipped ${job.files_skipped || 0}`;
     const etaTxt = job.eta_s !== null && job.eta_s !== undefined ? ` · ETA: ~${job.eta_s}s` : "";
@@ -998,7 +1289,9 @@
   async function enterWorkspace(project, opts) {
     state.projectId = project.id;
     state.projectName = project.name || project.id;
-    setView("workspace", opts);
+    setView("workspace", { skipHistory: true });
+    switchWorkspaceTab("overview", { skipHistory: true });
+    if (!opts?.skipHistory) syncStudioUrl(Boolean(opts?.replace));
     el("top-proj-name").textContent = project.name;
     el("top-proj-name").title = `${project.name} (${project.source_type})`;
     el("top-proj-source").textContent = project.source_type;
@@ -1019,7 +1312,9 @@
         apiFetch(`/api/v1/projects/${encodeURIComponent(project.id)}/examples?edge_view=${encodeURIComponent(ev)}`),
         apiFetch(`/api/v1/projects/${encodeURIComponent(project.id)}/stats?edge_view=${encodeURIComponent(ev)}`),
       ]);
+      if (state.projectId !== project.id) return;
       state.treeData = treeResp;
+      indexKnownRepoFiles(treeResp.files || []);
       renderFileTree(treeResp.files || []);
       renderExampleChips(exResp.examples || []);
       renderOverviewCard(statsResp.card);
@@ -1128,7 +1423,7 @@
       });
       fBtn.appendChild(make("span", { text: fName, title: f.path }));
       fBtn.appendChild(make("span", { cls: "small-note", text: f.symbols.length ? `${f.symbols.length}` : f.language }));
-      fBtn.addEventListener("click", () => openSource(f.path, 1, 180));
+      fBtn.addEventListener("click", () => openSource(f.path, null, null));
       parentEl.appendChild(fBtn);
 
       if (filterTxt || expandedActiveFile === f.path) {
@@ -1289,19 +1584,32 @@
     if (!state.projectId || !question.trim()) return;
     const opts = extraOpts || {};
     state.lastQuestion = question.trim();
-    const historyCtx = state.askTurns.slice(-4).map((t) => ({
-      question: t.question,
-      summary: t.response ? t.response.answer_summary : "",
-      resolved_target: t.response && t.response.selected_symbol ? t.response.selected_symbol.qualified_name : null,
-      primary_file: t.response && (t.response.results || [])[0] ? t.response.results[0].file : null,
-    }));
+    const historyCtx = state.askTurns.slice(-4).map((t) => {
+      const resp = t.response || {};
+      const sel = resp.selected_symbol || null;
+      const dCallers = (resp.sections && resp.sections.execution_flow && resp.sections.execution_flow.direct_callers)
+        || (resp.sections && resp.sections.direction === "incoming" && resp.sections.resolved_items)
+        || [];
+      const firstCaller = dCallers[0] ? (dCallers[0].name || dCallers[0].src_label || null) : null;
+      return {
+        question: t.question,
+        summary: resp.answer_summary || "",
+        resolved_target: sel ? (sel.qualified_name || sel.name || null) : null,
+        primary_caller: firstCaller,
+      };
+    });
 
     const payload = {
       question: state.lastQuestion,
       edge_view: el("edge-view-select").value || "native",
       system: el("system-select").value || "auto",
       selected_node_id: opts.selected_node_id || null,
-      session_target: state.sessionTarget || null,
+      session_target: (() => {
+        const last = state.askTurns[state.askTurns.length - 1]?.response;
+        if (!last || ["OVERVIEW", "HOTSPOTS"].includes(last.intent)) return null;
+        const symbol = last.selected_symbol || last.session_symbol;
+        return typeof symbol === "string" ? symbol : symbol?.qualified_name || symbol?.name || null;
+      })(),
       search_instead: Boolean(opts.search_instead),
       top_k: 10,
       history: historyCtx,
@@ -1394,8 +1702,14 @@
     el("ask-answer-area").classList.remove("hidden");
     el("ask-ollama-box")?.classList.add("hidden");
 
-    if (data.selected_symbol && data.selected_symbol.node_id) {
-      state.sessionTarget = data.selected_symbol.node_id;
+    if (
+      data.selected_symbol
+      && (data.selected_symbol.qualified_name || data.selected_symbol.name)
+      && ["DEFINE", "EXPLAIN", "FLOW", "CALLERS", "CALLEES", "TESTS"].includes(data.intent)
+    ) {
+      state.sessionTarget = data.selected_symbol.qualified_name || data.selected_symbol.name;
+    } else if (["OVERVIEW", "HOTSPOTS"].includes(data.intent) || !(data.results || []).length) {
+      state.sessionTarget = null;
     }
 
     const followPrefix = data.followup_note ? `${data.followup_note} · ` : "";
@@ -1427,25 +1741,57 @@
 
     const sumBox = el("ask-summary");
     clearEl(sumBox);
+    if (data.answer_summary) {
+      const directEl = make("div", { cls: "ask-direct-answer" });
+      appendFormattedInline(directEl, data.answer_summary, openSource);
+      sumBox.appendChild(directEl);
+    }
     if (Array.isArray(data.structured_fields) && data.structured_fields.length) {
       for (const f of data.structured_fields) {
         const block = make("div", { cls: "sec-block" });
         block.appendChild(make("span", { cls: "sec-label", text: f.label }));
         const valWrap = make("div", { cls: "sec-text" });
         if (f.file) {
-          const btn = make("button", { cls: "btn-link", type: "button", text: f.value });
-          btn.addEventListener("click", () =>
-            openSource(f.file, Math.max(1, (f.line || 1) - 5), (f.line || 1) + 25, f.line || 1, f.line || 1)
-          );
-          valWrap.appendChild(btn);
+          if (f.value && f.value.startsWith(f.file + ":")) {
+            valWrap.appendChild(makeFileRefBtn(f.file, null, null, f.file));
+            valWrap.appendChild(makeFileRefBtn(f.file, f.line || 1, f.line || 1, f.value.slice(f.file.length)));
+          } else if (f.value === f.file || !f.line) {
+            valWrap.appendChild(makeFileRefBtn(f.file, null, null, f.value || f.file));
+          } else {
+            appendFormattedInline(valWrap, f.value, openSource);
+          }
         } else {
           appendFormattedInline(valWrap, f.value, openSource);
         }
         block.appendChild(valWrap);
         sumBox.appendChild(block);
       }
-    } else {
-      appendFormattedInline(sumBox, data.answer_summary || "", openSource);
+      if (
+        Array.isArray(data.results)
+        && data.results.length > 1
+        && !["HOTSPOTS", "TESTS", "CALLERS", "CALLEES"].includes(data.intent)
+        && !(data.sections && data.sections.relationships)
+      ) {
+        const relBlock = make("div", { cls: "sec-block" });
+        relBlock.appendChild(make("span", { cls: "sec-label", text: "Other Matches" }));
+        const relWrap = make("div", { cls: "btn-row" });
+        for (const r of data.results.slice(1, 5)) {
+          const lbl = `${r.qualified_name} (${r.file}:${r.start_line})`;
+          const btn = make("button", { cls: "chip-btn", type: "button", text: lbl });
+          btn.addEventListener("click", () =>
+            openSource(
+              r.file,
+              Math.max(1, (r.start_line || 1) - 5),
+              (r.end_line || r.start_line || 1) + 15,
+              r.start_line || 1,
+              r.end_line || r.start_line || 1
+            )
+          );
+          relWrap.appendChild(btn);
+        }
+        relBlock.appendChild(relWrap);
+        sumBox.appendChild(relBlock);
+      }
     }
 
     const stmtsUl = el("ask-statements");
@@ -1484,8 +1830,44 @@
       secBox.appendChild(make("div", { cls: "small-note", text: `Verbatim from ${sec.readme.file}:` }));
       secBox.appendChild(make("pre", { cls: "code-pre", text: sec.readme.lines.join("\n") }));
     }
+    if (sec.overview_architecture && (sec.overview_architecture.packages || []).length) {
+      const ovSec = make("div", { cls: "ask-section-card" });
+      ovSec.appendChild(make("div", { cls: "ask-section-title", text: "Core Packages & Architecture" }));
+      const ul = make("ul", { cls: "stmt-list" });
+      for (const pk of sec.overview_architecture.packages.slice(0, 8)) {
+        const li = make("li");
+        li.appendChild(make("code", { text: pk.package }));
+        li.appendChild(document.createTextNode(` — ${pk.files} files, ${pk.functions} functions` + (pk.summary ? ` · ${pk.summary}` : "")));
+        ul.appendChild(li);
+      }
+      ovSec.appendChild(ul);
+      secBox.appendChild(ovSec);
+    }
+    if (Array.isArray(sec.items) && sec.items.length && sec.hotspot_kind) {
+      renderHotspotTable(secBox, sec.hotspot_kind, sec.items);
+    }
+    if (Array.isArray(sec.test_explanations) && sec.test_explanations.length) {
+      renderTestExplanations(secBox, sec.test_explanations);
+    }
+    if (sec.explanation && (sec.explanation.algorithm || sec.explanation.rationale || sec.explanation.caller_usage)) {
+      renderAlgorithmSection(secBox, sec.explanation);
+    } else if (sec.explanation && Array.isArray(sec.explanation.processing_steps) && sec.explanation.processing_steps.length) {
+      renderExplanationSteps(secBox, sec.explanation);
+    }
+    if (sec.execution_flow) {
+      renderExecutionFlowStrip(secBox, sec.execution_flow);
+    }
+    if (sec.relationships && (sec.relationships.related_workflow_functions || []).length) {
+      renderRelatedWorkflowSection(secBox, sec.relationships.related_workflow_functions);
+    }
+    if (sec.call_groups && sec.direction === "outgoing") {
+      renderGroupedCallees(secBox, sec.call_groups);
+    }
     if (sec.resolved_items || sec.possible_items) {
-      renderEdgeGroupSection(secBox, "Resolved links", sec.resolved_items || []);
+      renderEdgeGroupSection(secBox, sec.direction === "incoming" ? "Direct callers (with call sites)" : "Resolved links", sec.resolved_items || []);
+      if (Array.isArray(sec.indirect_items) && sec.indirect_items.length) {
+        renderIndirectCallersSection(secBox, sec.indirect_items);
+      }
       if ((sec.possible_items || []).length) {
         renderEdgeGroupSection(secBox, "Possible links (ambiguous)", sec.possible_items);
       }
@@ -1542,9 +1924,241 @@
     }
   }
 
+  function renderHotspotTable(parent, kind, items) {
+    const wrap = make("div", { cls: "ask-section-card" });
+    const title = kind === "complex" ? "Ranked Complexity Breakdown" : `Ranked Results (${kind})`;
+    wrap.appendChild(make("div", { cls: "ask-section-title", text: title }));
+    const tblWrap = make("div", { cls: "ask-table-wrap" });
+    const tbl = make("table", { cls: "data-table" });
+    const thead = make("thead");
+    const htr = make("tr");
+    const cols = kind === "complex"
+      ? ["#", "Function", "Location", "CCN", "Nesting", "LOC", "Why Complex"]
+      : ["#", "Function", "Location", "Metric", "CCN", "LOC"];
+    for (const c of cols) htr.appendChild(make("th", { text: c }));
+    thead.appendChild(htr);
+    tbl.appendChild(thead);
+
+    const tbody = make("tbody");
+    for (const it of items.slice(0, 10)) {
+      const tr = make("tr");
+      tr.appendChild(make("td", { text: String(it.rank || "") }));
+      const fnTd = make("td");
+      const btn = make("button", { cls: "btn-link", type: "button", text: it.name || it.qualified_name || "" });
+      btn.addEventListener("click", () =>
+        openSource(it.file, Math.max(1, (it.start_line || 1) - 4), (it.end_line || it.start_line || 1) + 12, it.start_line || 1, it.end_line || it.start_line || 1)
+      );
+      fnTd.appendChild(btn);
+      tr.appendChild(fnTd);
+      const locTd = make("td");
+      if (it.file) {
+        locTd.appendChild(makeFileRefBtn(it.file, null, null, it.file));
+        locTd.appendChild(makeFileRefBtn(it.file, it.start_line || 1, it.end_line || it.start_line || 1, `:${it.start_line || 1}-${it.end_line || it.start_line || 1}`));
+      }
+      tr.appendChild(locTd);
+      if (kind === "complex") {
+        tr.appendChild(make("td", { text: String(it.cyclomatic ?? "—") }));
+        tr.appendChild(make("td", { text: String(it.max_nesting ?? "—") }));
+        tr.appendChild(make("td", { text: String(it.loc ?? "—") }));
+        tr.appendChild(make("td", { text: it.why_complex || "See AST branches" }));
+      } else {
+        const mVal = kind === "called" ? `${it.resolved_callers ?? 0} callers` : (kind === "largest" ? `${it.loc ?? 0} LOC` : String(it.note || kind));
+        tr.appendChild(make("td", { text: mVal }));
+        tr.appendChild(make("td", { text: String(it.cyclomatic ?? "—") }));
+        tr.appendChild(make("td", { text: String(it.loc ?? "—") }));
+      }
+      tbody.appendChild(tr);
+    }
+    tbl.appendChild(tbody);
+    tblWrap.appendChild(tbl);
+    wrap.appendChild(tblWrap);
+    parent.appendChild(wrap);
+  }
+
+  function renderTestExplanations(parent, tests) {
+    const wrap = make("div", { cls: "ask-section-card" });
+    wrap.appendChild(make("div", { cls: "ask-section-title", text: `Inspected Tests (${tests.length})` }));
+    const ul = make("ul", { cls: "stmt-list" });
+    for (const t of tests) {
+      const li = make("li");
+      const btn = make("button", { cls: "btn-link", type: "button", text: t.name });
+      btn.addEventListener("click", () =>
+        openSource(t.file, Math.max(1, (t.start_line || 1) - 3), (t.end_line || t.start_line || 1) + 10, t.start_line || 1, t.end_line || t.start_line || 1)
+      );
+      li.appendChild(btn);
+      if (t.file) {
+        li.appendChild(document.createTextNode(" ("));
+        li.appendChild(makeFileRefBtn(t.file, null, null, t.file));
+        li.appendChild(makeFileRefBtn(t.file, t.start_line || 1, t.end_line || t.start_line || 1, `:${t.start_line || 1}`));
+        li.appendChild(document.createTextNode(")"));
+      }
+      li.appendChild(document.createTextNode(" — "));
+      appendFormattedInline(li, t.explanation || "", openSource);
+      ul.appendChild(li);
+    }
+    wrap.appendChild(ul);
+    parent.appendChild(wrap);
+  }
+
+  function renderAlgorithmSection(parent, exp) {
+    const wrap = make("div", { cls: "ask-section-card" });
+    wrap.appendChild(make("div", { cls: "ask-section-title", text: "Algorithm & Design Rationale" }));
+    const addRow = (lbl, txt) => {
+      if (!txt) return;
+      const b = make("div", { cls: "sec-block" });
+      b.appendChild(make("span", { cls: "sec-label", text: lbl }));
+      const v = make("div", { cls: "sec-text" });
+      appendFormattedInline(v, txt, openSource);
+      b.appendChild(v);
+      wrap.appendChild(b);
+    };
+    addRow("How It Works", exp.algorithm || "");
+    addRow("Why This Design", exp.rationale || "");
+    addRow("Used For", exp.caller_usage || "");
+    parent.appendChild(wrap);
+  }
+
+  function renderRelatedWorkflowSection(parent, items) {
+    const wrap = make("div", { cls: "ask-section-card" });
+    wrap.appendChild(make("div", { cls: "ask-section-title", text: "Related Search Matches (Lexical / Workflow — Not Direct Calls)" }));
+    const row = make("div", { cls: "btn-row" });
+    for (const r of items.slice(0, 5)) {
+      const b = make("button", { cls: "chip-btn", type: "button", text: `${r.qualified_name || r.name} (${r.file}:${r.start_line})` });
+      b.addEventListener("click", () =>
+        openSource(r.file, Math.max(1, (r.start_line || 1) - 4), (r.start_line || 1) + 16, r.start_line || 1, r.start_line || 1)
+      );
+      row.appendChild(b);
+    }
+    wrap.appendChild(row);
+    parent.appendChild(wrap);
+  }
+
+  function renderExplanationSteps(parent, exp) {
+    const wrap = make("div", { cls: "ask-section-card" });
+    wrap.appendChild(make("div", { cls: "ask-section-title", text: "Implementation Flow (AST)" }));
+    const ol = make("ol", { cls: "stmt-list" });
+    for (const s of exp.processing_steps || []) {
+      const li = make("li");
+      appendFormattedInline(li, s, openSource);
+      ol.appendChild(li);
+    }
+    wrap.appendChild(ol);
+    parent.appendChild(wrap);
+  }
+
+  function renderExecutionFlowStrip(parent, flow) {
+    const upstream = flow.upstream_chain || [];
+    const callers = flow.direct_callers || [];
+    const callees = flow.direct_callees || [];
+    const nextHops = flow.second_hop_callees || [];
+    if (!upstream.length && !callers.length && !callees.length) return;
+    const wrap = make("div", { cls: "ask-section-card" });
+    wrap.appendChild(make("div", { cls: "ask-section-title", text: "Resolved Execution Flow" }));
+    const strip = make("div", { cls: "ask-flow-strip" });
+
+    const addStage = (title, nodes, isTarget) => {
+      if (!nodes.length) return;
+      if (strip.children.length > 0) strip.appendChild(make("span", { cls: "ask-flow-arrow", text: "→" }));
+      const box = make("div", { cls: isTarget ? "ask-flow-stage ask-flow-stage-target" : "ask-flow-stage" });
+      box.appendChild(make("div", { cls: "ask-flow-stage-lbl", text: title }));
+      const row = make("div", { cls: "btn-row" });
+      for (const n of nodes.slice(0, 4)) {
+        const b = make("button", { cls: "chip-btn", type: "button", text: n.name });
+        b.title = `${n.qualified_name} (${n.file}:${n.start_line})`;
+        b.addEventListener("click", () =>
+          openSource(n.file, Math.max(1, (n.start_line || 1) - 4), (n.end_line || n.start_line || 1) + 12, n.start_line || 1, n.end_line || n.start_line || 1)
+        );
+        row.appendChild(b);
+      }
+      box.appendChild(row);
+      strip.appendChild(box);
+    };
+
+    if (upstream.length > 1) {
+      addStage("Upstream Entry", [upstream[0]], false);
+      for (let i = 1; i < upstream.length; i++) {
+        addStage(i === upstream.length - 1 ? "Direct Caller" : "Intermediate", [upstream[i]], false);
+      }
+      const extras = callers.filter((c) => !upstream.some((u) => u.node_id === c.node_id));
+      if (extras.length) addStage("Other Direct Callers", extras, false);
+    } else {
+      addStage("Direct Callers", callers, false);
+    }
+    if (flow.target) addStage("Current Symbol", [flow.target], true);
+    addStage("Calls Into", callees, false);
+    addStage("Downstream (2-hop)", nextHops, false);
+
+    wrap.appendChild(strip);
+    if (!callees.length) {
+      wrap.appendChild(make("div", { cls: "small-note", text: "Static call chain ends here (leaf helper; returns directly to caller without project sub-calls)." }));
+    } else if (!upstream.length && !callers.length) {
+      wrap.appendChild(make("div", { cls: "small-note", text: "No resolved upstream callers found beyond this function in the static graph." }));
+    }
+    parent.appendChild(wrap);
+  }
+
+  function renderGroupedCallees(parent, cg) {
+    const wrap = make("div", { cls: "ask-section-card" });
+    wrap.appendChild(make("div", { cls: "ask-section-title", text: "Categorized Dependencies & Calls" }));
+    const addGroup = (label, items, formatter) => {
+      const block = make("div", { cls: "sec-block" });
+      block.appendChild(make("span", { cls: "sec-label", text: label }));
+      const valWrap = make("div", { cls: "sec-text" });
+      if (!items.length) {
+        valWrap.textContent = "None detected";
+      } else {
+        formatter(valWrap, items);
+      }
+      block.appendChild(valWrap);
+      wrap.appendChild(block);
+    };
+    addGroup("Project Functions", cg.project_calls || [], (elWrap, items) => {
+      const row = make("div", { cls: "btn-row" });
+      for (const c of items.slice(0, 8)) {
+        const b = make("button", { cls: "chip-btn", type: "button", text: `${c.name} (${c.file}:${c.start_line})` });
+        b.addEventListener("click", () => openSource(c.file, Math.max(1, (c.start_line || 1) - 4), (c.start_line || 1) + 15, c.start_line, c.start_line));
+        row.appendChild(b);
+      }
+      elWrap.appendChild(row);
+    });
+    addGroup("External / Library", cg.external_calls || [], (elWrap, items) => {
+      appendFormattedInline(elWrap, items.slice(0, 10).map((x) => `\`${x}\``).join(", "), openSource);
+    });
+    addGroup("Built-in / Ops", (cg.builtin_calls || []).concat(cg.method_or_other_calls || []), (elWrap, items) => {
+      appendFormattedInline(elWrap, items.slice(0, 12).map((x) => `\`${x}\``).join(", "), openSource);
+    });
+    if ((cg.unresolved_calls || []).length) {
+      addGroup("Unresolved / Dynamic", cg.unresolved_calls || [], (elWrap, items) => {
+        appendFormattedInline(elWrap, items.slice(0, 8).map((u) => `\`${u.target}\``).join(", "), openSource);
+      });
+    }
+    parent.appendChild(wrap);
+  }
+
+  function renderIndirectCallersSection(parent, indirectItems) {
+    const wrap = make("div", { cls: "ask-section-card" });
+    wrap.appendChild(make("div", { cls: "ask-section-title", text: `Indirect 2-Hop Callers (${indirectItems.length})` }));
+    const ul = make("ul", { cls: "stmt-list" });
+    for (const ic of indirectItems.slice(0, 8)) {
+      const li = make("li");
+      li.appendChild(make("code", { text: ic.qualified_name || ic.name }));
+      li.appendChild(document.createTextNode(` (calls via `));
+      li.appendChild(make("code", { text: ic.via || "" }));
+      li.appendChild(document.createTextNode(") "));
+      if (ic.file) {
+        li.appendChild(makeFileRefBtn(ic.file, null, null, ic.file));
+        li.appendChild(makeFileRefBtn(ic.file, ic.start_line || 1, ic.start_line || 1, `:${ic.start_line || 1}`));
+      }
+      ul.appendChild(li);
+    }
+    wrap.appendChild(ul);
+    parent.appendChild(wrap);
+  }
+
   function renderEdgeGroupSection(parent, heading, items) {
     if (!items || !items.length) return;
-    parent.appendChild(make("div", { cls: "small-note", text: `${heading} (${items.length}):` }));
+    const wrap = make("div", { cls: "ask-section-card" });
+    wrap.appendChild(make("div", { cls: "ask-section-title", text: `${heading} (${items.length})` }));
     const ul = make("ul", { cls: "stmt-list" });
     for (const it of items.slice(0, 12)) {
       const li = make("li");
@@ -1554,19 +2168,17 @@
         })
       );
       if (it.call_site_file) {
-        const b = make("button", {
-          cls: "btn-link",
-          type: "button",
-          text: `${it.call_site_file}:${it.call_site_line || 1}`,
-        });
-        b.addEventListener("click", () =>
-          openSource(it.call_site_file, Math.max(1, (it.call_site_line || 1) - 5), (it.call_site_line || 1) + 15, it.call_site_line, it.call_site_line)
-        );
-        li.appendChild(b);
+        li.appendChild(makeFileRefBtn(it.call_site_file, null, null, it.call_site_file));
+        li.appendChild(makeFileRefBtn(it.call_site_file, it.call_site_line || 1, it.call_site_line || 1, `:${it.call_site_line || 1}`));
+      }
+      if (it.call_site_snippet) {
+        li.appendChild(document.createElement("br"));
+        li.appendChild(make("code", { cls: "ask-snippet-code", text: it.call_site_snippet }));
       }
       ul.appendChild(li);
     }
-    parent.appendChild(ul);
+    wrap.appendChild(ul);
+    parent.appendChild(wrap);
   }
 
   function renderResultCard(r) {
@@ -1579,16 +2191,22 @@
       openSource(r.file, Math.max(1, (r.start_line || 1) - 4), (r.end_line || 1) + 12, r.start_line, r.end_line);
     });
     left.appendChild(titleBtn);
-    left.appendChild(make("span", { cls: "small-note", text: `  ${r.file}:${r.start_line}-${r.end_line}` }));
+    if (r.file) {
+      left.appendChild(document.createTextNode("  "));
+      left.appendChild(makeFileRefBtn(r.file, null, null, r.file));
+      left.appendChild(makeFileRefBtn(r.file, r.start_line || 1, r.end_line || r.start_line || 1, `:${r.start_line || 1}-${r.end_line || r.start_line || 1}`));
+    }
     head.appendChild(left);
 
     const badges = make("div", { cls: "btn-row" });
     badges.appendChild(make("span", { cls: "pill pill-muted", text: r.language }));
-    badges.appendChild(make("span", { cls: "pill pill-info", text: `score ${Number(r.score || 0).toFixed(3)}` }));
     if (r.content_verified) badges.appendChild(make("span", { cls: "pill pill-safe", text: "Verified" }));
     head.appendChild(badges);
     card.appendChild(head);
 
+    if (r.signature) {
+      card.appendChild(make("div", { cls: "small-note", text: `Implemented here (${r.kind || "symbol"}): ${r.signature}` }));
+    }
     if (r.body_excerpt) card.appendChild(make("pre", { cls: "code-pre", text: r.body_excerpt }));
 
     const ev = r.evidence;
@@ -1598,11 +2216,13 @@
       if ((ev.selected_path || []).length) {
         const plist = make("ul", { cls: "stmt-list" });
         for (const step of ev.selected_path) {
-          plist.appendChild(
-            make("li", {
-              text: `${step.src_label} -> ${step.dst_label} (${step.kind}, ${step.status}, conf=${step.confidence}) @ ${step.call_site_file}:${step.call_site_line || 1}`,
-            })
-          );
+          const li = make("li");
+          li.appendChild(document.createTextNode(`${step.src_label} -> ${step.dst_label} (${step.kind}, ${step.status}, conf=${step.confidence}) @ `));
+          if (step.call_site_file) {
+            li.appendChild(makeFileRefBtn(step.call_site_file, null, null, step.call_site_file));
+            li.appendChild(makeFileRefBtn(step.call_site_file, step.call_site_line || 1, step.call_site_line || 1, `:${step.call_site_line || 1}`));
+          }
+          plist.appendChild(li);
         }
         det.appendChild(plist);
       }
@@ -1621,7 +2241,11 @@
     const wrap = el("overview-body");
     clearEl(wrap);
     if (!card) return;
-    wrap.appendChild(make("h3", { text: `Repository Intelligence: ${card.root_name}` }));
+    wrap.appendChild(make("h2", { text: card.root_name }));
+    wrap.appendChild(make("p", { cls: "section-sub", text: "Repository overview · Start with an entry point or ask a question." }));
+    const ask = make("button", { cls: "btn-primary", type: "button", text: "Ask about this repository" });
+    ask.addEventListener("click", () => switchWorkspaceTab("ask"));
+    wrap.appendChild(ask);
 
     const statGrid = make("div", { cls: "overview-cards" });
     const langs = Object.keys(card.languages || {}).length;
@@ -1666,15 +2290,25 @@
       wrap.appendChild(epCard);
     }
 
+    if (!(card.entry_point_candidates || []).length) {
+      const hint = make("p", { cls: "small-note", text: "No entry points were detected. Browse files in Explorer or select an architectural hub to start exploring." });
+      wrap.appendChild(hint);
+    }
+
     if ((card.top_hubs || []).length) {
       const hCard = make("div", { cls: "learn-card" });
       hCard.appendChild(make("h4", { text: "Architectural Hubs (Function PageRank)" }));
       const ul = make("ul", { cls: "stmt-list" });
       for (const h of card.top_hubs.slice(0, 15)) {
         const li = make("li");
-        const b = make("button", { cls: "btn-link", type: "button", text: `${h.qualified_name} (${h.file})` });
-        b.addEventListener("click", () => openSource(h.file, 1, 140));
+        const b = make("button", { cls: "btn-link", type: "button", text: h.qualified_name });
+        b.addEventListener("click", () => openSource(h.file, null, null));
         li.appendChild(b);
+        if (h.file) {
+          li.appendChild(document.createTextNode(" ("));
+          li.appendChild(makeFileRefBtn(h.file, null, null, h.file));
+          li.appendChild(document.createTextNode(")"));
+        }
         li.appendChild(make("span", { cls: "small-note", text: ` · PR=${h.pagerank}, CCN=${h.cyclomatic ?? "n/a"}` }));
         ul.appendChild(li);
       }
@@ -1714,8 +2348,10 @@
     if (!targetId) return;
     state.lastResultNodeId = targetId;
     const kindVal = el("nb-kind")?.value || "";
+    const depthVal = el("nb-depth")?.value || "1";
+    const maxNodes = depthVal === "3" ? 96 : depthVal === "2" ? 64 : 48;
     const data = await apiFetch(
-      `/api/v1/projects/${encodeURIComponent(state.projectId)}/neighbourhood?node_id=${encodeURIComponent(targetId)}&depth=${encodeURIComponent(el("nb-depth").value)}&max_nodes=32&statuses=${encodeURIComponent(el("nb-status").value)}&kinds=${encodeURIComponent(kindVal)}&edge_view=${encodeURIComponent(el("edge-view-select").value)}`
+      `/api/v1/projects/${encodeURIComponent(state.projectId)}/neighbourhood?node_id=${encodeURIComponent(targetId)}&depth=${encodeURIComponent(depthVal)}&max_nodes=${maxNodes}&statuses=${encodeURIComponent(el("nb-status").value)}&kinds=${encodeURIComponent(kindVal)}&edge_view=${encodeURIComponent(el("edge-view-select").value)}`
     );
     if (window.RepoLensGraph) {
       window.RepoLensGraph.renderNeighbourhoodGraph(
@@ -1762,21 +2398,70 @@
 
   function updateSourceButtons() {
     const hasFile = Boolean(state.currentSource && state.currentSource.file);
+    if (el("btn-src-ask")) el("btn-src-ask").disabled = !hasFile;
+    if (el("btn-src-lesson")) el("btn-src-lesson").disabled = !hasFile;
     for (const id of ["btn-src-copy", "btn-src-explain", "btn-src-doc", "btn-src-impact"]) {
       const btn = el(id);
       if (btn) btn.disabled = !hasFile;
     }
   }
 
-  function renderSourceLines(lines, hlStart, hlEnd, queryTxt) {
+  const SRC_KW_RE = /\b(async|await|break|case|catch|class|const|continue|def|default|del|do|elif|else|enum|except|export|extends|false|False|finally|for|from|func|function|if|implements|import|in|interface|is|let|match|None|null|package|pass|private|public|raise|return|self|static|struct|switch|throw|true|True|try|type|typeof|undefined|var|void|while|with|yield)\b/;
+
+  function appendHighlightedCode(td, lineText, language) {
+    const raw = String(lineText || "");
+    if (!raw || raw.length > 500) {
+      td.textContent = raw;
+      return;
+    }
+    const langLow = String(language || "").toLowerCase();
+    const isCodeLang = ["python", "javascript", "typescript", "tsx", "java", "go", "c", "cpp", "rust", "css", "json", "yaml", "toml", "sql"].includes(langLow);
+    if (!isCodeLang) {
+      td.textContent = raw;
+      return;
+    }
+    const tokRe = /(#.*$|\/\/.*$|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`[^`]*`|\b\d+(?:\.\d+)?\b|\b[A-Za-z_][A-Za-z0-9_]*\b)/g;
+    let last = 0;
+    let m;
+    while ((m = tokRe.exec(raw)) !== null) {
+      if (m.index > last) {
+        td.appendChild(document.createTextNode(raw.slice(last, m.index)));
+      }
+      const tok = m[0];
+      let cls = null;
+      if ((tok.startsWith("#") && (langLow === "python" || langLow === "yaml" || langLow === "toml")) || tok.startsWith("//")) {
+        cls = "src-cmt";
+      } else if (tok.startsWith('"') || tok.startsWith("'") || tok.startsWith("`")) {
+        cls = "src-str";
+      } else if (/^\d/.test(tok)) {
+        cls = "src-num";
+      } else if (SRC_KW_RE.test(tok)) {
+        cls = "src-kw";
+      }
+      if (cls) {
+        td.appendChild(make("span", { cls, text: tok }));
+      } else {
+        td.appendChild(document.createTextNode(tok));
+      }
+      last = m.index + tok.length;
+    }
+    if (last < raw.length) {
+      td.appendChild(document.createTextNode(raw.slice(last)));
+    }
+  }
+
+  function renderSourceLines(lines, hlStart, hlEnd, queryTxt, language) {
     const viewer = el("source-viewer");
     clearEl(viewer);
+    const token = ++state.sourceRenderToken;
     const tbl = make("table", { cls: "src-table" });
     const tbody = make("tbody");
+    const lang = language || (state.currentSource && state.currentSource.language) || "";
     const q = (queryTxt || "").trim().toLowerCase();
     let matchCount = 0;
+    const allLines = lines || [];
 
-    for (const item of lines || []) {
+    const buildRow = (item) => {
       const textMatch = q && String(item.text || "").toLowerCase().includes(q);
       if (textMatch) matchCount += 1;
       const isHl = hlStart && item.line >= hlStart && item.line <= (hlEnd || hlStart);
@@ -1793,32 +2478,81 @@
           switchWorkspaceTab("cards");
         }
       });
-      const codeTd = make("td", { cls: "src-code", text: item.text });
+      const codeTd = make("td", { cls: "src-code" });
+      appendHighlightedCode(codeTd, item.text, lang);
       tr.append(lnTd, codeTd);
-      tbody.appendChild(tr);
+      return tr;
+    };
+
+    const firstChunkEnd = Math.min(allLines.length, 450);
+    for (let i = 0; i < firstChunkEnd; i++) {
+      tbody.appendChild(buildRow(allLines[i]));
     }
     tbl.appendChild(tbody);
     viewer.appendChild(tbl);
+
     const cntEl = el("source-find-count");
     if (cntEl) cntEl.textContent = q ? `${matchCount} match(es)` : "";
+
+    if (!hlStart) {
+      viewer.scrollTop = 0;
+    } else {
+      const hlRow = tbody.querySelector(".src-row.hl");
+      if (hlRow && typeof hlRow.scrollIntoView === "function") {
+        hlRow.scrollIntoView({ block: "center" });
+      }
+    }
+
+    if (firstChunkEnd < allLines.length) {
+      let cursor = firstChunkEnd;
+      const appendNextBatch = () => {
+        if (state.sourceRenderToken !== token) return;
+        const frag = document.createDocumentFragment();
+        const batchEnd = Math.min(allLines.length, cursor + 400);
+        for (; cursor < batchEnd; cursor++) {
+          frag.appendChild(buildRow(allLines[cursor]));
+        }
+        tbody.appendChild(frag);
+        if (cntEl && q) cntEl.textContent = `${matchCount} match(es)`;
+        if (hlStart && cursor >= hlStart) {
+          const hlRow = tbody.querySelector(".src-row.hl");
+          if (hlRow && typeof hlRow.scrollIntoView === "function") {
+            hlRow.scrollIntoView({ block: "center" });
+          }
+        }
+        if (cursor < allLines.length) {
+          window.requestAnimationFrame(appendNextBatch);
+        }
+      };
+      window.requestAnimationFrame(appendNextBatch);
+    }
   }
 
+  let sourceRequest = 0;
   async function openSource(file, startLine, endLine, hlStart, hlEnd, quietDrawer) {
+    const request = ++sourceRequest;
+    const projectId = state.projectId;
     if (!state.projectId) return;
+    const isFullFile = (startLine === null || startLine === undefined) && (endLine === null || endLine === undefined);
     try {
-      const data = await apiFetch(
-        `/api/v1/projects/${encodeURIComponent(state.projectId)}/source?file=${encodeURIComponent(file)}&start_line=${startLine}&end_line=${endLine}&edge_view=${encodeURIComponent(el("edge-view-select").value)}`
-      );
+      const ev = encodeURIComponent(el("edge-view-select").value);
+      const url = `/api/v1/projects/${encodeURIComponent(state.projectId)}/source?file=${encodeURIComponent(file)}&full=1&edge_view=${ev}`;
+      const data = await apiFetch(url);
+      if (request !== sourceRequest || projectId !== state.projectId) return;
       state.currentSource = {
         file: data.file,
+        language: data.language,
+        full: Boolean(data.full),
+        totalLines: data.total_lines || (data.lines || []).length,
         startLine: data.start_line,
         endLine: data.end_line,
         lines: data.lines || [],
-        hlStart,
-        hlEnd,
+        hlStart: hlStart || null,
+        hlEnd: hlEnd || hlStart || null,
       };
       updateSourceButtons();
-      el("source-path-badge").textContent = `${data.file} (${data.language})`;
+      const totalLbl = data.total_lines ? ` · ${data.total_lines} lines` : "";
+      el("source-path-badge").textContent = `${data.file} (${data.language}${isFullFile ? totalLbl : ""})`;
       const warn = el("source-warning");
       if (data.partial_warning) {
         warn.textContent = data.partial_warning;
@@ -1826,13 +2560,10 @@
       } else {
         warn.classList.add("hidden");
       }
-      renderSourceLines(data.lines || [], hlStart, hlEnd, el("source-find-input")?.value || "");
+      renderSourceLines(data.lines || [], hlStart, hlEnd, el("source-find-input")?.value || "", data.language);
       syncStudioUrl(true);
 
-      // Auto-open compact right drawer on narrow screens when explicitly inspecting a file
-      if (!quietDrawer && window.innerWidth <= 1024) {
-        el("pane-right")?.classList.add("drawer-open");
-      }
+      if (!quietDrawer) setSourcePeek(true);
     } catch (err) {
       el("source-viewer").textContent = err.message;
     }
@@ -1855,10 +2586,18 @@
   }
 
   // Quick Open Palette (Ctrl/Cmd + K)
+  let quickOpenPreviousFocus = null;
+  let recentQuickOpen = [];
+  function closeQuickOpen() {
+    el("quick-open-modal")?.classList.add("hidden");
+    quickOpenPreviousFocus?.focus();
+  }
+
   function openQuickOpen() {
     const mod = el("quick-open-modal");
     const inp = el("quick-open-input");
     if (!mod || !inp) return;
+    quickOpenPreviousFocus = document.activeElement;
     mod.classList.remove("hidden");
     inp.value = "";
     renderQuickOpenResults("");
@@ -1871,9 +2610,25 @@
     clearEl(out);
     const q = (query || "").trim().toLowerCase();
     const items = [];
+    const askQuery = {
+      label: `Ask about “${(query || "").trim()}”`,
+      kind: "Ask",
+      action: () => {
+        switchWorkspaceTab("ask");
+        el("ask-input").value = (query || "").trim();
+        el("ask-input").focus();
+      },
+    };
+    if (q && /[?]$/.test(q)) items.push(askQuery);
+    if (!q) {
+      for (const recent of recentQuickOpen.filter((r) => r.projectId === state.projectId)) items.push(recent);
+    }
 
     // Built-in studio jumps
     const jumps = [
+      { label: "Overview", kind: "view", action: () => switchWorkspaceTab("overview") },
+      { label: "Explore architecture", kind: "view", action: () => switchWorkspaceTab("arch") },
+      { label: "Learn", kind: "view", action: () => switchWorkspaceTab("learn-hub") },
       { label: "Workspace: Contextual Q&A", kind: "view", action: () => switchWorkspaceTab("ask") },
       { label: "Workspace: Intelligent Code Search & Quality Evaluation", kind: "view", action: () => switchWorkspaceTab("search-rag") },
       { label: "Workspace: Documentation Explorer", kind: "view", action: () => switchWorkspaceTab("wiki") },
@@ -1882,7 +2637,7 @@
       { label: "Workspace: Health & Security Analysis", kind: "view", action: () => switchWorkspaceTab("improve") },
       { label: "Workspace: Architecture & Layers Diagram", kind: "view", action: () => switchWorkspaceTab("arch") },
       { label: "Workspace: Dependency Graph Explorer", kind: "view", action: () => switchWorkspaceTab("graph") },
-      { label: "Workspace: Local AI Engine & Model Configuration", kind: "view", action: () => switchWorkspaceTab("models") },
+      { label: "Workspace: Settings & Preferences", kind: "view", action: () => switchWorkspaceTab("settings") },
     ];
     for (const j of jumps) {
       if (!q || j.label.toLowerCase().includes(q)) items.push(j);
@@ -1895,7 +2650,7 @@
           items.push({
             label: f.path,
             kind: f.language,
-            action: () => openSource(f.path, 1, 180),
+            action: () => openSource(f.path, null, null),
           });
         }
         if (q) {
@@ -1916,12 +2671,16 @@
       }
     }
 
-    for (const it of items.slice(0, 30)) {
+    if (q && !/[?]$/.test(q)) items.push(askQuery);
+    const visible = items.slice(0, 29);
+    if (q && !visible.includes(askQuery)) visible.push(askQuery);
+    for (const it of visible) {
       const b = make("button", { cls: "nav-item-btn", type: "button" });
       b.appendChild(make("span", { text: it.label }));
       b.appendChild(make("span", { cls: "pill pill-muted", text: it.kind }));
       b.addEventListener("click", () => {
-        el("quick-open-modal").classList.add("hidden");
+        recentQuickOpen = [{ ...it, projectId: state.projectId }, ...recentQuickOpen.filter((r) => r.label !== it.label)].slice(0, 5);
+        closeQuickOpen();
         it.action();
       });
       out.appendChild(b);
@@ -1963,11 +2722,32 @@
   // -------------------------------------------------------------------------
   // Event Wiring
   // -------------------------------------------------------------------------
+  function setSourcePeek(open) {
+    el("view-workspace")?.classList.toggle("source-peek-open", open);
+    el("btn-peek-source")?.setAttribute("aria-expanded", String(open));
+    el("pane-right")?.classList.remove("drawer-open");
+  }
+
   function wireEvents() {
-    el("btn-home").addEventListener("click", () => {
-      setView("landing");
-      refreshProjects();
+    el("btn-task-files")?.addEventListener("click", () => {
+      if (window.innerWidth <= 1024) el("pane-left")?.classList.toggle("drawer-open");
+      else el("view-workspace")?.classList.toggle("hide-left");
     });
+    el("btn-peek-source")?.addEventListener("click", () => {
+      setSourcePeek(!el("view-workspace")?.classList.contains("source-peek-open"));
+    });
+    function selectIntakeSource(source) {
+      for (const button of document.querySelectorAll("[data-intake-source]")) {
+        button.setAttribute("aria-pressed", String(button.dataset.intakeSource === source));
+      }
+      for (const name of ["local", "upload", "github"]) {
+        el(`card-${name}`)?.classList.toggle("intake-selected", name === source);
+      }
+    }
+    for (const button of document.querySelectorAll("[data-intake-source]")) {
+      button.addEventListener("click", () => selectIntakeSource(button.dataset.intakeSource));
+    }
+    selectIntakeSource("local");
     el("btn-switch-project").addEventListener("click", () => {
       setView("landing");
       refreshProjects();
@@ -1978,18 +2758,31 @@
     });
     el("btn-help").addEventListener("click", () => el("help-modal").classList.remove("hidden"));
     el("btn-close-help").addEventListener("click", () => el("help-modal").classList.add("hidden"));
-    el("btn-models-modal").addEventListener("click", () => {
+    el("btn-settings-top")?.addEventListener("click", () => {
       if (state.projectId) {
-        activateActivity("models", "models");
-      } else {
-        el("models-modal").classList.remove("hidden");
-        document.dispatchEvent(new CustomEvent("repolens:load-models-modal"));
+        activateActivity("settings", "settings");
       }
     });
-    el("mode-indicator-pill")?.addEventListener("click", () => {
-      if (state.projectId) {
-        activateActivity("models", "models");
+    el("btn-subview-back")?.addEventListener("click", () => {
+      if (state.activeActivity === "learn") {
+        switchWorkspaceTab("learn-hub");
+      } else {
+        switchWorkspaceTab("explore-hub");
       }
+    });
+    for (const card of document.querySelectorAll("[data-open-tab]")) {
+      card.addEventListener("click", () => {
+        const tgt = card.dataset.openTab;
+        if (tgt) switchWorkspaceTab(tgt);
+      });
+    }
+    el("settings-advanced-ai")?.addEventListener("toggle", (ev) => {
+      if (ev.target.open) {
+        document.dispatchEvent(new CustomEvent("repolens:tab-activated", { detail: { tab: "models" } }));
+      }
+    });
+    el("btn-models-modal")?.addEventListener("click", () => {
+      if (state.projectId) activateActivity("settings", "settings");
     });
     el("stale-banner-pill")?.addEventListener("click", () => {
       if (state.projectId) {
@@ -2003,8 +2796,23 @@
     el("btn-wiki-generate").addEventListener("click", generateProjectWiki);
 
     el("btn-quick-open")?.addEventListener("click", openQuickOpen);
-    el("btn-close-quick-open")?.addEventListener("click", () => el("quick-open-modal").classList.add("hidden"));
+    el("btn-close-quick-open")?.addEventListener("click", closeQuickOpen);
     el("quick-open-input")?.addEventListener("input", (ev) => renderQuickOpenResults(ev.target.value));
+    el("quick-open-modal")?.addEventListener("keydown", (ev) => {
+      const buttons = [...el("quick-open-results").querySelectorAll("button")];
+      if (ev.key === "Escape") {
+        ev.preventDefault();
+        closeQuickOpen();
+      } else if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
+        ev.preventDefault();
+        const current = buttons.indexOf(document.activeElement);
+        const next = ev.key === "ArrowDown" ? Math.min(current + 1, buttons.length - 1) : current - 1;
+        (buttons[next] || el("quick-open-input")).focus();
+      } else if (ev.key === "Enter" && document.activeElement === el("quick-open-input") && buttons.length) {
+        ev.preventDefault();
+        buttons[0].click();
+      }
+    });
     document.addEventListener("keydown", (ev) => {
       if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "k") {
         ev.preventDefault();
@@ -2046,14 +2854,10 @@
       }
     });
     el("btn-toggle-right")?.addEventListener("click", () => {
-      if (window.innerWidth <= 1024) {
-        el("pane-right")?.classList.toggle("drawer-open");
-      } else {
-        el("view-workspace").classList.toggle("hide-right");
-      }
+      setSourcePeek(!el("view-workspace")?.classList.contains("source-peek-open"));
     });
     el("btn-close-left-drawer")?.addEventListener("click", () => el("pane-left")?.classList.remove("drawer-open"));
-    el("btn-close-right-drawer")?.addEventListener("click", () => el("pane-right")?.classList.remove("drawer-open"));
+    el("btn-close-right-drawer")?.addEventListener("click", () => setSourcePeek(false));
 
     el("btn-try-demo").addEventListener("click", async () => {
       const res = await apiFetch("/api/v1/projects/demo", { method: "POST" });
@@ -2064,10 +2868,29 @@
       }
     });
     el("btn-clear-projects").addEventListener("click", async () => {
+      if (!window.confirm("Delete all indexed projects and their stored data? This cannot be undone. Local source folders are preserved.")) return;
       await apiFetch("/api/v1/projects/clear", { method: "POST" });
       await refreshProjects();
     });
 
+    el("btn-folder-upload")?.addEventListener("click", async () => {
+      showError("upload-error", "");
+      if (typeof window.showDirectoryPicker === "function") {
+        try {
+          const dirHandle = await window.showDirectoryPicker({ mode: "read" });
+          const collected = [];
+          await collectDirectoryFiles(dirHandle, dirHandle.name, collected);
+          state.pendingZipFile = null;
+          state.pendingUploadFiles = collected;
+          updateUploadPreview();
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+          /* Fall back to webkitdirectory input if showDirectoryPicker is blocked */
+        }
+      }
+      el("input-folder-upload")?.click();
+    });
     el("input-folder-upload").addEventListener("change", (ev) => handleSelectedFolderFiles(ev.target.files));
     el("input-zip-upload").addEventListener("change", (ev) => {
       state.pendingUploadFiles = [];
@@ -2103,6 +2926,10 @@
 
     el("btn-local-browse").addEventListener("click", async () => {
       showError("local-error", "");
+      const btn = el("btn-local-browse");
+      const prevLabel = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "Opening folder dialog…";
       try {
         const res = await apiFetch("/api/v1/intake/local/pick", { method: "POST" });
         if (res.status === "ok" && res.path) {
@@ -2113,13 +2940,39 @@
         }
       } catch (err) {
         showError("local-error", err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = prevLabel;
       }
     });
     el("btn-local-scan").addEventListener("click", scanLocalInput);
     el("btn-local-open").addEventListener("click", openLocalInput);
 
-    el("btn-gh-inspect").addEventListener("click", inspectGitHubUrl);
-    el("btn-gh-preview-tree").addEventListener("click", async () => {
+    el("btn-gh-connect")?.addEventListener("click", () => {
+      showError("gh-error", "");
+      if (!ghOAuthConfigured) {
+        const patDet = el("gh-pat-fallback");
+        if (patDet) patDet.open = true;
+        showError(
+          "gh-error",
+          "GitHub OAuth is not configured on this server (set REPOLENS_GITHUB_CLIENT_ID and REPOLENS_GITHUB_CLIENT_SECRET), or enter an access token below."
+        );
+        return;
+      }
+      const incPriv = el("gh-include-private")?.checked ? "1" : "0";
+      window.location.assign(`/api/v1/intake/github/oauth/start?include_private=${incPriv}`);
+    });
+    el("btn-gh-change")?.addEventListener("click", () => {
+      el("gh-ref-panel")?.classList.add("hidden");
+      el("gh-signed-in-box")?.classList.remove("hidden");
+    });
+    el("gh-visibility-filter")?.addEventListener("change", () => loadGitHubUserRepos(false));
+    el("btn-gh-load-more")?.addEventListener("click", () => {
+      ghRepoPage += 1;
+      loadGitHubUserRepos(true);
+    });
+    el("btn-gh-inspect")?.addEventListener("click", inspectGitHubUrl);
+    el("btn-gh-preview-tree")?.addEventListener("click", async () => {
       const sel = el("gh-branch-select");
       const res = await apiFetch("/api/v1/intake/github/tree", {
         method: "POST",
@@ -2133,7 +2986,7 @@
         ul.appendChild(make("li", { text: `${item.type}: ${item.path}` }));
       }
     });
-    el("btn-gh-import").addEventListener("click", async () => {
+    el("btn-gh-import")?.addEventListener("click", async () => {
       showError("gh-error", "");
       try {
         const res = await apiFetch("/api/v1/intake/github/import", {
@@ -2150,7 +3003,7 @@
         showError("gh-error", err.message);
       }
     });
-    el("btn-gh-signin").addEventListener("click", async () => {
+    el("btn-gh-signin")?.addEventListener("click", async () => {
       showError("gh-error", "");
       const tok = el("input-gh-token").value.trim();
       el("input-gh-token").value = "";
@@ -2165,11 +3018,11 @@
         showError("gh-error", err.message);
       }
     });
-    el("btn-gh-signout").addEventListener("click", async () => {
+    el("btn-gh-signout")?.addEventListener("click", async () => {
       await apiFetch("/api/v1/intake/github/signout", { method: "POST" });
       await refreshGitHubAuthStatus();
     });
-    el("input-gh-repo-filter").addEventListener("input", () => loadGitHubUserRepos());
+    el("input-gh-repo-filter")?.addEventListener("input", () => loadGitHubUserRepos(false));
 
     el("btn-prog-cancel").addEventListener("click", async () => {
       if (!state.activeJobId) return;
@@ -2214,11 +3067,25 @@
       ev.preventDefault();
       runAsk(el("ask-input").value);
     });
+    for (const stBtn of document.querySelectorAll(".ask-starter-btn")) {
+      stBtn.addEventListener("click", () => {
+        const prompt = stBtn.dataset.askPrompt || "";
+        if (!prompt) return;
+        const inp = el("ask-input");
+        if (inp) inp.value = prompt;
+        runAsk(prompt);
+      });
+    }
+
     el("btn-ask-ollama")?.addEventListener("click", runOllamaSynthesis);
     el("btn-ask-save")?.addEventListener("click", saveCurrentChat);
     el("btn-chat-new")?.addEventListener("click", () => {
       state.activeChatId = null;
       state.askTurns = [];
+      state.sessionTarget = null;
+      state.lastResultNodeId = null;
+      state.lastAskData = null;
+      state.lastQuestion = "";
       renderAskThread();
       el("ask-answer-area").classList.add("hidden");
       el("ask-empty-state").classList.remove("hidden");
@@ -2226,6 +3093,10 @@
     });
     el("btn-ask-clear")?.addEventListener("click", () => {
       state.askTurns = [];
+      state.sessionTarget = null;
+      state.lastResultNodeId = null;
+      state.lastAskData = null;
+      state.lastQuestion = "";
       renderAskThread();
       el("ask-answer-area").classList.add("hidden");
       el("ask-empty-state").classList.remove("hidden");
@@ -2254,6 +3125,9 @@
     });
 
     el("btn-nb-refresh").addEventListener("click", () => loadNeighbourhood());
+    el("nb-depth")?.addEventListener("change", () => loadNeighbourhood());
+    el("nb-status")?.addEventListener("change", () => loadNeighbourhood());
+    el("nb-kind")?.addEventListener("change", () => loadNeighbourhood());
     el("btn-nb-find")?.addEventListener("click", () => {
       const q = el("nb-search-input")?.value || "";
       const nid = findSymbolNodeIdByQuery(q);
@@ -2281,10 +3155,28 @@
     });
     el("btn-src-doc")?.addEventListener("click", () => {
       if (!state.currentSource.file) return;
-      el("docs-type-select").value = "file_block";
-      el("docs-target-input").value = state.currentSource.file;
+      const source = state.currentSource;
+      const file = (state.treeData?.files || []).find((f) => f.path === source.file);
+      const symbol = source.hlStart && (file?.symbols || [])
+        .filter((s) => ["function", "method"].includes(s.kind) && s.start_line <= source.hlStart && s.end_line >= source.hlStart)
+        .sort((a, b) => (a.end_line - a.start_line) - (b.end_line - b.start_line))[0];
+      el("docs-type-select").value = symbol ? "function_block" : "file_block";
+      el("docs-target-input").value = symbol ? symbol.id : source.file;
       switchWorkspaceTab("docs");
       el("btn-docs-generate")?.click();
+    });
+    el("btn-src-lesson")?.addEventListener("click", () => {
+      if (!state.currentSource.file) return;
+      document.dispatchEvent(new CustomEvent("repolens:source-lesson", { detail: { file: state.currentSource.file } }));
+      switchWorkspaceTab("read");
+      el("pane-right")?.classList.remove("drawer-open");
+    });
+    el("btn-src-ask")?.addEventListener("click", () => {
+      if (!state.currentSource.file) return;
+      switchWorkspaceTab("ask");
+      el("ask-input").value = `Explain ${state.currentSource.file}`;
+      el("ask-input").focus();
+      el("pane-right")?.classList.remove("drawer-open");
     });
     el("source-find-input")?.addEventListener("input", (ev) => {
       const s = state.currentSource;

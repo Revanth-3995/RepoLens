@@ -67,7 +67,7 @@ def check_db_schema_version(db_path: Path) -> tuple[bool, int | None]:
     if not db_path.is_file():
         return False, None
     try:
-        conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+        conn = sqlite3.connect(db_path.resolve().as_uri() + "?mode=ro", uri=True)
         try:
             row = conn.execute("SELECT MAX(version) FROM schema_migrations").fetchone()
             ver = int(row[0]) if row and row[0] is not None else None

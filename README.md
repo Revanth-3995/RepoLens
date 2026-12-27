@@ -2,7 +2,7 @@
 
 **RepoLens** is a deterministic, fully offline polyglot static code analysis, retrieval, and evidence-backed comprehension engine that turns any codebase (git repository, folder, or single file) into a typed SQLite knowledge graph.
 
-- **Zero LLMs anywhere:** retrieval, ranking, comprehension cards, and evidence statements use deterministic graph algorithms and fixed templates (`EXTRACTED_FACT` vs `STATIC_INFERENCE`).
+- **Deterministic by default:** retrieval, ranking, comprehension cards, and evidence statements use graph algorithms and fixed templates (`EXTRACTED_FACT` vs `STATIC_INFERENCE`). Optional local AI can refine drafts when explicitly configured.
 - **Zero runtime network calls in core analysis/Q&A:** all tree-sitter grammars, templates, UI assets, and optional local dense models run offline. Optional GitHub repository import in the product UI runs only when explicitly clicked (disabled via `repolens ui --offline` or `REPOLENS_OFFLINE=1`).
 - **Zero execution of analyzed code:** never imports, compiles, or runs target test suites.
 - **Reproducible by construction:** identical inputs and options yield identical `graph_hash`, rankings, evidence bundles, and feature hashes (`FEATURE_VERSION = 1.0.2`, SHA-256 prefix `81860d5e8db45b9e`).
@@ -31,6 +31,28 @@ uv run repolens demo
 uv run repolens index path/to/repo --out .repolens --providers native
 uv run repolens ui .repolens
 ```
+
+### Studio workflow
+
+Open a repository or try the bundled demo. Overview highlights available entry
+points and production hubs. Explore opens source and relationships. Ask accepts
+follow-up questions within the current conversation. Analyze includes change
+impact and searchable, paginated findings. Docs and Learn provide contextual
+documentation and a guided reading path. Select a source citation to inspect its
+lines without leaving the current task. Use Ctrl+K or Cmd+K to search.
+
+For an isolated session, pass `--data-dir path/to/session-data` to `repolens ui`.
+The `--offline` option disables GitHub intake. Local AI is optional and must be
+configured separately in Settings.
+
+### GitHub OAuth Configuration (Optional)
+
+To enable **Connect GitHub** (OAuth 2.0) on the **Index a New Repository** page:
+1. Create a GitHub OAuth App with Authorization callback URL `http://127.0.0.1:8765/api/v1/intake/github/oauth/callback`.
+2. Set the environment variables before starting `repolens ui`:
+   - `REPOLENS_GITHUB_CLIENT_ID`
+   - `REPOLENS_GITHUB_CLIENT_SECRET`
+3. Start `repolens ui` without `--offline`. If OAuth variables are not set, the card also provides an optional personal access token fallback.
 
 ### Multi-Level Comprehension & Retrieval CLI
 

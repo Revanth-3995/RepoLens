@@ -163,12 +163,12 @@
       if (e.src === center.id) directIds.add(e.dst);
       if (e.dst === center.id) directIds.add(e.src);
     }
-    // Keep inner ring spacious (max 12 nodes); overflow additional nodes nicely to outer ring
-    const ring1 = allNodes.filter((n) => n.id !== center.id && directIds.has(n.id)).slice(0, 12);
+    // Keep inner ring readable (max 16 nodes); place additional / 2-hop+ nodes on outer ring
+    const ring1 = allNodes.filter((n) => n.id !== center.id && directIds.has(n.id)).slice(0, 16);
     const r1Set = new Set(ring1.map((n) => n.id));
     const ring2 = allNodes
       .filter((n) => n.id !== center.id && !r1Set.has(n.id))
-      .slice(0, Math.max(0, 32 - ring1.length));
+      .slice(0, Math.max(0, 64 - ring1.length));
     const nodes = [center, ...ring1, ...ring2];
     const keptIds = new Set(nodes.map((n) => n.id));
     const edges = allEdges.filter((e) => keptIds.has(e.src) && keptIds.has(e.dst));
@@ -233,7 +233,7 @@
     svg.setAttribute("width", "100%");
     svg.setAttribute("height", "480");
     svg.className.baseVal = "repolens-diag-svg";
-    svg.style.background = "#0b1220";
+    svg.style.background = "var(--surface-card)";
     svg.style.cursor = "grab";
 
     const defs = document.createElementNS(ns, "defs");
@@ -344,8 +344,8 @@
       circ.setAttribute("cx", p.x.toFixed(1));
       circ.setAttribute("cy", p.y.toFixed(1));
       circ.setAttribute("r", n.id === center.id ? "15" : "9");
-      circ.setAttribute("fill", n.id === center.id ? "#2563eb" : "#162032");
-      circ.setAttribute("stroke", n.id === center.id ? "#93c5fd" : "#60a5fa");
+      circ.setAttribute("fill", n.id === center.id ? "var(--brand-primary)" : "var(--surface-elevated)");
+      circ.setAttribute("stroke", "var(--brand-primary)");
       circ.setAttribute("stroke-width", "2");
       g.appendChild(circ);
 
@@ -357,9 +357,9 @@
       pill.setAttribute("width", pw.toFixed(1));
       pill.setAttribute("height", "17");
       pill.setAttribute("rx", "5");
-      pill.setAttribute("fill", "#0b1220");
+      pill.setAttribute("fill", "var(--surface-card)");
       pill.setAttribute("fill-opacity", "0.94");
-      pill.setAttribute("stroke", "#1e293b");
+      pill.setAttribute("stroke", "var(--border-strong)");
       pill.setAttribute("stroke-width", "1");
       g.appendChild(pill);
 
@@ -369,7 +369,7 @@
       txt.setAttribute("text-anchor", "middle");
       txt.setAttribute("font-family", "ui-monospace,monospace");
       txt.setAttribute("font-size", "10.5");
-      txt.setAttribute("fill", "#f1f5f9");
+      txt.setAttribute("fill", "var(--text-primary)");
       txt.textContent = lblText;
       g.appendChild(txt);
 

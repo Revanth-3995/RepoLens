@@ -17,7 +17,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-from repolens.comprehend.cards import build_module_card, build_project_card
+from repolens.comprehend.cards import build_function_card, build_module_card, build_project_card
 from repolens.comprehend.wiki import (
     _build_module_markdown,
     _build_overview_markdown,
@@ -304,6 +304,25 @@ def _build_diff_commit_doc(
     return "\n".join(lines), {"commit_message": commit_subject, "git_available": gi.get("available", False)}, refs
 
 
+def _build_function_doc(graph: GraphIR, target: str) -> tuple[str, dict[str, Any], list[dict[str, Any]]]:
+    """Document the selected symbol and its statically linked relationships."""
+    card = build_function_card(graph, target=target)
+    ref = {"file": card["file"], "start_line": card["start_line"], "end_line": card["end_line"], "label": card["qualified_name"]}
+    lines = [f"# `{card['qualified_name']}`", "", f"Source: `{card['file']}:{card['start_line']}`", "",
+             "## Purpose", "", card["docstring"] if card["docstring"] != "No docstring present" else "No author documentation is present in the indexed source.",
+             "", "## Signature", "", f"```{card['language']}", card["signature"], "```", "", "## Relationships", ""]
+    for label, key in (("Called by", "callers_by_status"), ("Calls", "callees_by_status")):
+        edges = card[key]["resolved"]
+        lines.extend([f"### {label}", ""])
+        if not edges:
+            lines.append("No resolved internal links were found by static analysis.")
+        for edge in edges[:20]:
+            lines.append(f"- `{edge.get('src_label' if key == 'callers_by_status' else 'dst_label', '')}`")
+        lines.append("")
+    lines.extend(["## Verification", "", f"Static test links: {len(card['test_links'])}. Runtime coverage may differ.", ""])
+    return "\n".join(lines), {"node_id": card["node_id"], "file": card["file"], "qualified_name": card["qualified_name"]}, [ref]
+
+
 def generate_studio_document(
     graph: GraphIR,
     *,
@@ -343,6 +362,9 @@ def generate_studio_document(
     elif kind == "file_block":
         md, extra, refs = _build_file_three_part_doc(graph, target=target)
         title = f"File Doc Block: {extra.get('file', target)}"
+    elif kind == "function_block":
+        md, extra, refs = _build_function_doc(graph, target)
+        title = str(extra["qualified_name"])
     elif kind == "diff_commit":
         md, extra, refs = _build_diff_commit_doc(graph, root_dir=root_dir, staged=staged)
         title = "Git Diff & Conventional Commit Draft"

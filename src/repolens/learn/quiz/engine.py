@@ -424,11 +424,10 @@ def build_quiz_session(
     """Build a deterministic quiz session ordered by Leitner box / adaptive priority."""
     pool = generate_quiz_pool(graph, seed=seed, root_dir=root_dir)
     if store is not None and mode == "adaptive":
-        prog = store.get_progress_summary()
         box_map = {
-            row["question_id"]: int(row["leitner_box"])
-            for row in prog.get("quiz_items", [])
-            if "question_id" in row
+            row["question_key"]: int(row["box"])
+            for row in store.list_quiz_progress()
+            if "question_key" in row and "box" in row
         }
         pool.sort(key=lambda q: (box_map.get(q["question_id"], 1), q["generator"], q["question_id"]))
     selected = pool[: max(1, int(n))]

@@ -145,6 +145,57 @@ class GitHubTokenStore:
         }
 
 
+@dataclass
+class _OAuthStateEntry:
+    session_id: str
+    scope: str
+    created_at: float
+
+
+class OAuthStateStore:
+    """Single-use, short-lived server-side OAuth state store for CSRF protection."""
+
+    def __init__(self, *, ttl_seconds: int = 600) -> None:
+        self._lock = threading.RLock()
+        self._ttl_seconds = max(30, int(ttl_seconds))
+        self._entries: dict[str, _OAuthStateEntry] = {}
+
+    def _purge_expired_locked(self, now: float | None = None) -> None:
+        ts = now if now is not None else time.monotonic()
+        expired = [
+            key
+            for key, ent in self._entries.items()
+            if (ts - ent.created_at) > self._ttl_seconds
+        ]
+        for key in expired:
+            self._entries.pop(key, None)
+
+    def create(self, *, session_id: str = "", scope: str = "") -> str:
+        state_tok = secrets.token_urlsafe(24)
+        now = time.monotonic()
+        with self._lock:
+            self._purge_expired_locked(now)
+            self._entries[state_tok] = _OAuthStateEntry(
+                session_id=session_id.strip(),
+                scope=scope.strip(),
+                created_at=now,
+            )
+        return state_tok
+
+    def consume(self, state_tok: str | None) -> tuple[bool, str, str]:
+        """Atomically validate and consume an OAuth state token. Returns (valid, session_id, scope)."""
+        clean = (state_tok or "").strip()
+        if not clean:
+            return False, "", ""
+        now = time.monotonic()
+        with self._lock:
+            self._purge_expired_locked(now)
+            ent = self._entries.pop(clean, None)
+            if ent is None:
+                return False, "", ""
+            return True, ent.session_id, ent.scope
+
+
 def _check_segment_safety(seg: str) -> None:
     if not seg or seg in (".", ".."):
         raise PermissionError(f"Unsafe path segment rejected: '{seg}'.")

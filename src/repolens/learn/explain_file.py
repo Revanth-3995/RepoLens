@@ -7,6 +7,7 @@ from typing import Any
 
 from repolens.comprehend.cards import build_file_card, build_module_card
 from repolens.graph.ir import FileRecord, GraphIR
+from repolens.knowledge_roles import file_scope
 from repolens.learn.content import load_yaml_pack
 
 _DOC_EXTS = frozenset({".md", ".rst", ".txt", ".adoc"})
@@ -52,13 +53,13 @@ def classify_file_roles(
     if file_rec.is_test or any(seg in p_low.split("/") for seg in ("test", "tests", "__tests__", "spec", "specs")):
         _add("test", f"Path/framework test heuristic (`is_test={file_rec.is_test}`, `{file_rec.repo_rel_path}`).")
 
-    if ext in _DOC_EXTS or stem.startswith("readme") or "/docs/" in f"/{p_low}":
+    if file_scope(p_low, file_rec.is_test) == "documentation" or ext in _DOC_EXTS:
         _add("documentation", f"Documentation filename or extension (`{fname}`).")
 
     if fname in _BUILD_NAMES or any(seg in p_low for seg in ("deploy", ".github/workflows", "docker", "helm", "k8s")):
         _add("build_deploy", f"Build/deployment manifest pattern (`{fname}`).")
 
-    if "generated" in p_low or ".pb." in fname or "_pb2." in fname or ".generated." in fname:
+    if file_scope(p_low, file_rec.is_test) == "generated":
         _add("generated", f"Generated-file naming pattern (`{fname}`).")
 
     if "migration" in p_low or "alembic" in p_low:
@@ -75,7 +76,7 @@ def classify_file_roles(
     ):
         _add("route_controller", "Route/controller naming or web framework import detected.")
 
-    if any(tok in p_low for tok in ("cli", "cmd", "command")) or any(
+    if stem in ("cli", "cmd", "command", "commands") or "cmd" in p_low.split("/") or any(
         fw in all_imports_txt for fw in ("typer", "click", "argparse", "cobra", "commander")
     ):
         _add("cli", "CLI path/name or CLI framework import detected.")

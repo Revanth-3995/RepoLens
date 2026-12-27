@@ -8,6 +8,7 @@ from typing import Any
 
 from repolens.adapters.ts_utils import make_parser
 from repolens.comprehend.cards import build_function_card, build_project_card
+from repolens.comprehend.source import source_lines
 from repolens.graph.enums import EdgeKind, EdgeStatus, NodeKind
 from repolens.graph.ir import FileRecord, GraphIR
 from repolens.learn.content import load_yaml_pack
@@ -20,13 +21,9 @@ _IDENT_RE = re.compile(r"\b[A-Za-z_][A-Za-z0-9_]*\b")
 def _read_body_lines(
     graph: GraphIR, frec: FileRecord | None, start_line: int, end_line: int, root_dir: Path | None
 ) -> list[tuple[int, str]]:
-    base = root_dir or (Path(graph.snapshot.root_path) if graph.snapshot.root_path else None)
-    if frec is None or base is None:
+    if frec is None:
         return []
-    fp = base if graph.snapshot.input_kind == "single_file" else base / frec.repo_rel_path
-    if not fp.is_file():
-        return []
-    all_lines = fp.read_text(encoding="utf-8", errors="replace").splitlines()
+    all_lines = source_lines(graph, frec.repo_rel_path, root_dir) or []
     lo = max(1, start_line)
     hi = min(len(all_lines), max(lo, end_line))
     return [(ln, all_lines[ln - 1]) for ln in range(lo, hi + 1)]
@@ -478,7 +475,7 @@ def build_class_lesson(
 
     # Extract fields assigned via `self.<x> =` or `this.<x> =` inside class span
     body_lines = _read_body_lines(
-        graph, frec, int(cls_node.start_line), int(cls_node.end_line), root_dir
+        graph, frec, int(cls_node.start_line or 1), int(cls_node.end_line or cls_node.start_line or 1), root_dir
     )
     fields_found: list[str] = []
     for _ln, txt in body_lines:

@@ -1,0 +1,110 @@
+{
+  "TD-01_glossary_terms_type": "dict",
+  "TD-01_glossary_terms_count": 9,
+  "TD-01_glossary_sample_keys": [
+    "ast",
+    "cyclomatic",
+    "resolved_call"
+  ],
+  "TD-01_glossary_sample_val": {
+    "term": "Syntax Tree (AST/CST)",
+    "meaning": "A structured tree representation of source code syntax parsed offline without running the program."
+  },
+  "TD-02_design_prompt_keys": [
+    "id",
+    "title",
+    "building_blocks",
+    "summary",
+    "tradeoffs"
+  ],
+  "TD-02_concept_note_keys": [
+    "id",
+    "title",
+    "status",
+    "reviewed_by",
+    "prerequisites",
+    "related",
+    "tags",
+    "detectors",
+    "body_markdown",
+    "source_file"
+  ],
+  "TD-02_concept_notes_count": 70,
+  "TD-02_interview_q_keys": [
+    "id",
+    "category",
+    "requires_premise",
+    "roles",
+    "levels",
+    "question",
+    "good_answer_points",
+    "follow_up",
+    "text",
+    "difficulty",
+    "model_answer_outline"
+  ],
+  "TD-08_url_http://127.0.0.1:11434": "ACCEPTED -> http://127.0.0.1:11434",
+  "TD-08_url_http://169.254.169.254/latest/meta-data/": "ACCEPTED -> http://169.254.169.254",
+  "TD-08_url_http://evil.example.com:8080": "ACCEPTED -> http://evil.example.com:8080",
+  "TD-08_url_ftp://127.0.0.1:21": "REJECTED -> ValueError: Invalid Ollama base URL: 'ftp://127.0.0.1:21'",
+  "TD-04_demo_layer_obs_count": 0,
+  "TD-11_staleness_keys": [
+    "available",
+    "stale",
+    "checked_files",
+    "modified_files",
+    "missing_files"
+  ],
+  "TD-11_has_added_files_key": false,
+  "TD-05_learnstore_summary_keys": [
+    "schema_version",
+    "session_counter",
+    "studied_count",
+    "studied_items",
+    "quiz_questions_practised",
+    "quiz_correct_total",
+    "quiz_attempt_total",
+    "quiz_progress",
+    "user_explanations",
+    "finding_statuses",
+    "notes"
+  ],
+  "TD-05_has_quiz_items_key": false,
+  "TD-05_quiz_progress_sample_keys": [
+    "question_key",
+    "topic",
+    "box",
+    "next_due_session",
+    "correct_count",
+    "attempt_count",
+    "last_answered_at"
+  ],
+  "TD-04_repolens_layer_obs_count": 14,
+  "TD-04_repolens_layer_obs_sample": {
+    "kind": "upward_dependency",
+    "src_file": "src/repolens/ui/jobs.py",
+    "src_layer": "data_access",
+    "dst_file": "src/repolens/store/views.py",
+    "dst_layer": "presentation_api",
+    "observation": "Lower layer `data_access` (src/repolens/ui/jobs.py) imports/calls `presentation_api` (src/repolens/store/views.py).",
+    "label": "STATIC_INFERENCE"
+  },
+  "TD-04_repolens_dep002_emitted": 0,
+  "TD-04_repolens_total_findings": 2359,
+  "TD-04_repolens_by_severity": {
+    "critical": 13,
+    "info": 984,
+    "major": 459,
+    "minor": 903
+  },
+  "TD-02_git_impact_keys": [
+    "available",
+    "mode",
+    "changed_files",
+    "changed_symbols",
+    "affected_dependents",
+    "affected_dependent_files",
+    "affected_tests",
+    "label"
+  ]
+}

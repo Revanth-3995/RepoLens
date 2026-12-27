@@ -11,6 +11,7 @@ from typing import Any
 from repolens.comprehend.cards import _tarjan_scc, build_project_card
 from repolens.graph.enums import EdgeKind, EdgeStatus, NodeKind
 from repolens.graph.ir import GraphIR, NodeRecord
+from repolens.knowledge_roles import file_scope
 from repolens.learn.content import load_yaml_pack
 from repolens.learn.explain_file import classify_file_roles
 from repolens.learn.explain_function import detect_side_effects
@@ -211,13 +212,13 @@ def infer_layers(graph: GraphIR, *, exclude_noise: bool = False) -> dict[str, An
         if e.kind not in (EdgeKind.IMPORTS, EdgeKind.CALLS) or e.status != EdgeStatus.RESOLVED or not e.dst:
             continue
         sn = nodes_by_id.get(e.src)
-        dn = nodes_by_id.get(e.dst)
-        if not sn or not dn or not sn.file_id or not dn.file_id or sn.file_id == dn.file_id:
+        destination = nodes_by_id.get(e.dst)
+        if not sn or not destination or not sn.file_id or not destination.file_id or sn.file_id == destination.file_id:
             continue
-        if sn.file_id not in kept_file_ids or dn.file_id not in kept_file_ids:
+        if sn.file_id not in kept_file_ids or destination.file_id not in kept_file_ids:
             continue
         sf = files_by_id.get(sn.file_id)
-        df = files_by_id.get(dn.file_id)
+        df = files_by_id.get(destination.file_id)
         if not sf or not df:
             continue
         ls = file_layer.get(sf.id, "other")
@@ -342,7 +343,7 @@ def trace_request_flows(
 
         def _func_at_or_after(line_no: int, funcs: list[NodeRecord] = file_funcs) -> NodeRecord | None:
             for fn in funcs:
-                if fn.start_line >= line_no and fn.start_line <= line_no + 4:
+                if fn.start_line is not None and line_no <= fn.start_line <= line_no + 4:
                     return fn
             return None
 
@@ -516,7 +517,8 @@ def _detect_er_entities(graph: GraphIR, *, root_dir: Path | None = None) -> list
         txt = _read_file_text(graph, frec.repo_rel_path, root_dir)
         if not txt:
             continue
-        seg = "\n".join(txt.splitlines()[max(0, n.start_line - 2) : (n.end_line or n.start_line)])
+        start_line = n.start_line or 1
+        seg = "\n".join(txt.splitlines()[max(0, start_line - 2) : (n.end_line or start_line)])
         orm_hit = ""
         if "Column(" in seg or "mapped_column(" in seg or "__tablename__" in seg:
             orm_hit = "SQLAlchemy"
@@ -529,13 +531,13 @@ def _detect_er_entities(graph: GraphIR, *, root_dir: Path | None = None) -> list
         elif "new Schema(" in seg or "mongoose.Schema" in seg:
             orm_hit = "Mongoose"
         if orm_hit:
-            fields: list[str] = []
+            model_fields: list[str] = []
             for ln in seg.splitlines():
                 fm = re.match(r"^\s*([A-Za-z_][A-Za-z0-9_]*)\s*[:=]", ln)
                 if fm and not fm.group(1).startswith("_"):
-                    fields.append(fm.group(1))
+                    model_fields.append(fm.group(1))
             entities.append(
-                {"name": n.name or n.qualified_name, "orm": orm_hit, "file": frec.repo_rel_path, "fields": fields[:12]}
+                {"name": n.name or n.qualified_name, "orm": orm_hit, "file": frec.repo_rel_path, "fields": model_fields[:12]}
             )
     return entities[:25]
 
@@ -572,8 +574,8 @@ def _render_box_svg(title: str, nodes: list[dict[str, str]], edges: list[tuple[s
         '<path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa"/>'
         "</marker>"
         "</defs>",
-        '<rect width="100%" height="100%" rx="12" fill="#0b1220"/>',
-        f'<text x="28" y="34" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#f1f5f9">{html.escape(title)}</text>',
+        '<rect class="arch-background" width="100%" height="100%" rx="12" fill="#0b1220"/>',
+        f'<text class="arch-label" x="28" y="34" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#f1f5f9">{html.escape(title)}</text>',
     ]
     pos: dict[str, tuple[int, int, int, int]] = {}
     for idx, nd in enumerate(nodes):
@@ -596,7 +598,7 @@ def _render_box_svg(title: str, nodes: list[dict[str, str]], edges: list[tuple[s
             continue
         sx, sy, sw, sh = pos[src]
         dx, dy, dw, dh = pos[dst]
-        col = palette[edge_idx % len(palette)]
+        edge_color = palette[edge_idx % len(palette)]
         edge_idx += 1
 
         if not use_two_col:
@@ -645,15 +647,15 @@ def _render_box_svg(title: str, nodes: list[dict[str, str]], edges: list[tuple[s
         placed_labels.append((lx, ly))
 
         parts.append(
-            f'<path d="{path_d}" fill="none" stroke="{col}" stroke-opacity="0.78" stroke-width="1.8" marker-end="url(#arch-arrow)">'
+            f'<path d="{path_d}" fill="none" stroke="{edge_color}" stroke-opacity="0.78" stroke-width="1.8" marker-end="url(#arch-arrow)">'
             f"<title>{html.escape(src + ' -> ' + dst + ': ' + lbl)}</title></path>"
         )
         short_lbl = lbl.replace(" edge(s)", "")[:14]
         pill_w = max(28, len(short_lbl) * 7 + 12)
         parts.append(
             f'<g class="arch-edge-pill">'
-            f'<rect x="{lx - pill_w // 2}" y="{ly - 10}" width="{pill_w}" height="18" rx="9" fill="#0f172a" stroke="{col}" stroke-width="1"/>'
-            f'<text x="{lx}" y="{ly + 2.5}" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="600" fill="#e2e8f0">{html.escape(short_lbl)}</text>'
+            f'<rect class="arch-label-bg" x="{lx - pill_w // 2}" y="{ly - 10}" width="{pill_w}" height="18" rx="9" fill="#0f172a" stroke="{edge_color}" stroke-width="1"/>'
+            f'<text class="arch-label" x="{lx}" y="{ly + 2.5}" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="600" fill="#e2e8f0">{html.escape(short_lbl)}</text>'
             f"</g>"
         )
 
@@ -661,9 +663,9 @@ def _render_box_svg(title: str, nodes: list[dict[str, str]], edges: list[tuple[s
         x, y, cw, ch = pos[nd["id"]]
         parts.append(
             f'<g class="arch-cluster" data-node-id="{html.escape(nd["id"])}">'
-            f'<rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="10" fill="#162032" stroke="#334155" stroke-width="1.5"/>'
+            f'<rect class="arch-node-box" x="{x}" y="{y}" width="{cw}" height="{ch}" rx="10" fill="#162032" stroke="#334155" stroke-width="1.5"/>'
             f'<rect x="{x}" y="{y}" width="6" height="{ch}" rx="3" fill="#3b82f6"/>'
-            f'<text x="{x + 18}" y="{y + 31}" font-family="system-ui,sans-serif" font-size="13" font-weight="600" fill="#f1f5f9">{html.escape(nd["label"][:46])}</text>'
+            f'<text class="arch-label" x="{x + 18}" y="{y + 31}" font-family="system-ui,sans-serif" font-size="13" font-weight="600" fill="#f1f5f9">{html.escape(nd["label"][:46])}</text>'
             f"</g>"
         )
     parts.append("</svg>")
@@ -741,9 +743,9 @@ def build_diagram(
         adj: dict[str, set[str]] = {f.repo_rel_path: set() for f in graph.files}
         for e in graph.edges:
             if e.kind == EdgeKind.IMPORTS and e.status == EdgeStatus.RESOLVED and e.dst:
-                sn, dn = nodes_by_id.get(e.src), nodes_by_id.get(e.dst)
-                if sn and dn and sn.file_id in files_by_id and dn.file_id in files_by_id:
-                    sp, dp = files_by_id[sn.file_id].repo_rel_path, files_by_id[dn.file_id].repo_rel_path
+                source_node, destination_node = nodes_by_id.get(e.src), nodes_by_id.get(e.dst)
+                if source_node and destination_node and source_node.file_id and destination_node.file_id and source_node.file_id in files_by_id and destination_node.file_id in files_by_id:
+                    sp, dp = files_by_id[source_node.file_id].repo_rel_path, files_by_id[destination_node.file_id].repo_rel_path
                     if sp != dp:
                         adj[sp].add(dp)
         sccs = _tarjan_scc([f.repo_rel_path for f in graph.files], adj)
@@ -789,7 +791,8 @@ def build_diagram(
 
 
 def build_guided_learning_path(
-    graph: GraphIR, *, root_dir: Path | None = None
+    graph: GraphIR, *, root_dir: Path | None = None,
+    studied_ids: set[str] | None = None, findings: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Build deterministic ordered 'read this first' tour grouped by layer with reading-time estimate."""
     pcard = build_project_card(graph)
@@ -814,19 +817,35 @@ def build_guided_learning_path(
         lyr = file_layers.get(rel_p, "other")
         if _is_noise_file(rel_p):
             continue
-        loc = metrics[n.id].loc_code if n.id in metrics else max(1, (n.end_line or n.start_line) - n.start_line + 1)
+        start_line = n.start_line or 1
+        loc = metrics[n.id].loc_code if n.id in metrics else max(1, (n.end_line or start_line) - start_line + 1)
         is_ep = 1 if n.id in ep_ids else 0
-        is_doc_or_bench = 1 if (rel_p.startswith(("docs/", "bench/", "paper/", "scripts/")) or f"/{'corpus/'}" in rel_p) else 0
+        scope = file_scope(rel_p, n.is_test)
+        is_doc_or_bench = int(scope != "production")
         pr = pr_map.get(n.id, 0.0)
         scored.append(
             (
-                (is_doc_or_bench, -is_ep, _LAYER_ORDER.get(lyr, 6), -pr, -loc, n.qualified_name, n.id),
+                (is_doc_or_bench, -is_ep, int(n.visibility.value != "public"), _LAYER_ORDER.get(lyr, 6), -pr, -loc, n.qualified_name, n.id),
                 n,
                 rel_p,
                 loc,
             )
         )
     scored.sort(key=lambda x: x[0])
+    # Prefer production code whenever available, then spread the first pass
+    # across files so one large module does not dominate the reading sequence.
+    if any(key[0] == 0 for key, *_ in scored):
+        scored = [item for item in scored if item[0][0] == 0]
+    first_pass, remaining = [], []
+    seen_files: set[str] = set()
+    for item in scored:
+        if item[2] in seen_files:
+            remaining.append(item)
+        else:
+            seen_files.add(item[2])
+            first_pass.append(item)
+    scored = first_pass + remaining
+    studied = studied_ids or set()
 
     steps: list[dict[str, Any]] = []
     tot_loc = 0
@@ -843,6 +862,7 @@ def build_guided_learning_path(
         ]
         if doc_line:
             checkpoints.insert(0, f"Summary: {doc_line}")
+        related = [f for f in findings or [] if f.get("file") == rel_p and (nd.start_line or 1) <= int(f.get("start_line") or 0) <= (nd.end_line or nd.start_line or 1)]
         steps.append(
             {
                 "order": idx,
@@ -857,6 +877,9 @@ def build_guided_learning_path(
                 "loc_code": loc,
                 "estimated_minutes": est_min,
                 "checkpoints": checkpoints,
+                "scope": file_scope(rel_p, nd.is_test),
+                "studied": nd.id in studied or nd.qualified_name in studied,
+                "related_findings": related,
             }
         )
 
@@ -865,4 +888,5 @@ def build_guided_learning_path(
         "total_steps": len(steps),
         "total_estimated_minutes": round(max(1.0, tot_loc / 20.0), 1),
         "reading_speed_note": "Estimated reading time assumes ~20 code lines/minute (heuristic).",
+        "next_step": next((step for step in steps if not step["studied"]), None),
     }

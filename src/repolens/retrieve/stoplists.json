@@ -7,11 +7,17 @@
     "were", "will", "with", "would"
   ],
   "query_stop": [
-    "call", "called", "calling", "calls", "class", "code", "does", "done",
-    "explain", "file", "find", "func", "function", "functions", "how",
-    "implement", "implemented", "implements", "locate", "method", "methods",
-    "module", "show", "used", "uses", "using", "what", "when", "where",
-    "which", "who", "why", "work", "works"
+    "about", "call", "called", "calling", "calls", "class", "code", "describe",
+    "detail", "details", "do", "does", "doing", "done", "entire", "exact",
+    "exactly", "explain", "file", "find", "func", "function", "functions",
+    "give", "handle", "handled", "handles", "handling", "help", "how",
+    "implement", "implemented", "implements", "involved", "locate", "manage",
+    "managed", "manages", "managing", "many", "me", "method", "methods", "module", "much",
+    "need", "needed", "purpose", "related", "relates", "relevant",
+    "responsible", "responsibility", "role", "should", "show", "some",
+    "something", "specific", "stuff", "tell", "thing", "things", "used",
+    "uses", "using", "way", "what", "when", "where", "which", "who", "why",
+    "work", "works", "would"
   ],
   "languages": {
     "python": [

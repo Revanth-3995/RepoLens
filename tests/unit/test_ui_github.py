@@ -22,7 +22,7 @@ from tests.unit.test_ui_intake_security import (
 )
 
 from repolens.ui.intake import GitHubClient, IntakeError, parse_github_url
-from repolens.ui.security import GitHubTokenStore, SecretRedactor
+from repolens.ui.security import GitHubTokenStore, OAuthStateStore, SecretRedactor
 from repolens.ui.server import create_ui_app
 
 
@@ -363,3 +363,167 @@ def test_token_store_idle_ttl_expiry() -> None:
     assert store.get_token(sid)[0] == "ghp_TTL_TEST_99999999"
     time.sleep(1.15)
     assert store.get_token(sid) == (None, None)
+
+
+def test_oauth_state_store_single_use_and_expiry() -> None:
+    st_store = OAuthStateStore(ttl_seconds=60)
+    tok = st_store.create(session_id="sess_1", scope="public_repo read:user")
+    ok, sid, scope = st_store.consume(tok)
+    assert ok is True
+    assert sid == "sess_1"
+    assert scope == "public_repo read:user"
+    # Replay is rejected
+    ok2, _, _ = st_store.consume(tok)
+    assert ok2 is False
+    # Unknown state is rejected
+    ok3, _, _ = st_store.consume("forged-state")
+    assert ok3 is False
+
+
+def test_github_oauth_flow_and_card3_ui(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    oauth_token = "gho_OAUTH_EXCHANGE_TOKEN_987654"
+
+    class _OAuthStubHandler(BaseHTTPRequestHandler):
+        def log_message(self, format: str, *args: object) -> None:
+            return
+
+        def do_POST(self) -> None:
+            if self.path == "/login/oauth/access_token":
+                body = json.dumps({"access_token": oauth_token, "token_type": "bearer"}).encode("utf-8")
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+                return
+            self.send_response(404)
+            self.end_headers()
+
+        def do_GET(self) -> None:
+            auth = self.headers.get("Authorization", "")
+            if self.path == "/user" and auth == f"Bearer {oauth_token}":
+                body = json.dumps({"login": "oauth_alice", "name": "Alice"}).encode("utf-8")
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+                return
+            if self.path.startswith("/user/repos") and auth == f"Bearer {oauth_token}":
+                body = json.dumps(
+                    [
+                        {
+                            "full_name": "oauth_alice/pub-app",
+                            "owner": {"login": "oauth_alice"},
+                            "name": "pub-app",
+                            "description": "Public sample",
+                            "private": False,
+                            "default_branch": "main",
+                            "size": 100,
+                            "updated_at": "2026-01-10T00:00:00Z",
+                            "language": "Python",
+                        },
+                        {
+                            "full_name": "oauth_alice/priv-core",
+                            "owner": {"login": "oauth_alice"},
+                            "name": "priv-core",
+                            "description": "Private service",
+                            "private": True,
+                            "default_branch": "main",
+                            "size": 250,
+                            "updated_at": "2026-01-11T00:00:00Z",
+                            "language": "TypeScript",
+                        },
+                    ]
+                ).encode("utf-8")
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+                return
+            self.send_response(404)
+            self.end_headers()
+
+    srv = ThreadingHTTPServer(("127.0.0.1", 0), _OAuthStubHandler)
+    t = threading.Thread(target=srv.serve_forever, daemon=True)
+    t.start()
+    try:
+        base = f"http://127.0.0.1:{srv.server_address[1]}"
+        app = create_ui_app(data_dir=tmp_path / "ui_data", offline=False)
+        for _route in app.routes:
+            pass
+        # Access GitHubClient on app state via status/import stubbing
+        monkeypatch.delenv("REPOLENS_GITHUB_CLIENT_ID", raising=False)
+        monkeypatch.delenv("REPOLENS_GITHUB_CLIENT_SECRET", raising=False)
+        client = _AsyncClientSyncBridge(app)
+
+        # Card 3 is present in Studio HTML
+        home_html = client.get("/app").text
+        assert 'id="card-github"' in home_html
+        assert "GitHub" in home_html
+        assert 'id="btn-gh-connect"' in home_html
+
+        # Without env vars, status reports oauth_configured=False and /oauth/start redirects with gh_error
+        st0 = client.get("/api/v1/intake/github/status").json()
+        assert st0["oauth_configured"] is False
+        r_unconf = client.get("/api/v1/intake/github/oauth/start")
+        assert r_unconf.status_code == 302
+        assert "gh_error=oauth_not_configured" in r_unconf.headers["location"]
+
+        # Configure OAuth env vars & point GitHubClient to stub server
+        monkeypatch.setenv("REPOLENS_GITHUB_CLIENT_ID", "test_client_id")
+        monkeypatch.setenv("REPOLENS_GITHUB_CLIENT_SECRET", "test_client_secret")
+        st1 = client.get("/api/v1/intake/github/status").json()
+        assert st1["oauth_configured"] is True
+
+        # Swap github_client endpoints to local stub
+        # (UIState is captured in app closure; find it via app.state or rebuild with monkeypatched GitHubClient)
+        from repolens.ui import server as srv_mod
+
+        orig_gh = srv_mod.GitHubClient
+        monkeypatch.setattr(
+            srv_mod,
+            "GitHubClient",
+            lambda *a, **kw: orig_gh(api_base=base, web_base=base, redactor=kw.get("redactor")),
+        )
+        app2 = create_ui_app(data_dir=tmp_path / "ui_data2", offline=False)
+        c2 = _AsyncClientSyncBridge(app2)
+
+        # 1. Start OAuth -> redirects to stub authorize URL with state and least-privilege scope
+        r_start = c2.get("/api/v1/intake/github/oauth/start", params={"include_private": 0})
+        assert r_start.status_code == 302
+        loc = r_start.headers["location"]
+        assert loc.startswith(f"{base}/login/oauth/authorize?")
+        assert "scope=public_repo+read%3Auser" in loc
+        state_val = [p.split("=", 1)[1] for p in loc.split("?", 1)[1].split("&") if p.startswith("state=")][0]
+
+        # 2. User cancellation redirects cleanly
+        r_cancel = c2.get("/api/v1/intake/github/oauth/callback", params={"error": "access_denied"})
+        assert r_cancel.status_code == 302
+        assert "gh_error=access_denied" in r_cancel.headers["location"]
+
+        # 3. Forged state rejected
+        r_bad = c2.get("/api/v1/intake/github/oauth/callback", params={"code": "abc", "state": "forged"})
+        assert r_bad.status_code == 302
+        assert "gh_error=invalid_state" in r_bad.headers["location"]
+
+        # 4. Valid callback exchanges code, sets session cookie, and lists repos with visibility filter
+        r_cb = c2.get("/api/v1/intake/github/oauth/callback", params={"code": "good_code", "state": state_val})
+        assert r_cb.status_code == 302
+        assert "gh_connected=1" in r_cb.headers["location"]
+        assert "repolens_gh_session=" in r_cb.headers.get("set-cookie", "")
+
+        st2 = c2.get("/api/v1/intake/github/status").json()
+        assert st2["signed_in"] is True
+        assert st2["user_login"] == "oauth_alice"
+
+        all_repos = c2.get("/api/v1/intake/github/repos").json()
+        assert len(all_repos["repos"]) == 2
+        assert all_repos["repos"][0]["description"] == "Public sample"
+        pub_repos = c2.get("/api/v1/intake/github/repos", params={"visibility": "public"}).json()
+        assert [r["full_name"] for r in pub_repos["repos"]] == ["oauth_alice/pub-app"]
+        priv_repos = c2.get("/api/v1/intake/github/repos", params={"visibility": "private"}).json()
+        assert [r["full_name"] for r in priv_repos["repos"]] == ["oauth_alice/priv-core"]
+    finally:
+        srv.shutdown()

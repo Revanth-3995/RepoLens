@@ -11,13 +11,20 @@ import secrets
 import shutil
 import threading
 import time
-from collections import deque
+import urllib.parse
+from collections import Counter, deque
 from collections.abc import Callable
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, TypeVar
 
 from fastapi import FastAPI, HTTPException, Query, Request
-from fastapi.responses import HTMLResponse, JSONResponse, Response, StreamingResponse
+from fastapi.responses import (
+    HTMLResponse,
+    JSONResponse,
+    RedirectResponse,
+    Response,
+    StreamingResponse,
+)
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from repolens import __version__
@@ -58,6 +65,7 @@ from repolens.evidence.render import render_bundle_markdown
 from repolens.features.schema import feature_schema_hash
 from repolens.graph.enums import EdgeKind, NodeKind, ParseStatus
 from repolens.graph.ir import GraphIR
+from repolens.knowledge_roles import file_scope
 from repolens.learn.architecture import (
     build_diagram,
     build_guided_learning_path,
@@ -90,7 +98,7 @@ from repolens.learn.interview import (
     select_project_questions,
 )
 from repolens.learn.quiz import build_quiz_session
-from repolens.learn.rules import analyze_findings
+from repolens.learn.rules import analyze_findings, build_vibe_checklist
 from repolens.learn.store import LearnStore
 from repolens.pipeline import index_codebase
 from repolens.retrieve.bm25 import RetrievalIndex
@@ -121,6 +129,7 @@ from repolens.ui.intake import (
 from repolens.ui.jobs import IndexJobManager
 from repolens.ui.security import (
     GitHubTokenStore,
+    OAuthStateStore,
     SecretRedactor,
     SlidingWindowRateLimiter,
     is_valid_host_header,
@@ -224,6 +233,7 @@ class _ServerState:
         if remote_access_token:
             self.redactor.register(remote_access_token)
         self.token_store = GitHubTokenStore(self.redactor, idle_ttl_seconds=1800)
+        self.oauth_states = OAuthStateStore(ttl_seconds=600)
         self.github_client = github_client or GitHubClient(redactor=self.redactor)
         self.upload_manager = UploadManager(self.store.staging_dir)
         self.rate_limiter = SlidingWindowRateLimiter(max_requests=intake_rate_limit, window_seconds=60.0)
@@ -232,7 +242,6 @@ class _ServerState:
         self.active_project_id: str | None = None
         self.enable_history = enable_history
         self.history_by_project: dict[str, list[dict[str, Any]]] = {}
-        self.session_symbol_by_project: dict[str, dict[str, Any]] = {}
         self.ollama_url = (ollama_url or "").strip() or DEFAULT_OLLAMA_URL
         self.ollama_model = (ollama_model or "").strip() or None
         self.ollama_configured = bool(self.ollama_model and not offline_mode)
@@ -408,7 +417,7 @@ class _SecurityASGIMiddleware:
         method = str(scope.get("method", "GET")).upper()
         qstr = (scope.get("query_string") or b"").decode("latin-1")
 
-        if self.state.allow_remote and self.state.remote_access_token and path.startswith("/api"):
+        if self.state.allow_remote and self.state.remote_access_token :
             cookie_hdr = hdrs.get("cookie", "")
             cookie_tok = ""
             for part in cookie_hdr.split(";"):
@@ -578,7 +587,7 @@ def create_ui_app(
         if state.allow_remote and state.remote_access_token:
             tok_q = request.query_params.get("token")
             tok_h = request.headers.get("x-repolens-access") or request.cookies.get("repolens_access")
-            if (tok_q or tok_h) != state.remote_access_token:
+            if not secrets.compare_digest(tok_q or tok_h or "", state.remote_access_token):
                 return HTMLResponse(
                     "<!doctype html><html><body><h1>401 Access token required</h1>"
                     "<p>Provide ?token=&lt;startup-token&gt; to open remote RepoLens UI.</p></body></html>",
@@ -605,12 +614,12 @@ def create_ui_app(
             "__REPOLENS_CONFIG__", cfg_safe.replace('"', "&quot;")
         )
         resp = HTMLResponse(rendered)
-        if state.allow_remote and state.remote_access_token and request.query_params.get("token") == state.remote_access_token:
+        if state.allow_remote and state.remote_access_token and secrets.compare_digest(request.query_params.get("token") or "", state.remote_access_token):
             resp.set_cookie(
                 key="repolens_access",
                 value=state.remote_access_token,
                 httponly=True,
-                samesite="strict",
+                samesite="lax",
             )
         return resp
 
@@ -632,6 +641,11 @@ def create_ui_app(
     @app.get("/docs", response_class=HTMLResponse)
     async def ui_docs_hub(request: Request) -> HTMLResponse:
         return _serve_html_asset("docs.html", request)
+
+    @app.get("/docs.html", include_in_schema=False)
+    async def ui_docs_legacy(request: Request) -> Response:
+        destination = "/docs" + (f"?{request.url.query}" if request.url.query else "")
+        return RedirectResponse(destination, status_code=307)
 
     @app.get("/github")
     async def ui_github_link() -> Response:
@@ -992,6 +1006,7 @@ def create_ui_app(
         start_line: int,
         end_line: int,
         edge_view: str,
+        full: bool = False,
     ) -> dict[str, Any]:
         rec, g, _, _ = state.get_view(project_id=project_id, edge_view=edge_view)
         root_dir = state.indexed_root(rec, g)
@@ -1016,8 +1031,28 @@ def create_ui_app(
             )
 
         raw = fp.read_text(encoding="utf-8", errors="replace").splitlines()
-        lo = max(1, start_line)
-        hi = min(len(raw), max(lo, end_line))
+        if not raw:
+            return {
+                "file": frec.repo_rel_path,
+                "language": frec.language,
+                "parse_status": frec.parse_status.value,
+                "partial_warning": (
+                    "PARTIAL_PARSE WARNING: Syntax errors encountered in this file."
+                    if frec.parse_status == ParseStatus.PARTIAL
+                    else None
+                ),
+                "start_line": 1,
+                "end_line": 0,
+                "total_lines": 0,
+                "full": full,
+                "lines": [],
+            }
+        if full:
+            lo = 1
+            hi = len(raw)
+        else:
+            lo = max(1, min(start_line, len(raw)))
+            hi = min(len(raw), max(lo, end_line))
         return {
             "file": frec.repo_rel_path,
             "language": frec.language,
@@ -1030,6 +1065,7 @@ def create_ui_app(
             "start_line": lo,
             "end_line": hi,
             "total_lines": len(raw),
+            "full": full,
             "lines": [{"line": ln, "text": raw[ln - 1]} for ln in range(lo, hi + 1)],
         }
 
@@ -1050,8 +1086,7 @@ def create_ui_app(
         )
 
         rec, g, idx, adj = state.get_view(project_id=project_id, edge_view=edge_view)
-        sess_info = state.session_symbol_by_project.get(rec.id, {})
-        session_target = sess_info.get("name")
+        session_target = body.get("session_target") if history else None
         dense_idx: DenseIndex | None = None
         if system.strip().upper() == "B5":
             with state.lock:
@@ -1077,8 +1112,6 @@ def create_ui_app(
         ans["original_question"] = question
         if followup_note:
             ans["followup_note"] = followup_note
-        if ans.get("session_symbol"):
-            state.session_symbol_by_project[rec.id] = ans["session_symbol"]
         if state.enable_history:
             hist = state.history_by_project.setdefault(rec.id, [])
             hist.append(
@@ -1441,13 +1474,92 @@ def create_ui_app(
     # ------------------------------------------------------------------
     # v1 Intake 2C: GitHub (Public URL + Optional Session PAT)
     # ------------------------------------------------------------------
+    def _github_oauth_creds() -> tuple[str, str]:
+        cid = os.environ.get("REPOLENS_GITHUB_CLIENT_ID", "").strip()
+        csec = os.environ.get("REPOLENS_GITHUB_CLIENT_SECRET", "").strip()
+        if csec:
+            state.redactor.register(csec)
+        return cid, csec
+
     @app.get("/api/v1/intake/github/status")
     async def api_github_status(request: Request) -> dict[str, Any]:
+        cid, csec = _github_oauth_creds()
+        oauth_ok = bool(cid and csec)
         if state.offline_mode:
-            return {"offline": True, "signed_in": False, "user_login": None}
+            return {"offline": True, "signed_in": False, "user_login": None, "oauth_configured": oauth_ok}
         st = state.token_store.status(_gh_session_id(request))
         st["offline"] = False
+        st["oauth_configured"] = oauth_ok
         return st
+
+    @app.get("/api/v1/intake/github/oauth/start")
+    async def api_github_oauth_start(
+        request: Request,
+        include_private: int = Query(0, ge=0, le=1),
+    ) -> RedirectResponse:
+        _require_online_github()
+        cid, csec = _github_oauth_creds()
+        if not cid or not csec:
+            return RedirectResponse(url="/app?gh_error=oauth_not_configured", status_code=302)
+        scope = "repo read:user" if include_private else "public_repo read:user"
+        oauth_state = state.oauth_states.create(session_id=_gh_session_id(request) or "", scope=scope)
+        callback_uri = str(request.url_for("api_github_oauth_callback"))
+        params = urllib.parse.urlencode(
+            {
+                "client_id": cid,
+                "redirect_uri": callback_uri,
+                "scope": scope,
+                "state": oauth_state,
+            }
+        )
+        return RedirectResponse(
+            url=f"{state.github_client.web_base}/login/oauth/authorize?{params}",
+            status_code=302,
+        )
+
+    @app.get("/api/v1/intake/github/oauth/callback")
+    async def api_github_oauth_callback(
+        request: Request,
+        code: str = Query(""),
+        oauth_state: str = Query("", alias="state"),
+        error: str = Query(""),
+    ) -> RedirectResponse:
+        _require_online_github()
+        if error:
+            err_q = urllib.parse.quote(error.strip()[:80])
+            return RedirectResponse(url=f"/app?gh_error={err_q}", status_code=302)
+        valid, orig_sid, _scope = state.oauth_states.consume(oauth_state)
+        if not valid or not code.strip():
+            return RedirectResponse(url="/app?gh_error=invalid_state", status_code=302)
+        cid, csec = _github_oauth_creds()
+        if not cid or not csec:
+            return RedirectResponse(url="/app?gh_error=oauth_not_configured", status_code=302)
+        callback_uri = str(request.url_for("api_github_oauth_callback"))
+        try:
+            tok = await asyncio.to_thread(
+                state.github_client.exchange_oauth_code,
+                client_id=cid,
+                client_secret=csec,
+                code=code.strip(),
+                redirect_uri=callback_uri,
+            )
+            user = await asyncio.to_thread(state.github_client.verify_token, tok)
+        except IntakeError as exc:
+            err_q = urllib.parse.quote(exc.code)
+            return RedirectResponse(url=f"/app?gh_error={err_q}", status_code=302)
+        sid = state.token_store.set_token(
+            orig_sid or _gh_session_id(request),
+            tok,
+            user_login=str(user["login"]),
+        )
+        resp = RedirectResponse(url="/app?gh_connected=1", status_code=302)
+        resp.set_cookie(
+            key="repolens_gh_session",
+            value=sid,
+            httponly=True,
+            samesite="lax",
+        )
+        return resp
 
     @app.post("/api/v1/intake/github/token")
     async def api_github_set_token(request: Request) -> JSONResponse:
@@ -1484,6 +1596,7 @@ def create_ui_app(
     async def api_github_repos(
         request: Request,
         q: str = Query(""),
+        visibility: str = Query("all"),
         page: int = Query(1, ge=1),
         per_page: int = Query(50, ge=1, le=100),
     ) -> dict[str, Any]:
@@ -1493,7 +1606,12 @@ def create_ui_app(
             raise HTTPException(status_code=401, detail="Not signed in to GitHub.")
         try:
             return await asyncio.to_thread(
-                state.github_client.list_user_repos, tok, query=q, page=page, per_page=per_page
+                state.github_client.list_user_repos,
+                tok,
+                query=q,
+                visibility=visibility,
+                page=page,
+                per_page=per_page,
             )
         except IntakeError as exc:
             raise _intake_err(exc) from exc
@@ -1767,6 +1885,7 @@ def create_ui_app(
         start_line: int = Query(1, ge=1),
         end_line: int = Query(200, ge=1),
         edge_view: str = Query("native"),
+        full: bool = Query(False),
     ) -> dict[str, Any]:
         return _source_payload(
             project_id=project_id,
@@ -1774,6 +1893,7 @@ def create_ui_app(
             start_line=start_line,
             end_line=end_line,
             edge_view=edge_view,
+            full=full,
         )
 
     @app.get("/api/source")
@@ -1783,6 +1903,7 @@ def create_ui_app(
         start_line: int = Query(1, ge=1),
         end_line: int = Query(200, ge=1),
         edge_view: str = Query("native"),
+        full: bool = Query(False),
     ) -> dict[str, Any]:
         return _source_payload(
             project_id=project_id,
@@ -1790,6 +1911,7 @@ def create_ui_app(
             start_line=start_line,
             end_line=end_line,
             edge_view=edge_view,
+            full=full,
         )
 
     # ------------------------------------------------------------------
@@ -1827,10 +1949,19 @@ def create_ui_app(
                         "honesty_notice": "Answered from static analysis and curated rules. No AI model.",
                         "content_stats": get_content_stats(),
                         "technology_profile": detect_technology_profile(g, root_dir=root_dir),
-                        "guided_path": build_guided_learning_path(g, root_dir=root_dir),
                     }
                     ls.put_cached_explanation("overview", edge_view, cached, graph_hash=g.snapshot.graph_hash, content_hash=chash)
-            return {**cached, "progress": progress}
+                findings = ls.get_cached_findings(
+                    graph_hash=g.snapshot.graph_hash,
+                    content_hash=f"{chash}:noise=1:view={edge_view}",
+                )
+                guided_path = build_guided_learning_path(
+                    g,
+                    root_dir=root_dir,
+                    studied_ids={str(item["item_key"]) for item in progress["studied_items"]},
+                    findings=findings["findings"] if findings else None,
+                )
+            return {**cached, "guided_path": guided_path, "progress": progress}
 
         return await _run_off_loop(_compute)
 
@@ -1971,31 +2102,53 @@ def create_ui_app(
         severity: str = Query(""),
         edge_view: str = Query("native"),
         exclude_noise: bool = Query(True),
+        limit: int | None = Query(None, ge=1, le=500),
+        offset: int = Query(0, ge=0),
+        scope: str = Query("all", pattern="^(all|production)$"),
+        q: str = Query("", max_length=200),
     ) -> dict[str, Any]:
         def _compute() -> dict[str, Any]:
             rec, g, _, _ = state.get_view(project_id=project_id, edge_view=edge_view)
             root_dir = state.indexed_root(rec, g)
             cats = {c.strip() for c in category.split(",") if c.strip()} or None
             sevs = {s.strip() for s in severity.split(",") if s.strip()} or None
-            chash = compute_learn_content_hash()
-            use_cache = not cats and not sevs and not exclude_noise
+            chash = f"{compute_learn_content_hash()}:noise={int(exclude_noise)}:view={edge_view}"
             with _learn_store_for(rec, g) as ls:
-                rep = ls.get_cached_findings(graph_hash=g.snapshot.graph_hash, content_hash=chash) if use_cache else None
+                rep = ls.get_cached_findings(graph_hash=g.snapshot.graph_hash, content_hash=chash)
                 if rep is None:
                     rep = analyze_findings(
                         g,
                         root_dir=root_dir,
-                        categories=cats,
-                        severities=sevs,
                         exclude_noise=exclude_noise,
                     )
-                    if use_cache:
-                        ls.put_cached_findings(rep, graph_hash=g.snapshot.graph_hash, content_hash=chash)
+                    ls.put_cached_findings(rep, graph_hash=g.snapshot.graph_hash, content_hash=chash)
                 statuses = ls.get_finding_statuses()
-                for f in rep["findings"]:
+                needle = q.strip().casefold()
+                findings = []
+                for original in rep["findings"]:
+                    f = dict(original)
+                    if cats and f["category"] not in cats or sevs and f["severity"] not in sevs:
+                        continue
+                    if scope == "production" and file_scope(str(f["file"])) != "production":
+                        continue
+                    if needle and needle not in " ".join(str(f.get(k, "")) for k in ("file", "rule_id", "category", "severity", "title", "message", "symbol")).casefold():
+                        continue
                     if f["fingerprint"] in statuses:
-                        f["user_status"] = statuses[f["fingerprint"]]
-                return rep
+                        f["user_status"] = statuses[f["fingerprint"]]["status"]
+                        f["user_note"] = statuses[f["fingerprint"]]["note"]
+                    findings.append(f)
+                total = len(findings)
+                result = dict(rep)
+                result.update(
+                    total_findings=total,
+                    by_severity=dict(sorted(Counter(f["severity"] for f in findings).items())),
+                    by_category=dict(sorted(Counter(f["category"] for f in findings).items())),
+                    vibe_checklist=build_vibe_checklist(g, findings),
+                    findings=findings[offset:offset + limit] if limit is not None else findings[offset:],
+                )
+                if limit is not None:
+                    result["pagination"] = {"offset": offset, "limit": limit, "total": total, "has_more": offset + limit < total}
+                return result
 
         return await _run_off_loop(_compute)
 

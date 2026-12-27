@@ -1,0 +1,412 @@
+{
+  "html": {
+    "website.html": {
+      "lines": 829,
+      "total_ids": 24,
+      "total_controls": 68,
+      "panels": {
+        "global": {
+          "total": 51,
+          "buttons": 3,
+          "links": 31,
+          "inputs": 0,
+          "selects": 0,
+          "summaries": 6,
+          "primary": 3,
+          "disabled": 0,
+          "hidden_attr_or_cls": 1
+        },
+        "header": {
+          "total": 17,
+          "buttons": 2,
+          "links": 15,
+          "inputs": 0,
+          "selects": 0,
+          "summaries": 0,
+          "primary": 1,
+          "disabled": 0,
+          "hidden_attr_or_cls": 0
+        }
+      }
+    },
+    "docs.html": {
+      "lines": 214,
+      "total_ids": 11,
+      "total_controls": 29,
+      "panels": {
+        "global": {
+          "total": 14,
+          "buttons": 0,
+          "links": 14,
+          "inputs": 0,
+          "selects": 0,
+          "summaries": 0,
+          "primary": 0,
+          "disabled": 0,
+          "hidden_attr_or_cls": 0
+        },
+        "header": {
+          "total": 15,
+          "buttons": 2,
+          "links": 13,
+          "inputs": 0,
+          "selects": 0,
+          "summaries": 0,
+          "primary": 1,
+          "disabled": 0,
+          "hidden_attr_or_cls": 0
+        }
+      }
+    },
+    "index.html": {
+      "lines": 1173,
+      "total_ids": 317,
+      "total_controls": 206,
+      "panels": {
+        "activity-rail": {
+          "total": 6,
+          "buttons": 6,
+          "links": 0,
+          "inputs": 0,
+          "selects": 0,
+          "summaries": 0,
+          "primary": 0,
+          "disabled": 0,
+          "hidden_attr_or_cls": 0
+        },
+        "global": {
+          "total": 1,
+          "buttons": 1,
+          "links": 0,
+          "inputs": 0,
+          "selects": 0,
+          "summaries": 0,
+          "primary": 0,
+          "disabled": 0,
+          "hidden_attr_or_cls": 0
+        },
+        "header": {
+          "total": 7,
+          "buttons": 5,
+          "links": 1,
+          "inputs": 0,
+          "selects": 1,
+          "summaries": 0,
+          "primary": 0,
+          "disabled": 0,
+          "hidden_attr_or_cls": 3
+        },
+        "help-modal": {
+          "total": 1,
+          "buttons": 1,
+          "links": 0,
+          "inputs": 0,
+          "selects": 0,
+          "summaries": 0,
+          "primary": 0,
+          "disabled": 0,
+          "hidden_attr_or_cls": 0
+        },
+        "models-modal": {
+          "total": 1,
+          "buttons": 1,
+          "links": 0,
+          "inputs": 0,
+          "selects": 0,
+          "summaries": 0,
+          "primary": 0,
+          "disabled": 0,
+          "hidden_attr_or_cls": 0
+        },
+        "pane-left": {
+          "total": 6,
+          "buttons": 5,
+          "links": 0,
+          "inputs": 1,
+          "selects": 0,
+          "summaries": 0,
+          "primary": 0,
+          "disabled": 0,
+          "hidden_attr_or_cls": 0
+        },
+        "pane-right": {
+          "total": 6,
+          "buttons": 5,
+          "links": 0,
+          "inputs": 1,
+          "selects": 0,
+          "summaries": 0,
+          "primary": 0,
+          "disabled": 4,
+          "hidden_attr_or_cls": 0
+        },
+        "quick-open-modal": {
+          "total": 2,
+          "buttons": 1,
+          "links": 0,
+          "inputs": 1,
+          "selects": 0,
+          "summaries": 0,
+          "primary": 0,
+          "disabled": 0,
+          "hidden_attr_or_cls": 0
+        },
+        "studio-tab-bar": {
+          "total": 18,
+          "buttons": 18,
+          "links": 0,
+          "inputs": 0,
+          "selects": 0,
+          "summaries": 0,
+          "primary": 0,
+          "disabled": 0,
+          "hidden_attr_or_cls": 16
+        },
+        "svg-lightbox": {
+          "total": 4,
+          "buttons": 4,
+          "links": 0,
+          "inputs": 0,
+          "selects": 0,
+          "summaries": 0,
+          "primary": 0,
+          "disabled": 0,
+          "hidden_attr_or_cls": 0
+        },
+        "tab-arch": {
+          "total": 6,
+          "buttons": 3,
+          "links": 0,
+          "inputs": 1,
+          "selects": 1,
+          "summaries": 1,
+          "primary": 1,
+          "disabled": 0,
+          "hidden_attr_or_cls": 0
+        },
+        "tab-ask": {
+          "total": 16,
+          "buttons": 13,
+          "links": 0,
+          "inputs": 2,
+          "selects": 0,
+          "summaries": 1,
+          "primary": 1,
+          "disabled": 0,
+          "hidden_attr_or_cls": 6
+        },
+        "tab-cards": {
+          "total": 4,
+          "buttons": 2,
+          "links": 0,
+          "inputs": 1,
+          "selects": 1,
+          "summaries": 0,
+          "primary": 1,
+          "disabled": 0,
+          "hidden_attr_or_cls": 0
+        },
+        "tab-design": {
+          "total": 2,
+          "buttons": 1,
+          "links": 0,
+          "inputs": 1,
+          "selects": 0,
+          "summaries": 0,
+          "primary": 1,
+          "disabled": 0,
+          "hidden_attr_or_cls": 0
+        },
+        "tab-docs": {
+          "total": 9,
+          "buttons": 4,
+          "links": 0,
+          "inputs": 4,
+          "selects": 1,
+          "summaries": 0,
+          "primary": 1,
+          "disabled": 0,
+          "hidden_attr_or_cls": 1
+        },
+        "tab-explore-hub": {
+          "total": 4,
+          "buttons": 4,
+          "links": 0,
+          "inputs": 0,
+          "selects": 0,
+          "summaries": 0,
+          "primary": 0,
+          "disabled": 0,
+          "hidden_attr_or_cls": 0
+        },
+        "tab-graph": {
+          "total": 7,
+          "buttons": 3,
+          "links": 0,
+          "inputs": 1,
+          "selects": 3,
+          "summaries": 0,
+          "primary": 0,
+          "disabled": 0,
+          "hidden_attr_or_cls": 0
+        },
+        "tab-impact": {
+          "total": 7,
+          "buttons": 4,
+          "links": 0,
+          "inputs": 2,
+          "selects": 1,
+          "summaries": 0,
+          "primary": 1,
+          "disabled": 0,
+          "hidden_attr_or_cls": 0
+        },
+        "tab-improve": {
+          "total": 7,
+          "buttons": 3,
+          "links": 0,
+          "inputs": 2,
+          "selects": 2,
+          "summaries": 0,
+          "primary": 1,
+          "disabled": 0,
+          "hidden_attr_or_cls": 0
+        },
+        "tab-interview": {
+          "total": 9,
+          "buttons": 3,
+          "links": 0,
+          "inputs": 3,
+          "selects": 3,
+          "summaries": 0,
+          "primary": 1,
+          "disabled": 0,
+          "hidden_attr_or_cls": 0
+        },
+        "tab-learn": {
+          "total": 4,
+          "buttons": 3,
+          "links": 0,
+          "inputs": 1,
+          "selects": 0,
+          "summaries": 0,
+          "primary": 0,
+          "disabled": 0,
+          "hidden_attr_or_cls": 0
+        },
+        "tab-learn-hub": {
+          "total": 5,
+          "buttons": 5,
+          "links": 0,
+          "inputs": 0,
+          "selects": 0,
+          "summaries": 0,
+          "primary": 0,
+          "disabled": 0,
+          "hidden_attr_or_cls": 0
+        },
+        "tab-practice": {
+          "total": 1,
+          "buttons": 1,
+          "links": 0,
+          "inputs": 0,
+          "selects": 0,
+          "summaries": 0,
+          "primary": 1,
+          "disabled": 0,
+          "hidden_attr_or_cls": 0
+        },
+        "tab-read": {
+          "total": 11,
+          "buttons": 4,
+          "links": 0,
+          "inputs": 5,
+          "selects": 2,
+          "summaries": 0,
+          "primary": 1,
+          "disabled": 0,
+          "hidden_attr_or_cls": 1
+        },
+        "tab-search-rag": {
+          "total": 9,
+          "buttons": 2,
+          "links": 0,
+          "inputs": 4,
+          "selects": 3,
+          "summaries": 0,
+          "primary": 1,
+          "disabled": 0,
+          "hidden_attr_or_cls": 0
+        },
+        "tab-settings": {
+          "total": 11,
+          "buttons": 6,
+          "links": 2,
+          "inputs": 0,
+          "selects": 2,
+          "summaries": 1,
+          "primary": 0,
+          "disabled": 0,
+          "hidden_attr_or_cls": 0
+        },
+        "tab-wiki": {
+          "total": 6,
+          "buttons": 4,
+          "links": 0,
+          "inputs": 2,
+          "selects": 0,
+          "summaries": 0,
+          "primary": 0,
+          "disabled": 0,
+          "hidden_attr_or_cls": 0
+        },
+        "view-landing": {
+          "total": 30,
+          "buttons": 15,
+          "links": 1,
+          "inputs": 10,
+          "selects": 2,
+          "summaries": 1,
+          "primary": 6,
+          "disabled": 0,
+          "hidden_attr_or_cls": 4
+        },
+        "view-progress": {
+          "total": 4,
+          "buttons": 3,
+          "links": 0,
+          "inputs": 0,
+          "selects": 0,
+          "summaries": 1,
+          "primary": 1,
+          "disabled": 0,
+          "hidden_attr_or_cls": 0
+        },
+        "wiki-modal": {
+          "total": 2,
+          "buttons": 2,
+          "links": 0,
+          "inputs": 0,
+          "selects": 0,
+          "summaries": 0,
+          "primary": 1,
+          "disabled": 0,
+          "hidden_attr_or_cls": 0
+        }
+      }
+    }
+  },
+  "missing_dom_ids": {
+    "app.js": [
+      "btn-gh-inspect",
+      "btn-gh-preview-tree",
+      "btn-models-modal",
+      "gh-tree-preview"
+    ],
+    "learn.js": [],
+    "studio.js": [],
+    "graph.js": [],
+    "website.js": [],
+    "theme.js": []
+  }
+}

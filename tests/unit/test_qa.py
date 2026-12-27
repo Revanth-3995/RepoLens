@@ -193,3 +193,51 @@ def test_test_split_parse_quality_requires_explicit_exception(tmp_path: Path) ->
         encoding="utf-8",
     )
     assert verify_test_parse_quality(sp_with_exc, bench_p) == []
+
+
+def test_concept_rerank_prioritizes_subject_code_over_tests_and_generic_verbs() -> None:
+    from types import SimpleNamespace
+
+    from repolens.ask.answer import _rerank_concept_hits
+    from repolens.retrieve.tokenizer import tokenize_code_text
+
+    assert tokenize_code_text("what is responsible for ast generation?", is_query=True) == [
+        "ast",
+        "gener",
+    ]
+
+    docs = [
+        SimpleNamespace(
+            doc_id="doc_gen",
+            identifier_text="generate_figures",
+            repo_rel_path="src/paper/generator.py",
+            docstring="Draw paper figures.",
+            language="python",
+        ),
+        SimpleNamespace(
+            doc_id="doc_test",
+            identifier_text="test_ast_response",
+            repo_rel_path="tests/unit/test_ast.py",
+            docstring="Test AST output.",
+            language="python",
+        ),
+        SimpleNamespace(
+            doc_id="doc_ast",
+            identifier_text="_build_ast_enrichment",
+            repo_rel_path="src/adapters/python_adapter.py",
+            docstring="Extract AST node enrichment.",
+            language="python",
+        ),
+    ]
+    fake_index = SimpleNamespace(
+        docs=docs,
+        doc_idx_by_external={d.doc_id: i for i, d in enumerate(docs)},
+    )
+    raw_hits = [("doc_gen", 3.58), ("doc_test", 3.52), ("doc_ast", 3.42)]
+    ranked = _rerank_concept_hits(
+        "what is responsible for ast generation?",
+        raw_hits,
+        fake_index,  # type: ignore[arg-type]
+        top_k=3,
+    )
+    assert [did for did, _ in ranked] == ["doc_ast", "doc_gen", "doc_test"]

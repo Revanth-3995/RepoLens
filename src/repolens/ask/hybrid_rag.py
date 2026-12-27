@@ -22,18 +22,52 @@ from repolens.retrieve.systems import FunctionGraphAdj, run_system_query
 from repolens.retrieve.tokenizer import tokenize_code_text
 
 _PRONOUN_FOLLOWUP_RE = re.compile(
-    r"\b(?:it|its|that|this|these|those|the\s+(?:function|file|module|class|method))\b",
+    r"\b(?:it|its|this\s+(?:function|method|symbol|class)|the\s+(?:same\s+)?(?:function|method|symbol|class))\b",
     re.IGNORECASE,
 )
+
+# Phrases where "it" / "this" clearly refer to the whole repository or a general noun, never a prior symbol
+_NON_FOLLOWUP_PHRASE_RE = re.compile(
+    r"\b(?:this|the)\s+(?:project|repo|repository|codebase|app|application|system|program|tool|library)\b",
+    re.IGNORECASE,
+)
+
+
+_CALLER_FOLLOWUP_RE = re.compile(r"\b(?:its|the)\s+caller\b", re.IGNORECASE)
 
 
 def resolve_followup_question(
     question: str,
     history: list[dict[str, Any]] | None = None,
 ) -> tuple[str, str | None]:
-    """Resolve pronoun follow-ups against the latest Ask turn deterministically."""
+    """Resolve pronoun follow-ups against the latest Ask turn deterministically.
+
+    Never rewrites project/repository overview queries, hotspot queries, or
+    questions that already name an explicit symbol/module target.
+    """
     q = (question or "").strip()
     if not q or not history:
+        return q, None
+
+    if _NON_FOLLOWUP_PHRASE_RE.search(q):
+        return q, None
+
+    if _CALLER_FOLLOWUP_RE.search(q):
+        for turn in reversed(history):
+            if not isinstance(turn, dict):
+                continue
+            caller_tgt = turn.get("primary_caller")
+            if caller_tgt and isinstance(caller_tgt, str):
+                rewritten = _CALLER_FOLLOWUP_RE.sub(caller_tgt, q, count=1)
+                return rewritten, f"Follow-up resolved caller to `{caller_tgt}` from previous turn."
+
+    from repolens.ask.router import _PRONOUN_TARGETS, route_question
+
+    initial = route_question(q)
+    # If the user asked an explicit non-pronoun question (OVERVIEW, HOTSPOTS, or concrete symbol), keep it untouched!
+    if initial.intent in ("OVERVIEW", "HOTSPOTS"):
+        return q, None
+    if initial.intent != "CONCEPT" and initial.target.lower() not in _PRONOUN_TARGETS:
         return q, None
 
     if not _PRONOUN_FOLLOWUP_RE.search(q):
@@ -42,7 +76,7 @@ def resolve_followup_question(
     for turn in reversed(history):
         if not isinstance(turn, dict):
             continue
-        target = turn.get("resolved_target") or turn.get("primary_symbol") or turn.get("primary_file")
+        target = turn.get("resolved_target") or turn.get("primary_symbol")
         if target and isinstance(target, str) and len(target) >= 2:
             rewritten = _PRONOUN_FOLLOWUP_RE.sub(target, q, count=1)
             if rewritten != q:

@@ -64,6 +64,7 @@ def make_parse_cache_key(
     extractor_version: str,
     query_hash: str,
     schema_version: int = CURRENT_SCHEMA_VERSION,
+    options_key: str = "",
 ) -> str:
     payload = "|".join(
         [
@@ -73,6 +74,7 @@ def make_parse_cache_key(
             extractor_version,
             query_hash,
             str(schema_version),
+            options_key,
         ]
     )
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()[:32]

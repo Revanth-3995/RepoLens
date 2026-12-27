@@ -10,6 +10,7 @@ Combines concepts from:
 from __future__ import annotations
 
 import hashlib
+import os
 import re
 import subprocess
 from collections import defaultdict, deque
@@ -462,9 +463,37 @@ def check_workspace_staleness(
         except OSError:
             continue
 
+    added: list[str] = []
+    if graph.snapshot.input_kind != "single_file" and base.is_dir():
+        from repolens.ingest.ignore import IgnoreMatcher
+        from repolens.ingest.language import detect_language
+
+        indexed = {f.repo_rel_path for f in graph.files}
+        matcher = IgnoreMatcher(base)
+        for directory, dirs, names in os.walk(base, followlinks=False):
+            current = Path(directory)
+            rel_dir = current.relative_to(base).as_posix()
+            rel_dir = "" if rel_dir == "." else rel_dir
+            if rel_dir:
+                matcher.load_gitignore(current, rel_dir)
+            dirs[:] = sorted(
+                d for d in dirs
+                if not matcher.is_dir_ignored(f"{rel_dir}/{d}".lstrip("/"), d)
+                and not (current / d).is_symlink()
+            )
+            for name in sorted(names):
+                rel = f"{rel_dir}/{name}".lstrip("/")
+                if rel not in indexed and not matcher.is_file_ignored(rel, name) and detect_language(rel) != "text":
+                    added.append(rel)
+                    if len(added) >= 30:
+                        break
+            if len(added) >= 30:
+                break
+
     return {
         "available": True,
-        "stale": bool(modified or missing),
+        "stale": bool(modified or missing or added),
+        "added_files": added,
         "checked_files": min(len(graph.files), max_check),
         "modified_files": modified[:30],
         "missing_files": missing[:30],

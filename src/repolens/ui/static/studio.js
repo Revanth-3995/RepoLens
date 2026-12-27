@@ -345,11 +345,11 @@
 
     clear(out);
     const metaCard = make("div", { cls: "summary-banner" });
-    metaCard.textContent = `System: ${res.system_used} · Returned ${res.returned} of ${res.total_unfiltered} candidate(s) in ${res.latency_ms} ms${res.dense_enabled ? " · Dense Active" : ""}`;
+    metaCard.textContent = `Found ${res.returned} relevant match${res.returned === 1 ? "" : "es"} across ${res.total_unfiltered} candidate(s) in ${res.latency_ms} ms`;
     out.appendChild(metaCard);
 
     if (!(res.hits || []).length) {
-      out.appendChild(make("div", { cls: "learn-card", text: "No symbols matched query + active metadata filters." }));
+      out.appendChild(make("div", { cls: "learn-card", text: "No symbols matched your query and active filters." }));
       return;
     }
 
@@ -361,26 +361,27 @@
       btn.addEventListener("click", () =>
         app().openSource(h.file, Math.max(1, (h.start_line || 1) - 4), (h.end_line || 1) + 14, h.start_line, h.end_line)
       );
-      left.append(btn, make("span", { cls: "small-note", text: `  ${h.file}:${h.start_line}-${h.end_line}` }));
-      head.append(left, make("span", { cls: "pill pill-info", text: `score ${h.score}` }));
+      left.append(btn, document.createTextNode("  "));
+      if (h.file) {
+        const fBtn = make("button", { cls: "btn-link file-ref-link", type: "button", text: h.file, title: `Open complete file ${h.file}` });
+        fBtn.addEventListener("click", () => app().openSource(h.file, null, null));
+        const lnBtn = make("button", { cls: "btn-link file-ref-link", type: "button", text: `:${h.start_line || 1}-${h.end_line || h.start_line || 1}`, title: `Jump to lines ${h.start_line || 1}-${h.end_line || h.start_line || 1}` });
+        lnBtn.addEventListener("click", () => app().openSource(h.file, Math.max(1, (h.start_line || 1) - 4), (h.end_line || 1) + 14, h.start_line, h.end_line));
+        left.append(fBtn, lnBtn);
+      }
+      const statusBadge = make("span", {
+        cls: h.content_verified ? "pill pill-safe" : "pill pill-info",
+        text: h.content_verified ? "Verified in source" : "Matched",
+      });
+      head.append(left, statusBadge);
       card.appendChild(head);
 
-      // Retrieval Inspector score & term attribution
+      // Clean user-friendly context bar (no raw scoring telemetry exposed by default)
       const ex = h.match_explain || {};
       const bar = make("div", { cls: "rag-score-bar-row" });
       bar.appendChild(make("span", { cls: "pill pill-muted", text: h.language }));
-      if (ex.b0_exact_score > 0) bar.appendChild(make("span", { cls: "pill pill-safe", text: `Exact: ${ex.b0_exact_score}` }));
-      if (ex.b2_bm25f_score > 0) bar.appendChild(make("span", { cls: "pill pill-info", text: `BM25F: ${ex.b2_bm25f_score}` }));
-      if (ex.b3_graph_score > 0) bar.appendChild(make("span", { cls: "pill pill-info", text: `1-Hop: ${ex.b3_graph_score}` }));
-      if (ex.b4_ppr_score > 0) bar.appendChild(make("span", { cls: "pill pill-muted", text: `PPR: ${ex.b4_ppr_score}` }));
-      if (ex.b5_dense_score !== null && ex.b5_dense_score !== undefined) {
-        bar.appendChild(make("span", { cls: "pill pill-llm", text: `Dense: ${ex.b5_dense_score}` }));
-      }
-      if ((ex.matched_fields || []).length) {
-        bar.appendChild(make("span", { cls: "small-note", text: `Fields: ${ex.matched_fields.join(", ")}` }));
-      }
       if ((ex.matched_terms || []).length) {
-        bar.appendChild(make("span", { cls: "small-note", text: `Terms: ${ex.matched_terms.join(", ")}` }));
+        bar.appendChild(make("span", { cls: "small-note", text: `Matched: ${ex.matched_terms.slice(0, 6).join(", ")}` }));
       }
       card.appendChild(bar);
 
@@ -674,7 +675,7 @@
         );
         if (!s.available && s.reason) {
           stTd.appendChild(document.createTextNode(" "));
-          app().appendFormattedInline(stTd, s.reason, null);
+          app().appendFormattedInline(stTd, s.reason, app().openSource);
         }
         tr.appendChild(stTd);
         tb.appendChild(tr);

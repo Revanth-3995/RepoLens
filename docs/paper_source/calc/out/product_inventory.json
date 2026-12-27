@@ -1,0 +1,3395 @@
+{
+  "ask_and_ui": {
+    "intents": [
+      {
+        "name": "OVERVIEW",
+        "pattern_count": 1,
+        "priority": 10,
+        "sub_intents": []
+      },
+      {
+        "name": "HOTSPOTS",
+        "pattern_count": 5,
+        "priority": 20,
+        "sub_intents": [
+          "dead_candidates",
+          "untested",
+          "called",
+          "largest",
+          "complex"
+        ]
+      },
+      {
+        "name": "TESTS",
+        "pattern_count": 2,
+        "priority": 30,
+        "sub_intents": []
+      },
+      {
+        "name": "IMPORTS",
+        "pattern_count": 4,
+        "priority": 40,
+        "sub_intents": [
+          "reverse",
+          "forward"
+        ]
+      },
+      {
+        "name": "CALLERS",
+        "pattern_count": 1,
+        "priority": 50,
+        "sub_intents": []
+      },
+      {
+        "name": "CALLEES",
+        "pattern_count": 1,
+        "priority": 55,
+        "sub_intents": []
+      },
+      {
+        "name": "EXPLAIN",
+        "pattern_count": 1,
+        "priority": 60,
+        "sub_intents": []
+      },
+      {
+        "name": "DEFINE",
+        "pattern_count": 2,
+        "priority": 70,
+        "sub_intents": []
+      }
+    ],
+    "router_rules_hash": "aa1e332162c4dbc9",
+    "router_rules_version": "1.0.0",
+    "routes": [
+      {
+        "method": "GET",
+        "path": "/static/{asset:path}"
+      },
+      {
+        "method": "GET",
+        "path": "/"
+      },
+      {
+        "method": "GET",
+        "path": "/app"
+      },
+      {
+        "method": "GET",
+        "path": "/studio"
+      },
+      {
+        "method": "GET",
+        "path": "/docs"
+      },
+      {
+        "method": "GET",
+        "path": "/github"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/health"
+      },
+      {
+        "method": "GET",
+        "path": "/api/health"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/intake/config"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/projects"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/projects/demo"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/projects/{project_id}/open"
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/v1/projects/{project_id}"
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/v1/projects/{project_id}"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/projects/clear"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/projects/{project_id}/reindex"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/intake/upload/begin"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/intake/upload/batch"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/intake/upload/finish"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/intake/upload/cancel"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/intake/upload/zip"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/intake/local/pick"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/intake/local/scan"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/intake/local/open"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/intake/github/status"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/intake/github/token"
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/v1/intake/github/token"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/intake/github/signout"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/intake/github/repos"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/intake/github/inspect"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/intake/github/tree"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/intake/github/import"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/jobs/{job_id}"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/jobs/{job_id}/cancel"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/projects/{project_id}/ask"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/ask"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/projects/{project_id}/examples"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/projects/{project_id}/history"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/history/toggle"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/projects/{project_id}/history/toggle"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/projects/{project_id}/stats"
+      },
+      {
+        "method": "GET",
+        "path": "/api/stats"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/projects/{project_id}/tree"
+      },
+      {
+        "method": "GET",
+        "path": "/api/tree"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/projects/{project_id}/search"
+      },
+      {
+        "method": "GET",
+        "path": "/api/search"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/projects/{project_id}/bundle"
+      },
+      {
+        "method": "GET",
+        "path": "/api/bundle"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/projects/{project_id}/card"
+      },
+      {
+        "method": "GET",
+        "path": "/api/card"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/projects/{project_id}/neighbourhood"
+      },
+      {
+        "method": "GET",
+        "path": "/api/neighbourhood"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/projects/{project_id}/source"
+      },
+      {
+        "method": "GET",
+        "path": "/api/source"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/projects/{project_id}/learn/overview"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/projects/{project_id}/learn/lines"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/projects/{project_id}/learn/function"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/projects/{project_id}/learn/class"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/projects/{project_id}/learn/file"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/projects/{project_id}/learn/module"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/projects/{project_id}/learn/architecture"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/projects/{project_id}/learn/diagram"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/projects/{project_id}/learn/findings"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/projects/{project_id}/learn/findings/{fingerprint}/status"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/projects/{project_id}/learn/quiz"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/projects/{project_id}/learn/quiz/answer"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/projects/{project_id}/learn/interview"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/projects/{project_id}/learn/explain-back"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/projects/{project_id}/learn/design"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/projects/{project_id}/learn/glossary"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/projects/{project_id}/learn/progress/export"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/projects/{project_id}/learn/progress/import"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/projects/{project_id}/learn/progress/reset"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/projects/{project_id}/learn/artifacts"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/projects/{project_id}/impact"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/projects/{project_id}/diff"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/projects/{project_id}/wiki/tree"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/projects/{project_id}/wiki/page"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/projects/{project_id}/docs/generate"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/projects/{project_id}/search/hybrid"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/projects/{project_id}/retrieval/evaluate"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/projects/{project_id}/chats"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/projects/{project_id}/chats/{chat_id}"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/projects/{project_id}/chats"
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/v1/projects/{project_id}/chats/{chat_id}"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/projects/{project_id}/staleness"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/projects/{project_id}/wiki"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/projects/{project_id}/wiki/download"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/models/status"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/models/probe"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/models/config"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/models/test"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/projects/{project_id}/ask/synthesize"
+      }
+    ],
+    "routes_total": 93,
+    "static_assets": {
+      "app.js": {
+        "bytes": 96004,
+        "lines": 2413
+      },
+      "docs.html": {
+        "bytes": 12683,
+        "lines": 214
+      },
+      "graph.js": {
+        "bytes": 15811,
+        "lines": 446
+      },
+      "index.html": {
+        "bytes": 52688,
+        "lines": 907
+      },
+      "learn.js": {
+        "bytes": 55417,
+        "lines": 1233
+      },
+      "studio.js": {
+        "bytes": 32054,
+        "lines": 742
+      },
+      "style.css": {
+        "bytes": 29460,
+        "lines": 1627
+      },
+      "theme.js": {
+        "bytes": 3525,
+        "lines": 111
+      },
+      "tokens.css": {
+        "bytes": 6672,
+        "lines": 215
+      },
+      "website.css": {
+        "bytes": 33695,
+        "lines": 1889
+      },
+      "website.html": {
+        "bytes": 28840,
+        "lines": 576
+      },
+      "website.js": {
+        "bytes": 27308,
+        "lines": 647
+      }
+    }
+  },
+  "hashes": {
+    "feature_schema_hash": "81860d5e8db45b9e",
+    "feature_version": "1.0.2",
+    "files": {
+      "bench/FROZEN.lock": {
+        "path": "bench/FROZEN.lock",
+        "present": false,
+        "sha256": null,
+        "size_bytes": 0
+      },
+      "bench/splits.json": {
+        "path": "bench/splits.json",
+        "present": true,
+        "sha256": "98a7700b7132c4ec8d24932545a97f637027f7328889ba94ffdbd4ec0dbf96f1",
+        "size_bytes": 3419
+      },
+      "bench/test_access.log": {
+        "path": "bench/test_access.log",
+        "present": true,
+        "sha256": "5e20f66225024e6603dd78c0ea56acfdf384a3dc10ac04008793720d4b72a466",
+        "size_bytes": 164
+      },
+      "docs/ANALYSIS_PLAN.md": {
+        "path": "docs/ANALYSIS_PLAN.md",
+        "present": true,
+        "sha256": "a15414e4648695d512024e03e624fd48471a598eb2b647f641f19972e56a0dd9",
+        "size_bytes": 16827
+      },
+      "results/phase6/frozen_baseline.json": {
+        "path": "results/phase6/frozen_baseline.json",
+        "present": true,
+        "sha256": "d1b554cfe105c5b04f1ff9f372c4f3056ca5137fcf8ddbd00294700b73e3a749",
+        "size_bytes": 4321
+      }
+    },
+    "learn_content_hash": "1eba6fe40bb741b2",
+    "pool_config_hash": "3e3679f70bbe043d",
+    "router_rules_hash": "aa1e332162c4dbc9"
+  },
+  "learning_content": {
+    "auxiliary_counts": {
+      "curated_packages": 53,
+      "glossary_terms": 9,
+      "naming_verbs": 93,
+      "side_effect_categories": 8
+    },
+    "concepts": {
+      "by_tag": {
+        "algorithms": 1,
+        "api": 5,
+        "architecture": 9,
+        "auth": 3,
+        "concurrency": 5,
+        "database": 10,
+        "distributed": 5,
+        "networking": 1,
+        "observability": 4,
+        "oop": 2,
+        "operations": 2,
+        "performance": 6,
+        "reliability": 2,
+        "resilience": 3,
+        "security": 11,
+        "system-design": 24,
+        "testing": 4,
+        "web": 5,
+        "workflow": 1
+      },
+      "items": [
+        {
+          "id": "api-versioning",
+          "prerequisites": [],
+          "related": [
+            "pagination"
+          ],
+          "source_file": "52_api-versioning.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "api"
+          ],
+          "title": "API Versioning & Backward Compatibility"
+        },
+        {
+          "id": "async-event-loop",
+          "prerequisites": [],
+          "related": [
+            "blocking-in-async",
+            "concurrency-races"
+          ],
+          "source_file": "46_async-event-loop.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "concurrency"
+          ],
+          "title": "Async Event Loops vs Thread Pools"
+        },
+        {
+          "id": "at-least-once",
+          "prerequisites": [
+            "message-queues"
+          ],
+          "related": [
+            "idempotency"
+          ],
+          "source_file": "16_at-least-once.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "distributed",
+            "system-design"
+          ],
+          "title": "Delivery Guarantees (At-Most vs At-Least vs Exactly-Once)"
+        },
+        {
+          "id": "auth-vs-authz",
+          "prerequisites": [],
+          "related": [
+            "jwt-vs-sessions",
+            "rbac-abac"
+          ],
+          "source_file": "70_auth-vs-authz.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "security",
+            "auth"
+          ],
+          "title": "Authentication vs Authorization"
+        },
+        {
+          "id": "backpressure",
+          "prerequisites": [
+            "rate-limiting"
+          ],
+          "related": [
+            "circuit-breaker"
+          ],
+          "source_file": "12_backpressure.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "resilience",
+            "system-design"
+          ],
+          "title": "Backpressure & Load Shedding"
+        },
+        {
+          "id": "big-o-data-structures",
+          "prerequisites": [],
+          "related": [],
+          "source_file": "67_big-o-data-structures.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "algorithms"
+          ],
+          "title": "Time/Space Complexity & Data Structures"
+        },
+        {
+          "id": "blocking-in-async",
+          "prerequisites": [
+            "async-event-loop"
+          ],
+          "related": [
+            "async-event-loop"
+          ],
+          "source_file": "47_blocking-in-async.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "concurrency",
+            "performance"
+          ],
+          "title": "Why Blocking I/O Stalls an Event Loop"
+        },
+        {
+          "id": "cache-invalidation",
+          "prerequisites": [
+            "caching-basics"
+          ],
+          "related": [
+            "ttl-jitter"
+          ],
+          "source_file": "08_cache-invalidation.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "performance",
+            "system-design"
+          ],
+          "title": "Cache Invalidation & Stampede Prevention"
+        },
+        {
+          "id": "caching",
+          "prerequisites": [],
+          "related": [
+            "caching-basics",
+            "cache-invalidation"
+          ],
+          "source_file": "66_caching.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "performance"
+          ],
+          "title": "Caching Patterns & Eviction"
+        },
+        {
+          "id": "caching-basics",
+          "prerequisites": [],
+          "related": [
+            "cache-invalidation",
+            "redis-patterns"
+          ],
+          "source_file": "07_caching-basics.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "performance",
+            "system-design"
+          ],
+          "title": "Caching Strategies (Cache-Aside, Write-Through)"
+        },
+        {
+          "id": "cap-theorem",
+          "prerequisites": [],
+          "related": [
+            "eventual-consistency",
+            "read-replicas"
+          ],
+          "source_file": "27_cap-theorem.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "distributed",
+            "system-design"
+          ],
+          "title": "CAP Theorem & Consistency Trade-offs"
+        },
+        {
+          "id": "cdns-edge",
+          "prerequisites": [
+            "caching-basics"
+          ],
+          "related": [
+            "load-balancing"
+          ],
+          "source_file": "53_cdns-edge.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "web",
+            "system-design"
+          ],
+          "title": "CDNs, Edge Caching & Cache Headers"
+        },
+        {
+          "id": "circuit-breaker",
+          "prerequisites": [
+            "retries-backoff"
+          ],
+          "related": [
+            "backpressure"
+          ],
+          "source_file": "13_circuit-breaker.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "resilience",
+            "system-design"
+          ],
+          "title": "Circuit Breakers & Fail-Fast"
+        },
+        {
+          "id": "clean-architecture",
+          "prerequisites": [
+            "layered-architecture"
+          ],
+          "related": [
+            "dependency-injection"
+          ],
+          "source_file": "06_clean-architecture.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "architecture"
+          ],
+          "title": "Hexagonal / Clean Architecture"
+        },
+        {
+          "id": "composite-indexes",
+          "prerequisites": [
+            "database-indexing"
+          ],
+          "related": [
+            "pagination"
+          ],
+          "source_file": "21_composite-indexes.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "database"
+          ],
+          "title": "Composite Indexes & Leftmost Prefix Rule"
+        },
+        {
+          "id": "concurrency-async",
+          "prerequisites": [],
+          "related": [
+            "async-event-loop",
+            "concurrency-races"
+          ],
+          "source_file": "63_concurrency-async.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "concurrency"
+          ],
+          "title": "Concurrency & Asynchronous Execution"
+        },
+        {
+          "id": "concurrency-races",
+          "prerequisites": [
+            "async-event-loop"
+          ],
+          "related": [
+            "optimistic-locking"
+          ],
+          "source_file": "48_concurrency-races.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "concurrency"
+          ],
+          "title": "Race Conditions, Mutexes & Deadlocks"
+        },
+        {
+          "id": "config-secrets",
+          "prerequisites": [],
+          "related": [
+            "secrets-management"
+          ],
+          "source_file": "69_config-secrets.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "security"
+          ],
+          "title": "12-Factor Config & Secret Hygiene"
+        },
+        {
+          "id": "connection-pooling",
+          "prerequisites": [
+            "database-indexing"
+          ],
+          "related": [
+            "transactions-acid"
+          ],
+          "source_file": "23_connection-pooling.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "database",
+            "performance"
+          ],
+          "title": "Database Connection Pooling"
+        },
+        {
+          "id": "consistent-hashing",
+          "prerequisites": [
+            "sharding"
+          ],
+          "related": [
+            "load-balancing"
+          ],
+          "source_file": "31_consistent-hashing.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "distributed",
+            "system-design"
+          ],
+          "title": "Consistent Hashing & Virtual Nodes"
+        },
+        {
+          "id": "cors-origin",
+          "prerequisites": [
+            "xss-csrf"
+          ],
+          "related": [],
+          "source_file": "45_cors-origin.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "security",
+            "web"
+          ],
+          "title": "Same-Origin Policy & CORS"
+        },
+        {
+          "id": "cqrs",
+          "prerequisites": [
+            "eventual-consistency"
+          ],
+          "related": [
+            "layered-architecture"
+          ],
+          "source_file": "56_cqrs.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "architecture"
+          ],
+          "title": "CQRS (Command Query Responsibility Segregation)"
+        },
+        {
+          "id": "database-indexing",
+          "prerequisites": [],
+          "related": [
+            "n-plus-one",
+            "composite-indexes"
+          ],
+          "source_file": "20_database-indexing.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "database"
+          ],
+          "title": "B-Tree Indexes & Query Plans"
+        },
+        {
+          "id": "dead-letter-queue",
+          "prerequisites": [
+            "message-queues"
+          ],
+          "related": [
+            "retries-backoff"
+          ],
+          "source_file": "18_dead-letter-queue.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "system-design"
+          ],
+          "title": "Dead-Letter Queues & Poison Messages"
+        },
+        {
+          "id": "dependency-injection",
+          "prerequisites": [
+            "solid-principles"
+          ],
+          "related": [
+            "unit-testing"
+          ],
+          "source_file": "03_dependency-injection.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "architecture",
+            "testing"
+          ],
+          "title": "Dependency Injection & Inversion of Control"
+        },
+        {
+          "id": "design-patterns",
+          "prerequisites": [
+            "solid-principles"
+          ],
+          "related": [
+            "dependency-injection"
+          ],
+          "source_file": "02_design-patterns.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "oop",
+            "architecture"
+          ],
+          "title": "Core Design Patterns"
+        },
+        {
+          "id": "distributed-locks",
+          "prerequisites": [
+            "optimistic-locking"
+          ],
+          "related": [
+            "cap-theorem"
+          ],
+          "source_file": "26_distributed-locks.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "distributed"
+          ],
+          "title": "Distributed Locks & Fencing Tokens"
+        },
+        {
+          "id": "error-handling",
+          "prerequisites": [],
+          "related": [
+            "circuit-breaker"
+          ],
+          "source_file": "51_error-handling.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "reliability"
+          ],
+          "title": "Explicit Error Handling & Error Boundaries"
+        },
+        {
+          "id": "error-handling-retries",
+          "prerequisites": [],
+          "related": [
+            "error-handling",
+            "retries-backoff"
+          ],
+          "source_file": "58_error-handling-retries.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "reliability"
+          ],
+          "title": "Error Handling & Retry Policies"
+        },
+        {
+          "id": "eventual-consistency",
+          "prerequisites": [
+            "cap-theorem"
+          ],
+          "related": [
+            "cqrs"
+          ],
+          "source_file": "28_eventual-consistency.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "distributed",
+            "system-design"
+          ],
+          "title": "Eventual Consistency & Read-Your-Writes"
+        },
+        {
+          "id": "git-workflows",
+          "prerequisites": [],
+          "related": [],
+          "source_file": "60_git-workflows.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "workflow"
+          ],
+          "title": "Git Hygiene & Clean Commits"
+        },
+        {
+          "id": "graceful-shutdown",
+          "prerequisites": [
+            "load-balancing"
+          ],
+          "related": [
+            "health-checks"
+          ],
+          "source_file": "33_graceful-shutdown.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "operations",
+            "system-design"
+          ],
+          "title": "Graceful Shutdown & Connection Draining"
+        },
+        {
+          "id": "health-checks",
+          "prerequisites": [
+            "graceful-shutdown"
+          ],
+          "related": [
+            "structured-logging"
+          ],
+          "source_file": "34_health-checks.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "operations"
+          ],
+          "title": "Liveness vs Readiness Probes"
+        },
+        {
+          "id": "horizontal-scaling",
+          "prerequisites": [],
+          "related": [
+            "load-balancing",
+            "sharding"
+          ],
+          "source_file": "68_horizontal-scaling.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "system-design"
+          ],
+          "title": "Horizontal vs Vertical Scaling"
+        },
+        {
+          "id": "http-rest",
+          "prerequisites": [],
+          "related": [
+            "api-versioning",
+            "idempotency"
+          ],
+          "source_file": "62_http-rest.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "api",
+            "web"
+          ],
+          "title": "HTTP Semantics & RESTful API Design"
+        },
+        {
+          "id": "idempotency",
+          "prerequisites": [
+            "retries-backoff"
+          ],
+          "related": [
+            "at-least-once"
+          ],
+          "source_file": "15_idempotency.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "api",
+            "system-design"
+          ],
+          "title": "Idempotency Keys & Safe Retries"
+        },
+        {
+          "id": "input-validation",
+          "prerequisites": [],
+          "related": [
+            "xss-csrf"
+          ],
+          "source_file": "43_input-validation.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "security"
+          ],
+          "title": "Input Validation & Injection Prevention"
+        },
+        {
+          "id": "jwt-vs-sessions",
+          "prerequisites": [],
+          "related": [
+            "oauth2-oidc",
+            "password-hashing"
+          ],
+          "source_file": "38_jwt-vs-sessions.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "security",
+            "auth"
+          ],
+          "title": "Stateless JWTs vs Stateful Sessions"
+        },
+        {
+          "id": "layered-architecture",
+          "prerequisites": [
+            "separation-of-concerns"
+          ],
+          "related": [
+            "clean-architecture"
+          ],
+          "source_file": "05_layered-architecture.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "architecture"
+          ],
+          "title": "Layered Architecture"
+        },
+        {
+          "id": "load-balancing",
+          "prerequisites": [],
+          "related": [
+            "graceful-shutdown"
+          ],
+          "source_file": "32_load-balancing.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "networking",
+            "system-design"
+          ],
+          "title": "L4 vs L7 Load Balancing & Health Checks"
+        },
+        {
+          "id": "message-queues",
+          "prerequisites": [],
+          "related": [
+            "at-least-once",
+            "dead-letter-queue"
+          ],
+          "source_file": "17_message-queues.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "system-design"
+          ],
+          "title": "Message Queues & Async Workers"
+        },
+        {
+          "id": "metrics-vs-traces",
+          "prerequisites": [
+            "structured-logging"
+          ],
+          "related": [
+            "slo-sli"
+          ],
+          "source_file": "36_metrics-vs-traces.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "observability"
+          ],
+          "title": "Metrics, Logs & Distributed Tracing"
+        },
+        {
+          "id": "mocking-boundaries",
+          "prerequisites": [
+            "testing-pyramid"
+          ],
+          "related": [
+            "dependency-injection"
+          ],
+          "source_file": "50_mocking-boundaries.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "testing"
+          ],
+          "title": "Test Doubles, Fakes & Mocking at Boundaries"
+        },
+        {
+          "id": "monolith-vs-microservices",
+          "prerequisites": [
+            "layered-architecture"
+          ],
+          "related": [
+            "separation-of-concerns"
+          ],
+          "source_file": "59_monolith-vs-microservices.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "architecture"
+          ],
+          "title": "Modular Monolith vs Microservices"
+        },
+        {
+          "id": "n-plus-one",
+          "prerequisites": [
+            "database-indexing"
+          ],
+          "related": [
+            "connection-pooling"
+          ],
+          "source_file": "22_n-plus-one.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "database",
+            "performance"
+          ],
+          "title": "The N+1 Query Problem"
+        },
+        {
+          "id": "oauth2-oidc",
+          "prerequisites": [
+            "jwt-vs-sessions"
+          ],
+          "related": [
+            "rbac-abac"
+          ],
+          "source_file": "39_oauth2-oidc.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "security",
+            "auth"
+          ],
+          "title": "OAuth 2.0 & OpenID Connect Flows"
+        },
+        {
+          "id": "observability",
+          "prerequisites": [],
+          "related": [
+            "structured-logging",
+            "metrics-vs-traces"
+          ],
+          "source_file": "61_observability.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "observability"
+          ],
+          "title": "Observability (Logs, Metrics, Traces)"
+        },
+        {
+          "id": "optimistic-locking",
+          "prerequisites": [
+            "transactions-acid"
+          ],
+          "related": [
+            "distributed-locks"
+          ],
+          "source_file": "25_optimistic-locking.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "database",
+            "concurrency"
+          ],
+          "title": "Optimistic vs Pessimistic Concurrency Control"
+        },
+        {
+          "id": "owasp-security",
+          "prerequisites": [],
+          "related": [
+            "input-validation",
+            "xss-csrf"
+          ],
+          "source_file": "57_owasp-security.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "security"
+          ],
+          "title": "OWASP Top 10 & Secure Coding"
+        },
+        {
+          "id": "pagination",
+          "prerequisites": [
+            "database-indexing"
+          ],
+          "related": [
+            "api-versioning"
+          ],
+          "source_file": "19_pagination.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "api",
+            "database"
+          ],
+          "title": "Offset vs Cursor Pagination"
+        },
+        {
+          "id": "password-hashing",
+          "prerequisites": [
+            "jwt-vs-sessions"
+          ],
+          "related": [
+            "secrets-management"
+          ],
+          "source_file": "40_password-hashing.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "security"
+          ],
+          "title": "Password Hashing (Argon2 / bcrypt / Salt)"
+        },
+        {
+          "id": "rate-limiting",
+          "prerequisites": [],
+          "related": [
+            "backpressure"
+          ],
+          "source_file": "11_rate-limiting.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "api",
+            "system-design"
+          ],
+          "title": "Rate Limiting (Token Bucket & Sliding Window)"
+        },
+        {
+          "id": "rbac-abac",
+          "prerequisites": [
+            "jwt-vs-sessions"
+          ],
+          "related": [
+            "input-validation"
+          ],
+          "source_file": "41_rbac-abac.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "security"
+          ],
+          "title": "RBAC vs ABAC Authorization"
+        },
+        {
+          "id": "read-replicas",
+          "prerequisites": [
+            "database-indexing"
+          ],
+          "related": [
+            "sharding"
+          ],
+          "source_file": "29_read-replicas.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "database",
+            "system-design"
+          ],
+          "title": "Read Replicas & Replication Lag"
+        },
+        {
+          "id": "redis-patterns",
+          "prerequisites": [
+            "caching-basics"
+          ],
+          "related": [
+            "cache-invalidation"
+          ],
+          "source_file": "09_redis-patterns.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "system-design"
+          ],
+          "title": "In-Memory vs Distributed Caches"
+        },
+        {
+          "id": "retries-backoff",
+          "prerequisites": [],
+          "related": [
+            "idempotency",
+            "circuit-breaker"
+          ],
+          "source_file": "14_retries-backoff.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "resilience",
+            "system-design"
+          ],
+          "title": "Retries, Exponential Backoff & Jitter"
+        },
+        {
+          "id": "secrets-management",
+          "prerequisites": [],
+          "related": [
+            "input-validation"
+          ],
+          "source_file": "42_secrets-management.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "security"
+          ],
+          "title": "Secrets Management & Rotation"
+        },
+        {
+          "id": "separation-of-concerns",
+          "prerequisites": [],
+          "related": [
+            "layered-architecture"
+          ],
+          "source_file": "04_separation-of-concerns.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "architecture"
+          ],
+          "title": "Separation of Concerns & Layering"
+        },
+        {
+          "id": "sharding",
+          "prerequisites": [
+            "read-replicas"
+          ],
+          "related": [
+            "consistent-hashing"
+          ],
+          "source_file": "30_sharding.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "database",
+            "system-design"
+          ],
+          "title": "Horizontal Sharding & Partition Keys"
+        },
+        {
+          "id": "slo-sli",
+          "prerequisites": [
+            "metrics-vs-traces"
+          ],
+          "related": [],
+          "source_file": "37_slo-sli.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "observability",
+            "system-design"
+          ],
+          "title": "SLIs, SLOs & Error Budgets"
+        },
+        {
+          "id": "solid-principles",
+          "prerequisites": [
+            "design-patterns"
+          ],
+          "related": [
+            "separation-of-concerns"
+          ],
+          "source_file": "01_solid-principles.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "oop",
+            "architecture"
+          ],
+          "title": "SOLID Principles"
+        },
+        {
+          "id": "sql-basics",
+          "prerequisites": [],
+          "related": [
+            "database-indexing",
+            "n-plus-one"
+          ],
+          "source_file": "65_sql-basics.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "database"
+          ],
+          "title": "SQL Joins, Indexes & Query Safety"
+        },
+        {
+          "id": "stateless-services",
+          "prerequisites": [],
+          "related": [
+            "jwt-vs-sessions",
+            "horizontal-scaling"
+          ],
+          "source_file": "64_stateless-services.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "architecture",
+            "system-design"
+          ],
+          "title": "Stateless Services & Horizontal Scaling"
+        },
+        {
+          "id": "structured-logging",
+          "prerequisites": [],
+          "related": [
+            "metrics-vs-traces"
+          ],
+          "source_file": "35_structured-logging.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "observability"
+          ],
+          "title": "Structured Logging & Correlation IDs"
+        },
+        {
+          "id": "testing-pyramid",
+          "prerequisites": [],
+          "related": [
+            "mocking-boundaries"
+          ],
+          "source_file": "49_testing-pyramid.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "testing"
+          ],
+          "title": "Testing Pyramid (Unit, Integration, E2E)"
+        },
+        {
+          "id": "transactions-acid",
+          "prerequisites": [],
+          "related": [
+            "optimistic-locking"
+          ],
+          "source_file": "24_transactions-acid.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "database"
+          ],
+          "title": "ACID Transactions & Isolation Levels"
+        },
+        {
+          "id": "ttl-jitter",
+          "prerequisites": [
+            "cache-invalidation"
+          ],
+          "related": [
+            "rate-limiting"
+          ],
+          "source_file": "10_ttl-jitter.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "system-design"
+          ],
+          "title": "TTL Jitter & Thundering Herd"
+        },
+        {
+          "id": "unit-testing",
+          "prerequisites": [
+            "testing-pyramid"
+          ],
+          "related": [
+            "mocking-boundaries"
+          ],
+          "source_file": "55_unit-testing.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "testing"
+          ],
+          "title": "Unit Testing & Isolation"
+        },
+        {
+          "id": "websockets-sse",
+          "prerequisites": [],
+          "related": [
+            "backpressure"
+          ],
+          "source_file": "54_websockets-sse.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "web",
+            "system-design"
+          ],
+          "title": "Polling vs SSE vs WebSockets"
+        },
+        {
+          "id": "xss-csrf",
+          "prerequisites": [
+            "input-validation"
+          ],
+          "related": [
+            "cors-origin"
+          ],
+          "source_file": "44_xss-csrf.md",
+          "status": "draft-needs-review",
+          "tags": [
+            "security",
+            "web"
+          ],
+          "title": "XSS & CSRF Defenses (CSP, SameSite, Tokens)"
+        }
+      ],
+      "total": 70
+    },
+    "content_stats": {
+      "content_hash": "1eba6fe40bb741b2",
+      "counts": {
+        "concepts": 70,
+        "design_prompts": 10,
+        "draft_items_total": 316,
+        "interview_questions": 160,
+        "rules": 69,
+        "templates": 7
+      },
+      "draft_counts_by_kind": {
+        "concept": 70,
+        "design_prompt": 10,
+        "interview_question": 160,
+        "rule": 69,
+        "template": 7
+      },
+      "errors_count": 0,
+      "ok": true
+    },
+    "design_prompts": [
+      {
+        "building_blocks": [
+          "persistence",
+          "caching",
+          "rate_limiting"
+        ],
+        "id": "DP-01",
+        "status": "draft-needs-review",
+        "title": "URL Shortener (bit.ly)"
+      },
+      {
+        "building_blocks": [
+          "rate_limiting",
+          "caching"
+        ],
+        "id": "DP-02",
+        "status": "draft-needs-review",
+        "title": "Rate Limiter Middleware"
+      },
+      {
+        "building_blocks": [
+          "queues",
+          "retries",
+          "observability"
+        ],
+        "id": "DP-03",
+        "status": "draft-needs-review",
+        "title": "Notification / Webhook Dispatcher"
+      },
+      {
+        "building_blocks": [
+          "auth",
+          "persistence",
+          "caching"
+        ],
+        "id": "DP-04",
+        "status": "draft-needs-review",
+        "title": "Authentication & Session Service"
+      },
+      {
+        "building_blocks": [
+          "pagination",
+          "persistence",
+          "caching"
+        ],
+        "id": "DP-05",
+        "status": "draft-needs-review",
+        "title": "Paginated Feed / Search API"
+      },
+      {
+        "building_blocks": [
+          "queues",
+          "concurrency",
+          "retries"
+        ],
+        "id": "DP-06",
+        "status": "draft-needs-review",
+        "title": "Background Job Worker Pool"
+      },
+      {
+        "building_blocks": [
+          "queues",
+          "persistence",
+          "auth"
+        ],
+        "id": "DP-07",
+        "status": "draft-needs-review",
+        "title": "File Upload & Processing Pipeline"
+      },
+      {
+        "building_blocks": [
+          "observability",
+          "queues",
+          "persistence"
+        ],
+        "id": "DP-08",
+        "status": "draft-needs-review",
+        "title": "Metrics & Audit Log Collector"
+      },
+      {
+        "building_blocks": [
+          "auth",
+          "persistence",
+          "rate_limiting"
+        ],
+        "id": "DP-09",
+        "status": "draft-needs-review",
+        "title": "Multi-Tenant SaaS API"
+      },
+      {
+        "building_blocks": [
+          "concurrency",
+          "caching",
+          "persistence"
+        ],
+        "id": "DP-10",
+        "status": "draft-needs-review",
+        "title": "Real-Time Collaborative Workspace"
+      }
+    ],
+    "interview": {
+      "by_category": {
+        "api_security": 20,
+        "architecture": 20,
+        "code_quality": 20,
+        "concurrency": 20,
+        "database": 20,
+        "javascript_ts": 20,
+        "python": 20,
+        "testing": 20
+      },
+      "by_difficulty": {
+        "easy": 54,
+        "hard": 53,
+        "medium": 53
+      },
+      "by_premise": {
+        "code_quality": 20,
+        "general": 20,
+        "has_async": 20,
+        "has_database": 20,
+        "has_network_or_api": 20,
+        "has_tests": 20,
+        "lang:javascript": 20,
+        "lang:python": 20
+      },
+      "total": 160
+    },
+    "templates": {
+      "c": {
+        "hash": "8b1db62c88f7f1de",
+        "nodes": 56,
+        "status": "draft-needs-review"
+      },
+      "cpp": {
+        "hash": "55eed79b4b7094a3",
+        "nodes": 80,
+        "status": "draft-needs-review"
+      },
+      "go": {
+        "hash": "1fe6f8018d9389dd",
+        "nodes": 49,
+        "status": "draft-needs-review"
+      },
+      "java": {
+        "hash": "69539af075a861c0",
+        "nodes": 57,
+        "status": "draft-needs-review"
+      },
+      "javascript": {
+        "hash": "ced3f07efc93cf3f",
+        "nodes": 61,
+        "status": "draft-needs-review"
+      },
+      "python": {
+        "hash": "68d1337a6d16b0f7",
+        "nodes": 64,
+        "status": "draft-needs-review"
+      },
+      "typescript": {
+        "hash": "c5c11e433eb0515a",
+        "nodes": 77,
+        "status": "draft-needs-review"
+      }
+    },
+    "templates_total_nodes": 444
+  },
+  "media_inventory": {
+    "calc_figures": [
+      {
+        "bytes": 23933,
+        "path": "docs/paper_source/calc/out/figures/F_C1_capability_heatmap.pdf"
+      },
+      {
+        "bytes": 308378,
+        "path": "docs/paper_source/calc/out/figures/F_C1_capability_heatmap.png"
+      },
+      {
+        "bytes": 19837,
+        "path": "docs/paper_source/calc/out/figures/F_C2_pareto_cost_vs_capability.pdf"
+      },
+      {
+        "bytes": 129063,
+        "path": "docs/paper_source/calc/out/figures/F_C2_pareto_cost_vs_capability.png"
+      },
+      {
+        "bytes": 20292,
+        "path": "docs/paper_source/calc/out/figures/F_C3_scaling_exponents.pdf"
+      },
+      {
+        "bytes": 109794,
+        "path": "docs/paper_source/calc/out/figures/F_C3_scaling_exponents.png"
+      },
+      {
+        "bytes": 20378,
+        "path": "docs/paper_source/calc/out/figures/F_C4_speed_ratio_forest.pdf"
+      },
+      {
+        "bytes": 115444,
+        "path": "docs/paper_source/calc/out/figures/F_C4_speed_ratio_forest.png"
+      },
+      {
+        "bytes": 21185,
+        "path": "docs/paper_source/calc/out/figures/F_C5_symbol_overlap_jaccard.pdf"
+      },
+      {
+        "bytes": 113452,
+        "path": "docs/paper_source/calc/out/figures/F_C5_symbol_overlap_jaccard.png"
+      },
+      {
+        "bytes": 18787,
+        "path": "docs/paper_source/calc/out/figures/F_C6_retrieval_breakeven.pdf"
+      },
+      {
+        "bytes": 89970,
+        "path": "docs/paper_source/calc/out/figures/F_C6_retrieval_breakeven.png"
+      },
+      {
+        "bytes": 22560,
+        "path": "docs/paper_source/calc/out/figures/F_C7_complexity_bland_altman_dev.pdf"
+      },
+      {
+        "bytes": 95923,
+        "path": "docs/paper_source/calc/out/figures/F_C7_complexity_bland_altman_dev.png"
+      },
+      {
+        "bytes": 98999,
+        "path": "docs/paper_source/calc/out/figures/F_C8_dev_symbol_jaccard_heatmap.png"
+      },
+      {
+        "bytes": 67521,
+        "path": "docs/paper_source/calc/out/figures/F_C9_dev_stage_amdahl.png"
+      }
+    ],
+    "docs_img": [
+      {
+        "bytes": 75620,
+        "path": "docs/img/phase6_landing.png"
+      },
+      {
+        "bytes": 33447,
+        "path": "docs/img/phase6_progress_complete.png"
+      },
+      {
+        "bytes": 109714,
+        "path": "docs/img/phase6_workspace_ask.png"
+      },
+      {
+        "bytes": 57440,
+        "path": "docs/img/phase7_architecture.png"
+      },
+      {
+        "bytes": 58298,
+        "path": "docs/img/phase7_learn_overview.png"
+      },
+      {
+        "bytes": 79544,
+        "path": "docs/img/phase7_practice.png"
+      }
+    ],
+    "paper_figures": [
+      {
+        "bytes": 38160,
+        "path": "paper/figures/arch_pipeline.pdf"
+      },
+      {
+        "bytes": 127352,
+        "path": "paper/figures/arch_pipeline.png"
+      },
+      {
+        "bytes": 41557,
+        "path": "paper/figures/evidence_example.pdf"
+      },
+      {
+        "bytes": 117718,
+        "path": "paper/figures/evidence_example.png"
+      },
+      {
+        "bytes": 41557,
+        "path": "paper/figures/ui/demo_ui_neighbourhood.pdf"
+      },
+      {
+        "bytes": 117718,
+        "path": "paper/figures/ui/demo_ui_neighbourhood.png"
+      },
+      {
+        "bytes": 18273,
+        "path": "paper/figures/ui/demo_ui_snapshot.json"
+      }
+    ],
+    "phase2_figures": [
+      {
+        "bytes": 20198,
+        "path": "results/phase2/figures/F1_speed_vs_loc.pdf"
+      },
+      {
+        "bytes": 161789,
+        "path": "results/phase2/figures/F1_speed_vs_loc.png"
+      },
+      {
+        "bytes": 17342,
+        "path": "results/phase2/figures/F2_call_status_stacked.pdf"
+      },
+      {
+        "bytes": 90960,
+        "path": "results/phase2/figures/F2_call_status_stacked.png"
+      },
+      {
+        "bytes": 14432,
+        "path": "results/phase2/figures/F3_complexity_correlation.pdf"
+      },
+      {
+        "bytes": 63625,
+        "path": "results/phase2/figures/F3_complexity_correlation.png"
+      },
+      {
+        "bytes": 21038,
+        "path": "results/phase2/figures/F4_jobs_and_incremental.pdf"
+      },
+      {
+        "bytes": 162075,
+        "path": "results/phase2/figures/F4_jobs_and_incremental.png"
+      },
+      {
+        "bytes": 16151,
+        "path": "results/phase2/figures/F5_index_size_per_kloc.pdf"
+      },
+      {
+        "bytes": 63931,
+        "path": "results/phase2/figures/F5_index_size_per_kloc.png"
+      },
+      {
+        "bytes": 14974,
+        "path": "results/phase2/figures/F6_pycg_micro_f1.pdf"
+      },
+      {
+        "bytes": 59624,
+        "path": "results/phase2/figures/F6_pycg_micro_f1.png"
+      },
+      {
+        "bytes": 17997,
+        "path": "results/phase2/figures/F7_degradation_robustness.pdf"
+      },
+      {
+        "bytes": 92103,
+        "path": "results/phase2/figures/F7_degradation_robustness.png"
+      }
+    ],
+    "phase4_figures": [
+      {
+        "bytes": 17882,
+        "path": "results/phase4/figures/F-B1_e1_ndcg_ci.pdf"
+      },
+      {
+        "bytes": 33627,
+        "path": "results/phase4/figures/F-B1_e1_ndcg_ci.png"
+      },
+      {
+        "bytes": 16135,
+        "path": "results/phase4/figures/F-B2_e4_degradation.pdf"
+      },
+      {
+        "bytes": 31749,
+        "path": "results/phase4/figures/F-B2_e4_degradation.png"
+      },
+      {
+        "bytes": 16230,
+        "path": "results/phase4/figures/F-B3_e3_x2_ablations.pdf"
+      },
+      {
+        "bytes": 33464,
+        "path": "results/phase4/figures/F-B3_e3_x2_ablations.png"
+      },
+      {
+        "bytes": 17420,
+        "path": "results/phase4/figures/F-B4_e5_stratification.pdf"
+      },
+      {
+        "bytes": 32328,
+        "path": "results/phase4/figures/F-B4_e5_stratification.png"
+      },
+      {
+        "bytes": 17176,
+        "path": "results/phase4/figures/F-B5_x4_learning_curves.pdf"
+      },
+      {
+        "bytes": 30566,
+        "path": "results/phase4/figures/F-B5_x4_learning_curves.png"
+      },
+      {
+        "bytes": 15328,
+        "path": "results/phase4/figures/F-B6_x6_importance.pdf"
+      },
+      {
+        "bytes": 31992,
+        "path": "results/phase4/figures/F-B6_x6_importance.png"
+      },
+      {
+        "bytes": 16156,
+        "path": "results/phase4/figures/F-B7_e6_e7_pooling_dense.pdf"
+      },
+      {
+        "bytes": 32136,
+        "path": "results/phase4/figures/F-B7_e6_e7_pooling_dense.png"
+      }
+    ]
+  },
+  "package_layout": {
+    "by_package": {
+      "(root)": {
+        "files": 4,
+        "lines": 1155,
+        "py_files": 4,
+        "py_lines": 1155
+      },
+      "adapters": {
+        "files": 18,
+        "lines": 2748,
+        "py_files": 9,
+        "py_lines": 2617
+      },
+      "ask": {
+        "files": 6,
+        "lines": 2531,
+        "py_files": 5,
+        "py_lines": 2467
+      },
+      "audit": {
+        "files": 5,
+        "lines": 835,
+        "py_files": 5,
+        "py_lines": 835
+      },
+      "comprehend": {
+        "files": 6,
+        "lines": 2440,
+        "py_files": 6,
+        "py_lines": 2440
+      },
+      "eval": {
+        "files": 24,
+        "lines": 5773,
+        "py_files": 24,
+        "py_lines": 5773
+      },
+      "evidence": {
+        "files": 8,
+        "lines": 1402,
+        "py_files": 6,
+        "py_lines": 1139
+      },
+      "exp": {
+        "files": 8,
+        "lines": 3849,
+        "py_files": 8,
+        "py_lines": 3849
+      },
+      "features": {
+        "files": 6,
+        "lines": 1312,
+        "py_files": 6,
+        "py_lines": 1312
+      },
+      "graph": {
+        "files": 6,
+        "lines": 1486,
+        "py_files": 6,
+        "py_lines": 1486
+      },
+      "ingest": {
+        "files": 7,
+        "lines": 895,
+        "py_files": 7,
+        "py_lines": 895
+      },
+      "learn": {
+        "files": 109,
+        "lines": 13024,
+        "py_files": 22,
+        "py_lines": 6848
+      },
+      "metrics": {
+        "files": 7,
+        "lines": 973,
+        "py_files": 6,
+        "py_lines": 761
+      },
+      "paper": {
+        "files": 4,
+        "lines": 1062,
+        "py_files": 4,
+        "py_lines": 1062
+      },
+      "qa": {
+        "files": 5,
+        "lines": 1773,
+        "py_files": 5,
+        "py_lines": 1773
+      },
+      "rank": {
+        "files": 6,
+        "lines": 1794,
+        "py_files": 6,
+        "py_lines": 1794
+      },
+      "release": {
+        "files": 3,
+        "lines": 196,
+        "py_files": 3,
+        "py_lines": 196
+      },
+      "resolve": {
+        "files": 9,
+        "lines": 4491,
+        "py_files": 9,
+        "py_lines": 4491
+      },
+      "retrieve": {
+        "files": 11,
+        "lines": 2589,
+        "py_files": 10,
+        "py_lines": 2511
+      },
+      "store": {
+        "files": 8,
+        "lines": 2178,
+        "py_files": 8,
+        "py_lines": 2178
+      },
+      "ui": {
+        "files": 19,
+        "lines": 16214,
+        "py_files": 7,
+        "py_lines": 5194
+      }
+    },
+    "totals": {
+      "files": 279,
+      "lines": 68720,
+      "packages": 21,
+      "py_files": 166,
+      "py_lines": 50776
+    }
+  },
+  "rules_catalogue": {
+    "by_category": {
+      "dependency": 8,
+      "duplication": 2,
+      "error_handling": 4,
+      "language_specific": 15,
+      "maintainability": 11,
+      "performance": 2,
+      "reliability": 4,
+      "security": 12,
+      "structure": 8,
+      "testing": 3
+    },
+    "by_confidence": {
+      "high": 26,
+      "low": 11,
+      "medium": 32
+    },
+    "by_detector_kind": {
+      "blocking_in_async": 1,
+      "call_in_loop": 3,
+      "class_methods_gt": 1,
+      "commented_out_code": 1,
+      "dead_candidates": 1,
+      "duplicate_blocks": 1,
+      "duplicate_functions": 1,
+      "elif_chain_gt": 1,
+      "empty_catch_except": 1,
+      "file_loc_gt": 1,
+      "hardcoded_secret": 1,
+      "import_cycles": 1,
+      "line_regex": 37,
+      "long_line": 1,
+      "metric_gt": 5,
+      "missing_public_docstring": 1,
+      "mixed_naming_in_file": 1,
+      "module_missing_tests": 1,
+      "repeated_magic_number": 1,
+      "resource_without_cleanup": 1,
+      "test_no_assertions": 1,
+      "undocumented_hub": 1,
+      "unreachable_after_return": 1,
+      "untested_hub": 1,
+      "unused_import": 1,
+      "unused_param": 1,
+      "upward_layer_dep": 1
+    },
+    "by_severity": {
+      "critical": 5,
+      "info": 24,
+      "major": 15,
+      "minor": 25
+    },
+    "rules": [
+      {
+        "category": "language_specific",
+        "confidence": "high",
+        "detector_kind": "line_regex",
+        "id": "C-001",
+        "languages": [
+          "c",
+          "cpp"
+        ],
+        "severity": "critical",
+        "source_file": "maintainability_lang.yaml",
+        "status": "draft-needs-review",
+        "title": "Unsafe bounded-less C string function (`strcpy`/`gets`/`sprintf`)"
+      },
+      {
+        "category": "language_specific",
+        "confidence": "low",
+        "detector_kind": "line_regex",
+        "id": "C-002",
+        "languages": [
+          "c"
+        ],
+        "severity": "minor",
+        "source_file": "maintainability_lang.yaml",
+        "status": "draft-needs-review",
+        "title": "Raw `malloc`/`calloc` without immediate NULL check"
+      },
+      {
+        "category": "language_specific",
+        "confidence": "medium",
+        "detector_kind": "line_regex",
+        "id": "CPP-001",
+        "languages": [
+          "cpp"
+        ],
+        "severity": "info",
+        "source_file": "maintainability_lang.yaml",
+        "status": "draft-needs-review",
+        "title": "Raw owning `new` / `delete` in C++"
+      },
+      {
+        "category": "dependency",
+        "confidence": "high",
+        "detector_kind": "import_cycles",
+        "id": "DEP-001",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript",
+          "java",
+          "go",
+          "c",
+          "cpp"
+        ],
+        "severity": "major",
+        "source_file": "dependency_errors.yaml",
+        "status": "draft-needs-review",
+        "title": "Circular import cycle (SCC)"
+      },
+      {
+        "category": "dependency",
+        "confidence": "medium",
+        "detector_kind": "upward_layer_dep",
+        "id": "DEP-002",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript",
+          "java",
+          "go",
+          "c",
+          "cpp"
+        ],
+        "severity": "minor",
+        "source_file": "dependency_errors.yaml",
+        "status": "draft-needs-review",
+        "title": "Upward layer dependency"
+      },
+      {
+        "category": "dependency",
+        "confidence": "medium",
+        "detector_kind": "untested_hub",
+        "id": "DEP-003",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript",
+          "java",
+          "go",
+          "c",
+          "cpp"
+        ],
+        "severity": "major",
+        "source_file": "dependency_errors.yaml",
+        "status": "draft-needs-review",
+        "title": "Central hub function with no static tests"
+      },
+      {
+        "category": "dependency",
+        "confidence": "high",
+        "detector_kind": "undocumented_hub",
+        "id": "DEP-004",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript",
+          "java",
+          "go",
+          "c",
+          "cpp"
+        ],
+        "severity": "info",
+        "source_file": "dependency_errors.yaml",
+        "status": "draft-needs-review",
+        "title": "High fan-in function without documentation"
+      },
+      {
+        "category": "dependency",
+        "confidence": "medium",
+        "detector_kind": "unused_import",
+        "id": "DEP-005",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript",
+          "java",
+          "go"
+        ],
+        "severity": "info",
+        "source_file": "dependency_errors.yaml",
+        "status": "draft-needs-review",
+        "title": "Unused import candidate"
+      },
+      {
+        "category": "dependency",
+        "confidence": "low",
+        "detector_kind": "dead_candidates",
+        "id": "DEP-006",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript",
+          "java",
+          "go",
+          "c",
+          "cpp"
+        ],
+        "severity": "info",
+        "source_file": "dependency_errors.yaml",
+        "status": "draft-needs-review",
+        "title": "Dead-code candidate (no resolved callers found)"
+      },
+      {
+        "category": "dependency",
+        "confidence": "medium",
+        "detector_kind": "unreachable_after_return",
+        "id": "DEP-007",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript",
+          "java",
+          "go",
+          "c",
+          "cpp"
+        ],
+        "severity": "minor",
+        "source_file": "dependency_errors.yaml",
+        "status": "draft-needs-review",
+        "title": "Unreachable statement after return/raise/throw"
+      },
+      {
+        "category": "duplication",
+        "confidence": "medium",
+        "detector_kind": "duplicate_functions",
+        "id": "DUP-001",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript",
+          "java",
+          "go",
+          "c",
+          "cpp"
+        ],
+        "severity": "minor",
+        "source_file": "structure_duplication.yaml",
+        "status": "draft-needs-review",
+        "title": "Near-duplicate function bodies"
+      },
+      {
+        "category": "duplication",
+        "confidence": "medium",
+        "detector_kind": "duplicate_blocks",
+        "id": "DUP-002",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript",
+          "java",
+          "go",
+          "c",
+          "cpp"
+        ],
+        "severity": "info",
+        "source_file": "structure_duplication.yaml",
+        "status": "draft-needs-review",
+        "title": "Copy-pasted line block within file"
+      },
+      {
+        "category": "error_handling",
+        "confidence": "high",
+        "detector_kind": "line_regex",
+        "id": "ERR-001",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript",
+          "java"
+        ],
+        "severity": "major",
+        "source_file": "dependency_errors.yaml",
+        "status": "draft-needs-review",
+        "title": "Bare except / catch-all clause"
+      },
+      {
+        "category": "error_handling",
+        "confidence": "medium",
+        "detector_kind": "empty_catch_except",
+        "id": "ERR-002",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript",
+          "java"
+        ],
+        "severity": "major",
+        "source_file": "dependency_errors.yaml",
+        "status": "draft-needs-review",
+        "title": "Swallowed exception (empty or pass-only handler)"
+      },
+      {
+        "category": "error_handling",
+        "confidence": "high",
+        "detector_kind": "line_regex",
+        "id": "ERR-003",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript",
+          "java"
+        ],
+        "severity": "info",
+        "source_file": "dependency_errors.yaml",
+        "status": "draft-needs-review",
+        "title": "Generic Exception raised directly"
+      },
+      {
+        "category": "error_handling",
+        "confidence": "medium",
+        "detector_kind": "resource_without_cleanup",
+        "id": "ERR-004",
+        "languages": [
+          "python",
+          "java"
+        ],
+        "severity": "minor",
+        "source_file": "dependency_errors.yaml",
+        "status": "draft-needs-review",
+        "title": "Resource opened without context manager / try-with-resources"
+      },
+      {
+        "category": "dependency",
+        "confidence": "medium",
+        "detector_kind": "unused_param",
+        "id": "ERR-005",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript",
+          "java",
+          "go"
+        ],
+        "severity": "info",
+        "source_file": "dependency_errors.yaml",
+        "status": "draft-needs-review",
+        "title": "Unused function parameter"
+      },
+      {
+        "category": "language_specific",
+        "confidence": "medium",
+        "detector_kind": "line_regex",
+        "id": "GO-001",
+        "languages": [
+          "go"
+        ],
+        "severity": "minor",
+        "source_file": "maintainability_lang.yaml",
+        "status": "draft-needs-review",
+        "title": "Explicitly ignored Go error (`_ = ...`)"
+      },
+      {
+        "category": "language_specific",
+        "confidence": "medium",
+        "detector_kind": "call_in_loop",
+        "id": "GO-002",
+        "languages": [
+          "go"
+        ],
+        "severity": "major",
+        "source_file": "maintainability_lang.yaml",
+        "status": "draft-needs-review",
+        "title": "`defer` inside loop in Go"
+      },
+      {
+        "category": "language_specific",
+        "confidence": "high",
+        "detector_kind": "line_regex",
+        "id": "JS-001",
+        "languages": [
+          "javascript",
+          "typescript"
+        ],
+        "severity": "info",
+        "source_file": "maintainability_lang.yaml",
+        "status": "draft-needs-review",
+        "title": "Legacy `var` declaration in JavaScript/TypeScript"
+      },
+      {
+        "category": "language_specific",
+        "confidence": "high",
+        "detector_kind": "line_regex",
+        "id": "JS-002",
+        "languages": [
+          "javascript",
+          "typescript"
+        ],
+        "severity": "minor",
+        "source_file": "maintainability_lang.yaml",
+        "status": "draft-needs-review",
+        "title": "Loose equality (`==` / `!=`) in JS/TS"
+      },
+      {
+        "category": "language_specific",
+        "confidence": "medium",
+        "detector_kind": "line_regex",
+        "id": "JS-003",
+        "languages": [
+          "javascript",
+          "typescript"
+        ],
+        "severity": "minor",
+        "source_file": "maintainability_lang.yaml",
+        "status": "draft-needs-review",
+        "title": "Deep callback nesting (callback hell)"
+      },
+      {
+        "category": "language_specific",
+        "confidence": "low",
+        "detector_kind": "line_regex",
+        "id": "JS-004",
+        "languages": [
+          "javascript",
+          "typescript"
+        ],
+        "severity": "minor",
+        "source_file": "maintainability_lang.yaml",
+        "status": "draft-needs-review",
+        "title": "Unhandled Promise `.then(...)` without `.catch`"
+      },
+      {
+        "category": "language_specific",
+        "confidence": "medium",
+        "detector_kind": "line_regex",
+        "id": "JV-001",
+        "languages": [
+          "java"
+        ],
+        "severity": "major",
+        "source_file": "maintainability_lang.yaml",
+        "status": "draft-needs-review",
+        "title": "Java string comparison with `==`"
+      },
+      {
+        "category": "language_specific",
+        "confidence": "high",
+        "detector_kind": "line_regex",
+        "id": "JV-002",
+        "languages": [
+          "java"
+        ],
+        "severity": "minor",
+        "source_file": "maintainability_lang.yaml",
+        "status": "draft-needs-review",
+        "title": "Java public mutable field"
+      },
+      {
+        "category": "maintainability",
+        "confidence": "high",
+        "detector_kind": "missing_public_docstring",
+        "id": "MNT-001",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript",
+          "java",
+          "go"
+        ],
+        "severity": "info",
+        "source_file": "maintainability_lang.yaml",
+        "status": "draft-needs-review",
+        "title": "Missing docstring on public function"
+      },
+      {
+        "category": "language_specific",
+        "confidence": "high",
+        "detector_kind": "line_regex",
+        "id": "MNT-002",
+        "languages": [
+          "python"
+        ],
+        "severity": "major",
+        "source_file": "maintainability_lang.yaml",
+        "status": "draft-needs-review",
+        "title": "Mutable default argument in Python"
+      },
+      {
+        "category": "language_specific",
+        "confidence": "high",
+        "detector_kind": "line_regex",
+        "id": "MNT-003",
+        "languages": [
+          "python"
+        ],
+        "severity": "info",
+        "source_file": "maintainability_lang.yaml",
+        "status": "draft-needs-review",
+        "title": "Equality comparison with None (`== None` / `!= None`)"
+      },
+      {
+        "category": "maintainability",
+        "confidence": "high",
+        "detector_kind": "line_regex",
+        "id": "MNT-004",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript",
+          "java",
+          "go",
+          "c",
+          "cpp"
+        ],
+        "severity": "info",
+        "source_file": "maintainability_lang.yaml",
+        "status": "draft-needs-review",
+        "title": "TODO / FIXME comment left in code"
+      },
+      {
+        "category": "maintainability",
+        "confidence": "medium",
+        "detector_kind": "line_regex",
+        "id": "MNT-005",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript",
+          "java"
+        ],
+        "severity": "info",
+        "source_file": "maintainability_lang.yaml",
+        "status": "draft-needs-review",
+        "title": "Print / console debugging left in non-CLI code"
+      },
+      {
+        "category": "maintainability",
+        "confidence": "high",
+        "detector_kind": "line_regex",
+        "id": "MNT-006",
+        "languages": [
+          "python",
+          "java"
+        ],
+        "severity": "minor",
+        "source_file": "maintainability_lang.yaml",
+        "status": "draft-needs-review",
+        "title": "Wildcard import (`import *`)"
+      },
+      {
+        "category": "maintainability",
+        "confidence": "high",
+        "detector_kind": "long_line",
+        "id": "MNT-007",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript",
+          "java",
+          "go",
+          "c",
+          "cpp"
+        ],
+        "severity": "info",
+        "source_file": "maintainability_lang.yaml",
+        "status": "draft-needs-review",
+        "title": "Very long source line (> 120 chars)"
+      },
+      {
+        "category": "maintainability",
+        "confidence": "high",
+        "detector_kind": "line_regex",
+        "id": "MNT-008",
+        "languages": [
+          "python"
+        ],
+        "severity": "minor",
+        "source_file": "maintainability_lang.yaml",
+        "status": "draft-needs-review",
+        "title": "Global statement mutation"
+      },
+      {
+        "category": "maintainability",
+        "confidence": "medium",
+        "detector_kind": "line_regex",
+        "id": "MNT-009",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript",
+          "java",
+          "go",
+          "c",
+          "cpp"
+        ],
+        "severity": "info",
+        "source_file": "maintainability_lang.yaml",
+        "status": "draft-needs-review",
+        "title": "Boolean flag parameter"
+      },
+      {
+        "category": "maintainability",
+        "confidence": "medium",
+        "detector_kind": "line_regex",
+        "id": "MNT-010",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript",
+          "java"
+        ],
+        "severity": "info",
+        "source_file": "maintainability_lang.yaml",
+        "status": "draft-needs-review",
+        "title": "Deeply chained method calls (>= 4 calls)"
+      },
+      {
+        "category": "maintainability",
+        "confidence": "low",
+        "detector_kind": "mixed_naming_in_file",
+        "id": "MNT-011",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript"
+        ],
+        "severity": "info",
+        "source_file": "maintainability_lang.yaml",
+        "status": "draft-needs-review",
+        "title": "Mixed snake_case and camelCase in same file"
+      },
+      {
+        "category": "language_specific",
+        "confidence": "medium",
+        "detector_kind": "line_regex",
+        "id": "MNT-012",
+        "languages": [
+          "python"
+        ],
+        "severity": "minor",
+        "source_file": "maintainability_lang.yaml",
+        "status": "draft-needs-review",
+        "title": "Shadowed Python builtin name"
+      },
+      {
+        "category": "maintainability",
+        "confidence": "low",
+        "detector_kind": "commented_out_code",
+        "id": "MNT-013",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript",
+          "java",
+          "go",
+          "c",
+          "cpp"
+        ],
+        "severity": "info",
+        "source_file": "maintainability_lang.yaml",
+        "status": "draft-needs-review",
+        "title": "Commented-out code block"
+      },
+      {
+        "category": "maintainability",
+        "confidence": "low",
+        "detector_kind": "repeated_magic_number",
+        "id": "MNT-014",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript",
+          "java",
+          "go",
+          "c",
+          "cpp"
+        ],
+        "severity": "info",
+        "source_file": "maintainability_lang.yaml",
+        "status": "draft-needs-review",
+        "title": "Repeated magic number literal"
+      },
+      {
+        "category": "reliability",
+        "confidence": "medium",
+        "detector_kind": "call_in_loop",
+        "id": "REL-001",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript",
+          "java",
+          "go"
+        ],
+        "severity": "major",
+        "source_file": "security_reliability.yaml",
+        "status": "draft-needs-review",
+        "title": "Database or network call inside loop (N+1 candidate)"
+      },
+      {
+        "category": "reliability",
+        "confidence": "medium",
+        "detector_kind": "blocking_in_async",
+        "id": "REL-002",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript"
+        ],
+        "severity": "major",
+        "source_file": "security_reliability.yaml",
+        "status": "draft-needs-review",
+        "title": "Blocking I/O inside async function"
+      },
+      {
+        "category": "reliability",
+        "confidence": "medium",
+        "detector_kind": "line_regex",
+        "id": "REL-003",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript",
+          "go"
+        ],
+        "severity": "minor",
+        "source_file": "security_reliability.yaml",
+        "status": "draft-needs-review",
+        "title": "Missing timeout on HTTP client call"
+      },
+      {
+        "category": "performance",
+        "confidence": "medium",
+        "detector_kind": "call_in_loop",
+        "id": "REL-004",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript",
+          "go"
+        ],
+        "severity": "info",
+        "source_file": "security_reliability.yaml",
+        "status": "draft-needs-review",
+        "title": "Regex compiled repeatedly inside loop"
+      },
+      {
+        "category": "reliability",
+        "confidence": "low",
+        "detector_kind": "line_regex",
+        "id": "REL-005",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript",
+          "go"
+        ],
+        "severity": "minor",
+        "source_file": "security_reliability.yaml",
+        "status": "draft-needs-review",
+        "title": "In-process mutable dict/map cache or session store"
+      },
+      {
+        "category": "performance",
+        "confidence": "low",
+        "detector_kind": "line_regex",
+        "id": "REL-006",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript",
+          "java"
+        ],
+        "severity": "minor",
+        "source_file": "security_reliability.yaml",
+        "status": "draft-needs-review",
+        "title": "Missing pagination on collection query"
+      },
+      {
+        "category": "security",
+        "confidence": "low",
+        "detector_kind": "line_regex",
+        "id": "REL-007",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript"
+        ],
+        "severity": "info",
+        "source_file": "security_reliability.yaml",
+        "status": "draft-needs-review",
+        "title": "Route handler uses request input without obvious validation helper"
+      },
+      {
+        "category": "security",
+        "confidence": "medium",
+        "detector_kind": "hardcoded_secret",
+        "id": "SEC-001",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript",
+          "java",
+          "go",
+          "c",
+          "cpp"
+        ],
+        "severity": "critical",
+        "source_file": "security_reliability.yaml",
+        "status": "draft-needs-review",
+        "title": "Hard-coded secret or credential indicator"
+      },
+      {
+        "category": "security",
+        "confidence": "medium",
+        "detector_kind": "line_regex",
+        "id": "SEC-002",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript",
+          "java",
+          "go"
+        ],
+        "severity": "critical",
+        "source_file": "security_reliability.yaml",
+        "status": "draft-needs-review",
+        "title": "SQL built via string formatting or concatenation"
+      },
+      {
+        "category": "security",
+        "confidence": "high",
+        "detector_kind": "line_regex",
+        "id": "SEC-003",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript",
+          "java"
+        ],
+        "severity": "critical",
+        "source_file": "security_reliability.yaml",
+        "status": "draft-needs-review",
+        "title": "Dynamic code execution or unsafe deserialization"
+      },
+      {
+        "category": "security",
+        "confidence": "high",
+        "detector_kind": "line_regex",
+        "id": "SEC-004",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript",
+          "c",
+          "cpp"
+        ],
+        "severity": "major",
+        "source_file": "security_reliability.yaml",
+        "status": "draft-needs-review",
+        "title": "Subprocess invocation with shell=True or os.system"
+      },
+      {
+        "category": "security",
+        "confidence": "high",
+        "detector_kind": "line_regex",
+        "id": "SEC-005",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript",
+          "go"
+        ],
+        "severity": "critical",
+        "source_file": "security_reliability.yaml",
+        "status": "draft-needs-review",
+        "title": "Disabled TLS certificate verification"
+      },
+      {
+        "category": "security",
+        "confidence": "medium",
+        "detector_kind": "line_regex",
+        "id": "SEC-006",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript",
+          "java",
+          "go"
+        ],
+        "severity": "major",
+        "source_file": "security_reliability.yaml",
+        "status": "draft-needs-review",
+        "title": "Weak hash algorithm (MD5/SHA1) near auth/password"
+      },
+      {
+        "category": "security",
+        "confidence": "high",
+        "detector_kind": "line_regex",
+        "id": "SEC-007",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript"
+        ],
+        "severity": "major",
+        "source_file": "security_reliability.yaml",
+        "status": "draft-needs-review",
+        "title": "Debug mode enabled in server runner"
+      },
+      {
+        "category": "security",
+        "confidence": "medium",
+        "detector_kind": "line_regex",
+        "id": "SEC-008",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript",
+          "java",
+          "go"
+        ],
+        "severity": "minor",
+        "source_file": "security_reliability.yaml",
+        "status": "draft-needs-review",
+        "title": "Wildcard CORS origin (`*`)"
+      },
+      {
+        "category": "security",
+        "confidence": "medium",
+        "detector_kind": "line_regex",
+        "id": "SEC-009",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript",
+          "java",
+          "go"
+        ],
+        "severity": "minor",
+        "source_file": "security_reliability.yaml",
+        "status": "draft-needs-review",
+        "title": "Insecure non-cryptographic randomness for tokens"
+      },
+      {
+        "category": "security",
+        "confidence": "low",
+        "detector_kind": "line_regex",
+        "id": "SEC-010",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript"
+        ],
+        "severity": "minor",
+        "source_file": "security_reliability.yaml",
+        "status": "draft-needs-review",
+        "title": "Open redirect pattern"
+      },
+      {
+        "category": "security",
+        "confidence": "low",
+        "detector_kind": "line_regex",
+        "id": "SEC-011",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript",
+          "go"
+        ],
+        "severity": "major",
+        "source_file": "security_reliability.yaml",
+        "status": "draft-needs-review",
+        "title": "Path join with request input near file access"
+      },
+      {
+        "category": "structure",
+        "confidence": "high",
+        "detector_kind": "metric_gt",
+        "id": "STR-001",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript",
+          "java",
+          "go",
+          "c",
+          "cpp"
+        ],
+        "severity": "minor",
+        "source_file": "structure_duplication.yaml",
+        "status": "draft-needs-review",
+        "title": "Long function body"
+      },
+      {
+        "category": "structure",
+        "confidence": "high",
+        "detector_kind": "metric_gt",
+        "id": "STR-002",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript",
+          "java",
+          "go",
+          "c",
+          "cpp"
+        ],
+        "severity": "major",
+        "source_file": "structure_duplication.yaml",
+        "status": "draft-needs-review",
+        "title": "High cyclomatic complexity"
+      },
+      {
+        "category": "structure",
+        "confidence": "high",
+        "detector_kind": "metric_gt",
+        "id": "STR-003",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript",
+          "java",
+          "go",
+          "c",
+          "cpp"
+        ],
+        "severity": "minor",
+        "source_file": "structure_duplication.yaml",
+        "status": "draft-needs-review",
+        "title": "Deeply nested control flow"
+      },
+      {
+        "category": "structure",
+        "confidence": "high",
+        "detector_kind": "metric_gt",
+        "id": "STR-004",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript",
+          "java",
+          "go",
+          "c",
+          "cpp"
+        ],
+        "severity": "minor",
+        "source_file": "structure_duplication.yaml",
+        "status": "draft-needs-review",
+        "title": "Long parameter list"
+      },
+      {
+        "category": "structure",
+        "confidence": "medium",
+        "detector_kind": "class_methods_gt",
+        "id": "STR-005",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript",
+          "java",
+          "go",
+          "cpp"
+        ],
+        "severity": "major",
+        "source_file": "structure_duplication.yaml",
+        "status": "draft-needs-review",
+        "title": "Large class / God class"
+      },
+      {
+        "category": "structure",
+        "confidence": "high",
+        "detector_kind": "file_loc_gt",
+        "id": "STR-006",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript",
+          "java",
+          "go",
+          "c",
+          "cpp"
+        ],
+        "severity": "minor",
+        "source_file": "structure_duplication.yaml",
+        "status": "draft-needs-review",
+        "title": "God file (excessive code LOC)"
+      },
+      {
+        "category": "structure",
+        "confidence": "medium",
+        "detector_kind": "metric_gt",
+        "id": "STR-007",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript",
+          "java",
+          "go",
+          "c",
+          "cpp"
+        ],
+        "severity": "info",
+        "source_file": "structure_duplication.yaml",
+        "status": "draft-needs-review",
+        "title": "Too many return statements"
+      },
+      {
+        "category": "structure",
+        "confidence": "medium",
+        "detector_kind": "elif_chain_gt",
+        "id": "STR-008",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript",
+          "java",
+          "go",
+          "c",
+          "cpp"
+        ],
+        "severity": "minor",
+        "source_file": "structure_duplication.yaml",
+        "status": "draft-needs-review",
+        "title": "Long if/elif chain"
+      },
+      {
+        "category": "language_specific",
+        "confidence": "high",
+        "detector_kind": "line_regex",
+        "id": "TS-001",
+        "languages": [
+          "typescript"
+        ],
+        "severity": "info",
+        "source_file": "maintainability_lang.yaml",
+        "status": "draft-needs-review",
+        "title": "Explicit `any` type annotation overuse"
+      },
+      {
+        "category": "testing",
+        "confidence": "medium",
+        "detector_kind": "test_no_assertions",
+        "id": "TST-001",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript",
+          "java",
+          "go"
+        ],
+        "severity": "minor",
+        "source_file": "maintainability_lang.yaml",
+        "status": "draft-needs-review",
+        "title": "Test function with no assertion"
+      },
+      {
+        "category": "testing",
+        "confidence": "high",
+        "detector_kind": "line_regex",
+        "id": "TST-002",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript",
+          "java",
+          "go"
+        ],
+        "severity": "info",
+        "source_file": "maintainability_lang.yaml",
+        "status": "draft-needs-review",
+        "title": "Sleep inside test function"
+      },
+      {
+        "category": "testing",
+        "confidence": "medium",
+        "detector_kind": "module_missing_tests",
+        "id": "TST-003",
+        "languages": [
+          "python",
+          "javascript",
+          "typescript",
+          "java",
+          "go",
+          "c",
+          "cpp"
+        ],
+        "severity": "info",
+        "source_file": "maintainability_lang.yaml",
+        "status": "draft-needs-review",
+        "title": "Production module has no static test links"
+      }
+    ],
+    "total": 69
+  },
+  "test_inventory": {
+    "integration_names": [
+      "test_determinism.py",
+      "test_golden_adapters.py",
+      "test_multi_repo_and_cli.py",
+      "test_parallel_and_incremental.py",
+      "test_phase3_retrieval_e2e.py",
+      "test_phase4_synthetic_e2e.py",
+      "test_resolver_goldens.py",
+      "test_robustness.py",
+      "test_ui_browser_e2e.py",
+      "test_ui_scale.py"
+    ],
+    "integration_test_files": 10,
+    "total_test_files": 41,
+    "unit_names": [
+      "test_ask_router.py",
+      "test_audit.py",
+      "test_comprehend.py",
+      "test_degrade.py",
+      "test_eval_corpus.py",
+      "test_eval_metrics.py",
+      "test_eval_tools.py",
+      "test_evidence.py",
+      "test_exp_stats.py",
+      "test_features.py",
+      "test_ids.py",
+      "test_imports.py",
+      "test_ingest.py",
+      "test_learn_improve_prepare.py",
+      "test_learn_understand.py",
+      "test_metrics.py",
+      "test_migrations.py",
+      "test_packaging.py",
+      "test_paper.py",
+      "test_qa.py",
+      "test_rank.py",
+      "test_release.py",
+      "test_retrieve.py",
+      "test_source_reader.py",
+      "test_store.py",
+      "test_transformation_features.py",
+      "test_ui.py",
+      "test_ui_github.py",
+      "test_ui_intake_security.py",
+      "test_views_v3.py",
+      "test_weak_gen.py"
+    ],
+    "unit_test_files": 31
+  }
+}

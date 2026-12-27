@@ -1,0 +1,2521 @@
+[
+  {
+    "id": "Q01",
+    "set": "original",
+    "repo": "demo_repo",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true,
+        "summary_facts": true
+      },
+      "proxy_pass": true,
+      "intent": "DEFINE",
+      "latency_ms": 30.71
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true,
+        "summary_facts": true
+      },
+      "proxy_pass": true,
+      "intent": "DEFINE",
+      "latency_ms": 91.94
+    }
+  },
+  {
+    "id": "Q02",
+    "set": "original",
+    "repo": "demo_repo",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true,
+        "summary_facts": true
+      },
+      "proxy_pass": true,
+      "intent": "DEFINE",
+      "latency_ms": 1.77
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true,
+        "summary_facts": true
+      },
+      "proxy_pass": true,
+      "intent": "DEFINE",
+      "latency_ms": 12.35
+    }
+  },
+  {
+    "id": "Q03",
+    "set": "original",
+    "repo": "demo_repo",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true,
+        "summary_facts": false
+      },
+      "proxy_pass": false,
+      "intent": "CALLERS",
+      "latency_ms": 120.71
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true,
+        "summary_facts": false
+      },
+      "proxy_pass": false,
+      "intent": "CALLERS",
+      "latency_ms": 119.8
+    }
+  },
+  {
+    "id": "Q04",
+    "set": "original",
+    "repo": "demo_repo",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true,
+        "summary_facts": true
+      },
+      "proxy_pass": true,
+      "intent": "CALLEES",
+      "latency_ms": 337.09
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true,
+        "summary_facts": true
+      },
+      "proxy_pass": true,
+      "intent": "CALLEES",
+      "latency_ms": 328.82
+    }
+  },
+  {
+    "id": "Q05",
+    "set": "original",
+    "repo": "demo_repo",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true,
+        "summary_facts": false
+      },
+      "proxy_pass": false,
+      "intent": "CALLERS",
+      "latency_ms": 125.35
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true,
+        "summary_facts": false
+      },
+      "proxy_pass": false,
+      "intent": "CALLERS",
+      "latency_ms": 141.08
+    }
+  },
+  {
+    "id": "Q06",
+    "set": "original",
+    "repo": "demo_repo",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true,
+        "summary_facts": true
+      },
+      "proxy_pass": true,
+      "intent": "TESTS",
+      "latency_ms": 124.48
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true,
+        "summary_facts": true
+      },
+      "proxy_pass": true,
+      "intent": "TESTS",
+      "latency_ms": 116.23
+    }
+  },
+  {
+    "id": "Q07",
+    "set": "original",
+    "repo": "demo_repo",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true,
+        "summary_facts": true
+      },
+      "proxy_pass": true,
+      "intent": "FLOW",
+      "latency_ms": 11.21
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true,
+        "summary_facts": true
+      },
+      "proxy_pass": true,
+      "intent": "FLOW",
+      "latency_ms": 21.03
+    }
+  },
+  {
+    "id": "Q08",
+    "set": "original",
+    "repo": "demo_repo",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "followup_target": true,
+        "citation_lines_open": true,
+        "summary_facts": true
+      },
+      "proxy_pass": true,
+      "intent": "CALLERS",
+      "latency_ms": 107.24
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "followup_target": true,
+        "citation_lines_open": true,
+        "summary_facts": true
+      },
+      "proxy_pass": true,
+      "intent": "CALLERS",
+      "latency_ms": 130.31
+    }
+  },
+  {
+    "id": "Q09",
+    "set": "original",
+    "repo": "demo_repo",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "premise_caveat": true
+      },
+      "proxy_pass": true,
+      "intent": "CONCEPT",
+      "latency_ms": 8.19
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "premise_caveat": true
+      },
+      "proxy_pass": true,
+      "intent": "CONCEPT",
+      "latency_ms": 17.4
+    }
+  },
+  {
+    "id": "Q10",
+    "set": "original",
+    "repo": "demo_repo",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "citation_lines_open": true,
+        "summary_facts": true
+      },
+      "proxy_pass": true,
+      "intent": "OVERVIEW",
+      "latency_ms": 17.71
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "citation_lines_open": true,
+        "summary_facts": true
+      },
+      "proxy_pass": true,
+      "intent": "OVERVIEW",
+      "latency_ms": 27.32
+    }
+  },
+  {
+    "id": "E01",
+    "set": "additional",
+    "repo": "demo_repo",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": false,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": false,
+      "intent": "CONCEPT",
+      "latency_ms": 460.05
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": false,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": false,
+      "intent": "CONCEPT",
+      "latency_ms": 470.63
+    }
+  },
+  {
+    "id": "E02",
+    "set": "additional",
+    "repo": "demo_repo",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": true,
+      "intent": "DEFINE",
+      "latency_ms": 10.78
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": true,
+      "intent": "DEFINE",
+      "latency_ms": 22.17
+    }
+  },
+  {
+    "id": "E03",
+    "set": "additional",
+    "repo": "demo_repo",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": false,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": false,
+      "intent": "CONCEPT",
+      "latency_ms": 469.52
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": false,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": false,
+      "intent": "CONCEPT",
+      "latency_ms": 485.04
+    }
+  },
+  {
+    "id": "E04",
+    "set": "additional",
+    "repo": "demo_repo",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": false,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": false,
+      "intent": "CONCEPT",
+      "latency_ms": 826.72
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": false,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": false,
+      "intent": "CONCEPT",
+      "latency_ms": 803.3
+    }
+  },
+  {
+    "id": "E05",
+    "set": "additional",
+    "repo": "demo_repo",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": true,
+      "intent": "EXPLAIN",
+      "latency_ms": 11.93
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": true,
+      "intent": "EXPLAIN",
+      "latency_ms": 21.44
+    }
+  },
+  {
+    "id": "E06",
+    "set": "additional",
+    "repo": "demo_repo",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": true,
+      "intent": "DEFINE",
+      "latency_ms": 1.43
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": true,
+      "intent": "DEFINE",
+      "latency_ms": 11.77
+    }
+  },
+  {
+    "id": "E07",
+    "set": "additional",
+    "repo": "demo_repo",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": true,
+      "intent": "TESTS",
+      "latency_ms": 125.0
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": true,
+      "intent": "TESTS",
+      "latency_ms": 158.28
+    }
+  },
+  {
+    "id": "E08",
+    "set": "additional",
+    "repo": "demo_repo",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "evidence_term": true,
+        "missing_entity": true
+      },
+      "proxy_pass": true,
+      "intent": "CONCEPT",
+      "latency_ms": 353.31
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "evidence_term": true,
+        "missing_entity": true
+      },
+      "proxy_pass": true,
+      "intent": "CONCEPT",
+      "latency_ms": 308.6
+    }
+  },
+  {
+    "id": "E09",
+    "set": "additional",
+    "repo": "demo_repo",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "premise_caveat": true
+      },
+      "proxy_pass": true,
+      "intent": "CONCEPT",
+      "latency_ms": 3.18
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "premise_caveat": true
+      },
+      "proxy_pass": true,
+      "intent": "CONCEPT",
+      "latency_ms": 15.65
+    }
+  },
+  {
+    "id": "E10",
+    "set": "additional",
+    "repo": "demo_repo",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true
+      },
+      "proxy_pass": true,
+      "intent": "CONCEPT",
+      "latency_ms": 1.02
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true
+      },
+      "proxy_pass": true,
+      "intent": "CONCEPT",
+      "latency_ms": 10.28
+    }
+  },
+  {
+    "id": "E33",
+    "set": "additional",
+    "repo": "demo_repo",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "followup_target": true,
+        "citation_lines_open": true,
+        "summary_facts": true
+      },
+      "proxy_pass": true,
+      "intent": "CALLERS",
+      "latency_ms": 103.81
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "followup_target": true,
+        "citation_lines_open": true,
+        "summary_facts": true
+      },
+      "proxy_pass": true,
+      "intent": "CALLERS",
+      "latency_ms": 127.9
+    }
+  },
+  {
+    "id": "E34",
+    "set": "additional",
+    "repo": "demo_repo",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "followup_target": true,
+        "citation_lines_open": true,
+        "summary_facts": true
+      },
+      "proxy_pass": true,
+      "intent": "CALLERS",
+      "latency_ms": 114.23
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "followup_target": true,
+        "citation_lines_open": true,
+        "summary_facts": true
+      },
+      "proxy_pass": true,
+      "intent": "CALLERS",
+      "latency_ms": 164.89
+    }
+  },
+  {
+    "id": "E38",
+    "set": "additional",
+    "repo": "demo_repo",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": true,
+      "intent": "DEFINE",
+      "latency_ms": 11.07
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": true,
+      "intent": "DEFINE",
+      "latency_ms": 23.76
+    }
+  },
+  {
+    "id": "E39",
+    "set": "additional",
+    "repo": "demo_repo",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": false,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": false,
+      "intent": "CONCEPT",
+      "latency_ms": 655.59
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": false,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": false,
+      "intent": "CONCEPT",
+      "latency_ms": 600.16
+    }
+  },
+  {
+    "id": "E40",
+    "set": "additional",
+    "repo": "demo_repo",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": true,
+      "intent": "TESTS",
+      "latency_ms": 111.37
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": true,
+      "intent": "TESTS",
+      "latency_ms": 120.08
+    }
+  },
+  {
+    "id": "E41",
+    "set": "additional",
+    "repo": "demo_repo",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": true,
+      "intent": "DEFINE",
+      "latency_ms": 10.89
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": true,
+      "intent": "DEFINE",
+      "latency_ms": 20.62
+    }
+  },
+  {
+    "id": "Q11",
+    "set": "original",
+    "repo": "typer",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "clarification": false,
+        "citation_lines_open": true
+      },
+      "proxy_pass": false,
+      "intent": "CONCEPT",
+      "latency_ms": 2378.81
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "clarification": false,
+        "citation_lines_open": true
+      },
+      "proxy_pass": false,
+      "intent": "CONCEPT",
+      "latency_ms": 12755.92
+    }
+  },
+  {
+    "id": "Q12",
+    "set": "original",
+    "repo": "typer",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true,
+        "summary_facts": true
+      },
+      "proxy_pass": true,
+      "intent": "DEFINE",
+      "latency_ms": 106.83
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true,
+        "summary_facts": true
+      },
+      "proxy_pass": true,
+      "intent": "DEFINE",
+      "latency_ms": 87.68
+    }
+  },
+  {
+    "id": "Q13",
+    "set": "original",
+    "repo": "typer",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true,
+        "summary_facts": true
+      },
+      "proxy_pass": true,
+      "intent": "DEFINE",
+      "latency_ms": 56.57
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true,
+        "summary_facts": true
+      },
+      "proxy_pass": true,
+      "intent": "DEFINE",
+      "latency_ms": 52.57
+    }
+  },
+  {
+    "id": "Q14",
+    "set": "original",
+    "repo": "typer",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true,
+        "summary_facts": true
+      },
+      "proxy_pass": true,
+      "intent": "EXPLAIN",
+      "latency_ms": 105.0
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true,
+        "summary_facts": true
+      },
+      "proxy_pass": true,
+      "intent": "EXPLAIN",
+      "latency_ms": 94.97
+    }
+  },
+  {
+    "id": "Q15",
+    "set": "original",
+    "repo": "typer",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "citation_lines_open": true,
+        "summary_facts": true
+      },
+      "proxy_pass": true,
+      "intent": "OVERVIEW",
+      "latency_ms": 607.6
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "citation_lines_open": true,
+        "summary_facts": true
+      },
+      "proxy_pass": true,
+      "intent": "OVERVIEW",
+      "latency_ms": 591.44
+    }
+  },
+  {
+    "id": "Q16",
+    "set": "original",
+    "repo": "typer",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": false,
+        "summary_facts": false
+      },
+      "proxy_pass": false,
+      "intent": "CONCEPT",
+      "latency_ms": 221.84
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": false,
+        "summary_facts": false
+      },
+      "proxy_pass": false,
+      "intent": "CONCEPT",
+      "latency_ms": 226.85
+    }
+  },
+  {
+    "id": "Q17",
+    "set": "original",
+    "repo": "typer",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "clarification": true
+      },
+      "proxy_pass": true,
+      "intent": "DEFINE",
+      "latency_ms": 33.32
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "clarification": true
+      },
+      "proxy_pass": true,
+      "intent": "DEFINE",
+      "latency_ms": 34.75
+    }
+  },
+  {
+    "id": "Q18",
+    "set": "original",
+    "repo": "typer",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true,
+        "summary_facts": true
+      },
+      "proxy_pass": true,
+      "intent": "CALLERS",
+      "latency_ms": 897.16
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true,
+        "summary_facts": true
+      },
+      "proxy_pass": true,
+      "intent": "CALLERS",
+      "latency_ms": 1001.94
+    }
+  },
+  {
+    "id": "Q19",
+    "set": "original",
+    "repo": "typer",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true,
+        "summary_facts": false
+      },
+      "proxy_pass": false,
+      "intent": "CALLEES",
+      "latency_ms": 140.39
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true,
+        "summary_facts": false
+      },
+      "proxy_pass": false,
+      "intent": "CALLEES",
+      "latency_ms": 139.04
+    }
+  },
+  {
+    "id": "Q20",
+    "set": "original",
+    "repo": "typer",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "summary_facts": false
+      },
+      "proxy_pass": false,
+      "intent": "HOTSPOTS",
+      "latency_ms": 108.44
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "summary_facts": false
+      },
+      "proxy_pass": false,
+      "intent": "HOTSPOTS",
+      "latency_ms": 103.62
+    }
+  },
+  {
+    "id": "Q21",
+    "set": "original",
+    "repo": "typer",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "missing_entity": true
+      },
+      "proxy_pass": true,
+      "intent": "CONCEPT",
+      "latency_ms": 2327.44
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "missing_entity": true
+      },
+      "proxy_pass": true,
+      "intent": "CONCEPT",
+      "latency_ms": 2374.14
+    }
+  },
+  {
+    "id": "Q22",
+    "set": "original",
+    "repo": "typer",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "citation_lines_open": true,
+        "summary_facts": true
+      },
+      "proxy_pass": true,
+      "intent": "OVERVIEW",
+      "latency_ms": 682.68
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "citation_lines_open": true,
+        "summary_facts": true
+      },
+      "proxy_pass": true,
+      "intent": "OVERVIEW",
+      "latency_ms": 648.73
+    }
+  },
+  {
+    "id": "E11",
+    "set": "additional",
+    "repo": "typer",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": false,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": false,
+      "intent": "CONCEPT",
+      "latency_ms": 2089.9
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": false,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": false,
+      "intent": "CONCEPT",
+      "latency_ms": 2079.74
+    }
+  },
+  {
+    "id": "E12",
+    "set": "additional",
+    "repo": "typer",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": true,
+      "intent": "DEFINE",
+      "latency_ms": 56.03
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": true,
+      "intent": "DEFINE",
+      "latency_ms": 53.56
+    }
+  },
+  {
+    "id": "E13",
+    "set": "additional",
+    "repo": "typer",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "clarification": true
+      },
+      "proxy_pass": true,
+      "intent": "DEFINE",
+      "latency_ms": 34.63
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "clarification": true
+      },
+      "proxy_pass": true,
+      "intent": "DEFINE",
+      "latency_ms": 37.52
+    }
+  },
+  {
+    "id": "E14",
+    "set": "additional",
+    "repo": "typer",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "clarification": false,
+        "citation_lines_open": true
+      },
+      "proxy_pass": false,
+      "intent": "CONCEPT",
+      "latency_ms": 2000.75
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "clarification": false,
+        "citation_lines_open": true
+      },
+      "proxy_pass": false,
+      "intent": "CONCEPT",
+      "latency_ms": 1627.97
+    }
+  },
+  {
+    "id": "E15",
+    "set": "additional",
+    "repo": "typer",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "evidence_term": true,
+        "missing_entity": true
+      },
+      "proxy_pass": true,
+      "intent": "CONCEPT",
+      "latency_ms": 2472.7
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "evidence_term": true,
+        "missing_entity": true
+      },
+      "proxy_pass": true,
+      "intent": "CONCEPT",
+      "latency_ms": 2218.42
+    }
+  },
+  {
+    "id": "E16",
+    "set": "additional",
+    "repo": "typer",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": false,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": false,
+      "intent": "CONCEPT",
+      "latency_ms": 2605.36
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": false,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": false,
+      "intent": "CONCEPT",
+      "latency_ms": 3582.56
+    }
+  },
+  {
+    "id": "Q23",
+    "set": "original",
+    "repo": "express",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true,
+        "summary_facts": true
+      },
+      "proxy_pass": true,
+      "intent": "DEFINE",
+      "latency_ms": 23.6
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true,
+        "summary_facts": true
+      },
+      "proxy_pass": true,
+      "intent": "DEFINE",
+      "latency_ms": 1083.13
+    }
+  },
+  {
+    "id": "Q24",
+    "set": "original",
+    "repo": "express",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true,
+        "summary_facts": false
+      },
+      "proxy_pass": false,
+      "intent": "CALLEES",
+      "latency_ms": 83.22
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true,
+        "summary_facts": false
+      },
+      "proxy_pass": false,
+      "intent": "CALLEES",
+      "latency_ms": 116.81
+    }
+  },
+  {
+    "id": "Q25",
+    "set": "original",
+    "repo": "express",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true,
+        "summary_facts": false
+      },
+      "proxy_pass": false,
+      "intent": "FLOW",
+      "latency_ms": 71.52
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true,
+        "summary_facts": false
+      },
+      "proxy_pass": false,
+      "intent": "FLOW",
+      "latency_ms": 76.07
+    }
+  },
+  {
+    "id": "Q26",
+    "set": "original",
+    "repo": "express",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true,
+        "summary_facts": true
+      },
+      "proxy_pass": true,
+      "intent": "CALLERS",
+      "latency_ms": 36.91
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true,
+        "summary_facts": true
+      },
+      "proxy_pass": true,
+      "intent": "CALLERS",
+      "latency_ms": 35.63
+    }
+  },
+  {
+    "id": "Q27",
+    "set": "original",
+    "repo": "express",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": false,
+        "summary_facts": false
+      },
+      "proxy_pass": false,
+      "intent": "CONCEPT",
+      "latency_ms": 7.76
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": false,
+        "summary_facts": false
+      },
+      "proxy_pass": false,
+      "intent": "CONCEPT",
+      "latency_ms": 18.59
+    }
+  },
+  {
+    "id": "Q28",
+    "set": "original",
+    "repo": "express",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "citation_lines_open": true,
+        "summary_facts": false
+      },
+      "proxy_pass": false,
+      "intent": "OVERVIEW",
+      "latency_ms": 43.34
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "citation_lines_open": true,
+        "summary_facts": false
+      },
+      "proxy_pass": false,
+      "intent": "OVERVIEW",
+      "latency_ms": 52.46
+    }
+  },
+  {
+    "id": "Q29",
+    "set": "original",
+    "repo": "express",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "followup_target": true,
+        "citation_lines_open": true,
+        "summary_facts": true
+      },
+      "proxy_pass": true,
+      "intent": "CALLEES",
+      "latency_ms": 74.55
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "followup_target": true,
+        "citation_lines_open": true,
+        "summary_facts": true
+      },
+      "proxy_pass": true,
+      "intent": "CALLEES",
+      "latency_ms": 82.74
+    }
+  },
+  {
+    "id": "Q30",
+    "set": "original",
+    "repo": "express",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": false,
+        "citation_lines_open": true,
+        "summary_facts": false
+      },
+      "proxy_pass": false,
+      "intent": "CONCEPT",
+      "latency_ms": 875.84
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": false,
+        "citation_lines_open": true,
+        "summary_facts": false
+      },
+      "proxy_pass": false,
+      "intent": "CONCEPT",
+      "latency_ms": 932.28
+    }
+  },
+  {
+    "id": "Q31",
+    "set": "original",
+    "repo": "express",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "missing_entity": false,
+        "citation_lines_open": true
+      },
+      "proxy_pass": false,
+      "intent": "CONCEPT",
+      "latency_ms": 163.57
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "missing_entity": false,
+        "citation_lines_open": true
+      },
+      "proxy_pass": false,
+      "intent": "CONCEPT",
+      "latency_ms": 182.5
+    }
+  },
+  {
+    "id": "E17",
+    "set": "additional",
+    "repo": "express",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": true,
+      "intent": "DEFINE",
+      "latency_ms": 26.19
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": true,
+      "intent": "DEFINE",
+      "latency_ms": 30.88
+    }
+  },
+  {
+    "id": "E18",
+    "set": "additional",
+    "repo": "express",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": true,
+      "intent": "CALLEES",
+      "latency_ms": 74.24
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": true,
+      "intent": "CALLEES",
+      "latency_ms": 88.82
+    }
+  },
+  {
+    "id": "E19",
+    "set": "additional",
+    "repo": "express",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": true,
+      "intent": "CALLERS",
+      "latency_ms": 39.81
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": true,
+      "intent": "CALLERS",
+      "latency_ms": 36.43
+    }
+  },
+  {
+    "id": "E20",
+    "set": "additional",
+    "repo": "express",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "evidence_term": false,
+        "missing_entity": false,
+        "citation_lines_open": true
+      },
+      "proxy_pass": false,
+      "intent": "CONCEPT",
+      "latency_ms": 218.78
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "evidence_term": false,
+        "missing_entity": false,
+        "citation_lines_open": true
+      },
+      "proxy_pass": false,
+      "intent": "CONCEPT",
+      "latency_ms": 199.38
+    }
+  },
+  {
+    "id": "E21",
+    "set": "additional",
+    "repo": "express",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": true,
+      "intent": "OVERVIEW",
+      "latency_ms": 38.25
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": true,
+      "intent": "OVERVIEW",
+      "latency_ms": 41.61
+    }
+  },
+  {
+    "id": "E22",
+    "set": "additional",
+    "repo": "express",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": false,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": false,
+      "intent": "FLOW",
+      "latency_ms": 66.75
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": false,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": false,
+      "intent": "FLOW",
+      "latency_ms": 74.5
+    }
+  },
+  {
+    "id": "E35",
+    "set": "additional",
+    "repo": "express",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "followup_target": true,
+        "citation_lines_open": true,
+        "summary_facts": true
+      },
+      "proxy_pass": true,
+      "intent": "CALLEES",
+      "latency_ms": 60.3
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "followup_target": true,
+        "citation_lines_open": true,
+        "summary_facts": true
+      },
+      "proxy_pass": true,
+      "intent": "CALLEES",
+      "latency_ms": 80.21
+    }
+  },
+  {
+    "id": "E42",
+    "set": "additional",
+    "repo": "express",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": false,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": false,
+      "intent": "CONCEPT",
+      "latency_ms": 6870.86
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": false,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": false,
+      "intent": "CONCEPT",
+      "latency_ms": 7148.49
+    }
+  },
+  {
+    "id": "E45",
+    "set": "additional",
+    "repo": "express",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": false,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": false,
+      "intent": "CONCEPT",
+      "latency_ms": 5037.21
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": false,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": false,
+      "intent": "CONCEPT",
+      "latency_ms": 4958.21
+    }
+  },
+  {
+    "id": "Q32",
+    "set": "original",
+    "repo": "gin",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true,
+        "summary_facts": true
+      },
+      "proxy_pass": true,
+      "intent": "DEFINE",
+      "latency_ms": 26.38
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true,
+        "summary_facts": true
+      },
+      "proxy_pass": true,
+      "intent": "DEFINE",
+      "latency_ms": 2417.09
+    }
+  },
+  {
+    "id": "Q33",
+    "set": "original",
+    "repo": "gin",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": false,
+        "evidence_term": true,
+        "citation_lines_open": true,
+        "summary_facts": false
+      },
+      "proxy_pass": false,
+      "intent": "CONCEPT",
+      "latency_ms": 1295.44
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": false,
+        "evidence_term": true,
+        "citation_lines_open": true,
+        "summary_facts": false
+      },
+      "proxy_pass": false,
+      "intent": "CONCEPT",
+      "latency_ms": 1523.73
+    }
+  },
+  {
+    "id": "Q34",
+    "set": "original",
+    "repo": "gin",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": false,
+        "evidence_term": false,
+        "citation_lines_open": true,
+        "summary_facts": false
+      },
+      "proxy_pass": false,
+      "intent": "CONCEPT",
+      "latency_ms": 783.05
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": false,
+        "evidence_term": false,
+        "citation_lines_open": true,
+        "summary_facts": false
+      },
+      "proxy_pass": false,
+      "intent": "CONCEPT",
+      "latency_ms": 838.76
+    }
+  },
+  {
+    "id": "Q35",
+    "set": "original",
+    "repo": "gin",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true,
+        "summary_facts": true
+      },
+      "proxy_pass": true,
+      "intent": "CALLEES",
+      "latency_ms": 192.29
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true,
+        "summary_facts": true
+      },
+      "proxy_pass": true,
+      "intent": "CALLEES",
+      "latency_ms": 229.48
+    }
+  },
+  {
+    "id": "Q36",
+    "set": "original",
+    "repo": "gin",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "summary_facts": false
+      },
+      "proxy_pass": false,
+      "intent": "HOTSPOTS",
+      "latency_ms": 20.81
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "summary_facts": false
+      },
+      "proxy_pass": false,
+      "intent": "HOTSPOTS",
+      "latency_ms": 25.57
+    }
+  },
+  {
+    "id": "Q37",
+    "set": "original",
+    "repo": "gin",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "citation_lines_open": true,
+        "summary_facts": false
+      },
+      "proxy_pass": false,
+      "intent": "TESTS",
+      "latency_ms": 1085.02
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "citation_lines_open": true,
+        "summary_facts": false
+      },
+      "proxy_pass": false,
+      "intent": "TESTS",
+      "latency_ms": 1097.83
+    }
+  },
+  {
+    "id": "Q38",
+    "set": "original",
+    "repo": "gin",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "citation_lines_open": true,
+        "summary_facts": true
+      },
+      "proxy_pass": true,
+      "intent": "OVERVIEW",
+      "latency_ms": 106.49
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "citation_lines_open": true,
+        "summary_facts": true
+      },
+      "proxy_pass": true,
+      "intent": "OVERVIEW",
+      "latency_ms": 120.84
+    }
+  },
+  {
+    "id": "E23",
+    "set": "additional",
+    "repo": "gin",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": true,
+      "intent": "DEFINE",
+      "latency_ms": 29.73
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": true,
+      "intent": "DEFINE",
+      "latency_ms": 28.79
+    }
+  },
+  {
+    "id": "E24",
+    "set": "additional",
+    "repo": "gin",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": true,
+      "intent": "CALLERS",
+      "latency_ms": 599.04
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": true,
+      "intent": "CALLERS",
+      "latency_ms": 626.65
+    }
+  },
+  {
+    "id": "E25",
+    "set": "additional",
+    "repo": "gin",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": false,
+        "evidence_term": false,
+        "citation_lines_open": true
+      },
+      "proxy_pass": false,
+      "intent": "CONCEPT",
+      "latency_ms": 919.8
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": false,
+        "evidence_term": false,
+        "citation_lines_open": true
+      },
+      "proxy_pass": false,
+      "intent": "CONCEPT",
+      "latency_ms": 801.18
+    }
+  },
+  {
+    "id": "E26",
+    "set": "additional",
+    "repo": "gin",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": false,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": false,
+      "intent": "CONCEPT",
+      "latency_ms": 861.71
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": false,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": false,
+      "intent": "CONCEPT",
+      "latency_ms": 871.66
+    }
+  },
+  {
+    "id": "E27",
+    "set": "additional",
+    "repo": "gin",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": true,
+      "intent": "TESTS",
+      "latency_ms": 1510.17
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": true,
+      "intent": "TESTS",
+      "latency_ms": 1041.5
+    }
+  },
+  {
+    "id": "E43",
+    "set": "additional",
+    "repo": "gin",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": false,
+        "evidence_term": false,
+        "citation_lines_open": true
+      },
+      "proxy_pass": false,
+      "intent": "CONCEPT",
+      "latency_ms": 905.35
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": false,
+        "evidence_term": false,
+        "citation_lines_open": true
+      },
+      "proxy_pass": false,
+      "intent": "CONCEPT",
+      "latency_ms": 848.54
+    }
+  },
+  {
+    "id": "E44",
+    "set": "additional",
+    "repo": "gin",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": false,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": false,
+      "intent": "CONCEPT",
+      "latency_ms": 822.44
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": false,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": false,
+      "intent": "CONCEPT",
+      "latency_ms": 745.86
+    }
+  },
+  {
+    "id": "Q39",
+    "set": "original",
+    "repo": "repolens",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true,
+        "summary_facts": true
+      },
+      "proxy_pass": true,
+      "intent": "DEFINE",
+      "latency_ms": 60.07
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true,
+        "summary_facts": true
+      },
+      "proxy_pass": true,
+      "intent": "DEFINE",
+      "latency_ms": 7499.75
+    }
+  },
+  {
+    "id": "Q40",
+    "set": "original",
+    "repo": "repolens",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true,
+        "summary_facts": false
+      },
+      "proxy_pass": false,
+      "intent": "CALLERS",
+      "latency_ms": 1119.14
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true,
+        "summary_facts": false
+      },
+      "proxy_pass": false,
+      "intent": "CALLERS",
+      "latency_ms": 975.72
+    }
+  },
+  {
+    "id": "Q41",
+    "set": "original",
+    "repo": "repolens",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": false,
+        "evidence_term": true,
+        "citation_lines_open": true,
+        "summary_facts": false
+      },
+      "proxy_pass": false,
+      "intent": "CONCEPT",
+      "latency_ms": 2454.65
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": false,
+        "evidence_term": true,
+        "citation_lines_open": true,
+        "summary_facts": false
+      },
+      "proxy_pass": false,
+      "intent": "CONCEPT",
+      "latency_ms": 2557.38
+    }
+  },
+  {
+    "id": "Q42",
+    "set": "original",
+    "repo": "repolens",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true,
+        "summary_facts": true
+      },
+      "proxy_pass": true,
+      "intent": "DEFINE",
+      "latency_ms": 23.8
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true,
+        "summary_facts": true
+      },
+      "proxy_pass": true,
+      "intent": "DEFINE",
+      "latency_ms": 30.48
+    }
+  },
+  {
+    "id": "Q43",
+    "set": "original",
+    "repo": "repolens",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true
+      },
+      "proxy_pass": true,
+      "intent": "CALLERS",
+      "latency_ms": 18.05
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true
+      },
+      "proxy_pass": true,
+      "intent": "CALLERS",
+      "latency_ms": 18.7
+    }
+  },
+  {
+    "id": "Q44",
+    "set": "original",
+    "repo": "repolens",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "citation_lines_open": true,
+        "summary_facts": false
+      },
+      "proxy_pass": false,
+      "intent": "IMPACT",
+      "latency_ms": 40.82
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "citation_lines_open": true,
+        "summary_facts": false
+      },
+      "proxy_pass": false,
+      "intent": "IMPACT",
+      "latency_ms": 54.27
+    }
+  },
+  {
+    "id": "Q45",
+    "set": "original",
+    "repo": "repolens",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "citation_lines_open": true,
+        "summary_facts": false
+      },
+      "proxy_pass": false,
+      "intent": "EXPLAIN",
+      "latency_ms": 193.86
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "citation_lines_open": true,
+        "summary_facts": false
+      },
+      "proxy_pass": false,
+      "intent": "EXPLAIN",
+      "latency_ms": 189.43
+    }
+  },
+  {
+    "id": "Q46",
+    "set": "original",
+    "repo": "repolens",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "citation_lines_open": true,
+        "summary_facts": false
+      },
+      "proxy_pass": false,
+      "intent": "OVERVIEW",
+      "latency_ms": 232.58
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "citation_lines_open": true,
+        "summary_facts": false
+      },
+      "proxy_pass": false,
+      "intent": "OVERVIEW",
+      "latency_ms": 266.45
+    }
+  },
+  {
+    "id": "Q47",
+    "set": "original",
+    "repo": "repolens",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "premise_caveat": true
+      },
+      "proxy_pass": true,
+      "intent": "CONCEPT",
+      "latency_ms": 13.35
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "premise_caveat": true
+      },
+      "proxy_pass": true,
+      "intent": "CONCEPT",
+      "latency_ms": 20.63
+    }
+  },
+  {
+    "id": "Q48",
+    "set": "original",
+    "repo": "repolens",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "followup_target": true,
+        "citation_lines_open": true,
+        "summary_facts": false
+      },
+      "proxy_pass": false,
+      "intent": "CALLEES",
+      "latency_ms": 536.32
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "followup_target": true,
+        "citation_lines_open": true,
+        "summary_facts": false
+      },
+      "proxy_pass": false,
+      "intent": "CALLEES",
+      "latency_ms": 1515.91
+    }
+  },
+  {
+    "id": "E28",
+    "set": "additional",
+    "repo": "repolens",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": true,
+      "intent": "DEFINE",
+      "latency_ms": 53.03
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": true,
+      "intent": "DEFINE",
+      "latency_ms": 56.72
+    }
+  },
+  {
+    "id": "E29",
+    "set": "additional",
+    "repo": "repolens",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": true,
+      "intent": "CALLERS",
+      "latency_ms": 1090.92
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": true,
+      "intent": "CALLERS",
+      "latency_ms": 1157.9
+    }
+  },
+  {
+    "id": "E30",
+    "set": "additional",
+    "repo": "repolens",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": true,
+      "intent": "DEFINE",
+      "latency_ms": 26.27
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": true,
+      "intent": "DEFINE",
+      "latency_ms": 32.24
+    }
+  },
+  {
+    "id": "E31",
+    "set": "additional",
+    "repo": "repolens",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": true,
+      "intent": "CALLEES",
+      "latency_ms": 1485.05
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "evidence_term": true,
+        "citation_lines_open": true
+      },
+      "proxy_pass": true,
+      "intent": "CALLEES",
+      "latency_ms": 1642.74
+    }
+  },
+  {
+    "id": "E32",
+    "set": "additional",
+    "repo": "repolens",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "premise_caveat": true
+      },
+      "proxy_pass": true,
+      "intent": "CONCEPT",
+      "latency_ms": 14.86
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "premise_caveat": true
+      },
+      "proxy_pass": true,
+      "intent": "CONCEPT",
+      "latency_ms": 24.43
+    }
+  },
+  {
+    "id": "E36",
+    "set": "additional",
+    "repo": "repolens",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "citation_lines_open": true,
+        "summary_facts": false
+      },
+      "proxy_pass": false,
+      "intent": "IMPACT",
+      "latency_ms": 53.06
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "citation_lines_open": true,
+        "summary_facts": false
+      },
+      "proxy_pass": false,
+      "intent": "IMPACT",
+      "latency_ms": 53.16
+    }
+  },
+  {
+    "id": "E37",
+    "set": "additional",
+    "repo": "repolens",
+    "direct": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "citation_lines_open": true,
+        "summary_facts": false
+      },
+      "proxy_pass": false,
+      "intent": "OVERVIEW",
+      "latency_ms": 250.47
+    },
+    "asgi": {
+      "checks": {
+        "source_anchor_exists": true,
+        "intent": true,
+        "citation_lines_open": true,
+        "summary_facts": false
+      },
+      "proxy_pass": false,
+      "intent": "OVERVIEW",
+      "latency_ms": 273.56
+    }
+  }
+]

@@ -7,6 +7,7 @@ from collections import deque
 
 from repolens.graph.enums import EdgeKind, EdgeStatus, NodeKind
 from repolens.graph.ir import EdgeRecord, FileRecord, GraphIR, NodeRecord
+from repolens.resolve.bindings import FileBindings
 
 
 class SymbolTable:
@@ -14,6 +15,7 @@ class SymbolTable:
 
     def __init__(self, graph: GraphIR) -> None:
         self.graph = graph
+        self.file_bindings: dict[str, FileBindings] = {}
         self.files_by_id: dict[str, FileRecord] = {f.id: f for f in graph.files}
         self.files_by_path: dict[str, FileRecord] = {f.repo_rel_path: f for f in graph.files}
         self.nodes_by_id: dict[str, NodeRecord] = {n.id: n for n in graph.nodes}

@@ -55,10 +55,30 @@ def validate_ollama_url(base_url: str) -> str:
     if raw and "://" not in raw:
         raw = f"http://{raw}"
     parsed = urllib.parse.urlparse(raw)
-    if parsed.scheme not in ("http", "https") or not parsed.netloc:
+    if (
+        parsed.scheme not in ("http", "https")
+        or parsed.hostname not in ("localhost", "127.0.0.1", "::1")
+        or parsed.username is not None
+        or parsed.password is not None
+        or parsed.query
+        or parsed.fragment
+        or parsed.path not in ("", "/")
+    ):
         raise ValueError(f"Invalid Ollama base URL: {base_url!r}")
+    _ = parsed.port  # Reject malformed or out-of-range ports.
     return f"{parsed.scheme}://{parsed.netloc}"
 
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def _open_local_request(req: urllib.request.Request, *, timeout: float):
+    validate_ollama_url(req.full_url.rsplit("/api/", 1)[0])
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), _NoRedirect())
+    return opener.open(req, timeout=timeout)
 
 def check_ollama_health(
     *,
@@ -79,7 +99,7 @@ def check_ollama_health(
 
     req = urllib.request.Request(f"{clean_base}/api/tags", method="GET")
     try:
-        with urllib.request.urlopen(req, timeout=timeout_s) as resp:
+        with _open_local_request(req, timeout=timeout_s) as resp:
             raw = resp.read().decode("utf-8", errors="replace")
         data = json.loads(raw)
         details: list[dict[str, Any]] = []
@@ -153,7 +173,7 @@ def run_ollama_completion(
         headers={"Content-Type": "application/json"},
         method="POST",
     )
-    with urllib.request.urlopen(req, timeout=timeout_s) as resp:
+    with _open_local_request(req, timeout=timeout_s) as resp:
         data = json.loads(resp.read().decode("utf-8", errors="replace"))
     elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 1)
     eval_count = int(data.get("eval_count") or 0)
@@ -203,7 +223,7 @@ def stream_ollama_completion(
         headers={"Content-Type": "application/json"},
         method="POST",
     )
-    with urllib.request.urlopen(req, timeout=timeout_s) as resp:
+    with _open_local_request(req, timeout=timeout_s) as resp:
         for raw_line in resp:
             line = raw_line.decode("utf-8", errors="replace").strip()
             if not line:

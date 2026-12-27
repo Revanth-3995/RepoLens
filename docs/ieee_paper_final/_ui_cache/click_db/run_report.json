@@ -1,0 +1,99 @@
+{
+  "clean_parse_rate": 1.0,
+  "code_files_clean_parsed": 91,
+  "code_files_parsed": 91,
+  "code_files_seen": 91,
+  "coverage": 0.9832,
+  "coverage_all": 0.9832,
+  "coverage_code": 1.0,
+  "db_size_bytes": 17616896,
+  "diagnostics_count": 10,
+  "edge_status_counts": {
+    "ambiguous": 2876,
+    "dynamic": 39,
+    "resolved": 8142,
+    "unresolved": 3475
+  },
+  "edges_by_kind": {
+    "calls": 7160,
+    "contains": 2386,
+    "imports": 686,
+    "inherits": 147,
+    "references": 2040,
+    "tests": 2113
+  },
+  "edges_count": 14532,
+  "environment": {
+    "cpu_count": 12,
+    "grammars": {
+      "tree-sitter": "0.25.2",
+      "tree-sitter-c": "0.24.2",
+      "tree-sitter-cpp": "0.23.4",
+      "tree-sitter-go": "0.25.0",
+      "tree-sitter-java": "0.23.5",
+      "tree-sitter-javascript": "0.25.0",
+      "tree-sitter-python": "0.25.0",
+      "tree-sitter-typescript": "0.23.2"
+    },
+    "machine": "AMD64",
+    "os": "Windows",
+    "os_release": "11",
+    "platform": "win32",
+    "processor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "python_implementation": "CPython",
+    "python_version": "3.13.3",
+    "repolens_version": "0.1.0",
+    "sqlite_version": "3.49.1"
+  },
+  "files_errored": 0,
+  "files_parsed": 176,
+  "files_partial": 0,
+  "files_seen": 179,
+  "files_skipped": 3,
+  "graph_hash": "38d99c7aaf7398c89b2d35b517175c22ed2c8936c89ad73ebba72fcfd75108f4",
+  "loc": {
+    "blank": 7962,
+    "code": 31003,
+    "comment": 1518,
+    "total": 40483
+  },
+  "nodes_count": 2458,
+  "options": {
+    "cache_hits": 0,
+    "cache_misses": 91,
+    "incremental": false,
+    "jobs": 1,
+    "providers": [
+      "native"
+    ],
+    "store_docstrings": "full",
+    "store_signatures": true
+  },
+  "peak_rss_bytes": 104439808,
+  "run_id": "9c009ac2845846dc",
+  "seed": 42,
+  "snapshot_id": "d0051056d58d03b70c3a31175fa5c021",
+  "stage_peak_rss_bytes": {
+    "graph_build": 67923968,
+    "ingest": 52670464,
+    "metrics": 82907136,
+    "parse": 68898816,
+    "resolve": 86253568,
+    "store_write": 104435712
+  },
+  "started_at": "2026-12-10T19:21:33.174787+00:00",
+  "startup_ms": 0.0,
+  "throughput": {
+    "files_per_sec": 16.74,
+    "kloc_per_sec": 2.949
+  },
+  "timings_ms": {
+    "graph_build": 325.209,
+    "ingest": 225.479,
+    "metrics": 1410.897,
+    "parse": 898.045,
+    "resolve": 4330.215,
+    "store_write": 3309.737,
+    "total": 10512.979
+  }
+}

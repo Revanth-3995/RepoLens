@@ -337,7 +337,7 @@ def test_ollama_synthesize_mock(monkeypatch: pytest.MonkeyPatch) -> None:
         def read(self) -> bytes:
             return json.dumps({"response": "validate_token checks length in src/core.py:3."}).encode("utf-8")
 
-    monkeypatch.setattr("urllib.request.urlopen", lambda _req, timeout=30.0: _FakeResp())
+    monkeypatch.setattr("repolens.ask.ollama_client._open_local_request", lambda _req, timeout=30.0: _FakeResp())
     out = synthesize_evidence_answer(
         question="What does validate_token do?",
         answer_payload={"answer_summary": "Checks token length.", "results": []},
@@ -360,6 +360,10 @@ def test_public_website_studio_docs_and_github_routes(tmp_path: Path) -> None:
     assert "Your codebase has a story." in r_root.text
     assert 'id="hero-system-svg"' in r_root.text
     assert 'id="showcase"' in r_root.text
+    assert 'id="use-cases"' in r_root.text
+    assert 'id="privacy"' in r_root.text
+    assert 'id="faq"' in r_root.text
+    assert "github" not in r_root.text.lower()
     assert "repolens-csrf" in r_root.text
     assert not re.search(r"https?://", r_root.text)
 

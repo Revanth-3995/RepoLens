@@ -122,6 +122,31 @@ def route_question(
             rules_hash=rhash,
         )
 
+    impact = re.match(
+        r"(?i)^\s*(?:what\s+(?:breaks|is\s+affected)\s+if\s+(?:I|we)\s+(?:modify|change|edit)"
+        r"|(?:what\s+is\s+the\s+)?(?:change\s+)?impact\s+of(?:\s+(?:changing|modifying|editing))?)"
+        r"\s+(.+?)\s*[?!.]*\s*$",
+        q,
+    )
+    if impact:
+        return RoutedQuestion("IMPACT", "", _clean_target(impact.group(1)), "IMPACT:change", rhash)
+
+    if re.match(
+        r"(?i)^\s*(?:explain|describe|summarize)\s+(?:the\s+)?architecture\s+of\s+.+[?!.]*\s*$", q
+    ):
+        return RoutedQuestion("OVERVIEW", "architecture", "", "OVERVIEW:architecture", rhash)
+
+    ranking = re.match(
+        r"(?i)^\s*how\s+does\s+(.+?)\s+(?:rank|sort|score)\s+(?:the\s+)?"
+        r"(?:results|matches|candidates|documents|hits)\s*[?!.]*\s*$",
+        q,
+    )
+    if ranking:
+        target = _clean_target(ranking.group(1))
+        if " " in target:
+            target = "_".join(target.split())
+        return RoutedQuestion("EXPLAIN", "ranking", target, "EXPLAIN:ranking", rhash)
+
     intents_sorted = sorted(rules.get("intents", []), key=lambda x: int(x.get("priority", 999)))
     for rule in intents_sorted:
         rname = str(rule["name"])
@@ -163,9 +188,7 @@ def route_question(
             if not m:
                 continue
             gd = m.groupdict()
-            raw_t = (
-                gd.get("target") or gd.get("target1") or gd.get("target2") or ""
-            ).strip()
+            raw_t = next((v.strip() for v in gd.values() if v and v.strip()), "")
             tgt = _clean_target(raw_t, session_target=session_target)
             if rname == "OVERVIEW":
                 return RoutedQuestion(
@@ -178,7 +201,7 @@ def route_question(
             if not tgt:
                 continue
             explicit_def = rname == "DEFINE" and idx == 0
-            if rname in ("DEFINE", "EXPLAIN", "CALLERS", "CALLEES", "TESTS") and _looks_like_concept_target(
+            if rname in ("DEFINE", "EXPLAIN", "CALLERS", "CALLEES", "TESTS", "FLOW") and _looks_like_concept_target(
                 tgt, explicit_define=explicit_def
             ):
                 continue

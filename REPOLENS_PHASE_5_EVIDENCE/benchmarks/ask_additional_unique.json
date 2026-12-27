@@ -1,0 +1,534 @@
+{
+  "method": "Development evidence proxies; semantic review required. ASGI uses TestClient, not browser.",
+  "rubric_version": 2,
+  "index_info": {
+    "demo_repo": {
+      "files": 5,
+      "nodes": 26,
+      "edges": 41,
+      "index_ms": 526.06
+    },
+    "express": {
+      "files": 216,
+      "nodes": 609,
+      "edges": 14208,
+      "index_ms": 7385.74
+    },
+    "gin": {
+      "files": 130,
+      "nodes": 1885,
+      "edges": 12975,
+      "index_ms": 10312.16
+    }
+  },
+  "aggregate": {
+    "original_direct": {
+      "count": 0,
+      "proxy_pass": 0,
+      "errors": 0,
+      "checks": {},
+      "latency_ms": {
+        "median": 0,
+        "p95": 0.0
+      },
+      "failed_ids": []
+    },
+    "original_asgi": {
+      "count": 0,
+      "proxy_pass": 0,
+      "errors": 0,
+      "checks": {},
+      "latency_ms": {
+        "median": 0,
+        "p95": 0.0
+      },
+      "failed_ids": []
+    },
+    "additional_direct": {
+      "count": 8,
+      "proxy_pass": 3,
+      "errors": 0,
+      "checks": {
+        "citation_lines_open": {
+          "pass": 8,
+          "total": 8
+        },
+        "evidence_term": {
+          "pass": 7,
+          "total": 8
+        },
+        "intent": {
+          "pass": 3,
+          "total": 8
+        },
+        "source_anchor_exists": {
+          "pass": 8,
+          "total": 8
+        }
+      },
+      "latency_ms": {
+        "median": 1236.58,
+        "p95": 13189.5
+      },
+      "failed_ids": [
+        "E39",
+        "E42",
+        "E45",
+        "E43",
+        "E44"
+      ]
+    },
+    "additional_asgi": {
+      "count": 8,
+      "proxy_pass": 3,
+      "errors": 0,
+      "checks": {
+        "citation_lines_open": {
+          "pass": 8,
+          "total": 8
+        },
+        "evidence_term": {
+          "pass": 7,
+          "total": 8
+        },
+        "intent": {
+          "pass": 3,
+          "total": 8
+        },
+        "source_anchor_exists": {
+          "pass": 8,
+          "total": 8
+        }
+      },
+      "latency_ms": {
+        "median": 1374.44,
+        "p95": 14669.81
+      },
+      "failed_ids": [
+        "E39",
+        "E42",
+        "E45",
+        "E43",
+        "E44"
+      ]
+    }
+  },
+  "records": [
+    {
+      "id": "E38",
+      "set": "additional",
+      "repo": "demo_repo",
+      "question": "Where is digest_payload implemented?",
+      "source": "python/auth.py",
+      "fragment": "def digest_payload",
+      "intent": "DEFINE",
+      "term": "digest_payload",
+      "direct": {
+        "checks": {
+          "source_anchor_exists": true,
+          "intent": true,
+          "evidence_term": true,
+          "citation_lines_open": true
+        },
+        "proxy_pass": true,
+        "citations": [
+          {
+            "file": "python/auth.py",
+            "line": 23,
+            "opens": true
+          }
+        ],
+        "intent": "DEFINE",
+        "selected_symbol": "python.auth.digest_payload",
+        "disambiguation": false,
+        "summary": "`python.auth.digest_payload` is a python function (`def digest_payload(payload: str) -> str`) defined in `python/auth.py` (lines 23–25). Purpose: Compute SHA-256 hex digest of a payload string. Returns `hashlib.sha256(payload.encode('utf-8')).hexdigest()`. Called by `authorize_request`.",
+        "latency_ms": 23.01
+      },
+      "asgi": {
+        "checks": {
+          "source_anchor_exists": true,
+          "intent": true,
+          "evidence_term": true,
+          "citation_lines_open": true
+        },
+        "proxy_pass": true,
+        "citations": [
+          {
+            "file": "python/auth.py",
+            "line": 23,
+            "opens": true
+          }
+        ],
+        "intent": "DEFINE",
+        "selected_symbol": "python.auth.digest_payload",
+        "disambiguation": false,
+        "summary": "`python.auth.digest_payload` is a python function (`def digest_payload(payload: str) -> str`) defined in `python/auth.py` (lines 23–25). Purpose: Compute SHA-256 hex digest of a payload string. Returns `hashlib.sha256(payload.encode('utf-8')).hexdigest()`. Called by `authorize_request`.",
+        "latency_ms": 67.87
+      }
+    },
+    {
+      "id": "E39",
+      "set": "additional",
+      "repo": "demo_repo",
+      "question": "Which function invokes TokenVerifier.verify?",
+      "source": "python/auth.py",
+      "fragment": "verifier.verify(token)",
+      "intent": "CALLERS",
+      "term": "authorize_request",
+      "direct": {
+        "checks": {
+          "source_anchor_exists": true,
+          "intent": false,
+          "evidence_term": true,
+          "citation_lines_open": true
+        },
+        "proxy_pass": false,
+        "citations": [
+          {
+            "file": "python/auth.py",
+            "line": 15,
+            "opens": true
+          }
+        ],
+        "intent": "CONCEPT",
+        "selected_symbol": null,
+        "disambiguation": false,
+        "summary": "`verify` (`python/auth.py:15-20`) — Check whether a token matches the expected format. Its implementation evaluates guard/branch `if not token or ':' not in token` (early return `False`). Depending on control flow, it returns `head == self.prefix and len(body) >= 4`, `False`. It is used by `authorize_request` (`python/auth.py:31`, via `ok = verifier.verify(token)`) — Authorize an action after validating the caller token. Related workflow/search matches (not direct call edges): `__init__` (`python/auth.py:12`), `authorize_request` (`python/auth.py:28`), `test_authorize_request_demo` (`python/service.py:19`).",
+        "latency_ms": 605.7
+      },
+      "asgi": {
+        "checks": {
+          "source_anchor_exists": true,
+          "intent": false,
+          "evidence_term": true,
+          "citation_lines_open": true
+        },
+        "proxy_pass": false,
+        "citations": [
+          {
+            "file": "python/auth.py",
+            "line": 15,
+            "opens": true
+          }
+        ],
+        "intent": "CONCEPT",
+        "selected_symbol": null,
+        "disambiguation": false,
+        "summary": "`verify` (`python/auth.py:15-20`) — Check whether a token matches the expected format. Its implementation evaluates guard/branch `if not token or ':' not in token` (early return `False`). Depending on control flow, it returns `head == self.prefix and len(body) >= 4`, `False`. It is used by `authorize_request` (`python/auth.py:31`, via `ok = verifier.verify(token)`) — Authorize an action after validating the caller token. Related workflow/search matches (not direct call edges): `__init__` (`python/auth.py:12`), `authorize_request` (`python/auth.py:28`), `test_authorize_request_demo` (`python/service.py:19`).",
+        "latency_ms": 609.43
+      }
+    },
+    {
+      "id": "E40",
+      "set": "additional",
+      "repo": "demo_repo",
+      "question": "Which tests exercise handle_api_call?",
+      "source": "python/service.py",
+      "fragment": "def test_authorize_request_demo",
+      "intent": "TESTS",
+      "term": "test_authorize_request_demo",
+      "direct": {
+        "checks": {
+          "source_anchor_exists": true,
+          "intent": true,
+          "evidence_term": true,
+          "citation_lines_open": true
+        },
+        "proxy_pass": true,
+        "citations": [
+          {
+            "file": "python/service.py",
+            "line": 9,
+            "opens": true
+          }
+        ],
+        "intent": "TESTS",
+        "selected_symbol": "python.service.handle_api_call",
+        "disambiguation": false,
+        "summary": "1 static test link(s) reference `python.service.handle_api_call` (static links only, not runtime coverage). `test_authorize_request_demo` (python/service.py:19) — Verify valid and invalid demo tokens cleanly. Verifies `assert handle_api_call('rl:1234', 'health') != 'deny'`, `assert handle_api_call('bad', 'health') == 'deny'`.",
+        "latency_ms": 107.24
+      },
+      "asgi": {
+        "checks": {
+          "source_anchor_exists": true,
+          "intent": true,
+          "evidence_term": true,
+          "citation_lines_open": true
+        },
+        "proxy_pass": true,
+        "citations": [
+          {
+            "file": "python/service.py",
+            "line": 9,
+            "opens": true
+          }
+        ],
+        "intent": "TESTS",
+        "selected_symbol": "python.service.handle_api_call",
+        "disambiguation": false,
+        "summary": "1 static test link(s) reference `python.service.handle_api_call` (static links only, not runtime coverage). `test_authorize_request_demo` (python/service.py:19) — Verify valid and invalid demo tokens cleanly. Verifies `assert handle_api_call('rl:1234', 'health') != 'deny'`, `assert handle_api_call('bad', 'health') == 'deny'`.",
+        "latency_ms": 121.07
+      }
+    },
+    {
+      "id": "E41",
+      "set": "additional",
+      "repo": "demo_repo",
+      "question": "Where is python.auth.authorize_request implemented?",
+      "source": "python/auth.py",
+      "fragment": "def authorize_request",
+      "intent": "DEFINE",
+      "term": "authorize_request",
+      "direct": {
+        "checks": {
+          "source_anchor_exists": true,
+          "intent": true,
+          "evidence_term": true,
+          "citation_lines_open": true
+        },
+        "proxy_pass": true,
+        "citations": [
+          {
+            "file": "python/auth.py",
+            "line": 28,
+            "opens": true
+          }
+        ],
+        "intent": "DEFINE",
+        "selected_symbol": "python.auth.authorize_request",
+        "disambiguation": false,
+        "summary": "`python.auth.authorize_request` is a python function (`def authorize_request(token: str, action: str) -> dict[str, str | bool]`) defined in `python/auth.py` (lines 28–33). Purpose: Authorize an action after validating the caller token. Returns `{'authorized': ok, 'action': action, 'sig': sig[:12]}`. Called by `handle_api_call`.",
+        "latency_ms": 10.7
+      },
+      "asgi": {
+        "checks": {
+          "source_anchor_exists": true,
+          "intent": true,
+          "evidence_term": true,
+          "citation_lines_open": true
+        },
+        "proxy_pass": true,
+        "citations": [
+          {
+            "file": "python/auth.py",
+            "line": 28,
+            "opens": true
+          }
+        ],
+        "intent": "DEFINE",
+        "selected_symbol": "python.auth.authorize_request",
+        "disambiguation": false,
+        "summary": "`python.auth.authorize_request` is a python function (`def authorize_request(token: str, action: str) -> dict[str, str | bool]`) defined in `python/auth.py` (lines 28–33). Purpose: Authorize an action after validating the caller token. Returns `{'authorized': ok, 'action': action, 'sig': sig[:12]}`. Called by `handle_api_call`.",
+        "latency_ms": 21.25
+      }
+    },
+    {
+      "id": "E42",
+      "set": "additional",
+      "repo": "express",
+      "question": "Locate the definition of createApplication in lib/express.js.",
+      "source": "lib/express.js",
+      "fragment": "function createApplication",
+      "intent": "DEFINE",
+      "term": "createApplication",
+      "direct": {
+        "checks": {
+          "source_anchor_exists": true,
+          "intent": false,
+          "evidence_term": true,
+          "citation_lines_open": true
+        },
+        "proxy_pass": false,
+        "citations": [
+          {
+            "file": "lib/express.js",
+            "line": 36,
+            "opens": true
+          }
+        ],
+        "intent": "CONCEPT",
+        "selected_symbol": null,
+        "disambiguation": false,
+        "summary": "`createApplication` (`lib/express.js:36-56`) — /**  * Create an express application. To accomplish this, it coordinates calls to `app`, `app`. It returns `return app;` to the caller. No direct static callers were resolved in the call graph (may be an entry point, callback, or dynamically invoked). Related workflow/search matches (not direct call edges): `app` (`lib/express.js:37`), `logerror` (`lib/application.js:615`), `tryRender` (`lib/application.js:625`).",
+        "latency_ms": 13189.5
+      },
+      "asgi": {
+        "checks": {
+          "source_anchor_exists": true,
+          "intent": false,
+          "evidence_term": true,
+          "citation_lines_open": true
+        },
+        "proxy_pass": false,
+        "citations": [
+          {
+            "file": "lib/express.js",
+            "line": 36,
+            "opens": true
+          }
+        ],
+        "intent": "CONCEPT",
+        "selected_symbol": null,
+        "disambiguation": false,
+        "summary": "`createApplication` (`lib/express.js:36-56`) — /**  * Create an express application. To accomplish this, it coordinates calls to `app`, `app`. It returns `return app;` to the caller. No direct static callers were resolved in the call graph (may be an entry point, callback, or dynamically invoked). Related workflow/search matches (not direct call edges): `app` (`lib/express.js:37`), `logerror` (`lib/application.js:615`), `tryRender` (`lib/application.js:625`).",
+        "latency_ms": 14669.81
+      }
+    },
+    {
+      "id": "E45",
+      "set": "additional",
+      "repo": "express",
+      "question": "Explain the request handler created by createApplication.",
+      "source": "lib/express.js",
+      "fragment": "app.handle(req, res, next)",
+      "intent": "EXPLAIN",
+      "term": "createApplication",
+      "direct": {
+        "checks": {
+          "source_anchor_exists": true,
+          "intent": false,
+          "evidence_term": true,
+          "citation_lines_open": true
+        },
+        "proxy_pass": false,
+        "citations": [
+          {
+            "file": "lib/express.js",
+            "line": 36,
+            "opens": true
+          }
+        ],
+        "intent": "CONCEPT",
+        "selected_symbol": null,
+        "disambiguation": false,
+        "summary": "`createApplication` (`lib/express.js:36-56`) — /**  * Create an express application. To accomplish this, it coordinates calls to `app`, `app`. It returns `return app;` to the caller. No direct static callers were resolved in the call graph (may be an entry point, callback, or dynamically invoked). Related workflow/search matches (not direct call edges): `app` (`lib/express.js:37`), `defineGetter` (`lib/request.js:521`), `logerror` (`lib/application.js:615`).",
+        "latency_ms": 8865.67
+      },
+      "asgi": {
+        "checks": {
+          "source_anchor_exists": true,
+          "intent": false,
+          "evidence_term": true,
+          "citation_lines_open": true
+        },
+        "proxy_pass": false,
+        "citations": [
+          {
+            "file": "lib/express.js",
+            "line": 36,
+            "opens": true
+          }
+        ],
+        "intent": "CONCEPT",
+        "selected_symbol": null,
+        "disambiguation": false,
+        "summary": "`createApplication` (`lib/express.js:36-56`) — /**  * Create an express application. To accomplish this, it coordinates calls to `app`, `app`. It returns `return app;` to the caller. No direct static callers were resolved in the call graph (may be an entry point, callback, or dynamically invoked). Related workflow/search matches (not direct call edges): `app` (`lib/express.js:37`), `defineGetter` (`lib/request.js:521`), `logerror` (`lib/application.js:615`).",
+        "latency_ms": 9476.49
+      }
+    },
+    {
+      "id": "E43",
+      "set": "additional",
+      "repo": "gin",
+      "question": "Who invokes gin.New?",
+      "source": "gin.go",
+      "fragment": "engine := New(",
+      "intent": "CALLERS",
+      "term": "Default",
+      "direct": {
+        "checks": {
+          "source_anchor_exists": true,
+          "intent": false,
+          "evidence_term": false,
+          "citation_lines_open": true
+        },
+        "proxy_pass": false,
+        "citations": [
+          {
+            "file": "routes_test.go",
+            "line": 92,
+            "opens": true
+          }
+        ],
+        "intent": "CONCEPT",
+        "selected_symbol": null,
+        "disambiguation": false,
+        "summary": "`TestRouteQuery` (`routes_test.go:92-111`) — // TestRouteQuery tests that a QUERY route is invoked and can read the request // body, which is the whole point of the method (RFC 10008). To accomplish this, it coordinates calls to `Set`, `ShouldBindJSON`, `New`. Related workflow/search matches (not direct call edges): `TestMappingUsingTextUnmarshalerWhenBindUnmarshalerAlsoDefined` (`binding/form_mapping_test.go:1054`), `ShouldBindJSON` (`context.go:889`), `Set` (`context.go:285`).",
+        "latency_ms": 2417.81
+      },
+      "asgi": {
+        "checks": {
+          "source_anchor_exists": true,
+          "intent": false,
+          "evidence_term": false,
+          "citation_lines_open": true
+        },
+        "proxy_pass": false,
+        "citations": [
+          {
+            "file": "routes_test.go",
+            "line": 92,
+            "opens": true
+          }
+        ],
+        "intent": "CONCEPT",
+        "selected_symbol": null,
+        "disambiguation": false,
+        "summary": "`TestRouteQuery` (`routes_test.go:92-111`) — // TestRouteQuery tests that a QUERY route is invoked and can read the request // body, which is the whole point of the method (RFC 10008). To accomplish this, it coordinates calls to `Set`, `ShouldBindJSON`, `New`. Related workflow/search matches (not direct call edges): `TestMappingUsingTextUnmarshalerWhenBindUnmarshalerAlsoDefined` (`binding/form_mapping_test.go:1054`), `ShouldBindJSON` (`context.go:889`), `Set` (`context.go:285`).",
+        "latency_ms": 7108.31
+      }
+    },
+    {
+      "id": "E44",
+      "set": "additional",
+      "repo": "gin",
+      "question": "Where is Engine.RunQUIC defined?",
+      "source": "gin.go",
+      "fragment": "func (engine *Engine) RunQUIC(",
+      "intent": "DEFINE",
+      "term": "RunQUIC",
+      "direct": {
+        "checks": {
+          "source_anchor_exists": true,
+          "intent": false,
+          "evidence_term": true,
+          "citation_lines_open": true
+        },
+        "proxy_pass": false,
+        "citations": [
+          {
+            "file": "gin.go",
+            "line": 658,
+            "opens": true
+          }
+        ],
+        "intent": "CONCEPT",
+        "selected_symbol": null,
+        "disambiguation": false,
+        "summary": "`RunQUIC` (`gin.go:658-669`) — // RunQUIC attaches the router to a http.Server and starts listening and serving QUIC requests. // It is a shortcut for http3.ListenAndServeQUIC(addr, certFile, keyFile, router). To accomplish this, it coordinates calls to `debugPrint`, `debugPrintError`, `debugPrint`, `isUnsafeTrustedProxies`. It returns `return` to the caller. It is used by `TestRunQUIC` (`gin_integration_test.go:295`, via `require.Error(t, router.RunQUIC(\":8443\", \"./testdata/certificate/cert.pem\", \"./testdata/certificate/key.pem\"))`). Related workflow/search matches (not direct call edges): `TestRunQUIC` (`gin_integration_test.go:283`), `ClientIP` (`context.go:997`), `RunFd` (`gin.go:635`).",
+        "latency_ms": 1867.45
+      },
+      "asgi": {
+        "checks": {
+          "source_anchor_exists": true,
+          "intent": false,
+          "evidence_term": true,
+          "citation_lines_open": true
+        },
+        "proxy_pass": false,
+        "citations": [
+          {
+            "file": "gin.go",
+            "line": 658,
+            "opens": true
+          }
+        ],
+        "intent": "CONCEPT",
+        "selected_symbol": null,
+        "disambiguation": false,
+        "summary": "`RunQUIC` (`gin.go:658-669`) — // RunQUIC attaches the router to a http.Server and starts listening and serving QUIC requests. // It is a shortcut for http3.ListenAndServeQUIC(addr, certFile, keyFile, router). To accomplish this, it coordinates calls to `debugPrint`, `debugPrintError`, `debugPrint`, `isUnsafeTrustedProxies`. It returns `return` to the caller. It is used by `TestRunQUIC` (`gin_integration_test.go:295`, via `require.Error(t, router.RunQUIC(\":8443\", \"./testdata/certificate/cert.pem\", \"./testdata/certificate/key.pem\"))`). Related workflow/search matches (not direct call edges): `TestRunQUIC` (`gin_integration_test.go:283`), `ClientIP` (`context.go:997`), `RunFd` (`gin.go:635`).",
+        "latency_ms": 2139.45
+      }
+    }
+  ]
+}

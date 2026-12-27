@@ -96,6 +96,8 @@ class NativeResolutionProvider(ResolutionProvider):
             raw_bytes_by_file[f.id] = raw_bytes
             bindings_by_file[f.id] = extract_file_bindings(f, raw_bytes, syms_by_file.get(f.id, []))
 
+        table.file_bindings = bindings_by_file
+
         # Build resolved import edges lookup: (src_file_id, raw_specifier) -> target_file_id
         # For Go, also track multi-file package directories for AMBIGUOUS package imports.
         resolved_imports_by_file: dict[str, dict[str, str]] = {}
@@ -312,6 +314,26 @@ class NativeResolutionProvider(ResolutionProvider):
                 rank_info={},
                 confidence=Confidence.MEDIUM,
             )
+
+        # Bundled and script-style Python modules may use sibling imports.
+        # Only resolve an exact sibling path, never a global basename match.
+        if lang == "python" and spec and edge.call_site and not spec.startswith("."):
+            src_file = table.files_by_id.get(edge.call_site.file_id)
+            if src_file is not None:
+                sibling = posixpath.normpath(posixpath.join(
+                    posixpath.dirname(src_file.repo_rel_path), spec.replace(".", "/")
+                ))
+                for candidate in (sibling + ".py", sibling + "/__init__.py"):
+                    mod = _module_for_path(candidate, table)
+                    if mod is not None:
+                        return EdgeResolutionRecord(
+                            snapshot_id=snapshot_id, edge_id=edge.id, provider=self.name,
+                            dst=mod.id, status=EdgeStatus.RESOLVED,
+                            method=ResolutionMethod.IMPORT_BINDING.value, reason=None,
+                            candidate_count=1, candidates=(mod.id,),
+                            rank_info={"via": "python_sibling_module"},
+                            confidence=Confidence.MEDIUM,
+                        )
 
         # External or stdlib classification (D6)
         reason = (
@@ -1716,12 +1738,25 @@ def _follow_reexport(
     table: SymbolTable,
     resolved_imports_by_file: dict[str, dict[str, str]],
 ) -> list[NodeRecord]:
-    # Placeholder for 1-hop re-export lookup via resolved imports in target file
-    _ = symbol_name
-    _ = file_id
-    _ = table
-    _ = resolved_imports_by_file
-    return []
+    """Resolve explicit Python package re-exports one hop without guessing names."""
+    frec = table.files_by_id.get(file_id)
+    if frec is None or frec.language != "python" or not frec.repo_rel_path.endswith("__init__.py"):
+        return []
+    bindings = table.file_bindings.get(file_id)
+    if bindings is None:
+        return []
+    hits: dict[str, NodeRecord] = {}
+    for binding in bindings.import_bindings:
+        if binding.local_name != symbol_name:
+            continue
+        target_id = resolved_imports_by_file.get(file_id, {}).get(binding.module_specifier)
+        module = table.module_by_file_id.get(target_id or "")
+        if module is None:
+            continue
+        name = binding.imported_symbol or symbol_name
+        for node in table.top_level_by_module_id.get(module.id, {}).get(name, []):
+            hits[node.id] = node
+    return list(hits.values())
 
 
 def _filter_by_arity(nodes: list[NodeRecord], arity: int | None) -> list[NodeRecord]:

@@ -1,0 +1,11 @@
+{
+  "index_build_seconds": 3.449,
+  "search_seconds": 0.002,
+  "search_candidates": 2,
+  "graph_seconds": 0.137,
+  "graph_documents": 2400,
+  "layers_seconds": 0.065,
+  "layers": 4,
+  "findings_seconds": 5.454,
+  "findings": 2151
+}

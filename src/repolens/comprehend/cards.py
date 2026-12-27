@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import statistics
 from collections import Counter
-from pathlib import Path
 from typing import Any
 
 from repolens.adapters.ts_utils import make_parser
+from repolens.comprehend.source import source_lines
 from repolens.evidence.paths import node_display_label
 from repolens.graph.enums import EdgeKind, EdgeStatus, NodeKind, ParseStatus
 from repolens.graph.ir import (
@@ -18,6 +18,7 @@ from repolens.graph.ir import (
     GraphIR,
     NodeRecord,
 )
+from repolens.knowledge_roles import declared_entries, file_scope
 from repolens.metrics.complexity import load_decision_point_rules
 from repolens.retrieve.systems import _run_power_ppr
 
@@ -28,16 +29,6 @@ def _res_map(graph: GraphIR) -> dict[str, EdgeResolutionRecord]:
 
 def _metrics_map(graph: GraphIR) -> dict[str, FunctionMetricsRecord]:
     return {m.node_id: m for m in graph.function_metrics}
-
-
-def _read_lines_from_disk(graph: GraphIR, rel_path: str) -> list[str] | None:
-    root = graph.snapshot.root_path
-    if not root or not rel_path:
-        return None
-    fp = Path(root) if graph.snapshot.input_kind == "single_file" else Path(root) / Path(rel_path)
-    if not fp.is_file():
-        return None
-    return fp.read_text(encoding="utf-8", errors="replace").splitlines()
 
 
 def _tarjan_scc(nodes: list[str], adj: dict[str, set[str]]) -> list[list[str]]:
@@ -193,7 +184,7 @@ def build_line_card(graph: GraphIR, *, target: str) -> dict[str, Any]:
     files_by_id = {f.id: f for f in graph.files}
     resolutions = _res_map(graph)
 
-    disk_lines = _read_lines_from_disk(graph, frec.repo_rel_path)
+    disk_lines = source_lines(graph, frec.repo_rel_path)
     line_text = (
         disk_lines[line_no - 1]
         if (disk_lines is not None and 1 <= line_no <= len(disk_lines))
@@ -731,19 +722,34 @@ def build_project_card(graph: GraphIR) -> dict[str, Any]:
             "cyclomatic": metrics[nid].cyclomatic if nid in metrics else None,
         }
         for nid in sorted(
-            all_fn_ids, key=lambda x: (-pr_scores.get(x, 0.0), nodes_by_id[x].qualified_name)
+            all_fn_ids, key=lambda x: (
+                file_scope(files_by_id[nodes_by_id[x].file_id or ""].repo_rel_path, nodes_by_id[x].is_test) != "production"
+                if nodes_by_id[x].file_id in files_by_id else True,
+                -pr_scores.get(x, 0.0), nodes_by_id[x].qualified_name
+            )
         )[:10]
     ]
 
+    declarations = declared_entries(graph.snapshot.root_path, graph.snapshot.graph_hash)
+    def entry_rank(n: NodeRecord) -> tuple[int, str]:
+        f = files_by_id.get(n.file_id or "")
+        declaration = declarations.get(f.repo_rel_path) if f else None
+        return (0 if declaration and (not declaration[0] or declaration[0] == n.name) else 1,
+                n.qualified_name)
+
     entry_points = sorted(
         (
-            n
-            for n in graph.nodes
-            if n.kind == NodeKind.FUNCTION
-            and not n.is_test
-            and n.name in ("main", "__main__", "cli", "app", "serve", "Serve", "run")
+            n for n in graph.nodes
+            if n.kind == NodeKind.FUNCTION and not n.is_test
+            and (candidate_file := files_by_id.get(n.file_id or "")) is not None
+            and file_scope(candidate_file.repo_rel_path, candidate_file.is_test) == "production"
+            and (
+                (candidate_file.repo_rel_path in declarations and
+                 (not declarations[candidate_file.repo_rel_path][0] or declarations[candidate_file.repo_rel_path][0] == n.name))
+                or n.name in ("main", "__main__", "Serve")
+            )
         ),
-        key=lambda n: n.qualified_name,
+        key=entry_rank,
     )[:15]
 
     ccn_vals = [m.cyclomatic for m in graph.function_metrics]
@@ -804,6 +810,7 @@ def build_project_card(graph: GraphIR) -> dict[str, Any]:
                 "qualified_name": n.qualified_name,
                 "file": files_by_id[n.file_id].repo_rel_path if (n.file_id in files_by_id) else "",
                 "line": n.start_line,
+                "evidence": declarations.get(files_by_id[n.file_id or ""].repo_rel_path, ("", "Entry-point naming heuristic"))[1],
             }
             for n in entry_points
         ],

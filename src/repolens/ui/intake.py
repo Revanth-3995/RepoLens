@@ -527,12 +527,30 @@ def scan_local_path(
 def pick_local_folder(*, timeout_seconds: int = 60) -> dict[str, Any]:
     """Open OS-native folder dialog cleanly in a separate subprocess with timeout."""
     script = (
+        "import sys\n"
         "import tkinter as tk\n"
         "from tkinter import filedialog\n"
+        "if sys.platform == 'win32':\n"
+        "    try:\n"
+        "        import ctypes\n"
+        "        ctypes.windll.user32.AllowSetForegroundWindow(-1)\n"
+        "    except Exception:\n"
+        "        pass\n"
         "root = tk.Tk()\n"
         "root.withdraw()\n"
         "root.attributes('-topmost', True)\n"
-        "p = filedialog.askdirectory(title='Select folder to open in RepoLens')\n"
+        "root.update()\n"
+        "root.lift()\n"
+        "try:\n"
+        "    root.focus_force()\n"
+        "except Exception:\n"
+        "    pass\n"
+        "p = filedialog.askdirectory(\n"
+        "    parent=root,\n"
+        "    title='Select folder to open in RepoLens',\n"
+        "    mustexist=True,\n"
+        ")\n"
+        "root.destroy()\n"
         "print(p or '')\n"
     )
     try:
@@ -735,6 +753,63 @@ class GitHubClient:
                 status_code=502,
             ) from exc
 
+    def exchange_oauth_code(
+        self,
+        *,
+        client_id: str,
+        client_secret: str,
+        code: str,
+        redirect_uri: str,
+    ) -> str:
+        """Exchange a GitHub OAuth authorization code for an access token."""
+        self.redactor.register(client_secret)
+        payload = urllib.parse.urlencode(
+            {
+                "client_id": client_id,
+                "client_secret": client_secret,
+                "code": code,
+                "redirect_uri": redirect_uri,
+            }
+        ).encode("utf-8")
+        req = urllib.request.Request(
+            f"{self.web_base}/login/oauth/access_token",
+            data=payload,
+            method="POST",
+            headers={
+                "Accept": "application/json",
+                "Content-Type": "application/x-www-form-urlencoded",
+                "User-Agent": "RepoLens-UI/1.0",
+            },
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                raw = resp.read().decode("utf-8", errors="replace")
+                data = json.loads(raw) if raw else {}
+        except urllib.error.URLError as exc:
+            raise IntakeError(
+                "GITHUB_NETWORK_UNREACHABLE",
+                "Network unreachable while completing GitHub OAuth sign-in.",
+                status_code=503,
+            ) from exc
+        except (OSError, json.JSONDecodeError) as exc:
+            raise IntakeError(
+                "GITHUB_OAUTH_FAILED",
+                self.redactor.redact(f"GitHub OAuth token exchange failed: {exc}"),
+                status_code=502,
+            ) from exc
+        if not isinstance(data, dict) or data.get("error"):
+            err_msg = str(
+                (data or {}).get("error_description")
+                or (data or {}).get("error")
+                or "GitHub OAuth authorization failed."
+            )
+            raise IntakeError("GITHUB_OAUTH_FAILED", self.redactor.redact(err_msg), status_code=401)
+        tok = str(data.get("access_token", "")).strip()
+        if not tok:
+            raise IntakeError("GITHUB_OAUTH_FAILED", "GitHub OAuth did not return an access token.", status_code=401)
+        self.redactor.register(tok)
+        return tok
+
     def verify_token(self, token: str) -> dict[str, Any]:
         data, _ = self._api_request("/user", token=token)
         login = str(data.get("login", ""))
@@ -742,8 +817,17 @@ class GitHubClient:
             raise IntakeError("GITHUB_BAD_TOKEN", "Could not verify GitHub user for token.", status_code=401)
         return {"login": login, "name": data.get("name") or login}
 
-    def list_user_repos(self, token: str, *, query: str = "", page: int = 1, per_page: int = 50) -> dict[str, Any]:
+    def list_user_repos(
+        self,
+        token: str,
+        *,
+        query: str = "",
+        visibility: str = "all",
+        page: int = 1,
+        per_page: int = 50,
+    ) -> dict[str, Any]:
         q_clean = query.strip().lower()
+        vis_clean = visibility.strip().lower()
         per_p = max(1, min(100, int(per_page)))
         pg = max(1, int(page))
         path = (
@@ -751,24 +835,32 @@ class GitHubClient:
             f"&sort=updated&per_page={per_p}&page={pg}"
         )
         data, _ = self._api_request(path, token=token)
+        raw_list = data if isinstance(data, list) else []
         repos: list[dict[str, Any]] = []
-        for item in data if isinstance(data, list) else []:
+        for item in raw_list:
+            is_priv = bool(item.get("private", False))
+            if vis_clean == "public" and is_priv:
+                continue
+            if vis_clean == "private" and not is_priv:
+                continue
             full_name = str(item.get("full_name", ""))
-            if q_clean and q_clean not in full_name.lower() and q_clean not in str(item.get("description") or "").lower():
+            desc = str(item.get("description") or "")
+            if q_clean and q_clean not in full_name.lower() and q_clean not in desc.lower():
                 continue
             repos.append(
                 {
                     "full_name": full_name,
                     "owner": str((item.get("owner") or {}).get("login", "")),
                     "name": str(item.get("name", "")),
-                    "private": bool(item.get("private", False)),
+                    "description": desc,
+                    "private": is_priv,
                     "default_branch": str(item.get("default_branch", "main")),
                     "size_kb": int(item.get("size", 0)),
                     "updated_at": str(item.get("updated_at", "")),
                     "language": item.get("language"),
                 }
             )
-        return {"page": pg, "per_page": per_p, "repos": repos}
+        return {"page": pg, "per_page": per_p, "has_more": len(raw_list) >= per_p, "repos": repos}
 
     def inspect_repo_refs(
         self,

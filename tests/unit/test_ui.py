@@ -223,3 +223,57 @@ def test_ui_search_latency_budget_on_click() -> None:
     lat_ms.sort()
     p95 = lat_ms[int(0.95 * (len(lat_ms) - 1))]
     assert p95 <= 300.0
+
+
+def test_source_endpoint_full_file_and_line_range_modes(tmp_path: Path) -> None:
+    src = tmp_path / "full_src_repo"
+    src.mkdir()
+    big_lines = [f"def fn_{i}():\n    return {i}" for i in range(1, 326)]  # 650 lines total
+    (src / "big.py").write_text("\n".join(big_lines) + "\n", encoding="utf-8")
+    (src / "other.py").write_text("VALUE = 42\n", encoding="utf-8")
+    (src / "empty.py").write_text("", encoding="utf-8")
+
+    db_dir = tmp_path / "db"
+    res = index_codebase(IndexConfig(target_path=src, out_dir=db_dir, providers=("native",)))
+    app = create_ui_app(db_path=res.db_path, source_path=src, out_dir=db_dir)
+    client = _SyncASGITestClient(app)
+
+    # Mode B: full=1 returns complete 650-line file starting at line 1
+    full_r = client.get("/api/source", params={"file": "big.py", "full": "1"})
+    assert full_r.status_code == 200
+    fdata = full_r.json()
+    assert fdata["full"] is True
+    assert fdata["start_line"] == 1
+    assert fdata["total_lines"] == 650
+    assert fdata["end_line"] == 650
+    assert len(fdata["lines"]) == 650
+    assert fdata["lines"][0]["line"] == 1
+    assert fdata["lines"][-1]["line"] == 650
+
+    # Mode A: line-range mode preserved unchanged
+    range_r = client.get("/api/source", params={"file": "big.py", "start_line": 300, "end_line": 320})
+    assert range_r.status_code == 200
+    rdata = range_r.json()
+    assert rdata["full"] is False
+    assert rdata["start_line"] == 300
+    assert rdata["end_line"] == 320
+    assert len(rdata["lines"]) == 21
+
+    # Switch to another file and empty file cleanly
+    other_r = client.get("/api/source", params={"file": "other.py", "full": "1"})
+    assert other_r.status_code == 200
+    assert other_r.json()["lines"] == [{"line": 1, "text": "VALUE = 42"}]
+
+    empty_r = client.get("/api/source", params={"file": "empty.py", "full": "1"})
+    assert empty_r.status_code == 200
+    assert empty_r.json()["lines"] == []
+
+    # Invalid / missing paths handled safely
+    assert client.get("/api/source", params={"file": "missing.py", "full": "1"}).status_code == 404
+    assert client.get("/api/source", params={"file": "../secret.py", "full": "1"}).status_code == 403
+
+    # Verify static UI supports full-file linkification without innerHTML
+    app_js = (Path(__file__).resolve().parents[2] / "src" / "repolens" / "ui" / "static" / "app.js").read_text(encoding="utf-8")
+    assert "resolveKnownRepoFile" in app_js
+    assert "full=1" in app_js
+    assert "innerHTML" not in app_js

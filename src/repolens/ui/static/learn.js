@@ -74,6 +74,7 @@
   let cachedTreeFiles = [];
   let cachedTreeProject = "";
   let pendingReadFile = "";
+  let pendingFileLesson = false;
 
   async function ensureReadSelectors(forcedFile = "") {
     const pid = await ensureProject();
@@ -413,7 +414,7 @@
       for (const f of byDir[d].slice(0, 20)) {
         const li = make("li");
         const fb = make("button", { cls: "btn-link", type: "button", text: f });
-        fb.addEventListener("click", () => window.RepoLensApp?.openSource(f, 1, 140));
+        fb.addEventListener("click", () => window.RepoLensApp?.openSource(f, null, null));
         li.appendChild(fb);
         ul.appendChild(li);
       }
@@ -517,7 +518,7 @@
           const tr = make("tr");
           const pTd = make("td");
           const pb = make("button", { cls: "btn-link", type: "button", text: a.path });
-          pb.addEventListener("click", () => window.RepoLensApp?.openSource(a.path, 1, 140));
+          pb.addEventListener("click", () => window.RepoLensApp?.openSource(a.path, null, null));
           pTd.appendChild(pb);
           tr.appendChild(pTd);
           tr.appendChild(make("td", { text: a.category }));
@@ -537,7 +538,25 @@
   // IMPROVE TAB (Accurate Checklist Counts, Search, Noise Exclusion, Paging)
   // -------------------------------------------------------------------------
   let lastFindingsReport = null;
-  let improveShowLimit = 40;
+  let improveShowLimit = 25;
+  let findingsOffset = 0;
+  let findingsRequest = 0;
+  async function exportFindings() {
+    const pid = await ensureProject();
+    if (!pid) return [];
+    const cat = el("improve-cat-filter")?.value || "";
+    const sev = el("improve-sev-filter")?.value || "";
+    const scope = el("chk-improve-excl-noise")?.checked === false ? "all" : "production";
+    const q = (el("improve-search-filter")?.value || "").trim();
+    const findings = [];
+    for (let offset = 0; ; offset += 250) {
+      const params = new URLSearchParams({ category: cat, severity: sev, scope, q, exclude_noise: String(scope === "production"), limit: "250", offset: String(offset) });
+      const page = await api(`/api/v1/projects/${encodeURIComponent(pid)}/learn/findings?${params}`);
+      findings.push(...(page.findings || []));
+      if (!page.pagination?.has_more) break;
+    }
+    return findings;
+  }
 
   function renderImproveFilteredFindings(pid) {
     const listBox = el("improve-findings");
@@ -546,6 +565,7 @@
     const q = (el("improve-search-filter")?.value || "").trim().toLowerCase();
     const findings = (lastFindingsReport.findings || []).filter(
       (f) =>
+        Boolean(lastFindingsReport.pagination) ||
         !q ||
         String(f.rule_id || "").toLowerCase().includes(q) ||
         String(f.title || "").toLowerCase().includes(q) ||
@@ -613,7 +633,18 @@
       listBox.appendChild(card);
     }
 
-    if (findings.length > improveShowLimit) {
+    const pagination = lastFindingsReport.pagination;
+    if (pagination) {
+      const controls = make("div", { cls: "btn-row" });
+      const previous = make("button", { cls: "btn-secondary", type: "button", text: "Previous" });
+      previous.disabled = findingsOffset === 0;
+      previous.addEventListener("click", () => loadImproveFindings(Math.max(0, findingsOffset - improveShowLimit)));
+      const next = make("button", { cls: "btn-secondary", type: "button", text: "Next" });
+      next.disabled = !pagination.has_more;
+      next.addEventListener("click", () => loadImproveFindings(findingsOffset + improveShowLimit));
+      controls.append(previous, make("span", { cls: "small-note", text: `Showing ${findingsOffset + 1}–${findingsOffset + findings.length} of ${pagination.total}` }), next);
+      listBox.appendChild(controls);
+    } else if (findings.length > improveShowLimit) {
       const more = make("button", {
         cls: "btn-secondary",
         type: "button",
@@ -627,10 +658,12 @@
     }
   }
 
-  async function loadImproveFindings() {
+  async function loadImproveFindings(offset = 0) {
     const pid = await ensureProject();
     if (!pid) return;
-    improveShowLimit = 40;
+    const request = ++findingsRequest;
+    findingsOffset = offset;
+    improveShowLimit = 25;
     const sum = el("improve-summary");
     const chkBox = el("improve-checklist");
     const listBox = el("improve-findings");
@@ -643,8 +676,9 @@
     const sev = el("improve-sev-filter")?.value || "";
     const excl = el("chk-improve-excl-noise")?.checked !== false;
     const data = await api(
-      `/api/v1/projects/${encodeURIComponent(pid)}/learn/findings?category=${encodeURIComponent(cat)}&severity=${encodeURIComponent(sev)}&exclude_noise=${excl ? "true" : "false"}`
+      `/api/v1/projects/${encodeURIComponent(pid)}/learn/findings?category=${encodeURIComponent(cat)}&severity=${encodeURIComponent(sev)}&exclude_noise=${excl ? "true" : "false"}&scope=${excl ? "production" : "all"}&limit=25&offset=${offset}&q=${encodeURIComponent((el("improve-search-filter")?.value || "").trim())}`
     );
+    if (request !== findingsRequest || window.RepoLensApp?.getProjectId() !== pid) return;
     lastFindingsReport = data;
 
     clear(sum);
@@ -716,7 +750,7 @@
         const tr = make("tr");
         const fTd = make("td");
         const fb = make("button", { cls: "btn-link", type: "button", text: ff.file });
-        fb.addEventListener("click", () => window.RepoLensApp?.openSource(ff.file, 1, 140));
+        fb.addEventListener("click", () => window.RepoLensApp?.openSource(ff.file, null, null));
         fTd.appendChild(fb);
         tr.appendChild(fTd);
         const rTd = make("td");
@@ -986,8 +1020,10 @@
     const data = await api(`/api/v1/projects/${encodeURIComponent(pid)}/learn/glossary`);
     const card = make("div", { cls: "learn-card" });
     card.appendChild(make("h4", { text: "Software Engineering Glossary" }));
-    for (const item of (data.terms || data.glossary || []).slice(0, 40)) {
-      card.appendChild(make("p", { text: `${item.term}: ${item.definition}` }));
+    const rawTerms = data.terms || data.glossary || [];
+    const terms = Array.isArray(rawTerms) ? rawTerms : Object.values(rawTerms);
+    for (const item of terms) {
+      card.appendChild(make("p", { text: `${item.term}: ${item.definition || item.meaning || ""}` }));
     }
     box.appendChild(card);
   }
@@ -1041,7 +1077,7 @@
         for (const pr of prompts) {
           const det = make("details", { cls: "sub-box" });
           det.appendChild(make("summary", { text: pr.title || pr.prompt || pr.id }));
-          if (pr.description) det.appendChild(make("p", { text: pr.description }));
+        det.appendChild(make("p", { text: pr.description || pr.prompt || pr.question || "Review this design in the context of the repository." }));
           pc.appendChild(det);
         }
         out.appendChild(pc);
@@ -1058,7 +1094,12 @@
         const det = make("details", { cls: "sub-box" });
         det.appendChild(make("summary", { text: `${cn.title || cn.slug} (${cn.category || "concept"})` }));
         if (cn.summary) det.appendChild(make("p", { text: cn.summary }));
-        if (cn.body) det.appendChild(make("pre", { cls: "code-pre", text: cn.body.slice(0, 1200) }));
+        const body = cn.body_markdown || cn.body;
+        if (body) {
+          const content = make("div", { cls: "md-doc-body" });
+          window.RepoLensApp?.renderMarkdownToElement(content, body);
+          det.appendChild(content);
+        }
         cc.appendChild(det);
       }
       out.appendChild(cc);
@@ -1087,7 +1128,11 @@
 
   function handleTabLoad(t) {
     if (t === "learn") loadLearnOverview().catch((e) => showTabError("learn-guided-path", e));
-    if (t === "read") loadReadLines().catch((e) => showTabError("read-output", e));
+    if (t === "read") {
+      const lesson = pendingFileLesson;
+      pendingFileLesson = false;
+      loadReadLines().then(() => lesson ? loadFileLesson() : null).catch((e) => showTabError("read-output", e));
+    }
     if (t === "arch") loadArchitecture().catch((e) => showTabError("arch-summary", e));
     if (t === "improve") loadImproveFindings().catch((e) => showTabError("improve-findings", e));
     if (t === "impact") loadImpactFragile().catch((e) => showTabError("impact-fragile-out", e));
@@ -1097,6 +1142,12 @@
   }
 
   window.addEventListener("DOMContentLoaded", () => {
+    document.addEventListener("repolens:source-lesson", (ev) => {
+      pendingReadFile = ev.detail.file;
+      pendingFileLesson = true;
+      if (el("read-start-line")) el("read-start-line").value = "1";
+      if (el("read-end-line")) el("read-end-line").value = "40";
+    });
     document.addEventListener("repolens:tab-activated", (ev) => {
       if (ev.detail && ev.detail.tab) handleTabLoad(ev.detail.tab);
     });
@@ -1133,6 +1184,7 @@
     el("btn-learn-reset")?.addEventListener("click", async () => {
       const pid = await ensureProject();
       if (!pid) return;
+      if (!window.confirm("Reset learning progress for this repository? This cannot be undone.")) return;
       await api(`/api/v1/projects/${encodeURIComponent(pid)}/learn/progress/reset`, { method: "POST" });
       await loadLearnOverview();
     });
@@ -1160,18 +1212,19 @@
     el("improve-cat-filter")?.addEventListener("change", () => loadImproveFindings().catch((e) => showTabError("improve-findings", e)));
     el("improve-sev-filter")?.addEventListener("change", () => loadImproveFindings().catch((e) => showTabError("improve-findings", e)));
     el("chk-improve-excl-noise")?.addEventListener("change", () => loadImproveFindings().catch((e) => showTabError("improve-findings", e)));
-    el("improve-search-filter")?.addEventListener("input", async () => {
-      const pid = await ensureProject();
-      if (pid && lastFindingsReport) renderImproveFilteredFindings(pid);
+    let findingsSearchTimer;
+    el("improve-search-filter")?.addEventListener("input", () => {
+      clearTimeout(findingsSearchTimer);
+      findingsSearchTimer = setTimeout(() => loadImproveFindings().catch((e) => showTabError("improve-findings", e)), 250);
     });
-    el("btn-improve-sarif")?.addEventListener("click", () => {
-      if (!lastFindingsReport) return;
+    el("btn-improve-sarif")?.addEventListener("click", async () => {
+      const findings = await exportFindings();
       const sarif = {
         version: "2.1.0",
         runs: [
           {
             tool: { driver: { name: "RepoLens" } },
-            results: (lastFindingsReport.findings || []).map((f) => ({
+            results: findings.map((f) => ({
               ruleId: f.rule_id,
               level: f.severity === "critical" || f.severity === "major" ? "error" : "warning",
               message: { text: f.detail },
@@ -1183,10 +1236,10 @@
       downloadFile("repolens-findings.sarif.json", JSON.stringify(sarif, null, 2), "application/json");
       toast("Downloaded SARIF findings");
     });
-    el("btn-improve-md")?.addEventListener("click", () => {
-      if (!lastFindingsReport) return;
+    el("btn-improve-md")?.addEventListener("click", async () => {
+      const findings = await exportFindings();
       const lines = ["# RepoLens Static Findings", ""];
-      for (const f of lastFindingsReport.findings || []) {
+      for (const f of findings) {
         lines.push(`- **[${f.severity}] ${f.rule_id}** (${f.file}:${f.start_line}): ${f.detail}`);
       }
       downloadFile("repolens-findings.md", lines.join("\n"), "text/markdown");
