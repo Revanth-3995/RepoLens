@@ -1,0 +1,133 @@
+version: "1.0.0"
+status: draft-needs-review
+reviewed_by: []
+rules:
+  - id: STR-001
+    title: "Long function body"
+    category: structure
+    severity: minor
+    confidence: high
+    languages: [python, javascript, typescript, java, go, c, cpp]
+    detector: { kind: metric_gt, metric: loc_code, threshold: 60 }
+    why_it_matters: "Functions over 60 code lines mix multiple responsibilities and are harder to trace and test."
+    how_to_improve: "Extract cohesive sub-steps into well-named helper functions (e.g., validate_input, compute_score, persist)."
+    interview_angle: "How would you decompose this long function while keeping each piece unit-testable?"
+    false_positive_notes: "Large static dispatch tables or generated parsers may legitimately exceed 60 lines."
+    concepts: [design-patterns, solid-principles]
+
+  - id: STR-002
+    title: "High cyclomatic complexity"
+    category: structure
+    severity: major
+    confidence: high
+    languages: [python, javascript, typescript, java, go, c, cpp]
+    detector: { kind: metric_gt, metric: cyclomatic, threshold: 10 }
+    why_it_matters: "More than 10 independent execution paths increase test burden and hidden edge-case risk."
+    how_to_improve: "Use early returns for guard clauses or replace multi-branch switches with strategy/lookup maps."
+    interview_angle: "Walk through the edge cases of this function—how many test cases are needed for branch coverage?"
+    false_positive_notes: "State machines may require explicit transitions."
+    concepts: [testing-pyramid, solid-principles]
+
+  - id: STR-003
+    title: "Deeply nested control flow"
+    category: structure
+    severity: minor
+    confidence: high
+    languages: [python, javascript, typescript, java, go, c, cpp]
+    detector: { kind: metric_gt, metric: max_nesting, threshold: 3 }
+    why_it_matters: "Nesting deeper than 3 levels forces readers to hold multiple active conditions in working memory."
+    how_to_improve: "Invert preconditions with early `return`/`continue` guard clauses."
+    interview_angle: "How do guard clauses improve readability and reduce bug surface?"
+    false_positive_notes: "Nested matrix iteration may reach depth 3 naturally."
+    concepts: [solid-principles]
+
+  - id: STR-004
+    title: "Long parameter list"
+    category: structure
+    severity: minor
+    confidence: high
+    languages: [python, javascript, typescript, java, go, c, cpp]
+    detector: { kind: metric_gt, metric: param_count, threshold: 5 }
+    why_it_matters: "Functions taking 6+ parameters are error-prone at call sites and signal missing parameter objects."
+    how_to_improve: "Group related parameters into a typed configuration/request dataclass, interface, or struct."
+    interview_angle: "When should multiple parameters be refactored into a parameter object?"
+    false_positive_notes: "Framework constructors or generated bindings may mirror wire schemas."
+    concepts: [solid-principles, design-patterns]
+
+  - id: STR-005
+    title: "Large class / God class"
+    category: structure
+    severity: major
+    confidence: medium
+    languages: [python, javascript, typescript, java, go, cpp]
+    detector: { kind: class_methods_gt, threshold: 15 }
+    why_it_matters: "Classes with >15 methods often accumulate unrelated responsibilities."
+    how_to_improve: "Split along cohesive domain boundaries using composition or repository/service separation."
+    interview_angle: "How does Single Responsibility Principle apply to this class?"
+    false_positive_notes: "Facade or AST visitor classes legitimately expose many methods."
+    concepts: [solid-principles, design-patterns]
+
+  - id: STR-006
+    title: "God file (excessive code LOC)"
+    category: structure
+    severity: minor
+    confidence: high
+    languages: [python, javascript, typescript, java, go, c, cpp]
+    detector: { kind: file_loc_gt, threshold: 500 }
+    why_it_matters: "Files exceeding 500 code lines blur module boundaries and increase merge conflicts."
+    how_to_improve: "Partition into focused modules by layer or feature."
+    interview_angle: "How would you organize this file into clean module boundaries?"
+    false_positive_notes: "Single-file CLI scripts or protocol definitions may be intentionally consolidated."
+    concepts: [monolith-vs-microservices, solid-principles]
+
+  - id: STR-007
+    title: "Too many return statements"
+    category: structure
+    severity: info
+    confidence: medium
+    languages: [python, javascript, typescript, java, go, c, cpp]
+    detector: { kind: metric_gt, metric: return_count, threshold: 6 }
+    why_it_matters: "Many scattered exit points can make resource cleanup or invariant checks easy to miss."
+    how_to_improve: "Consolidate final value computation or ensure cleanup uses `with`/`defer`/`try-with-resources`."
+    interview_angle: "How do early returns interact with resource cleanup in this language?"
+    false_positive_notes: "Flat validation guard chains with early returns are often clean."
+    concepts: [error-handling-retries]
+
+  - id: STR-008
+    title: "Long if/elif chain"
+    category: structure
+    severity: minor
+    confidence: medium
+    languages: [python, javascript, typescript, java, go, c, cpp]
+    detector: { kind: elif_chain_gt, threshold: 4 }
+    why_it_matters: "Long branch ladders can often be expressed more clearly as a lookup dictionary or strategy table."
+    how_to_improve: "Replace repeated equality checks with a dispatch dictionary or polymorphism."
+    interview_angle: "Compare a dispatch table vs an if/elif chain for extensibility."
+    false_positive_notes: "Non-uniform range checks are not suited to simple key lookups."
+    concepts: [design-patterns]
+
+  - id: DUP-001
+    title: "Near-duplicate function bodies"
+    category: duplication
+    severity: minor
+    confidence: medium
+    languages: [python, javascript, typescript, java, go, c, cpp]
+    detector: { kind: duplicate_functions, threshold: 0.78 }
+    why_it_matters: "Copy-pasted logic requires fixing bugs in multiple places when requirements evolve."
+    how_to_improve: "Extract the shared logic into one parameterized helper function."
+    interview_angle: "When is duplication worse than coupling, and how do you factor shared logic safely?"
+    false_positive_notes: "Short boilerplate getters or test setup helpers may overlap structurally."
+    concepts: [solid-principles]
+
+  - id: DUP-002
+    title: "Copy-pasted line block within file"
+    category: duplication
+    severity: info
+    confidence: medium
+    languages: [python, javascript, typescript, java, go, c, cpp]
+    detector: { kind: duplicate_blocks, window: 6 }
+    why_it_matters: "Repeated multi-line blocks inside a file increase maintenance drift."
+    how_to_improve: "Extract the repeated block into a local helper or loop."
+    interview_angle: "How do you identify safe abstraction boundaries when removing repeated blocks?"
+    false_positive_notes: "Declarative table entries or switch arms may look structurally similar."
+    concepts: [solid-principles]

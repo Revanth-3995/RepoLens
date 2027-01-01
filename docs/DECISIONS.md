@@ -446,3 +446,112 @@
   - **Why**: Exposes real C++ cross-TU namespace-alias and out-of-line overload limits without any forbidden tuning on held-out/TEST repos.
   - **Impact**: Low/Medium — tightens resolver honesty and CI regression coverage.
   - **Reversibility**: Easy.
+
+- **ID**: D-7-01
+  - **Ambiguity**: The comparative study (Section 5) required pairwise definition-set overlap across tools (and raw ctags kind distributions), native vs `naive_name` vs `pycg` call-edge overlap, Aider-style file-PPR vs RepoLens ranking agreement (`Kendall τ`, `Spearman ρ`, `top-k` overlap), Bland–Altman complexity differences vs Lizard/Radon, and fine-grained 6-stage pipeline timings for Amdahl decomposition—none of which were stored at that granularity in `results/phase2/raw/`.
+  - **Options considered**: (a) Leave those comparisons as `[PENDING]` or aggregate-only guesses; (b) Run a strictly read-only post-hoc exploratory comparative script (`docs/paper_source/calc/run_exploratory_dev.py`) restricted exclusively to the 16 `eval_role=dev` repositories (zero `heldout`, zero `TEST`, zero `--final` flags, zero edits to frozen `src/`), record full provenance metadata, summarize deterministically via `docs/paper_source/calc/calc_exploratory_summary.py`, and label every resulting number `[EXPLORATORY/POST-HOC]` in the manuscript.
+  - **Decision**: Option (b).
+  - **How**: Executed `run_exploratory_dev.py` with fixed seed `20260101` over the 16 `dev` repositories (`click`, `pytest-dev`, `express`, `yargs`, `sinon`, `hono`, `zustand`, `date-fns`, `picocli`, `retrofit`, `chi`, `viper`, `jansson`, `llhttp`, `doctest`, `yaml-cpp`) saving raw per-repo metrics to `docs/paper_source/calc/raw/exploratory_dev_study.json`, then aggregated them deterministically to `docs/paper_source/calc/out/exploratory_dev_summary.json`.
+  - **Why**: Enables rigorous, evidence-backed comparative claims without violating the held-out/TEST freeze rules (`0.1`, `0.3`).
+  - **Impact**: Medium — enriches Section 5 comparative evidence exclusively on `dev` repositories while preserving complete `heldout`/`TEST` isolation.
+  - **Reversibility**: Easy — removing `docs/paper_source/calc/raw/` and `out/` reverts all exploratory artifacts without touching `src/` or frozen `results/`.
+
+- **ID**: D-7-02
+  - **Ambiguity**: Computing the Capability Coverage Index (`CCI(t)`) across nine structural/retrieval/reproducibility dimensions (`D1`–`D9`) requires handling weights transparently without cherry-picking weights favoring RepoLens.
+  - **Options considered**: (a) Single hand-picked weight vector; (b) Report equal weights (`w_d=1`), priority weights (`w_d=2` for core static-analysis/ranking/evidence dimensions `D1`–`D4` and `1` for `D5`–`D9`), and a seeded Monte Carlo sensitivity analysis over `1,000` Dirichlet random weight vectors (`seed=20260101`) showing rank stability (`Spearman ρ`, min/median/mean/max rank per tool), explicitly framed as a descriptive summary rather than an empirical measurement.
+  - **Decision**: Option (b).
+  - **How**: Implemented in `docs/paper_source/calc/calc_capability_and_pareto.py` outputting `docs/paper_source/calc/out/capability_and_pareto.json` and Pareto/CCI plots under `docs/paper_source/calc/out/figures/`.
+  - **Why**: Prevents misleading single-index claims and quantifies rank robustness under alternative practitioner priorities.
+  - **Impact**: Low — affects only descriptive tables/figures in Section 5.2 and 5.5.
+  - **Reversibility**: Easy — deterministic script from documented rubric.
+
+- **ID**: D-7-03
+  - **Ambiguity**: Several planning docs (`ANALYSIS_PLAN.md`, `FEATURES.md`, `EXPERIMENTS.md`, `ARCHITECTURE.md`, `LANGUAGE_SUPPORT.md`) differ in minor details from the frozen `src/repolens/` code (`D2` reciprocal rank vs z-score, `B0..B4a` numbering, `G4/G5/G7` edge/ambiguity counts, structural `IMPLEMENTS` Go-only, JSON vs pickle cache), and tools such as CodeQL, Joern, Semgrep, SCIP, OpenGrok, Understand, Sourcetrail, and `aider-chat` are not installed locally or carry benchmarking licence limits.
+  - **Options considered**: (a) Patch `src/` or install/run unverified tools; (b) State exact code behavior with `file:line` citations, record discrepancies in `HANDOFF.md`, and mark unavailable/licence-restricted external tools `NOT-RUN` with explicit reason.
+  - **Decision**: Choose option (b) per Rule 0.1 and Rule 0.3.
+  - **How**: Documented every code/doc discrepancy in Parts 3, 5, Appendices, and `HANDOFF.md`; marked unavailable tools `NOT-RUN` in Appendix M and Sections 5.2–5.3.
+  - **Why**: Preserves codebase freeze (`81860d5e8db45b9e`) and strict scientific/licensing honesty.
+  - **Impact**: High — ensures exact reproducibility of published equations and tables.
+  - **Reversibility**: Complete.
+
+## Phase 6 Decisions (D-6-01 to D-6-06)
+
+- **ID**: D-6-01
+  - **Ambiguity**: `python-multipart` is not installed in the environment; whether to add a new runtime PyPI dependency for `/api/v1/intake/upload/batch` and `/api/v1/intake/upload/zip` or parse multipart payloads directly.
+  - **Options considered**: (a) Add `python-multipart` to `[ui]` optional dependencies; (b) Implement a strict, size-and-part-bounded pure-Python `parse_multipart_form_data` helper in `src/repolens/ui/security.py`.
+  - **Decision**: Option (b).
+  - **How**: Implemented `parse_multipart_form_data(content_type, body, max_parts=..., max_total_bytes=...)` supporting browser `FormData` and `httpx` multipart uploads with zero extra dependencies.
+  - **Why**: Keeps `[ui]` offline-installable with zero new packages while bounding memory and part counts strictly.
+  - **Impact**: Low — isolated to `ui/security.py` and `ui/server.py`.
+  - **Reversibility**: Easy.
+
+- **ID**: D-6-02
+  - **Ambiguity**: Starlette's `@app.middleware("http")` (`BaseHTTPMiddleware`) and `StaticFiles` invoke `anyio.create_task_group()` / `anyio.to_thread.run_sync()`, which fail under synchronous ASGI coroutine test harnesses (`_SyncASGITestClient`) without an active event loop.
+  - **Options considered**: (a) Rewrite Phase 5 tests; (b) Implement `_SecurityASGIMiddleware` directly as a pure ASGI callable and serve `/static/*` synchronously with canonical path-traversal checks.
+  - **Decision**: Option (b).
+  - **How**: Replaced `BaseHTTPMiddleware` with `_SecurityASGIMiddleware` (`ui/server.py`) enforcing `Host`, `Origin`/`Referer`, `--allow-remote` token, `X-RepoLens-CSRF`, `SlidingWindowRateLimiter`, and strict CSP/security headers at the raw ASGI boundary.
+  - **Why**: Preserves 100% compatibility with both Uvicorn and synchronous ASGI tests with lower overhead.
+  - **Impact**: Medium — improves server latency and testability.
+  - **Reversibility**: Easy.
+
+- **ID**: D-6-03
+  - **Ambiguity**: How `repolens ui` should balance Phase 5 direct-DB opening (`repolens ui <db>` / `create_ui_app(db_path=...)`) with Phase 6's product Landing page (`repolens ui` with zero args) and `offline` health flag.
+  - **Options considered**: (a) Break legacy `create_ui_app(db_path=...)` callers; (b) Default `repolens ui` (no args) to the Landing page with `offline=False` unless `--offline` or `REPOLENS_OFFLINE=1` is set, while preserving `create_ui_app(db_path=...)` / `source_path=...` direct workspace startup with isolated `.repolens_ui_state` and `offline=True` when `offline` is omitted.
+  - **Decision**: Option (b).
+  - **How**: Updated `ui/cli.py` and `ui/server.py`; legacy `/api/*` aliases resolve against the active project alongside versioned `/api/v1/*`.
+  - **Why**: Delivers the full Phase 6 product UX while keeping every Phase 5 test and CLI workflow intact.
+  - **Impact**: Medium — governs UI startup and API routing.
+  - **Reversibility**: Easy.
+
+- **ID**: D-6-04
+  - **Ambiguity**: Deep Windows data-dir/pytest paths combined with 64-char SHA-256 `graph_hash` + 16-char `tokenizer_hash` `.idx.pkl.gz.<pid>.tmp` cache filenames exceeded Windows `MAX_PATH` (260 chars), causing `RetrievalIndex.save_cache` to fail during background UI indexing.
+  - **Options considered**: (a) Shorten cache filenames (changing Phase 3 cache keys); (b) Keep Phase 3 cache filenames unchanged and apply Windows extended-length `\\?\` prefix (`_win_long_path`) in `RetrievalIndex.save_cache` / `load_or_build` when path length `>= 240`.
+  - **Decision**: Option (b).
+  - **How**: Added `_win_long_path` in `src/repolens/retrieve/bm25.py` (`save_cache` and `load_or_build`).
+  - **Why**: Preserves frozen Phase 3 cache key determinism while fixing Windows long-path failures across all UI and CLI indexing paths.
+  - **Impact**: High — eliminates Windows `MAX_PATH` cache failures without touching frozen hashes.
+  - **Reversibility**: Easy.
+
+- **ID**: D-6-05
+  - **Ambiguity**: Relative archive/upload paths starting with `../` were stripped by `.lstrip("./")` in `validate_rel_archive_path`, turning `"../../evil.py"` into `"evil.py"` instead of rejecting it.
+  - **Options considered**: Strip only explicit `"./"` prefix segments (`while norm.startswith("./"): norm = norm[2:]`) before validating every path component against `".."` / `.` / Windows 8.3 shortnames / NTFS streams.
+  - **Decision**: Replaced `.lstrip("./")` with explicit `"./"` prefix stripping in `ui/security.py`.
+  - **How**: Verified with parameterized hostile-zip & traversal tests (`ZIP_UNSAFE_PATH`).
+  - **Why**: Prevents zip-slip and upload path-traversal bypasses.
+  - **Impact**: High — security fix.
+  - **Reversibility**: Easy.
+
+- **ID**: D-6-06
+  - **Ambiguity**: Question router `DEFINE` regex (`where is X`) risked capturing two-word prose concepts like `"where is authentication checked"` instead of routing them to `CONCEPT` retrieval.
+  - **Options considered**: Keep greedy `DEFINE` or reject un-punctuated multi-word prose/passive-participle targets in `DEFINE`/`EXPLAIN`/`CALLERS`/`CALLEES`/`TESTS` unless backticked/qualified.
+  - **Decision**: Added `_looks_like_concept_target` guard in `src/repolens/ask/router.py` (`rules.yaml` v1.0.0) so prose concept questions route cleanly to `CONCEPT`.
+  - **How**: Verified over 65+ parameterized question phrasings in `tests/unit/test_ask_router.py`.
+  - **Why**: Keeps deterministic rule-based routing accurate without ML/LLM fallback.
+  - **Impact**: Medium — improves Q&A intent precision.
+  - **Reversibility**: Easy.
+
+- **D-7-04 — Line narration delimiter & multi-line continuation handling (`explain_line.py`)**:
+  - **Ambiguity**: Tree-sitter walks on single-line ranges selected punctuation/closing delimiters (`}`, `)`, `]`), Go `statement_list` wrappers, and multi-line string/comment continuations as fallback AST types (>27% fallback rate on dev repos).
+  - **Options considered**: (a) Leave raw_text fallback, (b) Filter delimiter/container nodes and classify multi-line string/comment continuations deterministically while adding missing AST node templates.
+  - **Decision**: (b), and restrict `measure_template_coverage()` to the 7 Tier-1 AST languages.
+  - **Why**: Drops fallback rate below 5% on all 7 dev repos (`click` 0.37%, `express` 0.00%, `hono` 0.74%, `picocli` 1.19%, `chi` 0.33%, `jansson` 1.08%, `doctest` 3.34%).
+  - **Impact**: Accurate, deterministic line narration without false fallback warnings.
+  - **Reversibility**: Easy.
+
+- **D-7-05 — Separate `learn.db` keyed by `(graph_hash, content_hash)` (`learn/store.py`)**:
+  - **Ambiguity**: Whether to add learning tables to `repolens.db` (requiring migration v4) or isolate them in `learn.db`.
+  - **Decision**: Separate `learn.db` alongside `repolens.db`; cache tables invalidate automatically when `graph_hash` or `learn_content_hash` changes, while user progress (Leitner boxes, studied items, explain-it-back text, finding statuses) persists across re-indexes.
+  - **Impact**: Zero mutation to frozen Phase 1–4 `repolens.db` schemas.
+  - **Reversibility**: Easy.
+
+- **D-7-06 — Draft-needs-review content governance (`learn/content.py`)**:
+  - **Decision**: All 316 curated items (7 template packs, 69 Improve rules, 70 concept notes, 160 interview questions, 10 design prompts) carry `status: draft-needs-review` and `reviewed_by: []` and render a visible `draft` badge until owner review.
+  - **Reversibility**: Easy.
+
+- **D-7-07 — Strict zero-`innerHTML` Learning UI (`ui/static/learn.js`)**:
+  - **Decision**: Implemented all Learning Workspace tabs (`Learn`, `Read`, `Architecture`, `Improve`, `Practice`, `Interview`, `System Design`) in `learn.js` using `document.createElement` + `textContent` and `DOMParser` for sanitized local SVG only.
+  - **Reversibility**: Easy.
+
+- **D-7-08 — Non-grading Explain-it-back & premise-checked Interview prep**:
+  - **Decision**: `explain_back.py` reports keyword coverage only with explicit `"not a grade"` notice; `interview/engine.py` filters curated questions against factual `graph` premises so ungrounded DB/cache/async questions are never asked on projects lacking those blocks.
+  - **Reversibility**: Easy.

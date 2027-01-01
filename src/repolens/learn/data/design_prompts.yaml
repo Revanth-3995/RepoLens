@@ -1,0 +1,96 @@
+version: 1.0.0
+status: draft-needs-review
+reviewed_by: []
+prompts:
+- id: DP-01
+  title: URL Shortener (bit.ly)
+  building_blocks:
+  - persistence
+  - caching
+  - rate_limiting
+  summary: Base62 ID generation, read-heavy cache, 301 vs 302 redirects, analytics.
+  tradeoffs:
+  - Sequential IDs vs random hash collisions
+  - Write-through vs cache-aside
+- id: DP-02
+  title: Rate Limiter Middleware
+  building_blocks:
+  - rate_limiting
+  - caching
+  summary: Token bucket vs sliding window log, Redis atomic Lua scripts, HTTP 429.
+  tradeoffs:
+  - Accuracy vs memory per key
+  - Fail-open vs fail-closed on Redis outage
+- id: DP-03
+  title: Notification / Webhook Dispatcher
+  building_blocks:
+  - queues
+  - retries
+  - observability
+  summary: At-least-once delivery, dead-letter queues, exponential backoff with jitter.
+  tradeoffs:
+  - FIFO ordering vs throughput
+  - Webhook signature verification
+- id: DP-04
+  title: Authentication & Session Service
+  building_blocks:
+  - auth
+  - persistence
+  - caching
+  summary: Short-lived JWTs + refresh token rotation, revocation list, RBAC.
+  tradeoffs:
+  - Stateless JWT vs revocable opaque sessions
+- id: DP-05
+  title: Paginated Feed / Search API
+  building_blocks:
+  - pagination
+  - persistence
+  - caching
+  summary: Cursor vs offset pagination, stable sort keys, covering indexes.
+  tradeoffs:
+  - Deep offset latency vs cursor stability
+- id: DP-06
+  title: Background Job Worker Pool
+  building_blocks:
+  - queues
+  - concurrency
+  - retries
+  summary: Idempotent job handlers, visibility timeouts, graceful shutdown.
+  tradeoffs:
+  - Thread pool vs async event loop
+- id: DP-07
+  title: File Upload & Processing Pipeline
+  building_blocks:
+  - queues
+  - persistence
+  - auth
+  summary: Pre-signed URLs, virus/size validation, async thumbnail/parse workers.
+  tradeoffs:
+  - Direct-to-object-store vs API proxy
+- id: DP-08
+  title: Metrics & Audit Log Collector
+  building_blocks:
+  - observability
+  - queues
+  - persistence
+  summary: Batched ingestion, time-partitioned storage, PII redaction.
+  tradeoffs:
+  - Sampling vs full retention cost
+- id: DP-09
+  title: Multi-Tenant SaaS API
+  building_blocks:
+  - auth
+  - persistence
+  - rate_limiting
+  summary: Row-level tenant isolation, per-tenant quotas, connection pooling.
+  tradeoffs:
+  - Shared schema vs schema-per-tenant
+- id: DP-10
+  title: Real-Time Collaborative Workspace
+  building_blocks:
+  - concurrency
+  - caching
+  - persistence
+  summary: WebSocket fan-out, pub/sub backplane, optimistic concurrency.
+  tradeoffs:
+  - CRDT vs OT vs last-write-wins

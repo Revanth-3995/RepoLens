@@ -69,6 +69,8 @@ artifacts = [
     "src/repolens/retrieve/stoplists.json",
     "src/repolens/evidence/templates/*.yaml",
     "src/repolens/evidence/schema.json",
+    "src/repolens/ask/*.yaml",
+    "src/repolens/learn/data/**/*",
     "src/repolens/ui/static/*",
     "src/repolens/demo_repo/**/*",
 ]

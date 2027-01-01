@@ -1,84 +1,1178 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RepoLens Offline Explorer</title>
-  <link rel="stylesheet" href="/static/style.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="repolens-csrf" content="__REPOLENS_CSRF__" />
+  <meta name="repolens-config" content="__REPOLENS_CONFIG__" />
+  <title>RepoLens Studio — Codebase Intelligence Workspace</title>
+  <script src="/static/theme.js"></script>
+  <link rel="stylesheet" href="/static/tokens.css" />
+  <link rel="stylesheet" href="/static/style.css" />
 </head>
 <body>
+  <!-- Unified Studio Top Bar -->
   <header class="topbar">
-    <div class="brand">
-      <strong>RepoLens Explorer</strong>
-      <span class="pill offline-pill" id="health-pill">Connecting...</span>
-      <span class="pill" id="no-llm-pill">Offline · No LLM</span>
+    <div class="topbar-inner">
+      <div class="brand-wrap">
+        <a id="btn-home" class="brand-btn" href="/" title="Return to RepoLens Landing Page">
+          <svg viewBox="0 0 28 28" width="22" height="22" aria-hidden="true">
+            <polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" class="svg-prism-outer" />
+            <circle cx="14" cy="14" r="3.4" class="svg-prism-core" />
+            <line x1="14" y1="2" x2="14" y2="10.6" class="svg-prism-spoke" />
+            <line x1="25" y1="19.5" x2="17" y2="15.7" class="svg-prism-spoke" />
+            <line x1="3" y1="19.5" x2="11" y2="15.7" class="svg-prism-spoke" />
+          </svg>
+          <strong>RepoLens</strong>
+          <span class="brand-tag">Studio</span>
+        </a>
+        <span class="topbar-divider" aria-hidden="true"></span>
+        <div class="status-cluster">
+          <span id="mode-indicator-pill" class="pill pill-safe" title="Current operating mode">Static · Zero AI</span>
+          <span id="offline-pill" class="pill pill-muted hidden">Offline Lock</span>
+          <button id="stale-banner-pill" class="pill pill-warn hidden" type="button" title="Workspace files changed since indexing — inspect Documentation Change Tracking">Index updated</button>
+        </div>
+      </div>
+
+      <div id="workspace-top-meta" class="workspace-top-meta hidden">
+        <span id="top-proj-name" class="top-proj-name hidden"></span>
+        <select id="top-project-select" class="proj-switcher-select" aria-label="Switch active repository" title="Switch indexed repository"></select>
+        <button id="btn-quick-open" class="quick-open-trigger" type="button" title="Search files, symbols, or actions (Ctrl+K)">
+          <span>Search…</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+      </div>
+
+      <div class="top-actions">
+        <button id="btn-settings-top" class="btn-secondary topbar-btn hidden" type="button" title="Open Settings">Settings</button>
+        <button id="btn-recent-top" class="btn-secondary topbar-btn hidden" type="button">Projects</button>
+        <button id="btn-help" class="btn-secondary topbar-btn" type="button" title="Help &amp; Documentation">Help</button>
+      </div>
     </div>
-    <form id="search-form" class="search-bar" role="search">
-      <input id="q-input" type="search" placeholder="Search functions, calls, or architecture (e.g., authorize token)..." aria-label="Search query" required>
-      <select id="system-select" aria-label="Retrieval system">
-        <option value="B2">B2 (BM25F)</option>
-        <option value="B3">B3 (1-hop)</option>
-        <option value="B4">B4 (Graph PPR)</option>
-        <option value="B4A">B4a (File PPR)</option>
-      </select>
-      <select id="view-select" aria-label="Edge view">
-        <option value="native">native</option>
-        <option value="naive_name">naive_name</option>
-        <option value="pycg">pycg</option>
-      </select>
-      <button type="submit">Search</button>
-    </form>
   </header>
 
-  <main class="workspace">
-    <aside class="sidebar" aria-label="Repository tree">
-      <div class="panel-hdr">
-        <span>Files &amp; Symbols</span>
-        <button type="button" id="btn-project-card" class="small-btn">Project Overview</button>
-      </div>
-      <div id="tree-list" class="tree-list"></div>
-    </aside>
-
-    <section class="center-pane">
-      <nav class="tabs" role="tablist">
-        <button type="button" class="tab active" data-tab="evidence" role="tab">Search &amp; Evidence</button>
-        <button type="button" class="tab" data-tab="graph" role="tab">Graph Neighbourhood</button>
-        <button type="button" class="tab" data-tab="card" role="tab">Comprehension Card</button>
-        <button type="button" id="btn-export-md" class="small-btn right-btn">Export MD</button>
-        <button type="button" id="btn-export-json" class="small-btn">Export JSON</button>
-      </nav>
-      <div id="panel-evidence" class="tab-panel active">
-        <div id="search-meta" class="meta-line">Enter a query above or click any file in the left tree.</div>
-        <div id="results-list" class="results-list"></div>
-      </div>
-      <div id="panel-graph" class="tab-panel">
-        <div class="graph-controls">
-          <label>Depth: <select id="graph-depth"><option value="1" selected>1 hop</option><option value="2">2 hops</option><option value="3">3 hops</option></select></label>
-          <span class="legend"><i class="leg solid"></i> resolved · <i class="leg dashed"></i> ambiguous · <i class="leg dotted"></i> unresolved/dynamic</span>
-          <span id="graph-status" class="meta-line">Select a function to inspect its neighbourhood.</span>
+  <main id="app-root">
+    <!-- =========================================================
+         SCREEN 1: GUIDED STUDIO ENTRY & REPOSITORY INTAKE
+         ========================================================= -->
+    <section id="view-landing" class="landing-shell">
+      <div class="hero intake-hero">
+        <span class="studio-kicker">REPOLENS STUDIO</span>
+        <h1>Open a repository</h1>
+        <p class="hero-sub">Explore source, ask evidence-backed questions and trace changes in your codebase.</p>
+        <div class="hero-demo-row">
+          <button id="btn-resume-latest" class="btn-secondary hidden" type="button">Resume latest project</button>
+          <button id="btn-try-demo" class="btn-secondary" type="button">Try the demo</button>
+          <a class="btn-secondary nav-link-btn" href="/docs">Setup guide</a>
         </div>
-        <div id="graph-canvas" class="graph-canvas" tabindex="0" aria-label="Interactive function neighbourhood graph"></div>
-        <details class="graph-a11y">
-          <summary>Accessible Edge &amp; Node Table (Keyboard Fallback)</summary>
-          <div id="graph-table"></div>
-        </details>
       </div>
-      <div id="panel-card" class="tab-panel">
-        <pre id="card-output" class="md-box">Loading project card...</pre>
+
+      <!-- Add / Index Repository -->
+      <section class="intake-section" id="studio-intake-section">
+        <div class="section-head">
+          <div class="section-title-group">
+            <h2>Repository source</h2>
+            <p class="section-sub">Choose how to open your codebase.</p>
+          </div>
+        </div>
+        <div class="intake-source-tabs" role="group" aria-label="Repository source">
+          <button type="button" class="btn-secondary" data-intake-source="local" aria-pressed="true">Local folder</button>
+          <button type="button" class="btn-secondary" data-intake-source="upload" aria-pressed="false">ZIP or folder upload</button>
+          <button type="button" class="btn-secondary" data-intake-source="github" aria-pressed="false">GitHub</button>
+        </div>
+        <div class="intake-cards">
+          <!-- Card 1: Upload -->
+          <article class="intake-card" id="card-upload">
+            <div class="card-head">
+              <h3>Upload a snapshot</h3>
+              <span class="pill pill-safe">Works offline</span>
+            </div>
+            <p class="card-desc">Drag and drop a folder or <code>.zip</code> archive, or select one directly. Vendor and build artifacts are skipped automatically.</p>
+            <div class="intake-body">
+              <div id="upload-dropzone" class="dropzone" tabindex="0" role="button" aria-label="Drop a folder or zip file here">
+                <svg class="dropzone-icon" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+                  <path d="M12 15V4m0 0L8 8m4-4l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M4 15v2.5A2.5 2.5 0 0 0 6.5 20h11a2.5 2.5 0 0 0 2.5-2.5V15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                </svg>
+                <span class="dropzone-title">Drop folder or .zip archive here</span>
+                <span class="dropzone-hint">Supports multi-file folders &amp; ZIP snapshots</span>
+              </div>
+            </div>
+            <div class="intake-actions">
+              <button id="btn-folder-upload" class="btn-secondary file-btn" type="button">Choose folder</button>
+              <input id="input-folder-upload" class="sr-only-input" type="file" webkitdirectory multiple />
+              <label class="btn-secondary file-btn" id="label-zip-upload">
+                Choose .zip
+                <input id="input-zip-upload" class="sr-only-input" type="file" accept=".zip" />
+              </label>
+            </div>
+            <div id="upload-preview-box" class="intake-panel hidden">
+              <div id="upload-summary-text" class="small-note"></div>
+              <label class="checkbox-line">
+                <input id="upload-include-all" type="checkbox" />
+                Include skipped directories (node_modules, .git, build, target…)
+              </label>
+              <div class="btn-row">
+                <button id="btn-start-upload" class="btn-primary" type="button">Upload &amp; Index</button>
+                <button id="btn-clear-upload" class="btn-secondary" type="button">Clear</button>
+              </div>
+            </div>
+            <div id="upload-error" class="inline-error hidden"></div>
+          </article>
+
+          <!-- Card 2: Open local folder -->
+          <article class="intake-card intake-selected" id="card-local">
+            <div class="card-head">
+              <h3>Open a local folder</h3>
+              <span class="pill pill-safe">In-place · zero copy</span>
+            </div>
+            <p class="card-desc">Index files in place. RepoLens reads your existing folder without copying or changing source files.</p>
+            <div class="intake-body">
+              <div class="local-input-panel">
+                <label for="input-local-path" class="field-label">Local repository path</label>
+                <div class="input-row">
+                  <input id="input-local-path" type="text" placeholder="C:\path\to\project or /home/user/repo" aria-label="Local folder or file path" />
+                  <button id="btn-local-browse" class="btn-secondary" type="button">Browse…</button>
+                </div>
+                <span class="field-hint">Auto-detects Python, JS/TS, Java, Go, C, and C++ without modifying source files.</span>
+              </div>
+            </div>
+            <div class="intake-actions intake-actions-split">
+              <details class="intake-advanced"><summary>Advanced options</summary>
+                <button id="btn-local-scan" class="btn-secondary" type="button">Pre-scan</button>
+              </details>
+              <button id="btn-local-open" class="btn-primary" type="button">Open repository</button>
+            </div>
+            <div id="local-scan-box" class="intake-panel hidden">
+              <div id="local-scan-summary" class="small-note"></div>
+              <label id="local-confirm-wrap" class="checkbox-line hidden">
+                <input id="local-confirm-large" type="checkbox" />
+                Confirm indexing large folder (&gt;50,000 files or &gt;1 GB)
+              </label>
+            </div>
+            <div id="local-error" class="inline-error hidden"></div>
+          </article>
+
+          <!-- Card 3: Import from GitHub -->
+          <article class="intake-card" id="card-github">
+            <div class="card-head">
+              <h3>Import from GitHub</h3>
+              <span id="gh-mode-badge" class="pill pill-safe">Private &amp; public</span>
+            </div>
+            <p class="card-desc">Connect your GitHub account and select any repository to analyze. No need to download or upload files manually.</p>
+            <div id="gh-disabled-banner" class="inline-warn hidden"></div>
+
+            <div id="gh-enabled-body" class="intake-body">
+              <!-- Signed-out state: Connect GitHub -->
+              <div id="gh-signed-out-box" class="gh-connect-box">
+                <div class="gh-brand-row">
+                  <svg class="gh-logo" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+                    <path fill="currentColor" d="M12 1.5C6.2 1.5 1.5 6.2 1.5 12c0 4.65 3.01 8.59 7.19 9.98.52.1.71-.23.71-.5v-1.76c-2.92.63-3.54-1.41-3.54-1.41-.48-1.22-1.17-1.54-1.17-1.54-.95-.65.07-.64.07-.64 1.06.08 1.61 1.09 1.61 1.09.94 1.61 2.47 1.14 3.07.87.09-.68.37-1.14.67-1.41-2.33-.26-4.78-1.17-4.78-5.19 0-1.15.41-2.09 1.08-2.82-.11-.27-.47-1.34.1-2.79 0 0 .88-.28 2.89 1.08A10.1 10.1 0 0 1 12 6.84c.89 0 1.79.12 2.63.36 2.01-1.36 2.89-1.08 2.89-1.08.57 1.45.21 2.52.1 2.79.67.73 1.08 1.67 1.08 2.82 0 4.03-2.46 4.92-4.8 5.18.38.33.72.98.72 1.97v2.92c0 .27.19.6.72.5A10.5 10.5 0 0 0 22.5 12c0-5.8-4.7-10.5-10.5-10.5z" />
+                  </svg>
+                  <div class="gh-brand-copy">
+                    <strong>Authorize with GitHub</strong>
+                    <span class="field-hint">Private repositories are supported when you grant permission.</span>
+                  </div>
+                </div>
+                <label class="checkbox-line">
+                  <input id="gh-include-private" type="checkbox" />
+                  Include private repositories (requests read access)
+                </label>
+                <div class="intake-actions">
+                  <button id="btn-gh-connect" class="btn-primary gh-connect-btn" type="button">Connect GitHub</button>
+                </div>
+                <details id="gh-pat-fallback" class="gh-pat-fallback">
+                  <summary>Or connect with an access token</summary>
+                  <div class="input-row">
+                    <input id="input-gh-token" type="password" placeholder="ghp_… or github_pat_…" aria-label="GitHub personal access token" autocomplete="off" />
+                    <button id="btn-gh-signin" class="btn-secondary" type="button">Connect</button>
+                  </div>
+                </details>
+              </div>
+
+              <!-- Signed-in state: Repository Selection -->
+              <div id="gh-signed-in-box" class="gh-signed-in-box hidden">
+                <div class="gh-session-bar">
+                  <span class="small-note">Connected as <strong id="gh-user-login">@user</strong></span>
+                  <button id="btn-gh-signout" class="btn-secondary btn-compact" type="button">Disconnect</button>
+                </div>
+                <div class="gh-filter-row">
+                  <input id="input-gh-repo-filter" type="search" placeholder="Search repositories…" aria-label="Search GitHub repositories" />
+                  <select id="gh-visibility-filter" aria-label="Filter by visibility">
+                    <option value="all">All</option>
+                    <option value="public">Public</option>
+                    <option value="private">Private</option>
+                  </select>
+                </div>
+                <ul id="gh-repos-list" class="gh-repos-list"></ul>
+                <div class="gh-pagination-row">
+                  <button id="btn-gh-load-more" class="btn-secondary btn-compact hidden" type="button">Load more repositories</button>
+                </div>
+              </div>
+
+              <!-- Confirmation Screen after Selecting a Repository -->
+              <input id="input-gh-url" type="hidden" />
+              <input id="gh-use-sys-creds" type="checkbox" class="hidden" />
+              <div id="gh-ref-panel" class="intake-panel gh-confirm-panel hidden">
+                <div class="gh-confirm-head">
+                  <strong id="gh-confirm-name">owner/repo</strong>
+                  <span id="gh-confirm-vis" class="pill pill-muted">public</span>
+                </div>
+                <div id="gh-repo-meta" class="small-note"></div>
+                <label class="settings-field">
+                  <span class="field-label">Branch</span>
+                  <select id="gh-branch-select" aria-label="Select branch"></select>
+                </label>
+                <div class="btn-row">
+                  <button id="btn-gh-import" class="btn-primary" type="button">Index Repository</button>
+                  <button id="btn-gh-change" class="btn-secondary" type="button">Choose another</button>
+                </div>
+              </div>
+            </div>
+            <div id="gh-error" class="inline-error hidden"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Recent Projects -->
+      <section class="recent-section" id="studio-recent-section">
+        <div class="section-head">
+          <div class="section-title-group">
+            <h2>Indexed Repositories</h2>
+            <p class="section-sub">Local knowledge-graph workspaces ready for deterministic search, architecture, and impact inspection.</p>
+          </div>
+          <div class="section-head-actions">
+            <span id="disk-usage-label" class="usage-badge"></span>
+            <button id="btn-clear-projects" class="btn-secondary btn-subtle-action" type="button">Clear managed projects</button>
+          </div>
+        </div>
+        <div id="recent-projects-list" class="recent-grid"></div>
+      </section>
+
+      <!-- Why RepoLens vs. Traditional Cloud LLMs -->
+      <details class="intake-about"><summary>About RepoLens</summary>
+      <section class="why-section" id="studio-why-section">
+        <div class="section-head">
+          <div class="section-title-group">
+            <h2>Built for Codebase Truth — Beyond Traditional Cloud LLMs</h2>
+            <p class="section-sub">A conversational AI-style workspace engineered specifically for students, engineers, and researchers who need verified facts instead of probabilistic guesses.</p>
+          </div>
+          <span class="pill pill-safe">Offline · Deterministic · Verifiable</span>
+        </div>
+        <div class="why-grid">
+          <article class="why-card">
+            <div class="why-card-head">
+              <strong>Source-grounded analysis</strong>
+              <span class="why-tag">vs. ChatGPT / Claude</span>
+            </div>
+            <p>Every caller, callee, complexity metric, and file link is resolved directly from your AST and dependency graph—never guessed by token prediction.</p>
+          </article>
+          <article class="why-card">
+            <div class="why-card-head">
+              <strong>100% Private &amp; Offline</strong>
+              <span class="why-tag">Air-gapped safe</span>
+            </div>
+            <p>Your source code never leaves your machine or triggers cloud API quotas. Safe for proprietary codebases, university labs, and exam environments.</p>
+          </article>
+          <article class="why-card">
+            <div class="why-card-head">
+              <strong>Full-Repo Graph Context</strong>
+              <span class="why-tag">No token limits</span>
+            </div>
+            <p>Reasons across thousands of files simultaneously to trace multi-hop blast radius, fragile modules, and test gaps without pasting truncated snippets.</p>
+          </article>
+          <article class="why-card">
+            <div class="why-card-head">
+              <strong>Built for Study &amp; Research</strong>
+              <span class="why-tag">Reproducible</span>
+            </div>
+            <p>Produces identical snapshots on every run while integrating line-by-line lessons, adaptive quizzes, interview prep, and optional local Ollama synthesis.</p>
+          </article>
+        </div>
+      </section>
+
+      </details>
+      <!-- Card 3 footer end cleanly before </section> -->
+      <div id="landing-intake-end"></div>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 2: INDEXING PROGRESS
+         ========================================================= -->
+    <section id="view-progress" class="progress-shell hidden">
+      <div class="progress-card">
+        <div class="card-head">
+          <h2 id="prog-title">Indexing project…</h2>
+          <span id="prog-stage-badge" class="pill pill-info">queued</span>
+        </div>
+        <p id="prog-status-msg" class="prog-msg"></p>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+          <div id="prog-bar-fill" class="progress-fill"></div>
+        </div>
+        <div class="prog-stats-row">
+          <span id="prog-counters">0 files</span>
+          <span id="prog-timing">Elapsed: 0.0s</span>
+        </div>
+
+        <div id="prog-complete-box" class="intake-panel hidden">
+          <div id="prog-complete-summary" class="summary-banner"></div>
+          <ul id="prog-warnings-list" class="warn-list"></ul>
+          <button id="btn-start-asking" class="btn-primary" type="button">Open Studio Workspace →</button>
+        </div>
+
+        <div id="prog-error-box" class="inline-error hidden"></div>
+
+        <div class="btn-row">
+          <button id="btn-prog-cancel" class="btn-secondary" type="button">Cancel indexing</button>
+          <button id="btn-prog-back" class="btn-secondary" type="button">Back to start</button>
+        </div>
+
+        <details class="sub-box">
+          <summary>Details log</summary>
+          <ul id="prog-logs-list" class="log-list"></ul>
+        </details>
       </div>
     </section>
 
-    <section class="source-pane" aria-label="Source code inspector">
-      <div class="panel-hdr">
-        <span id="source-title">Source Inspector</span>
-        <span id="parse-badge" class="pill hidden"></span>
-      </div>
-      <div id="partial-banner" class="warn-banner hidden"></div>
-      <div id="source-code" class="source-code">Click a search hit, node, or file to inspect source lines.</div>
+    <!-- =========================================================
+         SCREEN 3: INTELLIGENCE STUDIO WORKSPACE
+         (ACTIVITY RAIL | EXPLORER | CENTER STUDIO | SOURCE INSPECTOR)
+         ========================================================= -->
+    <section id="view-workspace" class="workspace-grid hide-right hidden">
+      <!-- Far-Left Grouped Navigation Rail -->
+<nav class="activity-rail" aria-label="Studio navigation"><span class="rail-group-label">Workspace</span>
+<button class="activity-btn" data-activity="overview" type="button"><span class="act-icon" aria-hidden="true">⌂</span><span class="act-label">Overview</span></button>
+<button class="activity-btn" data-activity="explore" type="button" title="Overview, Architecture, Dependency Graph &amp; Cards">
+          <span class="act-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" width="16" height="16"><rect x="3" y="3" width="6" height="6" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6" /><rect x="11" y="3" width="6" height="6" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6" /><rect x="3" y="11" width="6" height="6" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6" /><rect x="11" y="11" width="6" height="6" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
+          </span>
+          <span class="act-label">Explore</span>
+        </button>
+<button class="activity-btn active" data-activity="ask" type="button" title="Contextual Q&amp;A, Saved Sessions, Intelligent Code Search &amp; Quality Evaluation">
+          <span class="act-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" width="16" height="16"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
+          </span>
+          <span class="act-label">Ask</span>
+        </button>
+<button class="activity-btn" data-activity="impact" type="button" title="Change Impact Analysis, Code Change Impact &amp; Health &amp; Security">
+          <span class="act-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" width="16" height="16"><path d="M10 2.5l6.5 3v4.8c0 3.7-2.7 6.5-6.5 7.5-3.8-1-6.5-3.8-6.5-7.5V5.5l6.5-3z" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
+          </span>
+          <span class="act-label">Analyze</span>
+        </button>
+<span class="rail-group-label">Resources</span>
+<button class="activity-btn" data-activity="docs" type="button" title="Documentation Explorer &amp; Documentation Generator">
+          <span class="act-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" width="16" height="16"><rect x="4" y="2.5" width="12" height="15" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M7 7h6M7 10.5h6M7 14h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg>
+          </span>
+          <span class="act-label">Docs</span>
+        </button>
+<button class="activity-btn" data-activity="learn" type="button" title="Guided Path, File Lessons, Adaptive Quiz, Interview &amp; System Design">
+          <span class="act-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" width="16" height="16"><path d="M3.5 16V4.5A1.5 1.5 0 0 1 5 3h11v12H5a1.5 1.5 0 0 0-1.5 1z" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M7 7h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg>
+          </span>
+          <span class="act-label">Learn</span>
+        </button>
+<div class="rail-spacer"></div>
+<button class="activity-btn" data-activity="settings" type="button" title="Workspace, Search, Appearance &amp; Advanced Settings">
+          <span class="act-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" width="16" height="16"><circle cx="10" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M10 3v2M10 15v2M3 10h2M15 10h2M5 5l1.4 1.4M13.6 13.6L15 15M15 5l-1.4 1.4M6.4 13.6L5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg>
+          </span>
+          <span class="act-label">Settings</span>
+        </button>
+</nav>
+
+      <!-- Left: Collapsible Repository Explorer -->
+      <aside id="pane-left" class="pane pane-left">
+        <div class="pane-head">
+          <strong>Explorer</strong>
+          <div class="btn-row">
+            <span id="tree-counts-badge" class="small-note"></span>
+            <button id="btn-close-left-drawer" class="btn-secondary btn-compact drawer-only" type="button">✕</button>
+          </div>
+        </div>
+        <input id="tree-filter" type="search" placeholder="Filter files or symbols…" aria-label="Filter files and symbols" />
+        <div class="tree-quick-filters">
+          <button class="chip-btn active" data-tree-mode="prod" type="button" title="Production code (excludes fixtures/corpus)">Prod</button>
+          <button class="chip-btn" data-tree-mode="all" type="button">All</button>
+          <button class="chip-btn" data-tree-mode="tests" type="button">Tests</button>
+          <button class="chip-btn" data-tree-mode="partial" type="button">Partial</button>
+        </div>
+        <div id="file-tree" class="tree-scroll"></div>
+      </aside>
+
+      <!-- Center Studio Workspace -->
+      <section class="pane pane-center">
+        <!-- Unified Workspace Breadcrumb & Context Header -->
+        <div class="workspace-context-bar">
+          <div class="workspace-crumbs">
+            <span id="ctx-project-crumb">Repository</span>
+            <span id="ctx-group-sep" class="crumb-sep">/</span>
+            <span id="ctx-group-crumb">Understand</span>
+            <span id="ctx-tool-sep" class="crumb-sep">/</span>
+            <strong id="ctx-tool-crumb">Contextual Q&amp;A</strong>
+          </div>
+          <span id="ctx-tool-desc" class="workspace-subtitle">Repository-grounded AST Q&amp;A with context-aware follow-up questions and saved sessions</span>
+          <button id="btn-peek-source" class="btn-secondary btn-compact" type="button" aria-controls="pane-right" aria-expanded="false">Source</button>
+          <button id="btn-task-files" class="btn-secondary btn-compact" type="button" aria-controls="pane-left">Files</button>
+        </div>
+
+        <!-- Sub-view Back Bar (shown inside Explore & Learn feature views) -->
+        <div id="subview-back-bar" class="subview-back-bar hidden">
+          <button id="btn-subview-back" class="btn-secondary btn-compact" type="button">← Back</button>
+          <span id="subview-back-hint" class="small-note"></span>
+        </div>
+
+        <!-- Contextual Sub-Navigation Bar (Shown only for 2-tab sections) -->
+        <div id="studio-tab-bar" class="tab-bar" role="tablist">
+          <!-- Explore Group -->
+          <button class="tab-btn hidden" data-tab="explore-hub" data-group="explore" type="button">Explore Home</button>
+          <button class="tab-btn hidden" data-tab="overview" data-group="overview" type="button">Overview</button>
+          <button class="tab-btn hidden" data-tab="arch" data-group="explore" type="button">Architecture</button>
+          <button class="tab-btn hidden" data-tab="graph" data-group="explore" type="button">Dependency Graph</button>
+          <button class="tab-btn hidden" data-tab="cards" data-group="explore" type="button">Cards</button>
+
+          <!-- Ask & Search Group -->
+          <button class="tab-btn active" data-tab="ask" data-group="ask" type="button">Contextual Q&amp;A</button>
+          <button class="tab-btn" data-tab="search-rag" data-group="ask" type="button">Intelligent Code Search</button>
+
+          <!-- Repository Documentation Group -->
+          <button class="tab-btn hidden" data-tab="wiki" data-group="docs" type="button">Documentation Explorer</button>
+          <button class="tab-btn hidden" data-tab="docs" data-group="docs" type="button">Documentation Generator</button>
+
+          <!-- Impact & Health Group -->
+          <button class="tab-btn hidden" data-tab="impact" data-group="impact" type="button">Change Impact Analysis</button>
+          <button class="tab-btn hidden" data-tab="improve" data-group="impact" type="button">Health &amp; Security</button>
+
+          <!-- Learn & Prep Group -->
+          <button class="tab-btn hidden" data-tab="learn-hub" data-group="learn" type="button">Learn Home</button>
+          <button class="tab-btn hidden" data-tab="learn" data-group="learn" type="button">Guided Path</button>
+          <button class="tab-btn hidden" data-tab="read" data-group="learn" type="button">Lessons &amp; Read</button>
+          <button class="tab-btn hidden" data-tab="practice" data-group="learn" type="button">Practice Quiz</button>
+          <button class="tab-btn hidden" data-tab="interview" data-group="learn" type="button">Interview</button>
+          <button class="tab-btn hidden" data-tab="design" data-group="learn" type="button">System Design</button>
+
+          <!-- Settings Group -->
+          <button class="tab-btn hidden" data-tab="settings" data-group="settings" type="button">Settings</button>
+        </div>
+
+        <!-- TAB: ASK (Multi-Turn Chat + Saved Sessions + Streaming Ollama) -->
+        <div id="tab-ask" class="tab-panel active">
+          <div class="split-workbench">
+            <aside class="sub-drawer" id="ask-chats-sidebar">
+              <details class="ask-history-disclosure"><summary>Conversation history</summary>
+              <div class="card-head">
+                <strong>Saved Chats</strong>
+                <button id="btn-chat-new" class="btn-secondary btn-compact" type="button">+ New</button>
+              </div>
+              <div id="saved-chats-list" class="nav-stack small-note"></div>
+              </details>
+            </aside>
+
+            <div class="workbench-main">
+              <form id="ask-form" class="ask-bar">
+                <input id="ask-input" type="search" placeholder="Ask about this codebase (e.g. Who calls read_text? Follow up with 'what tests cover it?')" aria-label="Ask a question about this codebase" />
+                <button id="ask-submit" class="btn-primary" type="submit">Ask</button>
+                <button id="btn-ask-ollama" class="btn-secondary hidden" type="button" title="Stream grounded explanation via local Ollama">Synthesize (LLM)</button>
+              </form>
+
+              <div class="ask-toolbar">
+                <div class="chips-row" id="example-chips"></div>
+                <details class="ask-actions-disclosure"><summary>Conversation actions</summary>
+                <div class="btn-row">
+                  <button id="btn-ask-save" class="btn-secondary btn-compact hidden" type="button">Save chat</button>
+                  <button id="btn-ask-export-md" class="btn-secondary btn-compact hidden" type="button">Export MD</button>
+                  <button id="btn-ask-export-json" class="btn-secondary btn-compact hidden" type="button">Export JSON</button>
+                  <button id="btn-ask-clear" class="btn-secondary btn-compact hidden" type="button">Clear</button>
+                </div>
+                </details>
+              </div>
+
+              <div id="ask-empty-state" class="ask-welcome-card">
+                <div class="ask-welcome-head">
+                  <h3>Ask anything about this repository</h3>
+                  <p class="ask-welcome-sub">Ask questions about repository structure and follow evidence to source files and cross-file relationships.</p>
+                  <div class="ask-trust-pills">
+                    <span class="pill pill-safe">Source-grounded analysis</span>
+                    <span class="pill pill-muted">100% Local &amp; Private</span>
+                    <span class="pill pill-info">Exact Line Citations</span>
+                  </div>
+                </div>
+                <div class="ask-starters-grid">
+                  <button class="ask-starter-btn" type="button" data-ask-prompt="Give me an overview of this repository">
+                    <strong>Repository Overview</strong>
+                    <span>Summarize entry points, key modules, and structure</span>
+                  </button>
+                  <button class="ask-starter-btn" type="button" data-ask-prompt="Which functions are the most complex or untested hotspots?">
+                    <strong>Complex &amp; Untested Hotspots</strong>
+                    <span>Find high-risk code lacking test coverage</span>
+                  </button>
+                  <button class="ask-starter-btn" type="button" data-ask-prompt="What are the most called core functions?">
+                    <strong>Core Hub Functions</strong>
+                    <span>Discover central dependencies across the codebase</span>
+                  </button>
+                  <button class="ask-starter-btn" type="button" data-ask-prompt="How is security and input validation handled?">
+                    <strong>Concept &amp; Flow Lookup</strong>
+                    <span>Search architecture &amp; implementation concepts</span>
+                  </button>
+                </div>
+              </div>
+
+              <div id="ask-thread" class="ask-thread hidden"></div>
+
+              <div id="ask-answer-area" class="hidden">
+                <div class="interp-bar">
+                  <span id="ask-interpretation"></span>
+                  <button id="btn-search-instead" class="btn-link hidden" type="button">Search instead</button>
+                </div>
+
+                <div id="ask-disambiguation" class="disambig-box hidden"></div>
+
+                <div class="answer-card">
+                  <div class="answer-summary" id="ask-summary"></div>
+                  <div id="ask-ollama-box" class="ollama-draft-box hidden"></div>
+                  <div id="ask-sections"></div>
+                  <details class="sub-box">
+                    <summary class="small-note">Sources &amp; verification notes</summary>
+                    <ul id="ask-statements" class="stmt-list"></ul>
+                    <ul id="ask-caveats" class="warn-list"></ul>
+                    <div class="provenance-foot" id="ask-disclaimer"></div>
+                  </details>
+                </div>
+
+                <div id="ask-followups" class="chips-row"></div>
+
+                <div class="btn-row">
+                  <button id="btn-toggle-evidence" class="btn-secondary" type="button">Show Evidences (<span id="ask-hit-count">0</span>)</button>
+                </div>
+                <div id="ask-results-list" class="results-stack hidden"></div>
+              </div>
+
+              <div class="history-bar">
+                <label class="checkbox-line">
+                  <input id="chk-history-optin" type="checkbox" />
+                  Save session quick chips
+                </label>
+                <div id="history-chips" class="chips-row hidden"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: INTELLIGENT CODE SEARCH & QUALITY EVALUATION -->
+        <div id="tab-search-rag" class="tab-panel hidden">
+          <form id="rag-search-form" class="ask-bar">
+            <input id="rag-query-input" type="search" placeholder="Search codebase concepts, symbols, errors, or filenames…" aria-label="Intelligent code search query" />
+            <select id="rag-system-select" aria-label="Search mode">
+              <option value="hybrid">Smart Hybrid Search</option>
+              <option value="B3">Connected Symbols (1-Hop)</option>
+              <option value="B4">Core Functions (Importance)</option>
+              <option value="B4A">Core Files (Module Rank)</option>
+              <option value="B2">Weighted Text Match</option>
+              <option value="B0">Exact Identifier</option>
+            </select>
+            <button id="btn-rag-search" class="btn-primary" type="submit">Search</button>
+          </form>
+
+          <div class="card-controls">
+            <select id="rag-filter-lang" aria-label="Language filter"><option value="">All languages</option></select>
+            <input id="rag-filter-prefix" type="text" placeholder="Path prefix (e.g. src/repolens/)" aria-label="Path prefix filter" />
+            <select id="rag-filter-kind" aria-label="Symbol kind filter">
+              <option value="">All symbols</option>
+              <option value="function">Functions</option>
+              <option value="class">Classes</option>
+            </select>
+            <label class="checkbox-line"><input id="rag-excl-tests" type="checkbox" checked /> Prod only</label>
+            <label class="checkbox-line"><input id="rag-excl-noise" type="checkbox" checked /> Exclude fixtures/corpus</label>
+            <button id="btn-rag-eval" class="btn-secondary btn-subtle-action" type="button">Compare Modes</button>
+          </div>
+
+          <div id="rag-eval-out" class="learn-stack"></div>
+          <div id="rag-results-out" class="learn-stack">
+            <div class="placeholder-box"><p>Search across functions, classes, and files using natural language or exact symbol names. Every result links directly to verified source lines on disk—no cloud upload or guesswork.</p></div>
+          </div>
+        </div>
+
+        <!-- TAB: IN-APP DOCUMENTATION EXPLORER -->
+        <div id="tab-wiki" class="tab-panel hidden">
+          <div class="wiki-toolbar">
+            <div class="btn-row">
+              <button id="btn-wiki-refresh" class="btn-secondary" type="button">Reload Docs</button>
+              <button id="btn-wiki-toggle-order" class="btn-secondary" type="button">Order: Documentation Structure</button>
+              <button id="btn-wiki-copy-md" class="btn-secondary" type="button">Copy Markdown</button>
+              <button id="btn-wiki-download-html" class="btn-secondary" type="button">Download Offline HTML</button>
+            </div>
+            <label class="checkbox-line"><input id="chk-wiki-excl-noise" type="checkbox" checked /> Exclude fixtures/corpus</label>
+          </div>
+          <div class="wiki-shell">
+            <aside class="wiki-sidebar">
+              <input id="wiki-nav-filter" type="search" placeholder="Filter documentation index…" aria-label="Filter documentation index" />
+              <div id="wiki-stale-banner" class="small-note"></div>
+              <div id="wiki-module-list" class="nav-stack"></div>
+            </aside>
+            <article class="wiki-reader">
+              <div id="wiki-meta-bar" class="wiki-meta-bar"></div>
+              <div id="wiki-page-body" class="md-doc-body"></div>
+              <div id="wiki-page-svgs" class="learn-stack"></div>
+              <nav id="wiki-pager" class="wiki-pager"></nav>
+            </article>
+            <aside class="wiki-toc" aria-label="On this page">
+              <div class="toc-title">On This Page</div>
+              <div id="wiki-toc-list"></div>
+              <div class="toc-title toc-refs-title">Source Files</div>
+              <div id="wiki-source-refs" class="nav-stack"></div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- TAB: DOCUMENTATION GENERATOR -->
+        <div id="tab-docs" class="tab-panel hidden">
+          <div class="learn-card">
+            <div class="card-head">
+              <strong>Documentation Generator</strong>
+              <span class="pill pill-info">Non-destructive · Live Preview</span>
+            </div>
+            <div class="card-controls">
+              <select id="docs-type-select" aria-label="Documentation template">
+                <option value="readme">System README + High-Risk Files Guide</option>
+                <option value="module">Module Documentation &amp; API Reference</option>
+                <option value="file_block">Structured Code Documentation (Summary / Logic / Impact)</option>
+                <option value="function_block">Function Documentation</option>
+                <option value="diff_commit">Code Change Report &amp; Conventional Commit Draft</option>
+                <option value="overview">Repository Documentation Overview</option>
+              </select>
+              <input id="docs-target-input" type="text" placeholder="Module, file or function target…" aria-label="Documentation scope target" />
+              <button id="btn-docs-generate" class="btn-primary" type="button">Generate Preview</button>
+              <button id="btn-docs-polish" class="btn-secondary hidden" type="button">Polish via Ollama</button>
+            </div>
+            <div class="btn-row">
+              <label class="checkbox-line"><input id="docs-include-diagrams" type="checkbox" checked /> Include Mermaid diagrams</label>
+              <label class="checkbox-line"><input id="docs-excl-noise" type="checkbox" checked /> Exclude fixtures/corpus</label>
+              <label class="checkbox-line"><input id="docs-staged-diff" type="checkbox" /> Use staged git diff</label>
+              <button id="btn-docs-copy-md" class="btn-secondary btn-compact" type="button">Copy Markdown</button>
+              <button id="btn-docs-export-md" class="btn-secondary btn-compact" type="button">Download .md</button>
+            </div>
+          </div>
+          <div id="docs-extra-box" class="learn-stack"></div>
+          <div id="docs-preview-body" class="learn-card md-doc-body">
+            <p class="small-note">Choose a documentation template and click <strong>Generate Preview</strong> to build structured docs from your AST graph.</p>
+          </div>
+        </div>
+
+        <!-- TAB: EXPLORE HUB (Clean Landing Page for Explore) -->
+        <div id="tab-explore-hub" class="tab-panel hidden">
+          <div class="hub-shell">
+            <div class="hub-header">
+              <h2>Explore This Repository</h2>
+              <p class="small-note">Choose a view to understand how the codebase is structured, connected, and organized.</p>
+            </div>
+            <div class="hub-grid">
+              <button class="hub-card" type="button" data-open-tab="overview">
+                <div class="hub-card-top">
+                  <strong>Repository Overview</strong>
+                  <span class="hub-arrow">Open →</span>
+                </div>
+                <p>See a high-level summary, key entry points, languages, and the most central files in the project.</p>
+              </button>
+              <button class="hub-card" type="button" data-open-tab="arch">
+                <div class="hub-card-top">
+                  <strong>Architecture &amp; Flows</strong>
+                  <span class="hub-arrow">Open →</span>
+                </div>
+                <p>Inspect architectural layers, request pathways, and how major components depend on each other.</p>
+              </button>
+              <button class="hub-card" type="button" data-open-tab="graph">
+                <div class="hub-card-top">
+                  <strong>Dependency Graph</strong>
+                  <span class="hub-arrow">Open →</span>
+                </div>
+                <p>Visually explore callers, callees, and imports around any file or symbol.</p>
+              </button>
+              <button class="hub-card" type="button" data-open-tab="cards">
+                <div class="hub-card-top">
+                  <strong>Comprehension Cards</strong>
+                  <span class="hub-arrow">Open →</span>
+                </div>
+                <p>View structured summary cards from the whole repository down to individual functions and lines.</p>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: OVERVIEW -->
+        <div id="tab-overview" class="tab-panel hidden">
+          <div id="overview-body" class="overview-wrap"></div>
+        </div>
+
+        <!-- TAB: GRAPH -->
+        <div id="tab-graph" class="tab-panel hidden">
+          <div class="graph-toolbar">
+            <input id="nb-search-input" type="search" placeholder="Center graph on symbol or file (e.g. build_diagram)…" aria-label="Center graph on symbol" />
+            <button id="btn-nb-find" class="btn-secondary" type="button">Focus symbol</button>
+            <label class="inline-select">
+              Depth:
+              <select id="nb-depth">
+                <option value="1" selected>1-hop</option>
+                <option value="2">2-hop</option>
+                <option value="3">3-hop</option>
+              </select>
+            </label>
+            <label class="inline-select">
+              Status:
+              <select id="nb-status">
+                <option value="">All</option>
+                <option value="resolved">resolved</option>
+                <option value="ambiguous">ambiguous</option>
+                <option value="unresolved">unresolved</option>
+              </select>
+            </label>
+            <label class="inline-select">
+              Kinds:
+              <select id="nb-kind">
+                <option value="">All kinds</option>
+                <option value="calls">calls</option>
+                <option value="imports">imports</option>
+                <option value="inherits">inherits</option>
+                <option value="implements">implements</option>
+                <option value="tests">tests</option>
+                <option value="references">references</option>
+              </select>
+            </label>
+            <button id="btn-nb-refresh" class="btn-secondary" type="button">Refresh</button>
+            <button id="btn-nb-lightbox" class="btn-secondary" type="button">Expand SVG</button>
+          </div>
+          <div id="graph-canvas" class="graph-canvas"></div>
+          <div id="graph-edges-table" class="graph-edges-table"></div>
+        </div>
+
+        <!-- TAB: CARDS -->
+        <div id="tab-cards" class="tab-panel hidden">
+          <div class="card-controls">
+            <select id="card-level" aria-label="Comprehension card level">
+              <option value="project">Project</option>
+              <option value="module">Module</option>
+              <option value="file">File</option>
+              <option value="function">Function</option>
+              <option value="line">Line</option>
+            </select>
+            <input id="card-target" type="text" value="." aria-label="Comprehension card target" />
+            <button id="btn-card-load" class="btn-primary" type="button">Render card</button>
+            <button id="btn-card-copy" class="btn-secondary" type="button">Copy Markdown</button>
+          </div>
+          <div id="card-output" class="learn-stack"></div>
+        </div>
+
+        <!-- TAB: ARCHITECTURE -->
+        <div id="tab-arch" class="tab-panel hidden">
+          <div class="card-controls">
+            <select id="arch-diagram-kind" aria-label="Architecture diagram kind">
+              <option value="layers">Layers</option>
+              <option value="flow">Request Flows</option>
+              <option value="classes">Class Hierarchy</option>
+              <option value="cycles">Import Cycles</option>
+              <option value="er">Data Models (ER)</option>
+            </select>
+            <label class="checkbox-line"><input id="chk-arch-excl-noise" type="checkbox" checked /> Exclude fixtures/corpus</label>
+            <button id="btn-arch-load" class="btn-primary" type="button">Render architecture</button>
+            <button id="btn-arch-lightbox" class="btn-secondary" type="button">Expand SVG</button>
+            <button id="btn-arch-copy-mermaid" class="btn-secondary" type="button">Copy Mermaid</button>
+          </div>
+          <div id="arch-summary" class="learn-stack"></div>
+          <div id="arch-diagram-svg" class="graph-canvas"></div>
+          <div id="arch-drilldown" class="learn-stack"></div>
+          <details class="sub-box">
+            <summary class="small-note">Sanitized Mermaid Source</summary>
+            <pre id="arch-diagram-mermaid" class="code-pre"></pre>
+          </details>
+          <div id="arch-flows-list" class="learn-stack"></div>
+          <div id="arch-artifacts-box" class="learn-stack"></div>
+        </div>
+
+        <!-- TAB: CHANGE IMPACT ANALYSIS (High-Risk Files, k-Hop Impact, Code Change & Outdated Docs) -->
+        <div id="tab-impact" class="tab-panel hidden">
+          <div class="card-controls impact-bar">
+            <input id="impact-target-input" type="text" placeholder="Target file or symbol (e.g. src/core.py or build_diagram)" aria-label="Change impact target" />
+            <button id="btn-impact-target" class="btn-primary" type="button">Trace Change Impact</button>
+            <details class="impact-options">
+              <summary>Analysis options</summary>
+            <label class="inline-select">
+              Depth:
+              <select id="impact-hops-select" aria-label="Change impact hop depth">
+                <option value="1">1-hop</option>
+                <option value="2">2-hop</option>
+                <option value="3" selected>3-hop</option>
+                <option value="4">4-hop</option>
+                <option value="5">5-hop</option>
+              </select>
+            </label>
+            <label class="checkbox-line"><input id="chk-impact-excl-noise" type="checkbox" checked /> Exclude fixtures/corpus</label>
+            </details>
+          </div>
+          <div class="btn-row">
+            <button id="btn-impact-git" class="btn-secondary" type="button">Code Change Impact</button>
+            <button id="btn-impact-staged" class="btn-secondary" type="button">Staged Diff</button>
+            <button id="btn-impact-diff-stale" class="btn-secondary" type="button">Documentation Change Tracking</button>
+          </div>
+          <div id="impact-diff-stale-out" class="learn-stack"></div>
+          <div id="impact-target-out" class="learn-stack"></div>
+          <div id="impact-git-out" class="learn-stack"></div>
+          <div id="impact-fragile-out" class="learn-stack"></div>
+        </div>
+
+        <!-- TAB: IMPROVE (Declarative Rules + Pre-Interview Checklist) -->
+        <div id="tab-improve" class="tab-panel hidden">
+          <div class="honesty-banner">Deterministic static rule findings with automatic secret redaction. Filter or focus on production code below.</div>
+          <div class="card-controls">
+            <input id="improve-search-filter" type="search" placeholder="Filter by rule ID, symbol, or path…" aria-label="Filter findings by text" />
+            <select id="improve-cat-filter" aria-label="Filter findings by category">
+              <option value="">All categories</option>
+              <option value="security">Security</option>
+              <option value="reliability">Reliability</option>
+              <option value="maintainability">Maintainability</option>
+              <option value="architecture">Architecture</option>
+              <option value="duplication">Duplication</option>
+            </select>
+            <select id="improve-sev-filter" aria-label="Filter findings by severity">
+              <option value="">All severities</option>
+              <option value="critical">critical</option>
+              <option value="major">major</option>
+              <option value="minor">minor</option>
+              <option value="info">info</option>
+            </select>
+            <label class="checkbox-line"><input id="chk-improve-excl-noise" type="checkbox" checked /> Production code only</label>
+            <button id="btn-improve-load" class="btn-primary" type="button">Scan findings</button>
+            <button id="btn-improve-sarif" class="btn-secondary" type="button">Export SARIF</button>
+            <button id="btn-improve-md" class="btn-secondary" type="button">Export MD</button>
+          </div>
+          <div id="improve-summary" class="overview-cards"></div>
+          <div id="improve-checklist" class="learn-stack"></div>
+          <div id="improve-findings" class="learn-stack"></div>
+        </div>
+
+        <!-- TAB: LEARN HUB (Clean Landing Page for Learn) -->
+        <div id="tab-learn-hub" class="tab-panel hidden">
+          <div class="hub-shell">
+            <div class="hub-header">
+              <h2>Learn This Codebase</h2>
+              <p class="small-note">Pick a learning activity to build understanding step by step.</p>
+            </div>
+            <div class="hub-grid">
+              <button class="hub-card" type="button" data-open-tab="learn">
+                <div class="hub-card-top">
+                  <strong>Guided Learning Path</strong>
+                  <span class="hub-arrow">Open →</span>
+                </div>
+                <p>Follow a recommended, ordered path through the repository's core files and concepts.</p>
+              </button>
+              <button class="hub-card" type="button" data-open-tab="read">
+                <div class="hub-card-top">
+                  <strong>Interactive Code Lessons</strong>
+                  <span class="hub-arrow">Open →</span>
+                </div>
+                <p>Walk through files, classes, and functions with predict-first explanations.</p>
+              </button>
+              <button class="hub-card" type="button" data-open-tab="practice">
+                <div class="hub-card-top">
+                  <strong>Practice Quiz</strong>
+                  <span class="hub-arrow">Open →</span>
+                </div>
+                <p>Test your knowledge with adaptive questions grounded directly in the codebase.</p>
+              </button>
+              <button class="hub-card" type="button" data-open-tab="interview">
+                <div class="hub-card-top">
+                  <strong>Interview Prep</strong>
+                  <span class="hub-arrow">Open →</span>
+                </div>
+                <p>Practice role-tailored codebase walkthroughs and explain-back prompts.</p>
+              </button>
+              <button class="hub-card" type="button" data-open-tab="design">
+                <div class="hub-card-top">
+                  <strong>System Design</strong>
+                  <span class="hub-arrow">Open →</span>
+                </div>
+                <p>Explore detected architectural building blocks and practice system design scenarios.</p>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: LEARN (Guided Path & Progress) -->
+        <div id="tab-learn" class="tab-panel hidden">
+          <div class="honesty-banner">Guided onboarding path prioritized by architectural layer and static centrality (zero AI).</div>
+          <div class="btn-row">
+            <button id="btn-learn-refresh" class="btn-secondary" type="button">Refresh path</button>
+            <button id="btn-learn-export" class="btn-secondary" type="button">Export progress JSON</button>
+            <label class="btn-secondary file-btn">
+              Import progress JSON
+              <input id="input-learn-import" type="file" accept=".json" hidden />
+            </label>
+            <button id="btn-learn-reset" class="btn-secondary" type="button">Reset progress</button>
+          </div>
+          <div id="learn-progress-summary" class="overview-cards"></div>
+          <div id="learn-guided-path" class="learn-stack"></div>
+        </div>
+
+        <!-- TAB: READ (Lessons + Predict-First) -->
+        <div id="tab-read" class="tab-panel hidden">
+          <div class="card-controls">
+            <select id="read-folder-select" aria-label="Folder"><option value="">All folders</option></select>
+            <select id="read-file-select" aria-label="File"><option value="">Select a file…</option></select>
+            <input id="read-file-input" type="hidden" value="" />
+            <input id="read-start-line" type="number" min="1" value="1" aria-label="Start line" />
+            <input id="read-end-line" type="number" min="1" value="40" aria-label="End line" />
+            <label class="checkbox-line"><input id="chk-predict-first" type="checkbox" /> Predict-first (p)</label>
+            <button id="btn-read-load" class="btn-primary" type="button">Explain blocks (e)</button>
+            <button id="btn-read-file-lesson" class="btn-secondary" type="button">File lesson</button>
+          </div>
+          <div class="card-controls">
+            <input id="lesson-symbol-input" type="text" placeholder="Inspect 11-section function/class lesson…" aria-label="Function or class lesson target" />
+            <button id="btn-lesson-function" class="btn-secondary" type="button">Function lesson</button>
+            <button id="btn-lesson-class" class="btn-secondary" type="button">Class lesson</button>
+          </div>
+          <div id="read-output" class="learn-stack"></div>
+        </div>
+
+        <!-- TAB: PRACTICE (Quiz + Leitner) -->
+        <div id="tab-practice" class="tab-panel hidden">
+          <div class="btn-row">
+            <button id="btn-quiz-start" class="btn-primary" type="button">New adaptive quiz (5)</button>
+            <span id="quiz-score-badge" class="pill pill-info">Ready</span>
+          </div>
+          <div id="quiz-container" class="learn-stack"></div>
+        </div>
+
+        <!-- TAB: INTERVIEW -->
+        <div id="tab-interview" class="tab-panel hidden">
+          <div class="card-controls">
+            <select id="iv-walkthrough-mins" aria-label="Walkthrough duration">
+              <option value="2">2-min walkthrough</option>
+              <option value="5">5-min walkthrough</option>
+            </select>
+            <select id="iv-role" aria-label="Interview role">
+              <option value="backend">Backend</option>
+              <option value="fullstack">Fullstack</option>
+              <option value="frontend">Frontend</option>
+            </select>
+            <select id="iv-level" aria-label="Seniority level">
+              <option value="entry">Entry</option>
+              <option value="mid">Mid</option>
+              <option value="senior">Senior</option>
+            </select>
+            <label class="checkbox-line"><input id="chk-iv-mock" type="checkbox" /> Mock mode</label>
+            <button id="btn-iv-load" class="btn-primary" type="button">Refresh interview prep</button>
+            <button id="btn-iv-glossary" class="btn-secondary" type="button">Glossary</button>
+          </div>
+          <div id="iv-walkthrough" class="learn-stack"></div>
+          <div id="iv-questions" class="learn-stack"></div>
+          <div class="learn-card">
+            <h3>Explain it back (coverage check)</h3>
+            <input id="eb-target" type="text" placeholder="Function or file target" aria-label="Explain back target" />
+            <textarea id="eb-text" rows="3" placeholder="Explain in your own words what this function/file does, its inputs, side effects, and callers…"></textarea>
+            <button id="btn-eb-check" class="btn-secondary" type="button">Check coverage</button>
+            <div id="eb-result" class="learn-stack"></div>
+          </div>
+          <div id="iv-glossary-box" class="learn-stack hidden"></div>
+        </div>
+
+        <!-- TAB: SYSTEM DESIGN -->
+        <div id="tab-design" class="tab-panel hidden">
+          <div class="card-controls">
+            <input id="design-concept-filter" type="search" placeholder="Filter 70 system-design concept notes…" aria-label="Filter concept notes" />
+            <button id="btn-design-load" class="btn-primary" type="button">Refresh building blocks</button>
+          </div>
+          <div id="design-output" class="learn-stack"></div>
+        </div>
+
+        <!-- TAB: SETTINGS (Organized Secondary & Advanced Controls) -->
+        <div id="tab-settings" class="tab-panel hidden">
+          <div class="settings-shell">
+            <div class="hub-header">
+              <h2>Settings</h2>
+              <p class="small-note">Manage workspace actions, appearance, search behavior, and advanced engine options.</p>
+            </div>
+
+            <div class="settings-grid">
+              <section class="learn-card settings-card">
+                <h3>Workspace &amp; Repository</h3>
+                <p class="small-note">Manage the currently active repository, refresh its index, or export documentation.</p>
+                <div class="settings-meta-row">
+                  <span class="small-note">Source:</span>
+                  <span id="top-proj-source" class="pill pill-muted">—</span>
+                  <span class="small-note">Languages:</span>
+                  <span id="top-proj-langs" class="pill pill-muted">—</span>
+                </div>
+                <div class="btn-row">
+                  <button id="btn-reindex" class="btn-secondary" type="button">Re-index Repository</button>
+                  <button id="btn-wiki-modal" class="btn-secondary" type="button">Export Documentation</button>
+                  <button id="btn-switch-project" class="btn-secondary" type="button">Switch Repository</button>
+                </div>
+              </section>
+
+              <section class="learn-card settings-card">
+                <h3>Appearance &amp; Layout</h3>
+                <p class="small-note">Customize the visual theme and show or hide workspace side panels.</p>
+                <div class="btn-row">
+                  <button id="btn-theme-toggle" class="btn-secondary" type="button">Theme</button>
+                  <button id="btn-toggle-left" class="btn-secondary" type="button">Toggle File Explorer</button>
+                  <button id="btn-toggle-right" class="btn-secondary" type="button">Toggle Source Inspector</button>
+                </div>
+              </section>
+
+              <section class="learn-card settings-card">
+                <h3>Search &amp; Graph Behavior</h3>
+                <p class="small-note">Fine-tune how code search ranks results and how dependency edges are resolved.</p>
+                <div class="settings-form-grid">
+                  <label class="settings-field">
+                    <span class="field-label">Search &amp; Q&amp;A Engine</span>
+                    <select id="system-select" title="Search &amp; Q&amp;A mode">
+                      <option value="auto">Smart Auto (Recommended)</option>
+                      <option value="hybrid">Balanced Search</option>
+                      <option value="B3">Connected Symbols</option>
+                      <option value="B4">Core Functions</option>
+                      <option value="B4A">Core Modules</option>
+                      <option value="B2">Weighted Text</option>
+                      <option value="B1">Keyword Search</option>
+                      <option value="B0">Exact Match</option>
+                      <option value="B5" disabled>Semantic Vectors (off)</option>
+                    </select>
+                  </label>
+                  <label class="settings-field">
+                    <span class="field-label">Dependency Resolution</span>
+                    <select id="edge-view-select" title="Dependency resolution mode">
+                      <option value="native">Standard Graph (Recommended)</option>
+                      <option value="naive_name">Name-Only Fallback</option>
+                    </select>
+                  </label>
+                </div>
+              </section>
+
+              <section class="learn-card settings-card">
+                <h3>Active Operating Mode &amp; Resources</h3>
+                <p class="small-note">RepoLens is running in its active verified mode. View documentation or product overview below.</p>
+                <div class="settings-meta-row">
+                  <span class="small-note">Current mode:</span>
+                  <span id="settings-mode-badge" class="pill pill-safe">Static · Zero AI</span>
+                </div>
+                <div class="btn-row">
+                  <a class="btn-secondary nav-link-btn" href="/docs">Documentation</a>
+                  <a class="btn-secondary nav-link-btn" href="/">Product Website</a>
+                </div>
+              </section>
+            </div>
+
+            <details id="settings-advanced-ai" class="learn-card settings-advanced">
+              <summary>Advanced: AI Engine, Embeddings &amp; Model Configuration</summary>
+              <p class="small-note">Optional local model, embedding, and operating mode configuration for advanced users.</p>
+              <div id="models-workbench-root" class="learn-stack"></div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Source Inspector -->
+      <aside id="pane-right" class="pane pane-right">
+        <div class="pane-head">
+          <div class="source-head-meta">
+            <strong>Source Inspector</strong>
+            <span id="source-path-badge" class="small-note"></span>
+          </div>
+          <div class="btn-row">
+            <button id="btn-src-ask" class="btn-secondary btn-compact" type="button">Ask about file</button>
+            <button id="btn-src-lesson" class="btn-secondary btn-compact" type="button">File lesson</button>
+            <button id="btn-src-copy" class="btn-secondary btn-compact" type="button" disabled>Copy</button>
+            <button id="btn-src-explain" class="btn-secondary btn-compact" type="button" disabled>Explain</button>
+            <button id="btn-src-doc" class="btn-secondary btn-compact" type="button" disabled>Structured Doc</button>
+            <button id="btn-src-impact" class="btn-secondary btn-compact" type="button" disabled>Change Impact</button>
+            <button id="btn-close-right-drawer" class="btn-secondary btn-compact" type="button" aria-label="Close source inspector">✕</button>
+          </div>
+        </div>
+        <div class="source-find-bar">
+          <input id="source-find-input" type="search" placeholder="Find in visible source…" aria-label="Find in visible source" />
+          <span id="source-find-count" class="small-note"></span>
+        </div>
+        <div id="source-warning" class="inline-warn hidden"></div>
+        <div id="source-viewer" class="source-scroll">
+          <p class="small-note">Select a file from Explorer, a Documentation Index page, or a search citation to inspect source lines.</p>
+        </div>
+      </aside>
     </section>
   </main>
 
+  <!-- Quick Open Command & Symbol Palette (Ctrl/Cmd + K) -->
+  <div id="quick-open-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Quick Open Palette">
+    <div class="modal-box modal-palette">
+      <div class="card-head">
+        <input id="quick-open-input" type="search" placeholder="Jump to file, symbol, workspace, or command… (Esc to close)" aria-label="Quick open search" />
+        <button id="btn-close-quick-open" class="btn-secondary btn-compact" type="button">Esc</button>
+      </div>
+      <div id="quick-open-results" class="palette-list"></div>
+    </div>
+  </div>
+
+  <!-- Help Modal -->
+  <div id="help-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="modal-box">
+      <div class="card-head">
+        <h2 id="help-title">How RepoLens Works</h2>
+        <button id="btn-close-help" class="btn-secondary" type="button">Close</button>
+      </div>
+      <div class="help-body">
+        <p><strong>Three Operating Modes:</strong></p>
+        <ul>
+          <li><strong>Deterministic Static (Default):</strong> Pure AST parsing, exact resolution, and BM25F/PageRank lookup. Zero AI calls, 100% reproducible.</li>
+          <li><strong>Hybrid Code Retrieval:</strong> Search ranking engine combining exact lookup, BM25F, dependency-graph fusion, metadata filtering, and search result explanations.</li>
+          <li><strong>Local AI Engine (Opt-In):</strong> Explicit localhost Ollama model synthesis grounded strictly in verified RepoLens AST evidence (disabled in offline lock mode).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Models Quick Modal (redirects or shows summary) -->
+  <div id="models-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="models-title">
+    <div class="modal-box modal-wide">
+      <div class="card-head">
+        <h2 id="models-title">Operating Mode &amp; Local Engines</h2>
+        <button id="btn-close-models" class="btn-secondary" type="button">Close</button>
+      </div>
+      <div id="models-modal-body" class="learn-stack"></div>
+    </div>
+  </div>
+
+  <!-- Wiki & TechDocs Export Modal -->
+  <div id="wiki-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="wiki-title">
+    <div class="modal-box">
+      <div class="card-head">
+        <h2 id="wiki-title">Export Repository Documentation</h2>
+        <button id="btn-close-wiki" class="btn-secondary" type="button">Close</button>
+      </div>
+      <div class="learn-stack">
+        <p class="small-note">Generates hierarchical Markdown pages, a zero-CDN self-contained HTML viewer, and a static documentation bundle.</p>
+        <div class="btn-row">
+          <button id="btn-wiki-generate" class="btn-primary" type="button">Generate Documentation Bundle</button>
+        </div>
+        <div id="wiki-modal-status" class="learn-stack"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-screen SVG Pan & Zoom Lightbox -->
+  <div id="svg-lightbox" class="svg-lightbox hidden" role="dialog" aria-modal="true" aria-label="Diagram zoom viewer">
+    <div class="lightbox-toolbar">
+      <button id="btn-lb-out" class="btn-secondary" type="button">Zoom −</button>
+      <button id="btn-lb-in" class="btn-secondary" type="button">Zoom +</button>
+      <button id="btn-lb-fit" class="btn-secondary" type="button">Fit</button>
+      <button id="btn-lb-close" class="btn-secondary" type="button">Close (Esc)</button>
+    </div>
+    <div id="lightbox-canvas" class="lightbox-canvas">
+      <div id="lightbox-stage" class="lightbox-stage"></div>
+    </div>
+  </div>
+
+  <div id="toast-banner" class="toast-banner hidden"></div>
+
   <script src="/static/graph.js"></script>
   <script src="/static/app.js"></script>
+  <script src="/static/learn.js"></script>
+  <script src="/static/studio.js"></script>
 </body>
 </html>

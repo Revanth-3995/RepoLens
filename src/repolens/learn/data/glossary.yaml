@@ -1,0 +1,31 @@
+version: "1.0.0"
+status: draft-needs-review
+reviewed_by: []
+terms:
+  ast:
+    term: "Syntax Tree (AST/CST)"
+    meaning: "A structured tree representation of source code syntax parsed offline without running the program."
+  cyclomatic:
+    term: "Decision Paths (Cyclomatic Complexity)"
+    meaning: "Count of independent execution paths through a function (1 + branches/loops/boolean operators)."
+  resolved_call:
+    term: "Resolved Call"
+    meaning: "A function call whose target definition inside the repository was matched statically."
+  ambiguous_call:
+    term: "Possible Target (Ambiguous)"
+    meaning: "A call matching 2 or more candidate definitions statically (for example, same-named methods on different classes)."
+  unresolved_call:
+    term: "External or Unresolved Call"
+    meaning: "A call targeting a standard library, third-party package, or dynamic dispatch not uniquely resolved inside the repo."
+  scc:
+    term: "Circular Dependency (SCC)"
+    meaning: "A group of files that directly or indirectly import each other in a cycle."
+  hub:
+    term: "Central / Hub Function"
+    meaning: "A function with many incoming calls or high graph centrality across the repository."
+  orm:
+    term: "ORM (Object-Relational Mapper)"
+    meaning: "A library that maps database tables to classes/structs in application code."
+  leitner:
+    term: "Spaced Repetition (Leitner Box)"
+    meaning: "Review schedule that repeats missed questions sooner and well-practised questions less frequently."

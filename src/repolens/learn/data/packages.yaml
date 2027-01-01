@@ -1,0 +1,57 @@
+version: "1.0.0"
+status: draft-needs-review
+reviewed_by: []
+packages:
+  flask: { category: "web_framework", purpose: "Python lightweight HTTP web framework & routing" }
+  fastapi: { category: "web_framework", purpose: "Python async API framework with OpenAPI validation" }
+  django: { category: "web_framework", purpose: "Python full-stack web framework & ORM" }
+  starlette: { category: "web_framework", purpose: "Python ASGI toolkit" }
+  uvicorn: { category: "web_server", purpose: "ASGI web server" }
+  express: { category: "web_framework", purpose: "Node.js HTTP router & middleware framework" }
+  koa: { category: "web_framework", purpose: "Node.js async middleware web framework" }
+  fastify: { category: "web_framework", purpose: "Node.js high-throughput web framework" }
+  react: { category: "ui_library", purpose: "Component-based UI rendering library" }
+  next: { category: "web_framework", purpose: "React full-stack SSR/routing framework" }
+  spring: { category: "web_framework", purpose: "Java enterprise web & dependency injection framework" }
+  gin: { category: "web_framework", purpose: "Go HTTP web router framework" }
+  chi: { category: "web_framework", purpose: "Go idiomatic net/http router" }
+  echo: { category: "web_framework", purpose: "Go minimalist web framework" }
+  sqlalchemy: { category: "orm", purpose: "Python SQL toolkit and ORM" }
+  prisma: { category: "orm", purpose: "TypeScript/Node.js schema-driven ORM" }
+  mongoose: { category: "orm", purpose: "MongoDB object modeling for Node.js" }
+  typeorm: { category: "orm", purpose: "TypeScript/JavaScript ORM" }
+  gorm: { category: "orm", purpose: "Go ORM library" }
+  hibernate: { category: "orm", purpose: "Java JPA ORM provider" }
+  sqlite3: { category: "db_driver", purpose: "Embedded SQLite database engine" }
+  psycopg2: { category: "db_driver", purpose: "PostgreSQL database adapter" }
+  psycopg: { category: "db_driver", purpose: "PostgreSQL database adapter" }
+  pymongo: { category: "db_driver", purpose: "MongoDB Python driver" }
+  pg: { category: "db_driver", purpose: "Node.js PostgreSQL client" }
+  mysql: { category: "db_driver", purpose: "MySQL client driver" }
+  redis: { category: "cache", purpose: "In-memory cache, pub/sub, and key-value store client" }
+  celery: { category: "queue", purpose: "Distributed task queue" }
+  bullmq: { category: "queue", purpose: "Redis-backed Node.js job queue" }
+  kafka: { category: "queue", purpose: "Distributed event streaming client" }
+  requests: { category: "http_client", purpose: "Python synchronous HTTP client" }
+  httpx: { category: "http_client", purpose: "Python sync/async HTTP client" }
+  axios: { category: "http_client", purpose: "JavaScript/TypeScript HTTP client" }
+  jwt: { category: "auth", purpose: "JSON Web Token signing and verification" }
+  pyjwt: { category: "auth", purpose: "JSON Web Token library for Python" }
+  jsonwebtoken: { category: "auth", purpose: "JSON Web Token library for Node.js" }
+  bcrypt: { category: "auth", purpose: "Adaptive password hashing" }
+  passlib: { category: "auth", purpose: "Python password hashing toolkit" }
+  pytest: { category: "testing", purpose: "Python unit/integration testing framework" }
+  unittest: { category: "testing", purpose: "Python stdlib unit testing" }
+  jest: { category: "testing", purpose: "JavaScript/TypeScript test runner" }
+  vitest: { category: "testing", purpose: "Vite-native JS/TS test runner" }
+  junit: { category: "testing", purpose: "Java unit testing framework" }
+  typer: { category: "cli", purpose: "Python CLI framework built on type hints" }
+  click: { category: "cli", purpose: "Python composable CLI toolkit" }
+  argparse: { category: "cli", purpose: "Python stdlib CLI parser" }
+  cobra: { category: "cli", purpose: "Go CLI command framework" }
+  commander: { category: "cli", purpose: "Node.js CLI command builder" }
+  pydantic: { category: "validation", purpose: "Python runtime schema validation" }
+  zod: { category: "validation", purpose: "TypeScript-first schema validation" }
+  yaml: { category: "config", purpose: "YAML parser and emitter" }
+  pyyaml: { category: "config", purpose: "Python YAML parser" }
+  dotenv: { category: "config", purpose: "Environment variable loader from .env files" }

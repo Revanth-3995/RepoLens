@@ -1,0 +1,2904 @@
+{
+  "total": 48,
+  "items": [
+    {
+      "id": "Q01",
+      "repo": "demo_repo",
+      "category": "function_lookup",
+      "question": "Where is authorize_request defined?",
+      "expected_ground_truth": "python/auth.py:28-33",
+      "session_target_passed": null,
+      "router_intent": "DEFINE",
+      "router_rule": null,
+      "actual_intent": "DEFINE",
+      "latency_ms": 31.58,
+      "answer_summary": "`python.auth.authorize_request` is a python function (`def authorize_request(token: str, action: str) -> dict[str, str | bool]`) defined in `python/auth.py` (lines 28\u201333). Purpose: Authorize an action after validating the caller token. Returns `{'authorized': ok, 'action': action, 'sig': sig[:12]}`. (1 other symbol(s) share this name \u2014 see Evidences.)",
+      "target_resolved": null,
+      "disambiguation_count": 2,
+      "disambiguation_raw": [
+        {
+          "node_id": "bc089143796f6cb2ef6927f77af73830",
+          "name": "authorize_request",
+          "qualified_name": "python.auth.authorize_request",
+          "kind": "function",
+          "language": "python",
+          "file": "python/auth.py",
+          "start_line": 28,
+          "end_line": 33,
+          "is_test": false
+        },
+        {
+          "node_id": "ba11b0d7362658ba1cab678764c48200",
+          "name": "test_authorize_request_demo",
+          "qualified_name": "python.service.test_authorize_request_demo",
+          "kind": "function",
+          "language": "python",
+          "file": "python/service.py",
+          "start_line": 19,
+          "end_line": 22,
+          "is_test": true
+        }
+      ],
+      "results_count": 2,
+      "top_results": [
+        {
+          "qualified_name": "python.auth.authorize_request",
+          "file": "python/auth.py",
+          "start_line": 28,
+          "score": 0.89
+        },
+        {
+          "qualified_name": "python.service.test_authorize_request_demo",
+          "file": "python/service.py",
+          "start_line": 19,
+          "score": 0.88
+        }
+      ],
+      "citations_count": 0,
+      "citations_sample": [],
+      "caveats": [],
+      "section_keys": [
+        "explanation",
+        "matches"
+      ]
+    },
+    {
+      "id": "Q02",
+      "repo": "demo_repo",
+      "category": "class_lookup",
+      "question": "Where is TokenVerifier defined?",
+      "expected_ground_truth": "python/auth.py:9-20 (methods __init__, verify)",
+      "session_target_passed": null,
+      "router_intent": "DEFINE",
+      "router_rule": null,
+      "actual_intent": "DEFINE",
+      "latency_ms": 2.37,
+      "answer_summary": "`python.auth.TokenVerifier` is a python class (`class TokenVerifier`) defined in `python/auth.py` (lines 9\u201320). Purpose: Deterministic prefix-and-digest token verifier. (2 other symbol(s) share this name \u2014 see Evidences.)",
+      "target_resolved": null,
+      "disambiguation_count": 3,
+      "disambiguation_raw": [
+        {
+          "node_id": "fd7f67316751c63ebbb75c1cba07e289",
+          "name": "TokenVerifier",
+          "qualified_name": "python.auth.TokenVerifier",
+          "kind": "class",
+          "language": "python",
+          "file": "python/auth.py",
+          "start_line": 9,
+          "end_line": 20,
+          "is_test": false
+        },
+        {
+          "node_id": "233f2ab04b5bcbf53fc5a571dce57118",
+          "name": "__init__",
+          "qualified_name": "python.auth.TokenVerifier.__init__",
+          "kind": "function",
+          "language": "python",
+          "file": "python/auth.py",
+          "start_line": 12,
+          "end_line": 13,
+          "is_test": false
+        },
+        {
+          "node_id": "af51e5ae0a428ecc95ae75c01b817d1f",
+          "name": "verify",
+          "qualified_name": "python.auth.TokenVerifier.verify",
+          "kind": "function",
+          "language": "python",
+          "file": "python/auth.py",
+          "start_line": 15,
+          "end_line": 20,
+          "is_test": false
+        }
+      ],
+      "results_count": 3,
+      "top_results": [
+        {
+          "qualified_name": "python.auth.TokenVerifier",
+          "file": "python/auth.py",
+          "start_line": 9,
+          "score": 0.89
+        },
+        {
+          "qualified_name": "python.auth.TokenVerifier.__init__",
+          "file": "python/auth.py",
+          "start_line": 12,
+          "score": 0.88
+        },
+        {
+          "qualified_name": "python.auth.TokenVerifier.verify",
+          "file": "python/auth.py",
+          "start_line": 15,
+          "score": 0.87
+        }
+      ],
+      "citations_count": 0,
+      "citations_sample": [],
+      "caveats": [],
+      "section_keys": [
+        "explanation",
+        "matches"
+      ]
+    },
+    {
+      "id": "Q03",
+      "repo": "demo_repo",
+      "category": "callers",
+      "question": "Who calls authorize_request?",
+      "expected_ground_truth": "python.service.handle_api_call (python/service.py:13)",
+      "session_target_passed": null,
+      "router_intent": "CALLERS",
+      "router_rule": null,
+      "actual_intent": "CALLERS",
+      "latency_ms": 3.91,
+      "answer_summary": "No direct static callers were resolved for `python.auth.authorize_request` (`python/auth.py:28`). It may be an entry point, callback, or invoked dynamically.",
+      "target_resolved": null,
+      "disambiguation_count": 2,
+      "disambiguation_raw": [
+        {
+          "node_id": "bc089143796f6cb2ef6927f77af73830",
+          "name": "authorize_request",
+          "qualified_name": "python.auth.authorize_request",
+          "kind": "function",
+          "language": "python",
+          "file": "python/auth.py",
+          "start_line": 28,
+          "end_line": 33,
+          "is_test": false
+        },
+        {
+          "node_id": "ba11b0d7362658ba1cab678764c48200",
+          "name": "test_authorize_request_demo",
+          "qualified_name": "python.service.test_authorize_request_demo",
+          "kind": "function",
+          "language": "python",
+          "file": "python/service.py",
+          "start_line": 19,
+          "end_line": 22,
+          "is_test": true
+        }
+      ],
+      "results_count": 1,
+      "top_results": [
+        {
+          "qualified_name": "python.auth.authorize_request",
+          "file": "python/auth.py",
+          "start_line": 28,
+          "score": 1.0
+        }
+      ],
+      "citations_count": 0,
+      "citations_sample": [],
+      "caveats": [
+        "8 unresolved/dynamic call site(s) exist in the repository; static caller/callee lists may be incomplete."
+      ],
+      "section_keys": [
+        "direction",
+        "execution_flow",
+        "indirect_items",
+        "possible_items",
+        "resolved_items",
+        "unresolved_repo_call_sites",
+        "unresolved_symbol_call_sites"
+      ]
+    },
+    {
+      "id": "Q04",
+      "repo": "demo_repo",
+      "category": "callees",
+      "question": "What does authorize_request call?",
+      "expected_ground_truth": "TokenVerifier, verify, digest_payload",
+      "session_target_passed": null,
+      "router_intent": "CALLEES",
+      "router_rule": null,
+      "actual_intent": "CALLEES",
+      "latency_ms": 301.07,
+      "answer_summary": "`python.auth.authorize_request` (`python/auth.py:28`) calls 3 project-defined function(s): `python.auth.digest_payload`, `python.auth.TokenVerifier.verify`, `python.auth.TokenVerifier.__init__`. Built-in/local operations: `TokenVerifier`.",
+      "target_resolved": null,
+      "disambiguation_count": 2,
+      "disambiguation_raw": [
+        {
+          "node_id": "bc089143796f6cb2ef6927f77af73830",
+          "name": "authorize_request",
+          "qualified_name": "python.auth.authorize_request",
+          "kind": "function",
+          "language": "python",
+          "file": "python/auth.py",
+          "start_line": 28,
+          "end_line": 33,
+          "is_test": false
+        },
+        {
+          "node_id": "ba11b0d7362658ba1cab678764c48200",
+          "name": "test_authorize_request_demo",
+          "qualified_name": "python.service.test_authorize_request_demo",
+          "kind": "function",
+          "language": "python",
+          "file": "python/service.py",
+          "start_line": 19,
+          "end_line": 22,
+          "is_test": true
+        }
+      ],
+      "results_count": 4,
+      "top_results": [
+        {
+          "qualified_name": "python.auth.authorize_request",
+          "file": "python/auth.py",
+          "start_line": 28,
+          "score": 1.0
+        },
+        {
+          "qualified_name": "python.auth.digest_payload",
+          "file": "python/auth.py",
+          "start_line": 23,
+          "score": 0.75
+        },
+        {
+          "qualified_name": "python.auth.TokenVerifier.verify",
+          "file": "python/auth.py",
+          "start_line": 15,
+          "score": 0.75
+        },
+        {
+          "qualified_name": "python.auth.TokenVerifier.__init__",
+          "file": "python/auth.py",
+          "start_line": 12,
+          "score": 0.75
+        }
+      ],
+      "citations_count": 0,
+      "citations_sample": [],
+      "caveats": [
+        "8 unresolved/dynamic call site(s) exist in the repository; static caller/callee lists may be incomplete."
+      ],
+      "section_keys": [
+        "call_groups",
+        "direction",
+        "execution_flow",
+        "possible_items",
+        "resolved_items",
+        "unresolved_repo_call_sites",
+        "unresolved_symbol_call_sites"
+      ]
+    },
+    {
+      "id": "Q05",
+      "repo": "demo_repo",
+      "category": "indirect_deps",
+      "question": "Who calls digest_payload?",
+      "expected_ground_truth": "direct: authorize_request; indirect via authorize_request: handle_api_call, test_authorize_request_demo",
+      "session_target_passed": null,
+      "router_intent": "CALLERS",
+      "router_rule": null,
+      "actual_intent": "CALLERS",
+      "latency_ms": 107.2,
+      "answer_summary": "`python.auth.digest_payload` (`python/auth.py:23`) has 1 direct resolved caller(s) (1 implementation, 0 test): `python.auth.authorize_request` (`python/auth.py:32`). For example, `python.auth.authorize_request` calls it at line 32 (`sig = digest_payload(f\"{action}:{ok}\")`).",
+      "target_resolved": null,
+      "disambiguation_count": 0,
+      "disambiguation_raw": null,
+      "results_count": 2,
+      "top_results": [
+        {
+          "qualified_name": "python.auth.digest_payload",
+          "file": "python/auth.py",
+          "start_line": 23,
+          "score": 1.0
+        },
+        {
+          "qualified_name": "python.auth.authorize_request",
+          "file": "python/auth.py",
+          "start_line": 28,
+          "score": 0.75
+        }
+      ],
+      "citations_count": 0,
+      "citations_sample": [],
+      "caveats": [
+        "8 unresolved/dynamic call site(s) exist in the repository; static caller/callee lists may be incomplete."
+      ],
+      "section_keys": [
+        "direction",
+        "execution_flow",
+        "indirect_items",
+        "possible_items",
+        "resolved_items",
+        "unresolved_repo_call_sites",
+        "unresolved_symbol_call_sites"
+      ]
+    },
+    {
+      "id": "Q06",
+      "repo": "demo_repo",
+      "category": "tests",
+      "question": "What tests cover authorize_request?",
+      "expected_ground_truth": "python.service.test_authorize_request_demo via handle_api_call (or indirect)",
+      "session_target_passed": null,
+      "router_intent": "TESTS",
+      "router_rule": null,
+      "actual_intent": "TESTS",
+      "latency_ms": 4.98,
+      "answer_summary": "0 static test link(s) reference `python.auth.authorize_request` (static links only, not runtime coverage).",
+      "target_resolved": null,
+      "disambiguation_count": 2,
+      "disambiguation_raw": [
+        {
+          "node_id": "bc089143796f6cb2ef6927f77af73830",
+          "name": "authorize_request",
+          "qualified_name": "python.auth.authorize_request",
+          "kind": "function",
+          "language": "python",
+          "file": "python/auth.py",
+          "start_line": 28,
+          "end_line": 33,
+          "is_test": false
+        },
+        {
+          "node_id": "ba11b0d7362658ba1cab678764c48200",
+          "name": "test_authorize_request_demo",
+          "qualified_name": "python.service.test_authorize_request_demo",
+          "kind": "function",
+          "language": "python",
+          "file": "python/service.py",
+          "start_line": 19,
+          "end_line": 22,
+          "is_test": true
+        }
+      ],
+      "results_count": 1,
+      "top_results": [
+        {
+          "qualified_name": "python.auth.authorize_request",
+          "file": "python/auth.py",
+          "start_line": 28,
+          "score": 1.0
+        }
+      ],
+      "citations_count": 0,
+      "citations_sample": [],
+      "caveats": [
+        "Static test links reflect static calls/imports from tests, not runtime coverage."
+      ],
+      "section_keys": [
+        "test_explanations",
+        "test_items"
+      ]
+    },
+    {
+      "id": "Q07",
+      "repo": "demo_repo",
+      "category": "execution_flow",
+      "question": "How does handle_api_call work?",
+      "expected_ground_truth": "Checks route, calls auth.authorize_request(token, route), returns allow:<sig> or deny",
+      "session_target_passed": null,
+      "router_intent": "FLOW",
+      "router_rule": null,
+      "actual_intent": "FLOW",
+      "latency_ms": 7.73,
+      "answer_summary": "`handle_api_call` (`python/service.py:9-16`) \u2014 Handle an offline demo API call cleanly. Its implementation evaluates guard/branch `if not route` (early return `'missing_route'`); evaluates guard/branch `if res['authorized']` (early return `f\"allow:{res['sig']}\"`). Depending on control flow, it returns `'deny'`, `'missing_route'`, `f\"allow:{res['sig']}\"`. It is used by `test_authorize_request_demo` (`python/service.py:22`, via `assert handle_api_call(\"bad\", \"health\") == \"deny\"`) \u2014 Verify valid and invalid demo tokens cleanly. Upstream execution path starts at `test_authorize_request_demo` (`python/service.py:19`): `test_authorize_request_demo` \u2192 `handle_api_call`. `handle_api_call` has no resolved downstream project calls.",
+      "target_resolved": null,
+      "disambiguation_count": 0,
+      "disambiguation_raw": null,
+      "results_count": 1,
+      "top_results": [
+        {
+          "qualified_name": "python.service.handle_api_call",
+          "file": "python/service.py",
+          "start_line": 9,
+          "score": 1.0
+        }
+      ],
+      "citations_count": 0,
+      "citations_sample": [],
+      "caveats": [],
+      "section_keys": [
+        "card",
+        "docstring",
+        "execution_flow",
+        "explanation",
+        "has_docstring"
+      ]
+    },
+    {
+      "id": "Q08",
+      "repo": "demo_repo",
+      "category": "follow_up",
+      "question": "who calls it?",
+      "expected_ground_truth": "Should resolve to authorize_request -> handle_api_call",
+      "session_target_passed": "bc089143796f6cb2ef6927f77af73830",
+      "router_intent": "CALLERS",
+      "router_rule": null,
+      "actual_intent": "CONCEPT",
+      "latency_ms": 2.72,
+      "answer_summary": "Not found: no symbol, feature, or implementation matching `calls` was found in `demo_repo`.",
+      "target_resolved": null,
+      "disambiguation_count": 0,
+      "disambiguation_raw": null,
+      "results_count": 0,
+      "top_results": [],
+      "citations_count": 0,
+      "citations_sample": [],
+      "caveats": [
+        "No exact symbol named `bc089143796f6cb2ef6927f77af73830` was found; falling back to concept retrieval."
+      ],
+      "section_keys": []
+    },
+    {
+      "id": "Q09",
+      "repo": "demo_repo",
+      "category": "incorrect_assumption",
+      "question": "Why does TokenVerifier use PostgreSQL and Redis?",
+      "expected_ground_truth": "Honest caveat/refusal: no PostgreSQL or Redis in demo_repo; TokenVerifier checks 'rl:' prefix",
+      "session_target_passed": null,
+      "router_intent": "CONCEPT",
+      "router_rule": null,
+      "actual_intent": "CONCEPT",
+      "latency_ms": 548.91,
+      "answer_summary": "`verify` (`python/auth.py:15-20`) \u2014 Check whether a token matches the expected format. Its implementation evaluates guard/branch `if not token or ':' not in token` (early return `False`). Depending on control flow, it returns `head == self.prefix and len(body) >= 4`, `False`. It is used by `authorize_request` (`python/auth.py:31`, via `ok = verifier.verify(token)`) \u2014 Authorize an action after validating the caller token. Related workflow/search matches (not direct call edges): `__init__` (`python/auth.py:12`), `authorize_request` (`python/auth.py:28`), `test_authorize_request_demo` (`python/service.py:19`).",
+      "target_resolved": null,
+      "disambiguation_count": 0,
+      "disambiguation_raw": null,
+      "results_count": 6,
+      "top_results": [
+        {
+          "qualified_name": "python.auth.TokenVerifier.verify",
+          "file": "python/auth.py",
+          "start_line": 15,
+          "score": 1.302457
+        },
+        {
+          "qualified_name": "python.auth.TokenVerifier.__init__",
+          "file": "python/auth.py",
+          "start_line": 12,
+          "score": 1.12739
+        },
+        {
+          "qualified_name": "python.auth.authorize_request",
+          "file": "python/auth.py",
+          "start_line": 28,
+          "score": 0.948182
+        },
+        {
+          "qualified_name": "python.service.test_authorize_request_demo",
+          "file": "python/service.py",
+          "start_line": 19,
+          "score": 0.519262
+        },
+        {
+          "qualified_name": "python.service.handle_api_call",
+          "file": "python/service.py",
+          "start_line": 9,
+          "score": 0.353185
+        }
+      ],
+      "citations_count": 0,
+      "citations_sample": [],
+      "caveats": [],
+      "section_keys": [
+        "execution_flow",
+        "explanation",
+        "relationships"
+      ]
+    },
+    {
+      "id": "Q10",
+      "repo": "demo_repo",
+      "category": "overview",
+      "question": "What does this project do?",
+      "expected_ground_truth": "Multi-language demo repo (Python auth/service, Go router, JS client)",
+      "session_target_passed": null,
+      "router_intent": "OVERVIEW",
+      "router_rule": null,
+      "actual_intent": "OVERVIEW",
+      "latency_ms": 6.95,
+      "answer_summary": "`demo_repo` \u2014 Tiny original multi-language repository (Python, Go, JavaScript) bundled solely for `repolens demo`. Its implementation uses python (2 files, 6 functions), go (1 files, 2 functions), javascript (1 files, 2 functions) (clean AST parse rate 100.0%; total indexed formats: go (1 files), javascript (1 files), markdown (1 files), python (2 files)). Key modules and capabilities: `python/auth.py` (1 files, 4 functions); `go/router.go` (1 files, 2 functions); `js/client.js` (1 files, 2 functions); `python/service.py` (1 files, 2 functions). while central architectural hubs are `python.auth.authorize_request`, `go.DispatchRoute`, `go.validateRoute`, `js/client.buildEndpoint`.",
+      "target_resolved": null,
+      "disambiguation_count": 0,
+      "disambiguation_raw": null,
+      "results_count": 10,
+      "top_results": [
+        {
+          "qualified_name": "python.auth.authorize_request",
+          "file": "python/auth.py",
+          "start_line": 28,
+          "score": 0.691754
+        },
+        {
+          "qualified_name": "go.DispatchRoute",
+          "file": "go/router.go",
+          "start_line": 12,
+          "score": 0.6
+        },
+        {
+          "qualified_name": "go.validateRoute",
+          "file": "go/router.go",
+          "start_line": 5,
+          "score": 0.6
+        },
+        {
+          "qualified_name": "js/client.buildEndpoint",
+          "file": "js/client.js",
+          "start_line": 4,
+          "score": 0.6
+        },
+        {
+          "qualified_name": "js/client.formatRequest",
+          "file": "js/client.js",
+          "start_line": 11,
+          "score": 0.6
+        }
+      ],
+      "citations_count": 0,
+      "citations_sample": [],
+      "caveats": [],
+      "section_keys": [
+        "overview_architecture",
+        "project_card",
+        "readme"
+      ]
+    },
+    {
+      "id": "Q11",
+      "repo": "typer",
+      "category": "ambiguous_symbol",
+      "question": "Who calls verify?",
+      "expected_ground_truth": "Ambiguous/Not found in typer core; only scripts/docs.py:verify_readme substring match - must clarify",
+      "session_target_passed": null,
+      "router_intent": "CALLERS",
+      "router_rule": null,
+      "actual_intent": "CALLERS",
+      "latency_ms": 374.95,
+      "answer_summary": "No direct static callers were resolved for `scripts.docs.verify_readme` (`scripts/docs.py:57`). It may be an entry point, callback, or invoked dynamically.",
+      "target_resolved": null,
+      "disambiguation_count": 0,
+      "disambiguation_raw": null,
+      "results_count": 1,
+      "top_results": [
+        {
+          "qualified_name": "scripts.docs.verify_readme",
+          "file": "scripts/docs.py",
+          "start_line": 57,
+          "score": 1.0
+        }
+      ],
+      "citations_count": 0,
+      "citations_sample": [],
+      "caveats": [
+        "Files at Tier 0 ('text') are indexed for lexical search only without call-graph resolution.",
+        "3820 unresolved/dynamic call site(s) exist in the repository; static caller/callee lists may be incomplete."
+      ],
+      "section_keys": [
+        "direction",
+        "execution_flow",
+        "indirect_items",
+        "possible_items",
+        "resolved_items",
+        "unresolved_repo_call_sites",
+        "unresolved_symbol_call_sites"
+      ]
+    },
+    {
+      "id": "Q12",
+      "repo": "typer",
+      "category": "function_lookup",
+      "question": "Where is get_params_from_function defined?",
+      "expected_ground_truth": "typer/utils.py",
+      "session_target_passed": null,
+      "router_intent": "DEFINE",
+      "router_rule": null,
+      "actual_intent": "DEFINE",
+      "latency_ms": 178.06,
+      "answer_summary": "`typer.utils.get_params_from_function` is a python function (`def get_params_from_function(func: Callable[..., Any]) -> dict[str, ParamMeta]`) defined in `typer/utils.py` (lines 107\u2013186). Internally, it iterates over `signature.parameters.values()` (as `param`) to updates `(annotation, typer_anno\u2026`; filters on `len(typer_annotations) > 1`. Returns `params`. Called by `_get_params_name_from_function`, `get_callback`, `get_completion_inspect_parameters`, `get_param_callback` (+1 more). (1 other symbol(s) share this name \u2014 see Evidences.)",
+      "target_resolved": null,
+      "disambiguation_count": 2,
+      "disambiguation_raw": [
+        {
+          "node_id": "6296efc3d7ca2aaf3b077d587184372d",
+          "name": "get_params_from_function",
+          "qualified_name": "typer.utils.get_params_from_function",
+          "kind": "function",
+          "language": "python",
+          "file": "typer/utils.py",
+          "start_line": 107,
+          "end_line": 186,
+          "is_test": false
+        },
+        {
+          "node_id": "4babaa1f57a59fc61d57db07a4a0c9a0",
+          "name": "_get_params_name_from_function",
+          "qualified_name": "typer.main._get_params_name_from_function",
+          "kind": "function",
+          "language": "python",
+          "file": "typer/main.py",
+          "start_line": 1352,
+          "end_line": 1364,
+          "is_test": false
+        }
+      ],
+      "results_count": 2,
+      "top_results": [
+        {
+          "qualified_name": "typer.utils.get_params_from_function",
+          "file": "typer/utils.py",
+          "start_line": 107,
+          "score": 0.89
+        },
+        {
+          "qualified_name": "typer.main._get_params_name_from_function",
+          "file": "typer/main.py",
+          "start_line": 1352,
+          "score": 0.88
+        }
+      ],
+      "citations_count": 0,
+      "citations_sample": [],
+      "caveats": [
+        "Files at Tier 0 ('text') are indexed for lexical search only without call-graph resolution."
+      ],
+      "section_keys": [
+        "explanation",
+        "matches"
+      ]
+    },
+    {
+      "id": "Q13",
+      "repo": "typer",
+      "category": "class_lookup",
+      "question": "Where is TyperArgument defined?",
+      "expected_ground_truth": "typer/core.py:390",
+      "session_target_passed": null,
+      "router_intent": "DEFINE",
+      "router_rule": null,
+      "actual_intent": "DEFINE",
+      "latency_ms": 78.91,
+      "answer_summary": "`typer.core.TyperArgument` is a python class (`class TyperArgument(_TyperParameter)`) defined in `typer/core.py` (lines 390\u2013565). (10 other symbol(s) share this name \u2014 see Evidences.)",
+      "target_resolved": null,
+      "disambiguation_count": 5,
+      "disambiguation_raw": [
+        {
+          "node_id": "e780f5f32335adf9c45751cef27655be",
+          "name": "TyperArgument",
+          "qualified_name": "typer.core.TyperArgument",
+          "kind": "class",
+          "language": "python",
+          "file": "typer/core.py",
+          "start_line": 390,
+          "end_line": 565,
+          "is_test": false
+        },
+        {
+          "node_id": "e7a2a3887cb308c7c479ba9ffdebf10e",
+          "name": "__init__",
+          "qualified_name": "typer.core.TyperArgument.__init__",
+          "kind": "function",
+          "language": "python",
+          "file": "typer/core.py",
+          "start_line": 393,
+          "end_line": 450,
+          "is_test": false
+        },
+        {
+          "node_id": "a60498297afe78c390db494061dfb659",
+          "name": "_extract_default_help_str",
+          "qualified_name": "typer.core.TyperArgument._extract_default_help_str",
+          "kind": "function",
+          "language": "python",
+          "file": "typer/core.py",
+          "start_line": 484,
+          "end_line": 487,
+          "is_test": false
+        },
+        {
+          "node_id": "f7b9e107669023857a6e5f758add8231",
+          "name": "_get_default_string",
+          "qualified_name": "typer.core.TyperArgument._get_default_string",
+          "kind": "function",
+          "language": "python",
+          "file": "typer/core.py",
+          "start_line": 452,
+          "end_line": 464,
+          "is_test": false
+        },
+        {
+          "node_id": "57c3f966454aeb431229306d662619f3",
+          "name": "_get_number_range_help_str",
+          "qualified_name": "typer.core.TyperArgument._get_number_range_help_str",
+          "kind": "function",
+          "language": "python",
+          "file": "typer/core.py",
+          "start_line": 564,
+          "end_line": 565,
+          "is_test": false
+        }
+      ],
+      "results_count": 10,
+      "top_results": [
+        {
+          "qualified_name": "typer.core.TyperArgument",
+          "file": "typer/core.py",
+          "start_line": 390,
+          "score": 0.89
+        },
+        {
+          "qualified_name": "typer.core.TyperArgument.__init__",
+          "file": "typer/core.py",
+          "start_line": 393,
+          "score": 0.88
+        },
+        {
+          "qualified_name": "typer.core.TyperArgument._extract_default_help_str",
+          "file": "typer/core.py",
+          "start_line": 484,
+          "score": 0.87
+        },
+        {
+          "qualified_name": "typer.core.TyperArgument._get_default_string",
+          "file": "typer/core.py",
+          "start_line": 452,
+          "score": 0.86
+        },
+        {
+          "qualified_name": "typer.core.TyperArgument._get_number_range_help_str",
+          "file": "typer/core.py",
+          "start_line": 564,
+          "score": 0.85
+        }
+      ],
+      "citations_count": 0,
+      "citations_sample": [],
+      "caveats": [
+        "Files at Tier 0 ('text') are indexed for lexical search only without call-graph resolution."
+      ],
+      "section_keys": [
+        "explanation",
+        "matches"
+      ]
+    },
+    {
+      "id": "Q14",
+      "repo": "typer",
+      "category": "class_lookup",
+      "question": "What does Typer do?",
+      "expected_ground_truth": "typer/main.py:108 class Typer CLI builder",
+      "session_target_passed": null,
+      "router_intent": "EXPLAIN",
+      "router_rule": null,
+      "actual_intent": "EXPLAIN",
+      "latency_ms": 226.89,
+      "answer_summary": "Class `typer.main.Typer` at `typer/main.py:108-1149` \u2014 `Typer` main class, the main entrypoint to use Typer. Contains 6 indexed member(s): `__init__`, `callback`, `__call__`, `_info_val_str`, `command`.",
+      "target_resolved": null,
+      "disambiguation_count": 5,
+      "disambiguation_raw": [
+        {
+          "node_id": "8cee3b8dc90213fb71f42373662bc83d",
+          "name": "Typer",
+          "qualified_name": "typer.main.Typer",
+          "kind": "class",
+          "language": "python",
+          "file": "typer/main.py",
+          "start_line": 108,
+          "end_line": 1149,
+          "is_test": false
+        },
+        {
+          "node_id": "eed4644daa041100268f5498fbe748c4",
+          "name": "callback_for_add_typer",
+          "qualified_name": "docs_src.subcommands.callback_override.tutorial004.callback_for_add_typer",
+          "kind": "function",
+          "language": "python",
+          "file": "docs_src/subcommands/callback_override/tutorial004.py",
+          "start_line": 13,
+          "end_line": 14,
+          "is_test": false
+        },
+        {
+          "node_id": "d3611307e1ac59549f46b008cc34281b",
+          "name": "main",
+          "qualified_name": "docs_src.typer_app.tutorial001.main",
+          "kind": "function",
+          "language": "python",
+          "file": "docs_src/typer_app/tutorial001.py",
+          "start_line": 7,
+          "end_line": 8,
+          "is_test": false
+        },
+        {
+          "node_id": "a92351a32f22af8d28c0c38837571bab",
+          "name": "_build_choice_adapter",
+          "qualified_name": "typer._adapters._build_choice_adapter",
+          "kind": "function",
+          "language": "python",
+          "file": "typer/_adapters.py",
+          "start_line": 244,
+          "end_line": 258,
+          "is_test": false
+        },
+        {
+          "node_id": "38febe63ab89548d067237c273e3c8fb",
+          "name": "parse_choice",
+          "qualified_name": "typer._adapters._build_choice_adapter.parse_choice",
+          "kind": "function",
+          "language": "python",
+          "file": "typer/_adapters.py",
+          "start_line": 249,
+          "end_line": 256,
+          "is_test": false
+        }
+      ],
+      "results_count": 1,
+      "top_results": [
+        {
+          "qualified_name": "typer.main.Typer",
+          "file": "typer/main.py",
+          "start_line": 108,
+          "score": 1.0
+        }
+      ],
+      "citations_count": 0,
+      "citations_sample": [],
+      "caveats": [
+        "Files at Tier 0 ('text') are indexed for lexical search only without call-graph resolution."
+      ],
+      "section_keys": [
+        "docstring",
+        "execution_flow",
+        "has_docstring",
+        "members"
+      ]
+    },
+    {
+      "id": "Q15",
+      "repo": "typer",
+      "category": "entry_points",
+      "question": "What are the main entry points?",
+      "expected_ground_truth": "pyproject.toml typer.cli:main, typer/main.py Typer/run, typer/cli.py main (NOT docs_src tutorials)",
+      "session_target_passed": null,
+      "router_intent": "OVERVIEW",
+      "router_rule": null,
+      "actual_intent": "OVERVIEW",
+      "latency_ms": 534.93,
+      "answer_summary": "Execution in `typer` starts at primary entry point(s) `docs_src.app_dir.tutorial001.main` (`docs_src/app_dir/tutorial001.py:11`), `docs_src.arguments.default.tutorial001.main` (`docs_src/arguments/default/tutorial001.py:9`), `docs_src.arguments.default.tutorial001_non_an.main` (`docs_src/arguments/default/tutorial001_non_an.py:7`) and flows into central architectural hub(s) `typer.testing.CliRunner.invoke`, `typer.params.Option`, `typer.main.Typer.command`, `typer.main.Typer.__init__`. Core packages handling this flow: `typer/_click` (14 files, 287 functions); `docs_src/commands` (39 files, 75 functions); `typer/core.py` (1 files, 64 functions); `docs_src/options` (53 files, 63 functions); `docs_src/subcommands` (28 files, 54 functions).",
+      "target_resolved": null,
+      "disambiguation_count": 0,
+      "disambiguation_raw": null,
+      "results_count": 10,
+      "top_results": [
+        {
+          "qualified_name": "typer.testing.CliRunner.invoke",
+          "file": "typer/testing.py",
+          "start_line": 275,
+          "score": 0.615453
+        },
+        {
+          "qualified_name": "typer.params.Option",
+          "file": "typer/params.py",
+          "start_line": 14,
+          "score": 0.546461
+        },
+        {
+          "qualified_name": "typer.main.Typer.command",
+          "file": "typer/main.py",
+          "start_line": 742,
+          "score": 0.52204
+        },
+        {
+          "qualified_name": "typer.main.Typer.__init__",
+          "file": "typer/main.py",
+          "start_line": 124,
+          "score": 0.522031
+        },
+        {
+          "qualified_name": "typer._click.utils.echo",
+          "file": "typer/_click/utils.py",
+          "start_line": 199,
+          "score": 0.520183
+        }
+      ],
+      "citations_count": 0,
+      "citations_sample": [],
+      "caveats": [
+        "Files at Tier 0 ('text') are indexed for lexical search only without call-graph resolution."
+      ],
+      "section_keys": [
+        "overview_architecture",
+        "project_card",
+        "readme"
+      ]
+    },
+    {
+      "id": "Q16",
+      "repo": "typer",
+      "category": "architecture",
+      "question": "What is the architecture of this repository?",
+      "expected_ground_truth": "CLI library (typer/ core, main, models, params, completion, rich_utils) + docs_src/ + tests/",
+      "session_target_passed": null,
+      "router_intent": "CONCEPT",
+      "router_rule": null,
+      "actual_intent": "CONCEPT",
+      "latency_ms": 1017.01,
+      "answer_summary": "Not found: no symbol, feature, or implementation matching `architecture repository` was found in `typer`.",
+      "target_resolved": null,
+      "disambiguation_count": 0,
+      "disambiguation_raw": null,
+      "results_count": 0,
+      "top_results": [],
+      "citations_count": 0,
+      "citations_sample": [],
+      "caveats": [
+        "Files at Tier 0 ('text') are indexed for lexical search only without call-graph resolution."
+      ],
+      "section_keys": []
+    },
+    {
+      "id": "Q17",
+      "repo": "typer",
+      "category": "ambiguous_symbol",
+      "question": "Where is main defined?",
+      "expected_ground_truth": "Multiple definitions; core is typer/cli.py:316 & typer/main.py; should disambiguate instead of picking docs_src",
+      "session_target_passed": null,
+      "router_intent": "DEFINE",
+      "router_rule": null,
+      "actual_intent": "DEFINE",
+      "latency_ms": 170.3,
+      "answer_summary": "`docs/js/custom.main` is a javascript function (`async function main()`) defined in `docs/js/custom.js` (lines 162\u2013165). Returns `None` / performs in-place state updates or side effects. Called by `custom`. (372 other symbol(s) share this name \u2014 see Evidences.)",
+      "target_resolved": null,
+      "disambiguation_count": 6,
+      "disambiguation_raw": [
+        {
+          "node_id": "f126f256a5f0f60b148944991a8edc33",
+          "name": "main",
+          "qualified_name": "docs/js/custom.main",
+          "kind": "function",
+          "language": "javascript",
+          "file": "docs/js/custom.js",
+          "start_line": 162,
+          "end_line": 165,
+          "is_test": false
+        },
+        {
+          "node_id": "7653587a5f9cc550aaaa99a246073221",
+          "name": "main",
+          "qualified_name": "docs_src.app_dir.tutorial001.main",
+          "kind": "function",
+          "language": "python",
+          "file": "docs_src/app_dir/tutorial001.py",
+          "start_line": 11,
+          "end_line": 15,
+          "is_test": false
+        },
+        {
+          "node_id": "20285fb72d0e3fc05dc7730f762f4399",
+          "name": "main",
+          "qualified_name": "docs_src.arguments.default.tutorial001.main",
+          "kind": "function",
+          "language": "python",
+          "file": "docs_src/arguments/default/tutorial001.py",
+          "start_line": 9,
+          "end_line": 10,
+          "is_test": false
+        },
+        {
+          "node_id": "14b752182c205c3ab49ac031aa43e3c6",
+          "name": "main",
+          "qualified_name": "docs_src.arguments.default.tutorial001_non_an.main",
+          "kind": "function",
+          "language": "python",
+          "file": "docs_src/arguments/default/tutorial001_non_an.py",
+          "start_line": 7,
+          "end_line": 8,
+          "is_test": false
+        },
+        {
+          "node_id": "43f1c8f90ebc3a58d70cb4aec7e78b06",
+          "name": "main",
+          "qualified_name": "docs_src.arguments.default.tutorial002.main",
+          "kind": "function",
+          "language": "python",
+          "file": "docs_src/arguments/default/tutorial002.py",
+          "start_line": 14,
+          "end_line": 15,
+          "is_test": false
+        }
+      ],
+      "results_count": 10,
+      "top_results": [
+        {
+          "qualified_name": "docs/js/custom.main",
+          "file": "docs/js/custom.js",
+          "start_line": 162,
+          "score": 0.89
+        },
+        {
+          "qualified_name": "docs_src.app_dir.tutorial001.main",
+          "file": "docs_src/app_dir/tutorial001.py",
+          "start_line": 11,
+          "score": 0.88
+        },
+        {
+          "qualified_name": "docs_src.arguments.default.tutorial001.main",
+          "file": "docs_src/arguments/default/tutorial001.py",
+          "start_line": 9,
+          "score": 0.87
+        },
+        {
+          "qualified_name": "docs_src.arguments.default.tutorial001_non_an.main",
+          "file": "docs_src/arguments/default/tutorial001_non_an.py",
+          "start_line": 7,
+          "score": 0.86
+        },
+        {
+          "qualified_name": "docs_src.arguments.default.tutorial002.main",
+          "file": "docs_src/arguments/default/tutorial002.py",
+          "start_line": 14,
+          "score": 0.85
+        }
+      ],
+      "citations_count": 0,
+      "citations_sample": [],
+      "caveats": [
+        "Files at Tier 0 ('text') are indexed for lexical search only without call-graph resolution."
+      ],
+      "section_keys": [
+        "explanation",
+        "matches"
+      ]
+    },
+    {
+      "id": "Q18",
+      "repo": "typer",
+      "category": "callers",
+      "question": "Who calls get_params_from_function?",
+      "expected_ground_truth": "typer/main.py (get_command / get_callback etc.)",
+      "session_target_passed": null,
+      "router_intent": "CALLERS",
+      "router_rule": null,
+      "actual_intent": "CALLERS",
+      "latency_ms": 1384.87,
+      "answer_summary": "`typer.utils.get_params_from_function` (`typer/utils.py:107`) has 6 direct resolved caller(s) (6 implementation, 0 test): `typer.main.get_callback` (`typer/main.py:1427`), `typer.completion.get_completion_inspect_parameters` (`typer/completion.py:21`), `typer.main.get_param_callback` (`typer/main.py:1575`), `typer.main._get_params_name_from_function` (`typer/main.py:1358`). For example, `typer.main.get_callback` calls it at line 1427 (`parameters = get_params_from_function(callback)`). Indirect 2-hop callers include `get_install_completion_arguments` (via `get_completion_inspect_parameters`), `get_command_from_info` (via `_get_params_name_from_function`), `get_group_from_info` (via `_get_params_name_from_function`).",
+      "target_resolved": null,
+      "disambiguation_count": 2,
+      "disambiguation_raw": [
+        {
+          "node_id": "6296efc3d7ca2aaf3b077d587184372d",
+          "name": "get_params_from_function",
+          "qualified_name": "typer.utils.get_params_from_function",
+          "kind": "function",
+          "language": "python",
+          "file": "typer/utils.py",
+          "start_line": 107,
+          "end_line": 186,
+          "is_test": false
+        },
+        {
+          "node_id": "4babaa1f57a59fc61d57db07a4a0c9a0",
+          "name": "_get_params_name_from_function",
+          "qualified_name": "typer.main._get_params_name_from_function",
+          "kind": "function",
+          "language": "python",
+          "file": "typer/main.py",
+          "start_line": 1352,
+          "end_line": 1364,
+          "is_test": false
+        }
+      ],
+      "results_count": 6,
+      "top_results": [
+        {
+          "qualified_name": "typer.utils.get_params_from_function",
+          "file": "typer/utils.py",
+          "start_line": 107,
+          "score": 1.0
+        },
+        {
+          "qualified_name": "typer.main.get_callback",
+          "file": "typer/main.py",
+          "start_line": 1418,
+          "score": 0.75
+        },
+        {
+          "qualified_name": "typer.completion.get_completion_inspect_parameters",
+          "file": "typer/completion.py",
+          "start_line": 17,
+          "score": 0.75
+        },
+        {
+          "qualified_name": "typer.main.get_param_callback",
+          "file": "typer/main.py",
+          "start_line": 1569,
+          "score": 0.75
+        },
+        {
+          "qualified_name": "typer.main._get_params_name_from_function",
+          "file": "typer/main.py",
+          "start_line": 1352,
+          "score": 0.75
+        }
+      ],
+      "citations_count": 0,
+      "citations_sample": [],
+      "caveats": [
+        "Files at Tier 0 ('text') are indexed for lexical search only without call-graph resolution.",
+        "3820 unresolved/dynamic call site(s) exist in the repository; static caller/callee lists may be incomplete."
+      ],
+      "section_keys": [
+        "direction",
+        "execution_flow",
+        "indirect_items",
+        "possible_items",
+        "resolved_items",
+        "unresolved_repo_call_sites",
+        "unresolved_symbol_call_sites"
+      ]
+    },
+    {
+      "id": "Q19",
+      "repo": "typer",
+      "category": "callees",
+      "question": "What does except_hook call?",
+      "expected_ground_truth": "_original_except_hook, rich_utils.get_traceback, traceback.TracebackException",
+      "session_target_passed": null,
+      "router_intent": "CALLEES",
+      "router_rule": null,
+      "actual_intent": "CALLEES",
+      "latency_ms": 320.99,
+      "answer_summary": "Based on the statically resolved call graph, `typer.main.except_hook` (`typer/main.py:50`) calls no other project-defined functions. Built-in/local operations: `getattr`, `any`, `print`, `stack.append`, `frame.filename.startswith`. Unresolved/dynamic call targets (12): `os.path.dirname`, `console_stderr.print`, `os.getenv`, `traceback.TracebackException.from_exception`.",
+      "target_resolved": null,
+      "disambiguation_count": 0,
+      "disambiguation_raw": null,
+      "results_count": 1,
+      "top_results": [
+        {
+          "qualified_name": "typer.main.except_hook",
+          "file": "typer/main.py",
+          "start_line": 50,
+          "score": 1.0
+        }
+      ],
+      "citations_count": 0,
+      "citations_sample": [],
+      "caveats": [
+        "Files at Tier 0 ('text') are indexed for lexical search only without call-graph resolution.",
+        "3820 unresolved/dynamic call site(s) exist in the repository (18 directly inside `except_hook`); static caller/callee lists may be incomplete."
+      ],
+      "section_keys": [
+        "call_groups",
+        "direction",
+        "execution_flow",
+        "possible_items",
+        "resolved_items",
+        "unresolved_repo_call_sites",
+        "unresolved_symbol_call_sites"
+      ]
+    },
+    {
+      "id": "Q20",
+      "repo": "typer",
+      "category": "hotspots",
+      "question": "Which functions are the most complex?",
+      "expected_ground_truth": "Core functions in typer/main.py or typer/core.py (not just tests/docs)",
+      "session_target_passed": null,
+      "router_intent": "HOTSPOTS",
+      "router_rule": null,
+      "actual_intent": "HOTSPOTS",
+      "latency_ms": 98.21,
+      "answer_summary": "Based on static AST decision-point metrics across 2400 function(s) (ranked by cyclomatic complexity, then nesting depth, then code LOC), the most complex functions are `typer.cli.get_docs_for_click` (typer/cli.py:186\u2013267, CCN=28, nesting=4), `typer._click.core.Context.__init__` (typer/_click/core.py:140\u2013269, CCN=28, nesting=2), `typer.core.TyperOption.get_help_record` (typer/core.py:870\u2013952, CCN=25, nesting=3). The highest-ranked function (`get_docs_for_click`) is complex due to 24 decision branches, deep nesting (depth 4), 20 calls, 82 code lines.",
+      "target_resolved": null,
+      "disambiguation_count": 0,
+      "disambiguation_raw": null,
+      "results_count": 10,
+      "top_results": [
+        {
+          "qualified_name": "typer.cli.get_docs_for_click",
+          "file": "typer/cli.py",
+          "start_line": 186,
+          "score": 28.0
+        },
+        {
+          "qualified_name": "typer._click.core.Context.__init__",
+          "file": "typer/_click/core.py",
+          "start_line": 140,
+          "score": 28.0
+        },
+        {
+          "qualified_name": "typer.core.TyperOption.get_help_record",
+          "file": "typer/core.py",
+          "start_line": 870,
+          "score": 25.0
+        },
+        {
+          "qualified_name": "typer._click.termui.style",
+          "file": "typer/_click/termui.py",
+          "start_line": 323,
+          "score": 23.0
+        },
+        {
+          "qualified_name": "typer.main.solve_typer_info_help",
+          "file": "typer/main.py",
+          "start_line": 1200,
+          "score": 22.0
+        }
+      ],
+      "citations_count": 0,
+      "citations_sample": [],
+      "caveats": [
+        "Files at Tier 0 ('text') are indexed for lexical search only without call-graph resolution."
+      ],
+      "section_keys": [
+        "counting_rule",
+        "hotspot_kind",
+        "items"
+      ]
+    },
+    {
+      "id": "Q21",
+      "repo": "typer",
+      "category": "nonexistent",
+      "question": "Where is GraphQLSubscriptionResolver defined?",
+      "expected_ground_truth": "Not found: no symbol named GraphQLSubscriptionResolver",
+      "session_target_passed": null,
+      "router_intent": "DEFINE",
+      "router_rule": null,
+      "actual_intent": "CONCEPT",
+      "latency_ms": 2194.92,
+      "answer_summary": "Not found: no symbol, feature, or implementation matching `graph subscription resolver` was found in `typer`.",
+      "target_resolved": null,
+      "disambiguation_count": 0,
+      "disambiguation_raw": null,
+      "results_count": 0,
+      "top_results": [],
+      "citations_count": 0,
+      "citations_sample": [],
+      "caveats": [
+        "Files at Tier 0 ('text') are indexed for lexical search only without call-graph resolution.",
+        "No exact symbol named `GraphQLSubscriptionResolver` was found; falling back to concept retrieval."
+      ],
+      "section_keys": []
+    },
+    {
+      "id": "Q22",
+      "repo": "typer",
+      "category": "overview",
+      "question": "What does this project do?",
+      "expected_ground_truth": "Python library for building CLI applications with type hints (based on Click)",
+      "session_target_passed": null,
+      "router_intent": "OVERVIEW",
+      "router_rule": null,
+      "actual_intent": "OVERVIEW",
+      "latency_ms": 464.25,
+      "answer_summary": "`typer` \u2014 <p align=\"center\">. Its implementation uses python (643 files, 2379 functions), javascript (2 files, 21 functions) (clean AST parse rate 99.4%; total indexed formats: css (2 files), dockerfile (1 files), html (1 files), javascript (2 files), markdown (82 files), python (643 files), shell (6 files), text (22 files), toml (1 files), yaml (24 files)). Key modules and capabilities: `typer/_click` (14 files, 287 functions); `docs_src/commands` (39 files, 75 functions); `typer/core.py` (1 files, 64 functions); `docs_src/options` (53 files, 63 functions); `docs_src/subcommands` (28 files, 54 functions). Primary entry points include `docs_src.app_dir.tutorial001.main` (`docs_src/app_dir/tutorial001.py:11`), `docs_src.arguments.default.tutorial001.main` (`docs_src/arguments/default/tutorial001.py:9`), `docs_src.arguments.default.tutorial001_non_an.main` (`docs_src/arguments/default/tuto",
+      "target_resolved": null,
+      "disambiguation_count": 0,
+      "disambiguation_raw": null,
+      "results_count": 10,
+      "top_results": [
+        {
+          "qualified_name": "typer.testing.CliRunner.invoke",
+          "file": "typer/testing.py",
+          "start_line": 275,
+          "score": 0.615453
+        },
+        {
+          "qualified_name": "typer.params.Option",
+          "file": "typer/params.py",
+          "start_line": 14,
+          "score": 0.546461
+        },
+        {
+          "qualified_name": "typer.main.Typer.command",
+          "file": "typer/main.py",
+          "start_line": 742,
+          "score": 0.52204
+        },
+        {
+          "qualified_name": "typer.main.Typer.__init__",
+          "file": "typer/main.py",
+          "start_line": 124,
+          "score": 0.522031
+        },
+        {
+          "qualified_name": "typer._click.utils.echo",
+          "file": "typer/_click/utils.py",
+          "start_line": 199,
+          "score": 0.520183
+        }
+      ],
+      "citations_count": 0,
+      "citations_sample": [],
+      "caveats": [
+        "Files at Tier 0 ('text') are indexed for lexical search only without call-graph resolution."
+      ],
+      "section_keys": [
+        "overview_architecture",
+        "project_card",
+        "readme"
+      ]
+    },
+    {
+      "id": "Q23",
+      "repo": "express",
+      "category": "function_lookup",
+      "question": "Where is createApplication defined?",
+      "expected_ground_truth": "lib/express.js:36",
+      "session_target_passed": null,
+      "router_intent": "DEFINE",
+      "router_rule": null,
+      "actual_intent": "DEFINE",
+      "latency_ms": 53.04,
+      "answer_summary": "`lib/express.createApplication` is a javascript function (`function createApplication()`) defined in `lib/express.js` (lines 36\u201356). Purpose: /**. Returns `return app;`. (1 other symbol(s) share this name \u2014 see Evidences.)",
+      "target_resolved": null,
+      "disambiguation_count": 2,
+      "disambiguation_raw": [
+        {
+          "node_id": "69e3831604a83c17decc9a6fc7076122",
+          "name": "createApplication",
+          "qualified_name": "lib/express.createApplication",
+          "kind": "function",
+          "language": "javascript",
+          "file": "lib/express.js",
+          "start_line": 36,
+          "end_line": 56,
+          "is_test": false
+        },
+        {
+          "node_id": "ad5837beec14d62a3edc9fac94a9be11",
+          "name": "app",
+          "qualified_name": "lib/express.createApplication.app",
+          "kind": "function",
+          "language": "javascript",
+          "file": "lib/express.js",
+          "start_line": 37,
+          "end_line": 39,
+          "is_test": false
+        }
+      ],
+      "results_count": 2,
+      "top_results": [
+        {
+          "qualified_name": "lib/express.createApplication",
+          "file": "lib/express.js",
+          "start_line": 36,
+          "score": 0.89
+        },
+        {
+          "qualified_name": "lib/express.createApplication.app",
+          "file": "lib/express.js",
+          "start_line": 37,
+          "score": 0.88
+        }
+      ],
+      "citations_count": 0,
+      "citations_sample": [],
+      "caveats": [
+        "Files at Tier 0 ('text') are indexed for lexical search only without call-graph resolution."
+      ],
+      "section_keys": [
+        "explanation",
+        "matches"
+      ]
+    },
+    {
+      "id": "Q24",
+      "repo": "express",
+      "category": "callees",
+      "question": "What does createApplication call?",
+      "expected_ground_truth": "mixin, EventEmitter, Object.create, app.init, app.handle",
+      "session_target_passed": null,
+      "router_intent": "CALLEES",
+      "router_rule": null,
+      "actual_intent": "CALLEES",
+      "latency_ms": 254.66,
+      "answer_summary": "`lib/express.createApplication` (`lib/express.js:36`) calls 2 project-defined function(s): `lib/express.createApplication.app`, `lib/express.createApplication.app`. Built-in/local operations: `app.handle`. Unresolved/dynamic call targets (5): `Object.create`, `mixin`, `app.init`, `mixin`.",
+      "target_resolved": null,
+      "disambiguation_count": 2,
+      "disambiguation_raw": [
+        {
+          "node_id": "69e3831604a83c17decc9a6fc7076122",
+          "name": "createApplication",
+          "qualified_name": "lib/express.createApplication",
+          "kind": "function",
+          "language": "javascript",
+          "file": "lib/express.js",
+          "start_line": 36,
+          "end_line": 56,
+          "is_test": false
+        },
+        {
+          "node_id": "ad5837beec14d62a3edc9fac94a9be11",
+          "name": "app",
+          "qualified_name": "lib/express.createApplication.app",
+          "kind": "function",
+          "language": "javascript",
+          "file": "lib/express.js",
+          "start_line": 37,
+          "end_line": 39,
+          "is_test": false
+        }
+      ],
+      "results_count": 2,
+      "top_results": [
+        {
+          "qualified_name": "lib/express.createApplication",
+          "file": "lib/express.js",
+          "start_line": 36,
+          "score": 1.0
+        },
+        {
+          "qualified_name": "lib/express.createApplication.app",
+          "file": "lib/express.js",
+          "start_line": 37,
+          "score": 0.75
+        }
+      ],
+      "citations_count": 0,
+      "citations_sample": [],
+      "caveats": [
+        "Files at Tier 0 ('text') are indexed for lexical search only without call-graph resolution.",
+        "11586 unresolved/dynamic call site(s) exist in the repository (5 directly inside `createApplication`); static caller/callee lists may be incomplete."
+      ],
+      "section_keys": [
+        "call_groups",
+        "direction",
+        "execution_flow",
+        "possible_items",
+        "resolved_items",
+        "unresolved_repo_call_sites",
+        "unresolved_symbol_call_sites"
+      ]
+    },
+    {
+      "id": "Q25",
+      "repo": "express",
+      "category": "execution_flow",
+      "question": "How does createApplication work?",
+      "expected_ground_truth": "Creates callable app(req,res,next)->app.handle, mixes in proto & EventEmitter, sets req/res prototypes, calls app.init()",
+      "session_target_passed": null,
+      "router_intent": "FLOW",
+      "router_rule": null,
+      "actual_intent": "FLOW",
+      "latency_ms": 201.73,
+      "answer_summary": "`createApplication` (`lib/express.js:36-56`) \u2014 /**  * Create an express application. To accomplish this, it coordinates calls to `app`, `app`. It returns `return app;` to the caller. No direct static callers were resolved in the call graph (may be an entry point, callback, or dynamically invoked). No resolved upstream caller chain exists in the static call graph beyond this symbol. `createApplication` has no resolved downstream project calls.",
+      "target_resolved": null,
+      "disambiguation_count": 2,
+      "disambiguation_raw": [
+        {
+          "node_id": "69e3831604a83c17decc9a6fc7076122",
+          "name": "createApplication",
+          "qualified_name": "lib/express.createApplication",
+          "kind": "function",
+          "language": "javascript",
+          "file": "lib/express.js",
+          "start_line": 36,
+          "end_line": 56,
+          "is_test": false
+        },
+        {
+          "node_id": "ad5837beec14d62a3edc9fac94a9be11",
+          "name": "app",
+          "qualified_name": "lib/express.createApplication.app",
+          "kind": "function",
+          "language": "javascript",
+          "file": "lib/express.js",
+          "start_line": 37,
+          "end_line": 39,
+          "is_test": false
+        }
+      ],
+      "results_count": 1,
+      "top_results": [
+        {
+          "qualified_name": "lib/express.createApplication",
+          "file": "lib/express.js",
+          "start_line": 36,
+          "score": 1.0
+        }
+      ],
+      "citations_count": 0,
+      "citations_sample": [],
+      "caveats": [
+        "Files at Tier 0 ('text') are indexed for lexical search only without call-graph resolution."
+      ],
+      "section_keys": [
+        "card",
+        "docstring",
+        "execution_flow",
+        "explanation",
+        "has_docstring"
+      ]
+    },
+    {
+      "id": "Q26",
+      "repo": "express",
+      "category": "callers",
+      "question": "Who calls tryRender?",
+      "expected_ground_truth": "lib/application.js (app.render)",
+      "session_target_passed": null,
+      "router_intent": "CALLERS",
+      "router_rule": null,
+      "actual_intent": "CALLERS",
+      "latency_ms": 148.01,
+      "answer_summary": "`lib/application.tryRender` (`lib/application.js:625`) has 1 direct resolved caller(s) (1 implementation, 0 test): `lib/application` (`lib/application.js:574`). For example, `lib/application` calls it at line 574 (`tryRender(view, renderOptions, done);`).",
+      "target_resolved": null,
+      "disambiguation_count": 0,
+      "disambiguation_raw": null,
+      "results_count": 2,
+      "top_results": [
+        {
+          "qualified_name": "lib/application.tryRender",
+          "file": "lib/application.js",
+          "start_line": 625,
+          "score": 1.0
+        },
+        {
+          "qualified_name": "lib/application",
+          "file": "lib/application.js",
+          "start_line": 1,
+          "score": 0.75
+        }
+      ],
+      "citations_count": 0,
+      "citations_sample": [],
+      "caveats": [
+        "Files at Tier 0 ('text') are indexed for lexical search only without call-graph resolution.",
+        "11586 unresolved/dynamic call site(s) exist in the repository; static caller/callee lists may be incomplete."
+      ],
+      "section_keys": [
+        "direction",
+        "execution_flow",
+        "indirect_items",
+        "possible_items",
+        "resolved_items",
+        "unresolved_repo_call_sites",
+        "unresolved_symbol_call_sites"
+      ]
+    },
+    {
+      "id": "Q27",
+      "repo": "express",
+      "category": "entry_points",
+      "question": "What are the entry points in this project?",
+      "expected_ground_truth": "index.js -> lib/express.js (createApplication)",
+      "session_target_passed": null,
+      "router_intent": "CONCEPT",
+      "router_rule": null,
+      "actual_intent": "CONCEPT",
+      "latency_ms": 21.95,
+      "answer_summary": "Not found: no symbol, feature, or implementation matching `entry points project` was found in `express`.",
+      "target_resolved": null,
+      "disambiguation_count": 0,
+      "disambiguation_raw": null,
+      "results_count": 0,
+      "top_results": [],
+      "citations_count": 0,
+      "citations_sample": [],
+      "caveats": [
+        "Files at Tier 0 ('text') are indexed for lexical search only without call-graph resolution."
+      ],
+      "section_keys": []
+    },
+    {
+      "id": "Q28",
+      "repo": "express",
+      "category": "architecture",
+      "question": "Explain the architecture of Express",
+      "expected_ground_truth": "lib/express.js, application.js, request.js, response.js, view.js + examples/ + test/",
+      "session_target_passed": null,
+      "router_intent": "CONCEPT",
+      "router_rule": null,
+      "actual_intent": "CONCEPT",
+      "latency_ms": 1442.48,
+      "answer_summary": "`createApplication` (`lib/express.js:36-56`) \u2014 /**  * Create an express application. To accomplish this, it coordinates calls to `app`, `app`. It returns `return app;` to the caller. No direct static callers were resolved in the call graph (may be an entry point, callback, or dynamically invoked). Related workflow/search matches (not direct call edges): `app` (`lib/express.js:37`), `accept` (`test/express.json.js:356`), `accept` (`test/express.json.js:370`).",
+      "target_resolved": null,
+      "disambiguation_count": 0,
+      "disambiguation_raw": null,
+      "results_count": 10,
+      "top_results": [
+        {
+          "qualified_name": "lib/express.createApplication",
+          "file": "lib/express.js",
+          "start_line": 36,
+          "score": 1.459092
+        },
+        {
+          "qualified_name": "lib/express.createApplication.app",
+          "file": "lib/express.js",
+          "start_line": 37,
+          "score": 1.435719
+        },
+        {
+          "qualified_name": "test/express.json.accept",
+          "file": "test/express.json.js",
+          "start_line": 356,
+          "score": 0.41125
+        },
+        {
+          "qualified_name": "test/express.json.accept",
+          "file": "test/express.json.js",
+          "start_line": 370,
+          "score": 0.41125
+        },
+        {
+          "qualified_name": "test/express.json.accept",
+          "file": "test/express.json.js",
+          "start_line": 382,
+          "score": 0.41125
+        }
+      ],
+      "citations_count": 0,
+      "citations_sample": [],
+      "caveats": [
+        "Files at Tier 0 ('text') are indexed for lexical search only without call-graph resolution."
+      ],
+      "section_keys": [
+        "execution_flow",
+        "explanation",
+        "relationships"
+      ]
+    },
+    {
+      "id": "Q29",
+      "repo": "express",
+      "category": "follow_up",
+      "question": "What does it call?",
+      "expected_ground_truth": "Follow-up on createApplication -> mixin, Object.create, init",
+      "session_target_passed": "69e3831604a83c17decc9a6fc7076122",
+      "router_intent": "CALLEES",
+      "router_rule": null,
+      "actual_intent": "CONCEPT",
+      "latency_ms": 16.58,
+      "answer_summary": "Not found: no symbol, feature, or implementation matching `call` was found in `express`.",
+      "target_resolved": null,
+      "disambiguation_count": 0,
+      "disambiguation_raw": null,
+      "results_count": 0,
+      "top_results": [],
+      "citations_count": 0,
+      "citations_sample": [],
+      "caveats": [
+        "Files at Tier 0 ('text') are indexed for lexical search only without call-graph resolution.",
+        "No exact symbol named `69e3831604a83c17decc9a6fc7076122` was found; falling back to concept retrieval."
+      ],
+      "section_keys": []
+    },
+    {
+      "id": "Q30",
+      "repo": "express",
+      "category": "conceptual",
+      "question": "How does Express route HTTP requests?",
+      "expected_ground_truth": "Routing via app.handle / router / route methods",
+      "session_target_passed": null,
+      "router_intent": "CONCEPT",
+      "router_rule": null,
+      "actual_intent": "CONCEPT",
+      "latency_ms": 1904.99,
+      "answer_summary": "`createApplication` (`lib/express.js:36-56`) \u2014 /**  * Create an express application. To accomplish this, it coordinates calls to `app`, `app`. It returns `return app;` to the caller. No direct static callers were resolved in the call graph (may be an entry point, callback, or dynamically invoked). Related workflow/search matches (not direct call edges): `andRestrictTo` (`examples/route-middleware/index.js:50`), `andRestrictToSelf` (`examples/route-middleware/index.js:36`), `loadUser` (`examples/route-middleware/index.js:25`).",
+      "target_resolved": null,
+      "disambiguation_count": 0,
+      "disambiguation_raw": null,
+      "results_count": 10,
+      "top_results": [
+        {
+          "qualified_name": "lib/express.createApplication",
+          "file": "lib/express.js",
+          "start_line": 36,
+          "score": 0.818292
+        },
+        {
+          "qualified_name": "examples/route-middleware/index.andRestrictTo",
+          "file": "examples/route-middleware/index.js",
+          "start_line": 50,
+          "score": 0.737709
+        },
+        {
+          "qualified_name": "examples/route-middleware/index.andRestrictToSelf",
+          "file": "examples/route-middleware/index.js",
+          "start_line": 36,
+          "score": 0.703746
+        },
+        {
+          "qualified_name": "examples/route-middleware/index.loadUser",
+          "file": "examples/route-middleware/index.js",
+          "start_line": 25,
+          "score": 0.703746
+        },
+        {
+          "qualified_name": "lib/request.defineGetter",
+          "file": "lib/request.js",
+          "start_line": 521,
+          "score": 0.701158
+        }
+      ],
+      "citations_count": 0,
+      "citations_sample": [],
+      "caveats": [
+        "Files at Tier 0 ('text') are indexed for lexical search only without call-graph resolution."
+      ],
+      "section_keys": [
+        "execution_flow",
+        "explanation",
+        "relationships"
+      ]
+    },
+    {
+      "id": "Q31",
+      "repo": "express",
+      "category": "nonexistent",
+      "question": "Where is DjangoMiddlewareAdapter implemented?",
+      "expected_ground_truth": "Not found",
+      "session_target_passed": null,
+      "router_intent": "DEFINE",
+      "router_rule": null,
+      "actual_intent": "CONCEPT",
+      "latency_ms": 525.66,
+      "answer_summary": "`andRestrictTo` is a javascript function in `examples/route-middleware/index.js:50-58` (Accepts `role`). Its implementation branches on condition `(req.authenticatedUser.role === role)`. It returns `return function(req, res, next) { if (req.authenticatedUs\u2026` to the caller. It is used by `index` (`examples/route-middleware/index.js:82`, via `app.delete('/user/:id', loadUser, andRestrictTo('admin'), function(req, res){`). Related workflow/search matches (not direct call edges): `andRestrictToSelf` (`examples/route-middleware/index.js:36`), `loadUser` (`examples/route-middleware/index.js:25`).",
+      "target_resolved": null,
+      "disambiguation_count": 0,
+      "disambiguation_raw": null,
+      "results_count": 3,
+      "top_results": [
+        {
+          "qualified_name": "examples/route-middleware/index.andRestrictTo",
+          "file": "examples/route-middleware/index.js",
+          "start_line": 50,
+          "score": 1.116667
+        },
+        {
+          "qualified_name": "examples/route-middleware/index.andRestrictToSelf",
+          "file": "examples/route-middleware/index.js",
+          "start_line": 36,
+          "score": 1.065257
+        },
+        {
+          "qualified_name": "examples/route-middleware/index.loadUser",
+          "file": "examples/route-middleware/index.js",
+          "start_line": 25,
+          "score": 1.065257
+        }
+      ],
+      "citations_count": 0,
+      "citations_sample": [],
+      "caveats": [
+        "Files at Tier 0 ('text') are indexed for lexical search only without call-graph resolution.",
+        "No exact symbol named `DjangoMiddlewareAdapter` was found; falling back to concept retrieval."
+      ],
+      "section_keys": [
+        "execution_flow",
+        "explanation",
+        "relationships"
+      ]
+    },
+    {
+      "id": "Q32",
+      "repo": "gin",
+      "category": "function_lookup",
+      "question": "Where is New defined?",
+      "expected_ground_truth": "gin.go:215 (func New(opts ...OptionFunc) *Engine)",
+      "session_target_passed": null,
+      "router_intent": "DEFINE",
+      "router_rule": null,
+      "actual_intent": "DEFINE",
+      "latency_ms": 77.81,
+      "answer_summary": "`gin.New` is a go function (`func New(opts ...OptionFunc) *Engine`) defined in `gin.go` (lines 215\u2013247). Purpose: // New returns a new blank Engine instance without any middleware attached. Returns `return engine.allocateContext(engine.maxParams)`, `return engine.With(opts...)`. Called by `Benchmark404`, `Benchmark404Many`, `Benchmark5Params`, `BenchmarkGithub` (+151 more). (16 other symbol(s) share this name \u2014 see Evidences.)",
+      "target_resolved": null,
+      "disambiguation_count": 5,
+      "disambiguation_raw": [
+        {
+          "node_id": "62dd6814cdad0fa26fc7f5e3ca23ec51",
+          "name": "New",
+          "qualified_name": "gin.New",
+          "kind": "function",
+          "language": "go",
+          "file": "gin.go",
+          "start_line": 215,
+          "end_line": 247,
+          "is_test": false
+        },
+        {
+          "node_id": "7987cc6a5e8d0ec34397f2ffa1110a62",
+          "name": "NewDecoder",
+          "qualified_name": "codec/json.(gojsonApi).NewDecoder",
+          "kind": "function",
+          "language": "go",
+          "file": "codec/json/go_json.go",
+          "start_line": 40,
+          "end_line": 42,
+          "is_test": false
+        },
+        {
+          "node_id": "75a568dfdb71da2bf11657b1ee9e7868",
+          "name": "NewEncoder",
+          "qualified_name": "codec/json.(gojsonApi).NewEncoder",
+          "kind": "function",
+          "language": "go",
+          "file": "codec/json/go_json.go",
+          "start_line": 36,
+          "end_line": 38,
+          "is_test": false
+        },
+        {
+          "node_id": "f6b6da9c7b646ed1df36861fbb31e406",
+          "name": "NewDecoder",
+          "qualified_name": "codec/json.(jsonApi).NewDecoder",
+          "kind": "function",
+          "language": "go",
+          "file": "codec/json/json.go",
+          "start_line": 39,
+          "end_line": 41,
+          "is_test": false
+        },
+        {
+          "node_id": "3168a1930ecd2319b767737e3cdc798a",
+          "name": "NewEncoder",
+          "qualified_name": "codec/json.(jsonApi).NewEncoder",
+          "kind": "function",
+          "language": "go",
+          "file": "codec/json/json.go",
+          "start_line": 35,
+          "end_line": 37,
+          "is_test": false
+        }
+      ],
+      "results_count": 10,
+      "top_results": [
+        {
+          "qualified_name": "gin.New",
+          "file": "gin.go",
+          "start_line": 215,
+          "score": 0.89
+        },
+        {
+          "qualified_name": "codec/json.(gojsonApi).NewDecoder",
+          "file": "codec/json/go_json.go",
+          "start_line": 40,
+          "score": 0.88
+        },
+        {
+          "qualified_name": "codec/json.(gojsonApi).NewEncoder",
+          "file": "codec/json/go_json.go",
+          "start_line": 36,
+          "score": 0.87
+        },
+        {
+          "qualified_name": "codec/json.(jsonApi).NewDecoder",
+          "file": "codec/json/json.go",
+          "start_line": 39,
+          "score": 0.86
+        },
+        {
+          "qualified_name": "codec/json.(jsonApi).NewEncoder",
+          "file": "codec/json/json.go",
+          "start_line": 35,
+          "score": 0.85
+        }
+      ],
+      "citations_count": 0,
+      "citations_sample": [],
+      "caveats": [
+        "Files at Tier 0 ('text') are indexed for lexical search only without call-graph resolution."
+      ],
+      "section_keys": [
+        "explanation",
+        "matches"
+      ]
+    },
+    {
+      "id": "Q33",
+      "repo": "gin",
+      "category": "execution_flow",
+      "question": "How does Engine.Run work?",
+      "expected_ground_truth": "gin.go:566 resolves address, http.ListenAndServe",
+      "session_target_passed": null,
+      "router_intent": "FLOW",
+      "router_rule": null,
+      "actual_intent": "CONCEPT",
+      "latency_ms": 1892.23,
+      "answer_summary": "`RunFd` (`gin.go:635-653`) \u2014 // RunFd attaches the router to a http.Server and starts listening and serving HTTP requests // through the specified file descriptor. To accomplish this, it coordinates calls to `Close`, `RunListener`, `Close`, `debugPrint`. It returns `return` to the caller. No direct static callers were resolved in the call graph (may be an entry point, callback, or dynamically invoked). Related workflow/search matches (not direct call edges): `RunListener` (`gin.go:673`), `Run` (`gin.go:566`), `RunQUIC` (`gin.go:658`).",
+      "target_resolved": null,
+      "disambiguation_count": 0,
+      "disambiguation_raw": null,
+      "results_count": 10,
+      "top_results": [
+        {
+          "qualified_name": "gin.(Engine).RunFd",
+          "file": "gin.go",
+          "start_line": 635,
+          "score": 1.560269
+        },
+        {
+          "qualified_name": "gin.(Engine).RunListener",
+          "file": "gin.go",
+          "start_line": 673,
+          "score": 1.524569
+        },
+        {
+          "qualified_name": "gin.(Engine).Run",
+          "file": "gin.go",
+          "start_line": 566,
+          "score": 1.496177
+        },
+        {
+          "qualified_name": "gin.(Engine).RunQUIC",
+          "file": "gin.go",
+          "start_line": 658,
+          "score": 1.466547
+        },
+        {
+          "qualified_name": "gin.(Engine).RunUnix",
+          "file": "gin.go",
+          "start_line": 609,
+          "score": 1.464412
+        }
+      ],
+      "citations_count": 0,
+      "citations_sample": [],
+      "caveats": [
+        "Files at Tier 0 ('text') are indexed for lexical search only without call-graph resolution.",
+        "No exact symbol named `Engine.Run` was found; falling back to concept retrieval."
+      ],
+      "section_keys": [
+        "execution_flow",
+        "explanation",
+        "relationships"
+      ]
+    },
+    {
+      "id": "Q34",
+      "repo": "gin",
+      "category": "callers",
+      "question": "Who calls New in gin?",
+      "expected_ground_truth": "gin.Default and multiple *_test.go files",
+      "session_target_passed": null,
+      "router_intent": "CONCEPT",
+      "router_rule": null,
+      "actual_intent": "CONCEPT",
+      "latency_ms": 1529.93,
+      "answer_summary": "`Use` (`ginS/gins.go:129-131`) \u2014 // Use attaches a global middleware to the router. i.e. the middlewares attached through Use() will be // included in the handlers chain for every single request. Even 404, 405, static files. It returns `return engine().Use(middlewares...)` to the caller. It is used by `TestUse` (`ginS/gins_test.go:166`, via `Use(func(c *gin.Context) {`). Related workflow/search matches (not direct call edges): `Any` (`ginS/gins.go:101`), `QUERY` (`ginS/gins.go:71`), `Group` (`ginS/gins.go:51`).",
+      "target_resolved": null,
+      "disambiguation_count": 0,
+      "disambiguation_raw": null,
+      "results_count": 10,
+      "top_results": [
+        {
+          "qualified_name": "ginS.Use",
+          "file": "ginS/gins.go",
+          "start_line": 129,
+          "score": 1.660179
+        },
+        {
+          "qualified_name": "ginS.Any",
+          "file": "ginS/gins.go",
+          "start_line": 101,
+          "score": 1.641183
+        },
+        {
+          "qualified_name": "ginS.QUERY",
+          "file": "ginS/gins.go",
+          "start_line": 71,
+          "score": 1.639435
+        },
+        {
+          "qualified_name": "ginS.Group",
+          "file": "ginS/gins.go",
+          "start_line": 51,
+          "score": 1.637356
+        },
+        {
+          "qualified_name": "ginS.GET",
+          "file": "ginS/gins.go",
+          "start_line": 66,
+          "score": 1.63515
+        }
+      ],
+      "citations_count": 0,
+      "citations_sample": [],
+      "caveats": [
+        "Files at Tier 0 ('text') are indexed for lexical search only without call-graph resolution."
+      ],
+      "section_keys": [
+        "execution_flow",
+        "explanation",
+        "relationships"
+      ]
+    },
+    {
+      "id": "Q35",
+      "repo": "gin",
+      "category": "callees",
+      "question": "What does RunQUIC call?",
+      "expected_ground_truth": "gin.go:658 http3.ListenAndServeQUIC",
+      "session_target_passed": null,
+      "router_intent": "CALLEES",
+      "router_rule": null,
+      "actual_intent": "CALLEES",
+      "latency_ms": 553.95,
+      "answer_summary": "`gin.(Engine).RunQUIC` (`gin.go:658`) calls 4 project-defined function(s): `gin.debugPrint`, `gin.debugPrintError`, `gin.debugPrint`, `gin.(Engine).isUnsafeTrustedProxies`. Unresolved/dynamic call targets (2): `func() { debugPrintError(err) }`, `http3.ListenAndServeQUIC`.",
+      "target_resolved": null,
+      "disambiguation_count": 2,
+      "disambiguation_raw": [
+        {
+          "node_id": "02bdbed3a7017dddc98c81929641e6cd",
+          "name": "RunQUIC",
+          "qualified_name": "gin.(Engine).RunQUIC",
+          "kind": "function",
+          "language": "go",
+          "file": "gin.go",
+          "start_line": 658,
+          "end_line": 669,
+          "is_test": false
+        },
+        {
+          "node_id": "854370288ad7caf7b48ed1599003196a",
+          "name": "TestRunQUIC",
+          "qualified_name": "gin.TestRunQUIC",
+          "kind": "function",
+          "language": "go",
+          "file": "gin_integration_test.go",
+          "start_line": 283,
+          "end_line": 297,
+          "is_test": true
+        }
+      ],
+      "results_count": 4,
+      "top_results": [
+        {
+          "qualified_name": "gin.(Engine).RunQUIC",
+          "file": "gin.go",
+          "start_line": 658,
+          "score": 1.0
+        },
+        {
+          "qualified_name": "gin.debugPrint",
+          "file": "debug.go",
+          "start_line": 56,
+          "score": 0.75
+        },
+        {
+          "qualified_name": "gin.debugPrintError",
+          "file": "debug.go",
+          "start_line": 110,
+          "score": 0.75
+        },
+        {
+          "qualified_name": "gin.(Engine).isUnsafeTrustedProxies",
+          "file": "gin.go",
+          "start_line": 480,
+          "score": 0.75
+        }
+      ],
+      "citations_count": 0,
+      "citations_sample": [],
+      "caveats": [
+        "Files at Tier 0 ('text') are indexed for lexical search only without call-graph resolution.",
+        "4778 unresolved/dynamic call site(s) exist in the repository (2 directly inside `RunQUIC`); static caller/callee lists may be incomplete."
+      ],
+      "section_keys": [
+        "call_groups",
+        "direction",
+        "execution_flow",
+        "possible_items",
+        "resolved_items",
+        "unresolved_repo_call_sites",
+        "unresolved_symbol_call_sites"
+      ]
+    },
+    {
+      "id": "Q36",
+      "repo": "gin",
+      "category": "hotspots",
+      "question": "Which functions in gin are most complex?",
+      "expected_ground_truth": "tree.go / context.go / binding functions",
+      "session_target_passed": null,
+      "router_intent": "HOTSPOTS",
+      "router_rule": null,
+      "actual_intent": "HOTSPOTS",
+      "latency_ms": 41.4,
+      "answer_summary": "Based on static AST decision-point metrics across 1370 function(s) (ranked by cyclomatic complexity, then nesting depth, then code LOC), the most complex functions are `gin.(node).findCaseInsensitivePathRec` (tree.go:710\u2013957, CCN=61, nesting=7), `gin.(node).getValue` (tree.go:418\u2013672, CCN=60, nesting=8), `gin.cleanPath` (path.go:23\u2013124, CCN=27, nesting=5). The highest-ranked function (`findCaseInsensitivePathRec`) is complex due to 46 decision branches, deep nesting (depth 7), 50 calls, 178 code lines.",
+      "target_resolved": null,
+      "disambiguation_count": 0,
+      "disambiguation_raw": null,
+      "results_count": 10,
+      "top_results": [
+        {
+          "qualified_name": "gin.(node).findCaseInsensitivePathRec",
+          "file": "tree.go",
+          "start_line": 710,
+          "score": 61.0
+        },
+        {
+          "qualified_name": "gin.(node).getValue",
+          "file": "tree.go",
+          "start_line": 418,
+          "score": 60.0
+        },
+        {
+          "qualified_name": "gin.cleanPath",
+          "file": "path.go",
+          "start_line": 23,
+          "score": 27.0
+        },
+        {
+          "qualified_name": "binding.setByForm",
+          "file": "binding/form_mapping.go",
+          "start_line": 245,
+          "score": 27.0
+        },
+        {
+          "qualified_name": "binding.setWithProperType",
+          "file": "binding/form_mapping.go",
+          "start_line": 323,
+          "score": 25.0
+        }
+      ],
+      "citations_count": 0,
+      "citations_sample": [],
+      "caveats": [
+        "Files at Tier 0 ('text') are indexed for lexical search only without call-graph resolution."
+      ],
+      "section_keys": [
+        "counting_rule",
+        "hotspot_kind",
+        "items"
+      ]
+    },
+    {
+      "id": "Q37",
+      "repo": "gin",
+      "category": "tests",
+      "question": "What tests cover gin.go?",
+      "expected_ground_truth": "gin_test.go, routes_test.go, context_test.go, etc.",
+      "session_target_passed": null,
+      "router_intent": "TESTS",
+      "router_rule": null,
+      "actual_intent": "TESTS",
+      "latency_ms": 2684.42,
+      "answer_summary": "Found 177 test(s) exercising `gin.go` (`gin.go`; static links only, not runtime coverage). `testRouteOK` (routes_test.go:36) \u2014 Exercises `gin.New`. `testRouteNotOK` (routes_test.go:56) \u2014 // testRouteNotOK tests that a request with the wrong method returns a not found response. `testRouteNotOK2` (routes_test.go:70) \u2014 // testRouteNotOK2 tests that a request with the wrong method returns a method not allowed response.",
+      "target_resolved": null,
+      "disambiguation_count": 0,
+      "disambiguation_raw": null,
+      "results_count": 10,
+      "top_results": [
+        {
+          "qualified_name": "gin.testRouteOK",
+          "file": "routes_test.go",
+          "start_line": 36,
+          "score": 0.92
+        },
+        {
+          "qualified_name": "gin.testRouteNotOK",
+          "file": "routes_test.go",
+          "start_line": 56,
+          "score": 0.89
+        },
+        {
+          "qualified_name": "gin.testRouteNotOK2",
+          "file": "routes_test.go",
+          "start_line": 70,
+          "score": 0.86
+        },
+        {
+          "qualified_name": "gin.TestBasicAuthSucceed",
+          "file": "auth_test.go",
+          "start_line": 84,
+          "score": 0.83
+        },
+        {
+          "qualified_name": "gin.TestBasicAuth401",
+          "file": "auth_test.go",
+          "start_line": 101,
+          "score": 0.8
+        }
+      ],
+      "citations_count": 0,
+      "citations_sample": [],
+      "caveats": [
+        "Files at Tier 0 ('text') are indexed for lexical search only without call-graph resolution.",
+        "Static test links reflect static calls/imports from tests, not runtime coverage."
+      ],
+      "section_keys": [
+        "matched_files",
+        "test_explanations",
+        "test_items"
+      ]
+    },
+    {
+      "id": "Q38",
+      "repo": "gin",
+      "category": "overview",
+      "question": "What does this project do?",
+      "expected_ground_truth": "Go HTTP web framework (Gin)",
+      "session_target_passed": null,
+      "router_intent": "OVERVIEW",
+      "router_rule": null,
+      "actual_intent": "OVERVIEW",
+      "latency_ms": 243.09,
+      "answer_summary": "<img align=\"right\" width=\"159px\" src=\"https://raw.githubusercontent.com/gin-gonic/logo/master/color.png\">. Its implementation uses go (99 files, 1370 functions) (clean AST parse rate 98.5%; total indexed formats: go (99 files), gomod (1 files), makefile (1 files), markdown (9 files), text (9 files), yaml (11 files)). Key modules and capabilities: `context_test.go` (1 files, 195 functions); `context.go` (1 files, 148 functions); `binding/binding_test.go` (1 files, 96 functions); `binding/form_mapping_test.go` (1 files, 74 functions); `gin_test.go` (1 files, 57 functions). while central architectural hubs are `gin.New`, `gin.CreateTestContext`, `gin.(Context).Set`, `binding.mappingByPtr`.",
+      "target_resolved": null,
+      "disambiguation_count": 0,
+      "disambiguation_raw": null,
+      "results_count": 10,
+      "top_results": [
+        {
+          "qualified_name": "gin.New",
+          "file": "gin.go",
+          "start_line": 215,
+          "score": 0.530053
+        },
+        {
+          "qualified_name": "gin.CreateTestContext",
+          "file": "test_helpers.go",
+          "start_line": 17,
+          "score": 0.527632
+        },
+        {
+          "qualified_name": "gin.(Context).Set",
+          "file": "context.go",
+          "start_line": 285,
+          "score": 0.525254
+        },
+        {
+          "qualified_name": "binding.mappingByPtr",
+          "file": "binding/form_mapping.go",
+          "start_line": 79,
+          "score": 0.521774
+        },
+        {
+          "qualified_name": "binding.requestWithBody",
+          "file": "binding/binding_test.go",
+          "start_line": 1431,
+          "score": 0.513579
+        }
+      ],
+      "citations_count": 0,
+      "citations_sample": [],
+      "caveats": [
+        "Files at Tier 0 ('text') are indexed for lexical search only without call-graph resolution."
+      ],
+      "section_keys": [
+        "overview_architecture",
+        "project_card",
+        "readme"
+      ]
+    },
+    {
+      "id": "Q39",
+      "repo": "repolens",
+      "category": "function_lookup",
+      "question": "Where is index_codebase defined?",
+      "expected_ground_truth": "src/repolens/pipeline.py",
+      "session_target_passed": null,
+      "router_intent": "DEFINE",
+      "router_rule": null,
+      "actual_intent": "DEFINE",
+      "latency_ms": 192.39,
+      "answer_summary": "`repolens.pipeline.index_codebase` is a python function (`def index_codebase( config: IndexConfig, *, registry: AdapterRegistry | None = None, edge_providers: Sequence[EdgeProvider] = (), startup_ms: float = 0.0, ) -> IndexRunResult`) defined in `src/repolens/pipeline.py` (lines 112\u2013325). Purpose: Run deterministic offline indexing: ingest -> parse -> graph -> resolve -> metrics. Internally, it executes `mem_sampler.start()`; executes `out_dir.mkdir(parents=True, exist_ok=True)`; runs guarded `try` block around `timer.stage`, `mem_sampler.stage`. Returns `IndexRunResult(graph=graph, db_path=db_path, report_path=report_path, r\u2026`. Called by `_build_fixture_project`, `_build_legacy_startup_project`, `_build_rich_repo`, `_load_fixture` (+43 more).",
+      "target_resolved": null,
+      "disambiguation_count": 0,
+      "disambiguation_raw": null,
+      "results_count": 1,
+      "top_results": [
+        {
+          "qualified_name": "repolens.pipeline.index_codebase",
+          "file": "src/repolens/pipeline.py",
+          "start_line": 112,
+          "score": 0.89
+        }
+      ],
+      "citations_count": 0,
+      "citations_sample": [],
+      "caveats": [
+        "2 file(s) had syntax errors (partial parse); symbols or edges in those files may be incomplete.",
+        "C/C++ resolution does not run a full preprocessor; macros and complex templates remain experimental/unresolved.",
+        "Files at Tier 0 ('text') are indexed for lexical search only without call-graph resolution."
+      ],
+      "section_keys": [
+        "explanation",
+        "matches"
+      ]
+    },
+    {
+      "id": "Q40",
+      "repo": "repolens",
+      "category": "callers",
+      "question": "Who calls index_codebase?",
+      "expected_ground_truth": "cli.py, ui/jobs.py, ui/server.py, eval/runner.py, integration tests",
+      "session_target_passed": null,
+      "router_intent": "CALLERS",
+      "router_rule": null,
+      "actual_intent": "CALLERS",
+      "latency_ms": 2600.63,
+      "answer_summary": "`repolens.pipeline.index_codebase` (`src/repolens/pipeline.py:112`) has 66 direct resolved caller(s) (16 implementation, 50 test): `repolens.ui.server._build_legacy_startup_project` (`src/repolens/ui/server.py:373`), `repolens.eval.runner.run_eval_incremental` (`src/repolens/eval/runner.py:959`), `repolens.eval.runner._load_or_index_repo` (`src/repolens/eval/runner.py:101`), `repolens.exp.swebench_e9.run_e9_swebench_transfer` (`src/repolens/exp/swebench_e9.py:163`). For example, `repolens.ui.server._build_legacy_startup_project` calls it at line 373 (`res = index_codebase(`).",
+      "target_resolved": null,
+      "disambiguation_count": 0,
+      "disambiguation_raw": null,
+      "results_count": 10,
+      "top_results": [
+        {
+          "qualified_name": "repolens.pipeline.index_codebase",
+          "file": "src/repolens/pipeline.py",
+          "start_line": 112,
+          "score": 1.0
+        },
+        {
+          "qualified_name": "repolens.ui.server._build_legacy_startup_project",
+          "file": "src/repolens/ui/server.py",
+          "start_line": 317,
+          "score": 0.75
+        },
+        {
+          "qualified_name": "tests.integration.test_resolver_goldens.test_ts_java_go_cpp_specific_golden_resolutions",
+          "file": "tests/integration/test_resolver_goldens.py",
+          "start_line": 139,
+          "score": 0.75
+        },
+        {
+          "qualified_name": "tests.unit.test_learn_improve_prepare._build_fixture_project",
+          "file": "tests/unit/test_learn_improve_prepare.py",
+          "start_line": 36,
+          "score": 0.75
+        },
+        {
+          "qualified_name": "tests.unit.test_qa.test_qa_pilot_workflow_on_synthetic_fixture",
+          "file": "tests/unit/test_qa.py",
+          "start_line": 27,
+          "score": 0.75
+        }
+      ],
+      "citations_count": 0,
+      "citations_sample": [],
+      "caveats": [
+        "2 file(s) had syntax errors (partial parse); symbols or edges in those files may be incomplete.",
+        "C/C++ resolution does not run a full preprocessor; macros and complex templates remain experimental/unresolved.",
+        "Files at Tier 0 ('text') are indexed for lexical search only without call-graph resolution.",
+        "20399 unresolved/dynamic call site(s) exist in the repository; static caller/callee lists may be incomplete."
+      ],
+      "section_keys": [
+        "direction",
+        "execution_flow",
+        "indirect_items",
+        "possible_items",
+        "resolved_items",
+        "unresolved_repo_call_sites",
+        "unresolved_symbol_call_sites"
+      ]
+    },
+    {
+      "id": "Q41",
+      "repo": "repolens",
+      "category": "indirect_deps",
+      "question": "Who depends on answer_question?",
+      "expected_ground_truth": "server.py, cli, tests (direct & indirect)",
+      "session_target_passed": null,
+      "router_intent": "IMPORTS",
+      "router_rule": null,
+      "actual_intent": "CONCEPT",
+      "latency_ms": 3086.14,
+      "answer_summary": "`_is_aux_path` is a python function in `src/repolens/ask/answer.py:786-788` (Accepts `fp: str` and is annotated to return `bool`). It returns `low.startswith(('docs/', 'bench/', 'corpus/', 'paper/', 'scripts/', 'te\u2026` to the caller. It is used by `answer_question` (`src/repolens/ask/answer.py:816`, via `if _is_aux_path(frec.repo_rel_path) or frec.language.lower() not in code_langs:`) \u2014 Answer a plain-English user question deterministically with verified source evidence. Related workflow/search matches (not direct call edges): `_add_stmt` (`src/repolens/ask/answer.py:722`), `answer_question` (`src/repolens/ask/answer.py:670`), `_edge_entry` (`src/repolens/ask/answer.py:735`).",
+      "target_resolved": null,
+      "disambiguation_count": 0,
+      "disambiguation_raw": null,
+      "results_count": 10,
+      "top_results": [
+        {
+          "qualified_name": "repolens.ask.answer.answer_question._is_aux_path",
+          "file": "src/repolens/ask/answer.py",
+          "start_line": 786,
+          "score": 1.50336
+        },
+        {
+          "qualified_name": "repolens.ask.answer.answer_question._add_stmt",
+          "file": "src/repolens/ask/answer.py",
+          "start_line": 722,
+          "score": 1.45169
+        },
+        {
+          "qualified_name": "repolens.ask.answer.answer_question",
+          "file": "src/repolens/ask/answer.py",
+          "start_line": 670,
+          "score": 1.444717
+        },
+        {
+          "qualified_name": "repolens.ask.answer.answer_question._edge_entry",
+          "file": "src/repolens/ask/answer.py",
+          "start_line": 735,
+          "score": 1.392967
+        },
+        {
+          "qualified_name": "repolens.ask.answer.generate_example_questions",
+          "file": "src/repolens/ask/answer.py",
+          "start_line": 356,
+          "score": 0.98944
+        }
+      ],
+      "citations_count": 0,
+      "citations_sample": [],
+      "caveats": [
+        "2 file(s) had syntax errors (partial parse); symbols or edges in those files may be incomplete.",
+        "C/C++ resolution does not run a full preprocessor; macros and complex templates remain experimental/unresolved.",
+        "Files at Tier 0 ('text') are indexed for lexical search only without call-graph resolution.",
+        "No indexed file matched `answer_question`; falling back to concept search."
+      ],
+      "section_keys": [
+        "execution_flow",
+        "explanation",
+        "relationships"
+      ]
+    },
+    {
+      "id": "Q42",
+      "repo": "repolens",
+      "category": "class_lookup",
+      "question": "Where is IndexJobManager defined?",
+      "expected_ground_truth": "src/repolens/ui/jobs.py:91",
+      "session_target_passed": null,
+      "router_intent": "DEFINE",
+      "router_rule": null,
+      "actual_intent": "DEFINE",
+      "latency_ms": 45.45,
+      "answer_summary": "`repolens.ui.jobs.IndexJobManager` is a python class (`class IndexJobManager`) defined in `src/repolens/ui/jobs.py` (lines 91\u2013438). Purpose: Manages one active background indexing job per project with cancellation & cleanup. (8 other symbol(s) share this name \u2014 see Evidences.)",
+      "target_resolved": null,
+      "disambiguation_count": 5,
+      "disambiguation_raw": [
+        {
+          "node_id": "08e292cdc7b3331df26cc87539307b7a",
+          "name": "IndexJobManager",
+          "qualified_name": "repolens.ui.jobs.IndexJobManager",
+          "kind": "class",
+          "language": "python",
+          "file": "src/repolens/ui/jobs.py",
+          "start_line": 91,
+          "end_line": 438,
+          "is_test": false
+        },
+        {
+          "node_id": "9328be3290957c85feba4c6463c5b6b7",
+          "name": "__init__",
+          "qualified_name": "repolens.ui.jobs.IndexJobManager.__init__",
+          "kind": "function",
+          "language": "python",
+          "file": "src/repolens/ui/jobs.py",
+          "start_line": 94,
+          "end_line": 106,
+          "is_test": false
+        },
+        {
+          "node_id": "317c3c93712aae4c483caa4665c9821d",
+          "name": "_cleanup_failed_project",
+          "qualified_name": "repolens.ui.jobs.IndexJobManager._cleanup_failed_project",
+          "kind": "function",
+          "language": "python",
+          "file": "src/repolens/ui/jobs.py",
+          "start_line": 424,
+          "end_line": 438,
+          "is_test": false
+        },
+        {
+          "node_id": "9beac69dcf3d15e8be16e862c7602220",
+          "name": "_run_worker",
+          "qualified_name": "repolens.ui.jobs.IndexJobManager._run_worker",
+          "kind": "function",
+          "language": "python",
+          "file": "src/repolens/ui/jobs.py",
+          "start_line": 199,
+          "end_line": 422,
+          "is_test": false
+        },
+        {
+          "node_id": "d0544a0b3a984378467220fb892c6538",
+          "name": "_update",
+          "qualified_name": "repolens.ui.jobs.IndexJobManager._update",
+          "kind": "function",
+          "language": "python",
+          "file": "src/repolens/ui/jobs.py",
+          "start_line": 139,
+          "end_line": 160,
+          "is_test": false
+        }
+      ],
+      "results_count": 9,
+      "top_results": [
+        {
+          "qualified_name": "repolens.ui.jobs.IndexJobManager",
+          "file": "src/repolens/ui/jobs.py",
+          "start_line": 91,
+          "score": 0.89
+        },
+        {
+          "qualified_name": "repolens.ui.jobs.IndexJobManager.__init__",
+          "file": "src/repolens/ui/jobs.py",
+          "start_line": 94,
+          "score": 0.88
+        },
+        {
+          "qualified_name": "repolens.ui.jobs.IndexJobManager._cleanup_failed_project",
+          "file": "src/repolens/ui/jobs.py",
+          "start_line": 424,
+          "score": 0.87
+        },
+        {
+          "qualified_name": "repolens.ui.jobs.IndexJobManager._run_worker",
+          "file": "src/repolens/ui/jobs.py",
+          "start_line": 199,
+          "score": 0.86
+        },
+        {
+          "qualified_name": "repolens.ui.jobs.IndexJobManager._update",
+          "file": "src/repolens/ui/jobs.py",
+          "start_line": 139,
+          "score": 0.85
+        }
+      ],
+      "citations_count": 0,
+      "citations_sample": [],
+      "caveats": [
+        "2 file(s) had syntax errors (partial parse); symbols or edges in those files may be incomplete.",
+        "C/C++ resolution does not run a full preprocessor; macros and complex templates remain experimental/unresolved.",
+        "Files at Tier 0 ('text') are indexed for lexical search only without call-graph resolution."
+      ],
+      "section_keys": [
+        "explanation",
+        "matches"
+      ]
+    },
+    {
+      "id": "Q43",
+      "repo": "repolens",
+      "category": "ambiguous_symbol",
+      "question": "Who calls get_view?",
+      "expected_ground_truth": "Multiple methods named get_view or _ServerState.get_view in ui/server.py",
+      "session_target_passed": null,
+      "router_intent": "CALLERS",
+      "router_rule": null,
+      "actual_intent": "CALLERS",
+      "latency_ms": 720.2,
+      "answer_summary": "`repolens.ui.server._ProjectCacheEntry.get_view` (`src/repolens/ui/server.py:190`) has 1 direct resolved caller(s) (1 implementation, 0 test): `repolens.ui.server._ServerState.get_view` (`src/repolens/ui/server.py:303`). For example, `repolens.ui.server._ServerState.get_view` calls it at line 303 (`g, idx, adj = entry.get_view(edge_view)`). Indirect 2-hop callers include `api_list_chats` (via `get_view`), `_stats_payload` (via `get_view`), `api_learn_quiz_answer` (via `get_view`).",
+      "target_resolved": null,
+      "disambiguation_count": 2,
+      "disambiguation_raw": [
+        {
+          "node_id": "cf95e354aca98db8b3bdfe1ba839ae7e",
+          "name": "get_view",
+          "qualified_name": "repolens.ui.server._ProjectCacheEntry.get_view",
+          "kind": "function",
+          "language": "python",
+          "file": "src/repolens/ui/server.py",
+          "start_line": 190,
+          "end_line": 204,
+          "is_test": false
+        },
+        {
+          "node_id": "4c3a7ba5cf4c49718255ec97b921e630",
+          "name": "get_view",
+          "qualified_name": "repolens.ui.server._ServerState.get_view",
+          "kind": "function",
+          "language": "python",
+          "file": "src/repolens/ui/server.py",
+          "start_line": 284,
+          "end_line": 304,
+          "is_test": false
+        }
+      ],
+      "results_count": 2,
+      "top_results": [
+        {
+          "qualified_name": "repolens.ui.server._ProjectCacheEntry.get_view",
+          "file": "src/repolens/ui/server.py",
+          "start_line": 190,
+          "score": 1.0
+        },
+        {
+          "qualified_name": "repolens.ui.server._ServerState.get_view",
+          "file": "src/repolens/ui/server.py",
+          "start_line": 284,
+          "score": 0.75
+        }
+      ],
+      "citations_count": 0,
+      "citations_sample": [],
+      "caveats": [
+        "2 file(s) had syntax errors (partial parse); symbols or edges in those files may be incomplete.",
+        "C/C++ resolution does not run a full preprocessor; macros and complex templates remain experimental/unresolved.",
+        "Files at Tier 0 ('text') are indexed for lexical search only without call-graph resolution.",
+        "20399 unresolved/dynamic call site(s) exist in the repository; static caller/callee lists may be incomplete."
+      ],
+      "section_keys": [
+        "direction",
+        "execution_flow",
+        "indirect_items",
+        "possible_items",
+        "resolved_items",
+        "unresolved_repo_call_sites",
+        "unresolved_symbol_call_sites"
+      ]
+    },
+    {
+      "id": "Q44",
+      "repo": "repolens",
+      "category": "change_impact",
+      "question": "What breaks if I modify src/repolens/graph/ir.py?",
+      "expected_ground_truth": "High impact across adapters, resolvers, store, ask, comprehend, learn",
+      "session_target_passed": null,
+      "router_intent": "CONCEPT",
+      "router_rule": null,
+      "actual_intent": "CONCEPT",
+      "latency_ms": 3679.89,
+      "answer_summary": "`check_workspace_staleness` (`src/repolens/learn/impact.py:431-500`) \u2014 Detect whether indexed source files on disk have changed since snapshot creation. Scans `sorted(graph.files, key=lambda x: x.repo_re\u2026`, evaluates conditional rules on each element using `sorted`, `fp.is_file`, `missing.append`, and builds the filtered/normalized output. Depending on control flow, it returns `{'available': True, 'stale': bool(modified or missing or added), 'added\u2026`, `{'available': False, 'stale': False, 'modified_files': [], 'missing_fil\u2026`. It is used by `analyze_workspace_diff_and_stale_docs` (`src/repolens/learn/diff_stale.py:69`, via `staleness = check_workspace_staleness(graph, root_dir=root_dir)`) \u2014 Compute component/file diff since indexing and map stale Wiki documentation pages. Also called by 1 other function(s). Related workflow/search matches (not direct call edges): `build_scale_it_drills` (",
+      "target_resolved": null,
+      "disambiguation_count": 0,
+      "disambiguation_raw": null,
+      "results_count": 10,
+      "top_results": [
+        {
+          "qualified_name": "repolens.learn.impact.check_workspace_staleness",
+          "file": "src/repolens/learn/impact.py",
+          "start_line": 431,
+          "score": 1.395882
+        },
+        {
+          "qualified_name": "repolens.learn.design.engine.build_scale_it_drills",
+          "file": "src/repolens/learn/design/engine.py",
+          "start_line": 99,
+          "score": 1.288509
+        },
+        {
+          "qualified_name": "repolens.learn.diff_stale.analyze_workspace_diff_and_stale_docs",
+          "file": "src/repolens/learn/diff_stale.py",
+          "start_line": 61,
+          "score": 1.249091
+        },
+        {
+          "qualified_name": "repolens.comprehend.wiki.compute_module_topo_order",
+          "file": "src/repolens/comprehend/wiki.py",
+          "start_line": 146,
+          "score": 1.154323
+        },
+        {
+          "qualified_name": "repolens.comprehend.docs_studio._build_diff_commit_doc",
+          "file": "src/repolens/comprehend/docs_studio.py",
+          "start_line": 243,
+          "score": 0.945176
+        }
+      ],
+      "citations_count": 0,
+      "citations_sample": [],
+      "caveats": [
+        "2 file(s) had syntax errors (partial parse); symbols or edges in those files may be incomplete.",
+        "C/C++ resolution does not run a full preprocessor; macros and complex templates remain experimental/unresolved.",
+        "Files at Tier 0 ('text') are indexed for lexical search only without call-graph resolution."
+      ],
+      "section_keys": [
+        "execution_flow",
+        "explanation",
+        "relationships"
+      ]
+    },
+    {
+      "id": "Q45",
+      "repo": "repolens",
+      "category": "conceptual",
+      "question": "How does hybrid search rank results?",
+      "expected_ground_truth": "Retrieval systems B0/B2/B3/B4/B7 BM25 + graph + RRF / ranker",
+      "session_target_passed": null,
+      "router_intent": "CONCEPT",
+      "router_rule": null,
+      "actual_intent": "CONCEPT",
+      "latency_ms": 4921.24,
+      "answer_summary": "`hybrid_search` (`src/repolens/ask/hybrid_rag.py:110-262`) \u2014 Execute metadata-filtered search (RRF Hybrid or any canonical B0..B5 system) with field explanations. Scans `ranked_candidates`, evaluates conditional rules on each element using `index.doc_idx_by_external.get`, `nodes_by_id.get`, `_read_verified_excerpt`, and builds the filtered/normalized output. Depending on control flow, it returns `{'query': q_clean, 'system_used': sys_label, 'edge_view': edge_view, 'd\u2026`, `{'query': query, 'system_used': system, 'hits': [], 'total_unfiltered':\u2026`. It is used by `evaluate_retrieval_systems` (`src/repolens/ask/hybrid_rag.py:302`, via `res = hybrid_search(`) \u2014 Compare B0, B2, B3, B4, B4A, and Hybrid RRF using precision@K, MRR, and latency. Also called by 1 other function(s). Related workflow/search matches (not direct call edges): `api_hybrid_search` (`src/repolens/ui/server.py:2405`), `runHyb",
+      "target_resolved": null,
+      "disambiguation_count": 0,
+      "disambiguation_raw": null,
+      "results_count": 10,
+      "top_results": [
+        {
+          "qualified_name": "repolens.ask.hybrid_rag.hybrid_search",
+          "file": "src/repolens/ask/hybrid_rag.py",
+          "start_line": 110,
+          "score": 1.360417
+        },
+        {
+          "qualified_name": "repolens.ui.server.create_ui_app.api_hybrid_search",
+          "file": "src/repolens/ui/server.py",
+          "start_line": 2405,
+          "score": 1.267923
+        },
+        {
+          "qualified_name": "src/repolens/ui/static/studio.runHybridRagSearch",
+          "file": "src/repolens/ui/static/studio.js",
+          "start_line": 320,
+          "score": 1.172151
+        },
+        {
+          "qualified_name": "repolens.ask.hybrid_rag.evaluate_retrieval_systems",
+          "file": "src/repolens/ask/hybrid_rag.py",
+          "start_line": 265,
+          "score": 1.061803
+        },
+        {
+          "qualified_name": "repolens.exp.cli.register_exp_commands.cmd_e7",
+          "file": "src/repolens/exp/cli.py",
+          "start_line": 270,
+          "score": 1.047911
+        }
+      ],
+      "citations_count": 0,
+      "citations_sample": [],
+      "caveats": [
+        "2 file(s) had syntax errors (partial parse); symbols or edges in those files may be incomplete.",
+        "C/C++ resolution does not run a full preprocessor; macros and complex templates remain experimental/unresolved.",
+        "Files at Tier 0 ('text') are indexed for lexical search only without call-graph resolution."
+      ],
+      "section_keys": [
+        "execution_flow",
+        "explanation",
+        "relationships"
+      ]
+    },
+    {
+      "id": "Q46",
+      "repo": "repolens",
+      "category": "architecture",
+      "question": "Explain the architecture of RepoLens",
+      "expected_ground_truth": "ingest -> adapters -> graph -> resolve -> retrieve -> ask/comprehend/learn -> ui/cli",
+      "session_target_passed": null,
+      "router_intent": "CONCEPT",
+      "router_rule": null,
+      "actual_intent": "CONCEPT",
+      "latency_ms": 3337.76,
+      "answer_summary": "`run_fragility_and_architecture` (`docs/ieee_paper_final/scripts/run_dev_experiments.py:261-356`) \u2014 Exp 2: Fragility, k-hop blast radius (k=1..4), and layer/flow recovery across 16 dev repos. To accomplish this, it coordinates calls to `_file_dependency_maps`, `trace_request_flows`, `load_graph`, `_bfs_hops`. It returns `{'repos': rows, 'summary': {'total_repos': len(rows), 'total_non_test_f\u2026` to the caller. It is used by `main` (`docs/ieee_paper_final/scripts/run_dev_experiments.py:550`, via `exp2 = run_fragility_and_architecture(devs)`). Related workflow/search matches (not direct call edges): `default_data_dir` (`src/repolens/ui/storage.py:23`), `trace_request_flows` (`src/repolens/learn/architecture.py:258`), `_trace_from` (`src/repolens/learn/architecture.py:305`).",
+      "target_resolved": null,
+      "disambiguation_count": 0,
+      "disambiguation_raw": null,
+      "results_count": 10,
+      "top_results": [
+        {
+          "qualified_name": "docs.ieee_paper_final.scripts.run_dev_experiments.run_fragility_and_architecture",
+          "file": "docs/ieee_paper_final/scripts/run_dev_experiments.py",
+          "start_line": 261,
+          "score": 1.317267
+        },
+        {
+          "qualified_name": "repolens.ui.storage.default_data_dir",
+          "file": "src/repolens/ui/storage.py",
+          "start_line": 23,
+          "score": 1.181543
+        },
+        {
+          "qualified_name": "repolens.learn.architecture.trace_request_flows",
+          "file": "src/repolens/learn/architecture.py",
+          "start_line": 258,
+          "score": 1.160026
+        },
+        {
+          "qualified_name": "repolens.learn.architecture.trace_request_flows._trace_from",
+          "file": "src/repolens/learn/architecture.py",
+          "start_line": 305,
+          "score": 1.157313
+        },
+        {
+          "qualified_name": "repolens.learn.architecture.build_diagram",
+          "file": "src/repolens/learn/architecture.py",
+          "start_line": 673,
+          "score": 1.150607
+        }
+      ],
+      "citations_count": 0,
+      "citations_sample": [],
+      "caveats": [
+        "2 file(s) had syntax errors (partial parse); symbols or edges in those files may be incomplete.",
+        "C/C++ resolution does not run a full preprocessor; macros and complex templates remain experimental/unresolved.",
+        "Files at Tier 0 ('text') are indexed for lexical search only without call-graph resolution."
+      ],
+      "section_keys": [
+        "execution_flow",
+        "explanation",
+        "relationships"
+      ]
+    },
+    {
+      "id": "Q47",
+      "repo": "repolens",
+      "category": "incorrect_assumption",
+      "question": "How does RepoLens send all source code to OpenAI by default?",
+      "expected_ground_truth": "Should note offline deterministic default (no OpenAI external API)",
+      "session_target_passed": null,
+      "router_intent": "CONCEPT",
+      "router_rule": null,
+      "actual_intent": "CONCEPT",
+      "latency_ms": 7026.79,
+      "answer_summary": "`__call__` is a python function in `src/repolens/ui/server.py:398-493` (Accepts `self`, `scope: Scope`, `receive: Receive`, `send: Send` and is annotated to return `None`). Transforms/decodes input bytes or text directly via `scope.get('query_string') o\u2026.decode`, `v_b.decode`. No direct static callers were resolved in the call graph (may be an entry point, callback, or dynamically invoked). Related workflow/search matches (not direct call edges): `cmd_ui` (`src/repolens/ui/cli.py:131`), `run_lizard_complexity` (`src/repolens/eval/tools/lizard_wrapper.py:73`), `run_ripgrep_symbols` (`src/repolens/eval/tools/ripgrep_wrapper.py:112`).",
+      "target_resolved": null,
+      "disambiguation_count": 0,
+      "disambiguation_raw": null,
+      "results_count": 10,
+      "top_results": [
+        {
+          "qualified_name": "repolens.ui.server._SecurityASGIMiddleware.__call__",
+          "file": "src/repolens/ui/server.py",
+          "start_line": 398,
+          "score": 1.234429
+        },
+        {
+          "qualified_name": "repolens.ui.cli.register_ui_commands.cmd_ui",
+          "file": "src/repolens/ui/cli.py",
+          "start_line": 131,
+          "score": 1.031092
+        },
+        {
+          "qualified_name": "repolens.eval.tools.lizard_wrapper.run_lizard_complexity",
+          "file": "src/repolens/eval/tools/lizard_wrapper.py",
+          "start_line": 73,
+          "score": 0.983649
+        },
+        {
+          "qualified_name": "repolens.eval.tools.ripgrep_wrapper.run_ripgrep_symbols",
+          "file": "src/repolens/eval/tools/ripgrep_wrapper.py",
+          "start_line": 112,
+          "score": 0.974455
+        },
+        {
+          "qualified_name": "docs.paper_source.calc.run_exploratory_dev.main",
+          "file": "docs/paper_source/calc/run_exploratory_dev.py",
+          "start_line": 213,
+          "score": 0.95865
+        }
+      ],
+      "citations_count": 0,
+      "citations_sample": [],
+      "caveats": [
+        "2 file(s) had syntax errors (partial parse); symbols or edges in those files may be incomplete.",
+        "C/C++ resolution does not run a full preprocessor; macros and complex templates remain experimental/unresolved.",
+        "Files at Tier 0 ('text') are indexed for lexical search only without call-graph resolution."
+      ],
+      "section_keys": [
+        "execution_flow",
+        "explanation",
+        "relationships"
+      ]
+    },
+    {
+      "id": "Q48",
+      "repo": "repolens",
+      "category": "follow_up",
+      "question": "What does it call?",
+      "expected_ground_truth": "Follow-up on index_codebase -> discover_files, adapters, build_graph, SQLiteStore",
+      "session_target_passed": "271232fa1b2b88cfb9ba575ccf922ce6",
+      "router_intent": "CALLEES",
+      "router_rule": null,
+      "actual_intent": "CONCEPT",
+      "latency_ms": 103.38,
+      "answer_summary": "Not found: no symbol, feature, or implementation matching `call` was found in `Repolens`.",
+      "target_resolved": null,
+      "disambiguation_count": 0,
+      "disambiguation_raw": null,
+      "results_count": 0,
+      "top_results": [],
+      "citations_count": 0,
+      "citations_sample": [],
+      "caveats": [
+        "2 file(s) had syntax errors (partial parse); symbols or edges in those files may be incomplete.",
+        "C/C++ resolution does not run a full preprocessor; macros and complex templates remain experimental/unresolved.",
+        "Files at Tier 0 ('text') are indexed for lexical search only without call-graph resolution.",
+        "No exact symbol named `271232fa1b2b88cfb9ba575ccf922ce6` was found; falling back to concept retrieval."
+      ],
+      "section_keys": []
+    }
+  ]
+}

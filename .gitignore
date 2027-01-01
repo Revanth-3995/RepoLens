@@ -12,6 +12,7 @@ build/
 
 # RepoLens outputs & benchmark clones
 .repolens/
+.repolens_demo/
 .eval_venvs/
 .eval_graphs*/
 corpus/repos/

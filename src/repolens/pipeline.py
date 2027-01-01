@@ -169,6 +169,7 @@ def index_codebase(
                             extractor_name=cap.extractor_name,
                             extractor_version=cap.extractor_version,
                             query_hash=qhashes[lang],
+                            options_key=repr(sorted(config.macro_ignore)) if lang in ("c", "cpp") else "",
                         )
                         cached = cache_conn.get(ckey)
                         if cached is not None:

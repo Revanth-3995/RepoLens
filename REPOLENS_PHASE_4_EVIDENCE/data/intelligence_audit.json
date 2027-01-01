@@ -1,0 +1,4555 @@
+{
+  "demo_repo": {
+    "files_seen": 5,
+    "files_parsed": 5,
+    "languages": {
+      "go": {
+        "files": 1,
+        "loc_code": 13,
+        "functions": 2,
+        "classes": 0,
+        "tiers": [
+          "1"
+        ]
+      },
+      "javascript": {
+        "files": 1,
+        "loc_code": 10,
+        "functions": 2,
+        "classes": 0,
+        "tiers": [
+          "1"
+        ]
+      },
+      "markdown": {
+        "files": 1,
+        "loc_code": 3,
+        "functions": 0,
+        "classes": 0,
+        "tiers": [
+          "0"
+        ]
+      },
+      "python": {
+        "files": 2,
+        "loc_code": 37,
+        "functions": 6,
+        "classes": 1,
+        "tiers": [
+          "1"
+        ]
+      }
+    },
+    "entry_points_count": 0,
+    "entry_points_top10": [],
+    "entry_points_in_docs_examples_scripts": 0,
+    "top_hubs_top5": [
+      {
+        "node_id": "bc089143796f6cb2ef6927f77af73830",
+        "qualified_name": "python.auth.authorize_request",
+        "pagerank": 0.191754,
+        "file": "python/auth.py",
+        "cyclomatic": 1
+      },
+      {
+        "node_id": "dafc95b8874021553994bbc9416a1026",
+        "qualified_name": "go.DispatchRoute",
+        "pagerank": 0.1,
+        "file": "go/router.go",
+        "cyclomatic": 2
+      },
+      {
+        "node_id": "487f2494ed5f92aaeab5eb8837a580f4",
+        "qualified_name": "go.validateRoute",
+        "pagerank": 0.1,
+        "file": "go/router.go",
+        "cyclomatic": 3
+      },
+      {
+        "node_id": "d6cd66ad05fa297e3a566573220aaebe",
+        "qualified_name": "js/client.buildEndpoint",
+        "pagerank": 0.1,
+        "file": "js/client.js",
+        "cyclomatic": 3
+      },
+      {
+        "node_id": "1fe2edbc257aec27822fbfb9b6545b82",
+        "qualified_name": "js/client.formatRequest",
+        "pagerank": 0.1,
+        "file": "js/client.js",
+        "cyclomatic": 1
+      }
+    ],
+    "layers_summary": {
+      "presentation_api": 2,
+      "business_logic": 1,
+      "other": 2
+    },
+    "layer_observations_count": 0,
+    "guided_path_total_steps": 9,
+    "guided_path_top10": [
+      {
+        "order": 1,
+        "node_id": "dafc95b8874021553994bbc9416a1026",
+        "qualified_name": "go.DispatchRoute",
+        "name": "DispatchRoute",
+        "file": "go/router.go",
+        "start_line": 12,
+        "end_line": 17,
+        "layer": "Presentation & API",
+        "is_entry_point": false,
+        "loc_code": 6,
+        "estimated_minutes": 0.5,
+        "checkpoints": [
+          "Signature: `func DispatchRoute(path string) string`",
+          "Calls: `validateRoute`"
+        ]
+      },
+      {
+        "order": 2,
+        "node_id": "487f2494ed5f92aaeab5eb8837a580f4",
+        "qualified_name": "go.validateRoute",
+        "name": "validateRoute",
+        "file": "go/router.go",
+        "start_line": 5,
+        "end_line": 10,
+        "layer": "Presentation & API",
+        "is_entry_point": false,
+        "loc_code": 6,
+        "estimated_minutes": 0.5,
+        "checkpoints": [
+          "Signature: `func validateRoute(path string) bool`",
+          "Leaf/self-contained function (no resolved internal callees)."
+        ]
+      },
+      {
+        "order": 3,
+        "node_id": "d6cd66ad05fa297e3a566573220aaebe",
+        "qualified_name": "js/client.buildEndpoint",
+        "name": "buildEndpoint",
+        "file": "js/client.js",
+        "start_line": 4,
+        "end_line": 9,
+        "layer": "Presentation & API",
+        "is_entry_point": false,
+        "loc_code": 6,
+        "estimated_minutes": 0.5,
+        "checkpoints": [
+          "Signature: `function buildEndpoint(base, route)`",
+          "Leaf/self-contained function (no resolved internal callees)."
+        ]
+      },
+      {
+        "order": 4,
+        "node_id": "1fe2edbc257aec27822fbfb9b6545b82",
+        "qualified_name": "js/client.formatRequest",
+        "name": "formatRequest",
+        "file": "js/client.js",
+        "start_line": 11,
+        "end_line": 14,
+        "layer": "Presentation & API",
+        "is_entry_point": false,
+        "loc_code": 4,
+        "estimated_minutes": 0.5,
+        "checkpoints": [
+          "Signature: `function formatRequest(route)`",
+          "Calls: `buildEndpoint`"
+        ]
+      },
+      {
+        "order": 5,
+        "node_id": "bc01a219ee219805b5fb64e301c5d32b",
+        "qualified_name": "python.service.handle_api_call",
+        "name": "handle_api_call",
+        "file": "python/service.py",
+        "start_line": 9,
+        "end_line": 16,
+        "layer": "Business Logic",
+        "is_entry_point": false,
+        "loc_code": 8,
+        "estimated_minutes": 0.5,
+        "checkpoints": [
+          "Summary: Handle an offline demo API call cleanly.",
+          "Signature: `def handle_api_call(token: str, route: str) -> str`",
+          "Leaf/self-contained function (no resolved internal callees)."
+        ]
+      },
+      {
+        "order": 6,
+        "node_id": "bc089143796f6cb2ef6927f77af73830",
+        "qualified_name": "python.auth.authorize_request",
+        "name": "authorize_request",
+        "file": "python/auth.py",
+        "start_line": 28,
+        "end_line": 33,
+        "layer": "Docs & Scripts",
+        "is_entry_point": false,
+        "loc_code": 6,
+        "estimated_minutes": 0.5,
+        "checkpoints": [
+          "Summary: Authorize an action after validating the caller token.",
+          "Signature: `def authorize_request(token: str, action: str) -> dict[str, str | bool]`",
+          "Calls: `__init__`, `digest_payload`, `verify`"
+        ]
+      },
+      {
+        "order": 7,
+        "node_id": "af51e5ae0a428ecc95ae75c01b817d1f",
+        "qualified_name": "python.auth.TokenVerifier.verify",
+        "name": "verify",
+        "file": "python/auth.py",
+        "start_line": 15,
+        "end_line": 20,
+        "layer": "Docs & Scripts",
+        "is_entry_point": false,
+        "loc_code": 6,
+        "estimated_minutes": 0.5,
+        "checkpoints": [
+          "Summary: Check whether a token matches the expected format.",
+          "Signature: `def verify(self, token: str) -> bool`",
+          "Leaf/self-contained function (no resolved internal callees)."
+        ]
+      },
+      {
+        "order": 8,
+        "node_id": "b46a24d4bfc39c3e7f250e9e66e8f692",
+        "qualified_name": "python.auth.digest_payload",
+        "name": "digest_payload",
+        "file": "python/auth.py",
+        "start_line": 23,
+        "end_line": 25,
+        "layer": "Docs & Scripts",
+        "is_entry_point": false,
+        "loc_code": 3,
+        "estimated_minutes": 0.5,
+        "checkpoints": [
+          "Summary: Compute SHA-256 hex digest of a payload string.",
+          "Signature: `def digest_payload(payload: str) -> str`",
+          "Leaf/self-contained function (no resolved internal callees)."
+        ]
+      },
+      {
+        "order": 9,
+        "node_id": "233f2ab04b5bcbf53fc5a571dce57118",
+        "qualified_name": "python.auth.TokenVerifier.__init__",
+        "name": "__init__",
+        "file": "python/auth.py",
+        "start_line": 12,
+        "end_line": 13,
+        "layer": "Docs & Scripts",
+        "is_entry_point": false,
+        "loc_code": 2,
+        "estimated_minutes": 0.5,
+        "checkpoints": [
+          "Signature: `def __init__(self, prefix: str = \"rl\") -> None`",
+          "Leaf/self-contained function (no resolved internal callees)."
+        ]
+      }
+    ],
+    "guided_path_in_docs_examples_scripts": 0,
+    "fragile_top10": [
+      {
+        "file": "python/auth.py",
+        "language": "python",
+        "loc_code": 22,
+        "functions_count": 4,
+        "direct_dependants_count": 0,
+        "transitive_dependants_count": 0,
+        "outgoing_deps_count": 0,
+        "direct_importers": [],
+        "direct_caller_files": [],
+        "transitive_dependants": [],
+        "covering_tests": [],
+        "max_cyclomatic": 4,
+        "avg_cyclomatic": 1.75,
+        "fragility_score": 2.0,
+        "risk_tier": "low"
+      },
+      {
+        "file": "go/router.go",
+        "language": "go",
+        "loc_code": 13,
+        "functions_count": 2,
+        "direct_dependants_count": 0,
+        "transitive_dependants_count": 0,
+        "outgoing_deps_count": 0,
+        "direct_importers": [],
+        "direct_caller_files": [],
+        "transitive_dependants": [],
+        "covering_tests": [],
+        "max_cyclomatic": 3,
+        "avg_cyclomatic": 2.5,
+        "fragility_score": 1.5,
+        "risk_tier": "low"
+      },
+      {
+        "file": "js/client.js",
+        "language": "javascript",
+        "loc_code": 10,
+        "functions_count": 2,
+        "direct_dependants_count": 0,
+        "transitive_dependants_count": 0,
+        "outgoing_deps_count": 0,
+        "direct_importers": [],
+        "direct_caller_files": [],
+        "transitive_dependants": [],
+        "covering_tests": [],
+        "max_cyclomatic": 3,
+        "avg_cyclomatic": 2.0,
+        "fragility_score": 1.5,
+        "risk_tier": "low"
+      },
+      {
+        "file": "python/service.py",
+        "language": "python",
+        "loc_code": 15,
+        "functions_count": 2,
+        "direct_dependants_count": 0,
+        "transitive_dependants_count": 0,
+        "outgoing_deps_count": 0,
+        "direct_importers": [],
+        "direct_caller_files": [],
+        "transitive_dependants": [],
+        "covering_tests": [],
+        "max_cyclomatic": 3,
+        "avg_cyclomatic": 2.0,
+        "fragility_score": 1.5,
+        "risk_tier": "low"
+      },
+      {
+        "file": "README.md",
+        "language": "markdown",
+        "loc_code": 3,
+        "functions_count": 0,
+        "direct_dependants_count": 0,
+        "transitive_dependants_count": 0,
+        "outgoing_deps_count": 0,
+        "direct_importers": [],
+        "direct_caller_files": [],
+        "transitive_dependants": [],
+        "covering_tests": [],
+        "max_cyclomatic": 1,
+        "avg_cyclomatic": 1.0,
+        "fragility_score": 0.5,
+        "risk_tier": "low"
+      }
+    ],
+    "detected_libraries": [],
+    "example_questions": [
+      "Who calls handle_api_call?",
+      "Where is validateRoute defined?",
+      "What tests cover handle_api_call?",
+      "Which functions are the most complex?",
+      "What does this project do?"
+    ],
+    "findings_audit": {
+      "total": 3,
+      "by_severity": {
+        "info": 3
+      },
+      "by_category": {
+        "dependency": 3
+      },
+      "top_12_rules": [
+        [
+          "ERR-005",
+          2
+        ],
+        [
+          "DEP-006",
+          1
+        ]
+      ],
+      "by_top_dir": [
+        [
+          "go",
+          2
+        ],
+        [
+          "js",
+          1
+        ]
+      ],
+      "same_rule_file_line_collisions": 0,
+      "sample_critical": [],
+      "sample_docs_findings": []
+    }
+  },
+  "typer": {
+    "files_seen": 784,
+    "files_parsed": 779,
+    "languages": {
+      "css": {
+        "files": 2,
+        "loc_code": 201,
+        "functions": 0,
+        "classes": 0,
+        "tiers": [
+          "0"
+        ]
+      },
+      "dockerfile": {
+        "files": 1,
+        "loc_code": 18,
+        "functions": 0,
+        "classes": 0,
+        "tiers": [
+          "0"
+        ]
+      },
+      "html": {
+        "files": 1,
+        "loc_code": 1,
+        "functions": 0,
+        "classes": 0,
+        "tiers": [
+          "0"
+        ]
+      },
+      "javascript": {
+        "files": 2,
+        "loc_code": 326,
+        "functions": 21,
+        "classes": 1,
+        "tiers": [
+          "1"
+        ]
+      },
+      "markdown": {
+        "files": 82,
+        "loc_code": 8032,
+        "functions": 0,
+        "classes": 0,
+        "tiers": [
+          "0"
+        ]
+      },
+      "python": {
+        "files": 643,
+        "loc_code": 27409,
+        "functions": 2379,
+        "classes": 126,
+        "tiers": [
+          "1"
+        ]
+      },
+      "shell": {
+        "files": 6,
+        "loc_code": 24,
+        "functions": 0,
+        "classes": 0,
+        "tiers": [
+          "0"
+        ]
+      },
+      "text": {
+        "files": 22,
+        "loc_code": 853,
+        "functions": 0,
+        "classes": 0,
+        "tiers": [
+          "0"
+        ]
+      },
+      "toml": {
+        "files": 1,
+        "loc_code": 200,
+        "functions": 0,
+        "classes": 0,
+        "tiers": [
+          "0"
+        ]
+      },
+      "yaml": {
+        "files": 24,
+        "loc_code": 1269,
+        "functions": 0,
+        "classes": 0,
+        "tiers": [
+          "0"
+        ]
+      }
+    },
+    "entry_points_count": 15,
+    "entry_points_top10": [
+      {
+        "node_id": "f126f256a5f0f60b148944991a8edc33",
+        "qualified_name": "docs/js/custom.main",
+        "file": "docs/js/custom.js",
+        "line": 162
+      },
+      {
+        "node_id": "7653587a5f9cc550aaaa99a246073221",
+        "qualified_name": "docs_src.app_dir.tutorial001.main",
+        "file": "docs_src/app_dir/tutorial001.py",
+        "line": 11
+      },
+      {
+        "node_id": "20285fb72d0e3fc05dc7730f762f4399",
+        "qualified_name": "docs_src.arguments.default.tutorial001.main",
+        "file": "docs_src/arguments/default/tutorial001.py",
+        "line": 9
+      },
+      {
+        "node_id": "14b752182c205c3ab49ac031aa43e3c6",
+        "qualified_name": "docs_src.arguments.default.tutorial001_non_an.main",
+        "file": "docs_src/arguments/default/tutorial001_non_an.py",
+        "line": 7
+      },
+      {
+        "node_id": "43f1c8f90ebc3a58d70cb4aec7e78b06",
+        "qualified_name": "docs_src.arguments.default.tutorial002.main",
+        "file": "docs_src/arguments/default/tutorial002.py",
+        "line": 14
+      },
+      {
+        "node_id": "a7ac62cee5aa14bca3e3b85f3ae52a90",
+        "qualified_name": "docs_src.arguments.default.tutorial002_non_an.main",
+        "file": "docs_src/arguments/default/tutorial002_non_an.py",
+        "line": 13
+      },
+      {
+        "node_id": "d434aed1ef1a1965835054a3b3afb21d",
+        "qualified_name": "docs_src.arguments.envvar.tutorial001.main",
+        "file": "docs_src/arguments/envvar/tutorial001.py",
+        "line": 9
+      },
+      {
+        "node_id": "15da4f1ed81885ca1f039a385afddce2",
+        "qualified_name": "docs_src.arguments.envvar.tutorial001_non_an.main",
+        "file": "docs_src/arguments/envvar/tutorial001_non_an.py",
+        "line": 7
+      },
+      {
+        "node_id": "27d377ec8af6266eb55d8c2a56ef299c",
+        "qualified_name": "docs_src.arguments.envvar.tutorial002.main",
+        "file": "docs_src/arguments/envvar/tutorial002.py",
+        "line": 9
+      },
+      {
+        "node_id": "fe572903eb56ac48f2cbf405be64b650",
+        "qualified_name": "docs_src.arguments.envvar.tutorial002_non_an.main",
+        "file": "docs_src/arguments/envvar/tutorial002_non_an.py",
+        "line": 7
+      }
+    ],
+    "entry_points_in_docs_examples_scripts": 15,
+    "top_hubs_top5": [
+      {
+        "node_id": "827fe84550c8f206b55fdb24edad96d1",
+        "qualified_name": "typer.testing.CliRunner.invoke",
+        "pagerank": 0.115453,
+        "file": "typer/testing.py",
+        "cyclomatic": 10
+      },
+      {
+        "node_id": "d48c92ec7bdccfeeda8e21d81bd9c1c0",
+        "qualified_name": "typer.params.Option",
+        "pagerank": 0.046461,
+        "file": "typer/params.py",
+        "cyclomatic": 1
+      },
+      {
+        "node_id": "6192c22f23a93212dedd353ea748f90b",
+        "qualified_name": "typer.main.Typer.command",
+        "pagerank": 0.02204,
+        "file": "typer/main.py",
+        "cyclomatic": 2
+      },
+      {
+        "node_id": "084a027ea8cf368039f87b3711291bae",
+        "qualified_name": "typer.main.Typer.__init__",
+        "pagerank": 0.022031,
+        "file": "typer/main.py",
+        "cyclomatic": 1
+      },
+      {
+        "node_id": "de8292b3ccb1e0646b90b02cc37f5275",
+        "qualified_name": "typer._click.utils.echo",
+        "pagerank": 0.020183,
+        "file": "typer/_click/utils.py",
+        "cyclomatic": 16
+      }
+    ],
+    "layers_summary": {
+      "presentation_api": 322,
+      "infrastructure_config": 24,
+      "tests": 308,
+      "other": 130
+    },
+    "layer_observations_count": 0,
+    "guided_path_total_steps": 25,
+    "guided_path_top10": [
+      {
+        "order": 1,
+        "node_id": "59306a933356c8798ed56c0093d5be0b",
+        "qualified_name": "docs_src.arguments.envvar.tutorial003.main",
+        "name": "main",
+        "file": "docs_src/arguments/envvar/tutorial003.py",
+        "start_line": 9,
+        "end_line": 14,
+        "layer": "Presentation & API",
+        "is_entry_point": true,
+        "loc_code": 6,
+        "estimated_minutes": 0.5,
+        "checkpoints": [
+          "Signature: `def main( name: Annotated[ str, typer.Argument(envvar=\"AWESOME_NAME\", show_envvar=False) ] = \"World\", )`",
+          "Calls: `Argument`"
+        ]
+      },
+      {
+        "order": 2,
+        "node_id": "7653587a5f9cc550aaaa99a246073221",
+        "qualified_name": "docs_src.app_dir.tutorial001.main",
+        "name": "main",
+        "file": "docs_src/app_dir/tutorial001.py",
+        "start_line": 11,
+        "end_line": 15,
+        "layer": "Presentation & API",
+        "is_entry_point": true,
+        "loc_code": 5,
+        "estimated_minutes": 0.5,
+        "checkpoints": [
+          "Signature: `def main()`",
+          "Calls: `get_app_dir`, `is_file`"
+        ]
+      },
+      {
+        "order": 3,
+        "node_id": "f03a52cedeb578c05a9828dd67faaef1",
+        "qualified_name": "docs_src.arguments.help.tutorial002.main",
+        "name": "main",
+        "file": "docs_src/arguments/help/tutorial002.py",
+        "start_line": 9,
+        "end_line": 13,
+        "layer": "Presentation & API",
+        "is_entry_point": true,
+        "loc_code": 5,
+        "estimated_minutes": 0.5,
+        "checkpoints": [
+          "Summary: Say hi to 'name' very gently, like Dirk.",
+          "Signature: `def main(name: Annotated[str, typer.Argument(help=\"The name of the user to greet\")])`",
+          "Calls: `Argument`"
+        ]
+      },
+      {
+        "order": 4,
+        "node_id": "27d377ec8af6266eb55d8c2a56ef299c",
+        "qualified_name": "docs_src.arguments.envvar.tutorial002.main",
+        "name": "main",
+        "file": "docs_src/arguments/envvar/tutorial002.py",
+        "start_line": 9,
+        "end_line": 12,
+        "layer": "Presentation & API",
+        "is_entry_point": true,
+        "loc_code": 4,
+        "estimated_minutes": 0.5,
+        "checkpoints": [
+          "Signature: `def main( name: Annotated[str, typer.Argument(envvar=[\"AWESOME_NAME\", \"GOD_NAME\"])] = \"World\", )`",
+          "Calls: `Argument`"
+        ]
+      },
+      {
+        "order": 5,
+        "node_id": "20285fb72d0e3fc05dc7730f762f4399",
+        "qualified_name": "docs_src.arguments.default.tutorial001.main",
+        "name": "main",
+        "file": "docs_src/arguments/default/tutorial001.py",
+        "start_line": 9,
+        "end_line": 10,
+        "layer": "Presentation & API",
+        "is_entry_point": true,
+        "loc_code": 2,
+        "estimated_minutes": 0.5,
+        "checkpoints": [
+          "Signature: `def main(name: Annotated[str, typer.Argument()] = \"Wade Wilson\")`",
+          "Calls: `Argument`"
+        ]
+      },
+      {
+        "order": 6,
+        "node_id": "14b752182c205c3ab49ac031aa43e3c6",
+        "qualified_name": "docs_src.arguments.default.tutorial001_non_an.main",
+        "name": "main",
+        "file": "docs_src/arguments/default/tutorial001_non_an.py",
+        "start_line": 7,
+        "end_line": 8,
+        "layer": "Presentation & API",
+        "is_entry_point": true,
+        "loc_code": 2,
+        "estimated_minutes": 0.5,
+        "checkpoints": [
+          "Signature: `def main(name: str = typer.Argument(\"Wade Wilson\"))`",
+          "Calls: `Argument`"
+        ]
+      },
+      {
+        "order": 7,
+        "node_id": "43f1c8f90ebc3a58d70cb4aec7e78b06",
+        "qualified_name": "docs_src.arguments.default.tutorial002.main",
+        "name": "main",
+        "file": "docs_src/arguments/default/tutorial002.py",
+        "start_line": 14,
+        "end_line": 15,
+        "layer": "Presentation & API",
+        "is_entry_point": true,
+        "loc_code": 2,
+        "estimated_minutes": 0.5,
+        "checkpoints": [
+          "Signature: `def main(name: Annotated[str, typer.Argument(default_factory=get_name)])`",
+          "Calls: `Argument`"
+        ]
+      },
+      {
+        "order": 8,
+        "node_id": "a7ac62cee5aa14bca3e3b85f3ae52a90",
+        "qualified_name": "docs_src.arguments.default.tutorial002_non_an.main",
+        "name": "main",
+        "file": "docs_src/arguments/default/tutorial002_non_an.py",
+        "start_line": 13,
+        "end_line": 14,
+        "layer": "Presentation & API",
+        "is_entry_point": true,
+        "loc_code": 2,
+        "estimated_minutes": 0.5,
+        "checkpoints": [
+          "Signature: `def main(name: str = typer.Argument(default_factory=get_name))`",
+          "Calls: `Argument`"
+        ]
+      },
+      {
+        "order": 9,
+        "node_id": "d434aed1ef1a1965835054a3b3afb21d",
+        "qualified_name": "docs_src.arguments.envvar.tutorial001.main",
+        "name": "main",
+        "file": "docs_src/arguments/envvar/tutorial001.py",
+        "start_line": 9,
+        "end_line": 10,
+        "layer": "Presentation & API",
+        "is_entry_point": true,
+        "loc_code": 2,
+        "estimated_minutes": 0.5,
+        "checkpoints": [
+          "Signature: `def main(name: Annotated[str, typer.Argument(envvar=\"AWESOME_NAME\")] = \"World\")`",
+          "Calls: `Argument`"
+        ]
+      },
+      {
+        "order": 10,
+        "node_id": "15da4f1ed81885ca1f039a385afddce2",
+        "qualified_name": "docs_src.arguments.envvar.tutorial001_non_an.main",
+        "name": "main",
+        "file": "docs_src/arguments/envvar/tutorial001_non_an.py",
+        "start_line": 7,
+        "end_line": 8,
+        "layer": "Presentation & API",
+        "is_entry_point": true,
+        "loc_code": 2,
+        "estimated_minutes": 0.5,
+        "checkpoints": [
+          "Signature: `def main(name: str = typer.Argument(\"World\", envvar=\"AWESOME_NAME\"))`",
+          "Calls: `Argument`"
+        ]
+      }
+    ],
+    "guided_path_in_docs_examples_scripts": 14,
+    "fragile_top10": [
+      {
+        "file": "typer/__init__.py",
+        "language": "python",
+        "loc_code": 30,
+        "functions_count": 0,
+        "direct_dependants_count": 317,
+        "transitive_dependants_count": 498,
+        "outgoing_deps_count": 8,
+        "direct_importers": [
+          "docs_src/app_dir/tutorial001.py",
+          "docs_src/arguments/default/tutorial001.py",
+          "docs_src/arguments/default/tutorial001_non_an.py",
+          "docs_src/arguments/default/tutorial002.py",
+          "docs_src/arguments/default/tutorial002_non_an.py",
+          "docs_src/arguments/envvar/tutorial001.py",
+          "docs_src/arguments/envvar/tutorial001_non_an.py",
+          "docs_src/arguments/envvar/tutorial002.py",
+          "docs_src/arguments/envvar/tutorial002_non_an.py",
+          "docs_src/arguments/envvar/tutorial003.py",
+          "docs_src/arguments/envvar/tutorial003_non_an.py",
+          "docs_src/arguments/help/tutorial001.py"
+        ],
+        "direct_caller_files": [],
+        "transitive_dependants": [
+          "docs_src/app_dir/tutorial001.py",
+          "docs_src/arguments/default/tutorial001.py",
+          "docs_src/arguments/default/tutorial001_non_an.py",
+          "docs_src/arguments/default/tutorial002.py",
+          "docs_src/arguments/default/tutorial002_non_an.py",
+          "docs_src/arguments/envvar/tutorial001.py",
+          "docs_src/arguments/envvar/tutorial001_non_an.py",
+          "docs_src/arguments/envvar/tutorial002.py",
+          "docs_src/arguments/envvar/tutorial002_non_an.py",
+          "docs_src/arguments/envvar/tutorial003.py",
+          "docs_src/arguments/envvar/tutorial003_non_an.py",
+          "docs_src/arguments/help/tutorial001.py",
+          "docs_src/arguments/help/tutorial001_non_an.py",
+          "docs_src/arguments/help/tutorial002.py",
+          "docs_src/arguments/help/tutorial002_non_an.py",
+          "docs_src/arguments/help/tutorial003.py",
+          "docs_src/arguments/help/tutorial003_non_an.py",
+          "docs_src/arguments/help/tutorial004.py",
+          "docs_src/arguments/help/tutorial004_non_an.py",
+          "docs_src/arguments/help/tutorial005.py"
+        ],
+        "covering_tests": [
+          "docs_src/testing/app03/test_main.py",
+          "tests/assets/cli/app_other_name.py",
+          "tests/assets/cli/extended_app_cli.py",
+          "tests/assets/cli/extended_empty_app_cli.py",
+          "tests/assets/cli/minimum_main.py",
+          "tests/assets/cli/multi_app.py",
+          "tests/assets/cli/multi_app_cli.py",
+          "tests/assets/cli/multi_app_norich.py",
+          "tests/assets/cli/rich_formatted_app.py",
+          "tests/assets/cli/sample.py"
+        ],
+        "max_cyclomatic": 1,
+        "avg_cyclomatic": 1.0,
+        "fragility_score": 1574.0,
+        "risk_tier": "high"
+      },
+      {
+        "file": "typer/main.py",
+        "language": "python",
+        "loc_code": 1547,
+        "functions_count": 31,
+        "direct_dependants_count": 300,
+        "transitive_dependants_count": 498,
+        "outgoing_deps_count": 11,
+        "direct_importers": [
+          "tests/assets/type_error_no_rich.py",
+          "tests/assets/type_error_no_rich_short_disable.py",
+          "tests/assets/type_error_rich.py",
+          "tests/test_others.py",
+          "typer/__init__.py",
+          "typer/models.py",
+          "typer/testing.py"
+        ],
+        "direct_caller_files": [
+          "docs_src/app_dir/tutorial001.py",
+          "docs_src/arguments/default/tutorial001.py",
+          "docs_src/arguments/default/tutorial001_non_an.py",
+          "docs_src/arguments/default/tutorial002.py",
+          "docs_src/arguments/default/tutorial002_non_an.py",
+          "docs_src/arguments/envvar/tutorial001.py",
+          "docs_src/arguments/envvar/tutorial001_non_an.py",
+          "docs_src/arguments/envvar/tutorial002.py",
+          "docs_src/arguments/envvar/tutorial002_non_an.py",
+          "docs_src/arguments/envvar/tutorial003.py",
+          "docs_src/arguments/envvar/tutorial003_non_an.py",
+          "docs_src/arguments/help/tutorial001.py"
+        ],
+        "transitive_dependants": [
+          "docs_src/app_dir/tutorial001.py",
+          "docs_src/arguments/default/tutorial001.py",
+          "docs_src/arguments/default/tutorial001_non_an.py",
+          "docs_src/arguments/default/tutorial002.py",
+          "docs_src/arguments/default/tutorial002_non_an.py",
+          "docs_src/arguments/envvar/tutorial001.py",
+          "docs_src/arguments/envvar/tutorial001_non_an.py",
+          "docs_src/arguments/envvar/tutorial002.py",
+          "docs_src/arguments/envvar/tutorial002_non_an.py",
+          "docs_src/arguments/envvar/tutorial003.py",
+          "docs_src/arguments/envvar/tutorial003_non_an.py",
+          "docs_src/arguments/help/tutorial001.py",
+          "docs_src/arguments/help/tutorial001_non_an.py",
+          "docs_src/arguments/help/tutorial002.py",
+          "docs_src/arguments/help/tutorial002_non_an.py",
+          "docs_src/arguments/help/tutorial003.py",
+          "docs_src/arguments/help/tutorial003_non_an.py",
+          "docs_src/arguments/help/tutorial004.py",
+          "docs_src/arguments/help/tutorial004_non_an.py",
+          "docs_src/arguments/help/tutorial005.py"
+        ],
+        "covering_tests": [
+          "docs_src/testing/app01/test_main.py",
+          "docs_src/testing/app02/test_main.py",
+          "docs_src/testing/app02_non_an/test_main.py",
+          "docs_src/testing/app03/test_main.py",
+          "tests/assets/type_error_no_rich.py",
+          "tests/assets/type_error_no_rich_short_disable.py",
+          "tests/assets/type_error_rich.py",
+          "tests/test_ambiguous_params.py",
+          "tests/test_annotated.py",
+          "tests/test_callback_warning.py"
+        ],
+        "max_cyclomatic": 22,
+        "avg_cyclomatic": 5.16,
+        "fragility_score": 1533.5,
+        "risk_tier": "high"
+      },
+      {
+        "file": "typer/params.py",
+        "language": "python",
+        "loc_code": 1297,
+        "functions_count": 2,
+        "direct_dependants_count": 187,
+        "transitive_dependants_count": 498,
+        "outgoing_deps_count": 3,
+        "direct_importers": [
+          "typer/__init__.py",
+          "typer/completion.py"
+        ],
+        "direct_caller_files": [
+          "docs_src/arguments/default/tutorial001.py",
+          "docs_src/arguments/default/tutorial001_non_an.py",
+          "docs_src/arguments/default/tutorial002.py",
+          "docs_src/arguments/default/tutorial002_non_an.py",
+          "docs_src/arguments/envvar/tutorial001.py",
+          "docs_src/arguments/envvar/tutorial001_non_an.py",
+          "docs_src/arguments/envvar/tutorial002.py",
+          "docs_src/arguments/envvar/tutorial002_non_an.py",
+          "docs_src/arguments/envvar/tutorial003.py",
+          "docs_src/arguments/envvar/tutorial003_non_an.py",
+          "docs_src/arguments/help/tutorial001.py",
+          "docs_src/arguments/help/tutorial001_non_an.py"
+        ],
+        "transitive_dependants": [
+          "docs_src/app_dir/tutorial001.py",
+          "docs_src/arguments/default/tutorial001.py",
+          "docs_src/arguments/default/tutorial001_non_an.py",
+          "docs_src/arguments/default/tutorial002.py",
+          "docs_src/arguments/default/tutorial002_non_an.py",
+          "docs_src/arguments/envvar/tutorial001.py",
+          "docs_src/arguments/envvar/tutorial001_non_an.py",
+          "docs_src/arguments/envvar/tutorial002.py",
+          "docs_src/arguments/envvar/tutorial002_non_an.py",
+          "docs_src/arguments/envvar/tutorial003.py",
+          "docs_src/arguments/envvar/tutorial003_non_an.py",
+          "docs_src/arguments/help/tutorial001.py",
+          "docs_src/arguments/help/tutorial001_non_an.py",
+          "docs_src/arguments/help/tutorial002.py",
+          "docs_src/arguments/help/tutorial002_non_an.py",
+          "docs_src/arguments/help/tutorial003.py",
+          "docs_src/arguments/help/tutorial003_non_an.py",
+          "docs_src/arguments/help/tutorial004.py",
+          "docs_src/arguments/help/tutorial004_non_an.py",
+          "docs_src/arguments/help/tutorial005.py"
+        ],
+        "covering_tests": [
+          "tests/assets/cli/multi_app.py",
+          "tests/assets/cli/multi_app_norich.py",
+          "tests/assets/cli/rich_formatted_app.py",
+          "tests/assets/completion_argument.py",
+          "tests/assets/completion_no_types.py",
+          "tests/assets/completion_no_types_order.py",
+          "tests/assets/hidden_option.py",
+          "tests/atomic_write_example.py",
+          "tests/test_ambiguous_params.py",
+          "tests/test_annotated.py"
+        ],
+        "max_cyclomatic": 1,
+        "avg_cyclomatic": 1.0,
+        "fragility_score": 1184.0,
+        "risk_tier": "high"
+      },
+      {
+        "file": "typer/testing.py",
+        "language": "python",
+        "loc_code": 283,
+        "functions_count": 23,
+        "direct_dependants_count": 185,
+        "transitive_dependants_count": 498,
+        "outgoing_deps_count": 5,
+        "direct_importers": [
+          "docs_src/testing/app01/test_main.py",
+          "docs_src/testing/app02/test_main.py",
+          "docs_src/testing/app02_non_an/test_main.py",
+          "docs_src/testing/app03/test_main.py",
+          "tests/test_ambiguous_params.py",
+          "tests/test_annotated.py",
+          "tests/test_callback_warning.py",
+          "tests/test_cli/test_help.py",
+          "tests/test_cli/test_parser.py",
+          "tests/test_coercion.py",
+          "tests/test_completion/test_completion_install.py",
+          "tests/test_completion/test_completion_show.py"
+        ],
+        "direct_caller_files": [
+          "docs_src/testing/app01/test_main.py",
+          "docs_src/testing/app02/test_main.py",
+          "docs_src/testing/app02_non_an/test_main.py",
+          "docs_src/testing/app03/test_main.py",
+          "tests/test_ambiguous_params.py",
+          "tests/test_annotated.py",
+          "tests/test_callback_warning.py",
+          "tests/test_cli/test_help.py",
+          "tests/test_cli/test_parser.py",
+          "tests/test_coercion.py",
+          "tests/test_completion/test_completion_install.py",
+          "tests/test_completion/test_completion_show.py"
+        ],
+        "transitive_dependants": [
+          "docs_src/app_dir/tutorial001.py",
+          "docs_src/arguments/default/tutorial001.py",
+          "docs_src/arguments/default/tutorial001_non_an.py",
+          "docs_src/arguments/default/tutorial002.py",
+          "docs_src/arguments/default/tutorial002_non_an.py",
+          "docs_src/arguments/envvar/tutorial001.py",
+          "docs_src/arguments/envvar/tutorial001_non_an.py",
+          "docs_src/arguments/envvar/tutorial002.py",
+          "docs_src/arguments/envvar/tutorial002_non_an.py",
+          "docs_src/arguments/envvar/tutorial003.py",
+          "docs_src/arguments/envvar/tutorial003_non_an.py",
+          "docs_src/arguments/help/tutorial001.py",
+          "docs_src/arguments/help/tutorial001_non_an.py",
+          "docs_src/arguments/help/tutorial002.py",
+          "docs_src/arguments/help/tutorial002_non_an.py",
+          "docs_src/arguments/help/tutorial003.py",
+          "docs_src/arguments/help/tutorial003_non_an.py",
+          "docs_src/arguments/help/tutorial004.py",
+          "docs_src/arguments/help/tutorial004_non_an.py",
+          "docs_src/arguments/help/tutorial005.py"
+        ],
+        "covering_tests": [
+          "docs_src/testing/app01/test_main.py",
+          "docs_src/testing/app02/test_main.py",
+          "docs_src/testing/app02_non_an/test_main.py",
+          "docs_src/testing/app03/test_main.py",
+          "tests/test_ambiguous_params.py",
+          "tests/test_annotated.py",
+          "tests/test_callback_warning.py",
+          "tests/test_cli/test_help.py",
+          "tests/test_cli/test_parser.py",
+          "tests/test_coercion.py"
+        ],
+        "max_cyclomatic": 10,
+        "avg_cyclomatic": 2.17,
+        "fragility_score": 1182.5,
+        "risk_tier": "high"
+      },
+      {
+        "file": "typer/_click/utils.py",
+        "language": "python",
+        "loc_code": 362,
+        "functions_count": 24,
+        "direct_dependants_count": 37,
+        "transitive_dependants_count": 498,
+        "outgoing_deps_count": 5,
+        "direct_importers": [
+          "tests/test_types_file.py",
+          "typer/__init__.py",
+          "typer/_click/__init__.py",
+          "typer/_click/_termui_impl.py",
+          "typer/_click/core.py",
+          "typer/_click/decorators.py",
+          "typer/_click/exceptions.py",
+          "typer/_click/termui.py",
+          "typer/_display.py",
+          "typer/_param_types.py"
+        ],
+        "direct_caller_files": [
+          "docs_src/app_dir/tutorial001.py",
+          "docs_src/commands/index/tutorial005.py",
+          "docs_src/launch/tutorial002.py",
+          "docs_src/printing/tutorial005.py",
+          "scripts/docs.py",
+          "scripts/prepare_release.py",
+          "tests/assets/cli/app_other_name.py",
+          "tests/assets/cli/extended_app_cli.py",
+          "tests/assets/cli/extended_empty_app_cli.py",
+          "tests/assets/cli/multi_app.py",
+          "tests/assets/cli/multi_app_cli.py",
+          "tests/assets/cli/sample.py"
+        ],
+        "transitive_dependants": [
+          "docs_src/app_dir/tutorial001.py",
+          "docs_src/arguments/default/tutorial001.py",
+          "docs_src/arguments/default/tutorial001_non_an.py",
+          "docs_src/arguments/default/tutorial002.py",
+          "docs_src/arguments/default/tutorial002_non_an.py",
+          "docs_src/arguments/envvar/tutorial001.py",
+          "docs_src/arguments/envvar/tutorial001_non_an.py",
+          "docs_src/arguments/envvar/tutorial002.py",
+          "docs_src/arguments/envvar/tutorial002_non_an.py",
+          "docs_src/arguments/envvar/tutorial003.py",
+          "docs_src/arguments/envvar/tutorial003_non_an.py",
+          "docs_src/arguments/help/tutorial001.py",
+          "docs_src/arguments/help/tutorial001_non_an.py",
+          "docs_src/arguments/help/tutorial002.py",
+          "docs_src/arguments/help/tutorial002_non_an.py",
+          "docs_src/arguments/help/tutorial003.py",
+          "docs_src/arguments/help/tutorial003_non_an.py",
+          "docs_src/arguments/help/tutorial004.py",
+          "docs_src/arguments/help/tutorial004_non_an.py",
+          "docs_src/arguments/help/tutorial005.py"
+        ],
+        "covering_tests": [
+          "tests/assets/cli/app_other_name.py",
+          "tests/assets/cli/extended_app_cli.py",
+          "tests/assets/cli/extended_empty_app_cli.py",
+          "tests/assets/cli/multi_app.py",
+          "tests/assets/cli/multi_app_cli.py",
+          "tests/assets/cli/sample.py",
+          "tests/assets/completion_argument.py",
+          "tests/assets/completion_no_types.py",
+          "tests/assets/completion_no_types_order.py",
+          "tests/atomic_write_example.py"
+        ],
+        "max_cyclomatic": 16,
+        "avg_cyclomatic": 3.38,
+        "fragility_score": 741.5,
+        "risk_tier": "high"
+      },
+      {
+        "file": "typer/core.py",
+        "language": "python",
+        "loc_code": 1062,
+        "functions_count": 64,
+        "direct_dependants_count": 25,
+        "transitive_dependants_count": 498,
+        "outgoing_deps_count": 15,
+        "direct_importers": [
+          "tests/assets/completion_argument.py",
+          "tests/test_coercion.py",
+          "tests/test_core.py",
+          "tests/test_hidden.py",
+          "tests/test_tutorial/test_arguments/test_envvar/test_tutorial001.py",
+          "tests/test_tutorial/test_arguments/test_optional/test_tutorial003.py",
+          "tests/test_tutorial/test_commands/test_callback/test_tutorial001.py",
+          "tests/test_tutorial/test_options/test_required/test_tutorial001_tutorial002.py",
+          "tests/test_tutorial/test_parameter_types/test_number/test_tutorial001.py",
+          "tests/test_tutorial/test_terminating/test_tutorial003.py",
+          "tests/test_type_conversion.py",
+          "tests/utils.py"
+        ],
+        "direct_caller_files": [
+          "tests/test_coercion.py",
+          "tests/test_core.py",
+          "tests/test_type_conversion.py",
+          "typer/_click/decorators.py",
+          "typer/_click/exceptions.py",
+          "typer/_click/shell_completion.py",
+          "typer/cli.py",
+          "typer/main.py",
+          "typer/rich_utils.py"
+        ],
+        "transitive_dependants": [
+          "docs_src/app_dir/tutorial001.py",
+          "docs_src/arguments/default/tutorial001.py",
+          "docs_src/arguments/default/tutorial001_non_an.py",
+          "docs_src/arguments/default/tutorial002.py",
+          "docs_src/arguments/default/tutorial002_non_an.py",
+          "docs_src/arguments/envvar/tutorial001.py",
+          "docs_src/arguments/envvar/tutorial001_non_an.py",
+          "docs_src/arguments/envvar/tutorial002.py",
+          "docs_src/arguments/envvar/tutorial002_non_an.py",
+          "docs_src/arguments/envvar/tutorial003.py",
+          "docs_src/arguments/envvar/tutorial003_non_an.py",
+          "docs_src/arguments/help/tutorial001.py",
+          "docs_src/arguments/help/tutorial001_non_an.py",
+          "docs_src/arguments/help/tutorial002.py",
+          "docs_src/arguments/help/tutorial002_non_an.py",
+          "docs_src/arguments/help/tutorial003.py",
+          "docs_src/arguments/help/tutorial003_non_an.py",
+          "docs_src/arguments/help/tutorial004.py",
+          "docs_src/arguments/help/tutorial004_non_an.py",
+          "docs_src/arguments/help/tutorial005.py"
+        ],
+        "covering_tests": [
+          "tests/assets/completion_argument.py",
+          "tests/test_coercion.py",
+          "tests/test_core.py",
+          "tests/test_hidden.py",
+          "tests/test_tutorial/test_arguments/test_envvar/test_tutorial001.py",
+          "tests/test_tutorial/test_arguments/test_optional/test_tutorial003.py",
+          "tests/test_tutorial/test_commands/test_callback/test_tutorial001.py",
+          "tests/test_tutorial/test_options/test_required/test_tutorial001_tutorial002.py",
+          "tests/test_tutorial/test_parameter_types/test_number/test_tutorial001.py",
+          "tests/test_tutorial/test_terminating/test_tutorial003.py"
+        ],
+        "max_cyclomatic": 25,
+        "avg_cyclomatic": 4.44,
+        "fragility_score": 710.0,
+        "risk_tier": "high"
+      },
+      {
+        "file": "typer/exceptions.py",
+        "language": "python",
+        "loc_code": 19,
+        "functions_count": 4,
+        "direct_dependants_count": 27,
+        "transitive_dependants_count": 499,
+        "outgoing_deps_count": 0,
+        "direct_importers": [
+          "typer/__init__.py",
+          "typer/_click/core.py",
+          "typer/_click/exceptions.py",
+          "typer/_click/termui.py",
+          "typer/_completion_shared.py",
+          "typer/core.py"
+        ],
+        "direct_caller_files": [
+          "docs_src/multiple_values/multiple_options/tutorial001.py",
+          "docs_src/multiple_values/multiple_options/tutorial001_non_an.py",
+          "docs_src/multiple_values/options_with_multiple_values/tutorial001.py",
+          "docs_src/multiple_values/options_with_multiple_values/tutorial001_non_an.py",
+          "docs_src/options/version/tutorial001.py",
+          "docs_src/options/version/tutorial001_non_an.py",
+          "docs_src/options/version/tutorial002.py",
+          "docs_src/options/version/tutorial002_non_an.py",
+          "docs_src/options/version/tutorial003.py",
+          "docs_src/options/version/tutorial003_non_an.py",
+          "docs_src/parameter_types/path/tutorial001.py",
+          "docs_src/parameter_types/path/tutorial001_non_an.py"
+        ],
+        "transitive_dependants": [
+          "docs_src/app_dir/tutorial001.py",
+          "docs_src/arguments/default/tutorial001.py",
+          "docs_src/arguments/default/tutorial001_non_an.py",
+          "docs_src/arguments/default/tutorial002.py",
+          "docs_src/arguments/default/tutorial002_non_an.py",
+          "docs_src/arguments/envvar/tutorial001.py",
+          "docs_src/arguments/envvar/tutorial001_non_an.py",
+          "docs_src/arguments/envvar/tutorial002.py",
+          "docs_src/arguments/envvar/tutorial002_non_an.py",
+          "docs_src/arguments/envvar/tutorial003.py",
+          "docs_src/arguments/envvar/tutorial003_non_an.py",
+          "docs_src/arguments/help/tutorial001.py",
+          "docs_src/arguments/help/tutorial001_non_an.py",
+          "docs_src/arguments/help/tutorial002.py",
+          "docs_src/arguments/help/tutorial002_non_an.py",
+          "docs_src/arguments/help/tutorial003.py",
+          "docs_src/arguments/help/tutorial003_non_an.py",
+          "docs_src/arguments/help/tutorial004.py",
+          "docs_src/arguments/help/tutorial004_non_an.py",
+          "docs_src/arguments/help/tutorial005.py"
+        ],
+        "covering_tests": [
+          "tests/test_tutorial/test_progressbar/test_tutorial001.py"
+        ],
+        "max_cyclomatic": 1,
+        "avg_cyclomatic": 1.0,
+        "fragility_score": 705.25,
+        "risk_tier": "high"
+      },
+      {
+        "file": "typer/_click/exceptions.py",
+        "language": "python",
+        "loc_code": 178,
+        "functions_count": 17,
+        "direct_dependants_count": 23,
+        "transitive_dependants_count": 498,
+        "outgoing_deps_count": 6,
+        "direct_importers": [
+          "tests/test_terminal_control_characters.py",
+          "typer/__init__.py",
+          "typer/_click/__init__.py",
+          "typer/_click/core.py",
+          "typer/_click/parser.py",
+          "typer/_click/termui.py",
+          "typer/_click/utils.py",
+          "typer/_coercion.py",
+          "typer/_param_types.py"
+        ],
+        "direct_caller_files": [
+          "docs_src/options/callback/tutorial001.py",
+          "docs_src/options/callback/tutorial001_non_an.py",
+          "docs_src/options/callback/tutorial002.py",
+          "docs_src/options/callback/tutorial002_non_an.py",
+          "docs_src/options/callback/tutorial003.py",
+          "docs_src/options/callback/tutorial003_non_an.py",
+          "docs_src/options/callback/tutorial004.py",
+          "docs_src/options/callback/tutorial004_non_an.py",
+          "docs_src/options/version/tutorial002.py",
+          "docs_src/options/version/tutorial002_non_an.py",
+          "docs_src/options/version/tutorial003.py",
+          "docs_src/options/version/tutorial003_non_an.py"
+        ],
+        "transitive_dependants": [
+          "docs_src/app_dir/tutorial001.py",
+          "docs_src/arguments/default/tutorial001.py",
+          "docs_src/arguments/default/tutorial001_non_an.py",
+          "docs_src/arguments/default/tutorial002.py",
+          "docs_src/arguments/default/tutorial002_non_an.py",
+          "docs_src/arguments/envvar/tutorial001.py",
+          "docs_src/arguments/envvar/tutorial001_non_an.py",
+          "docs_src/arguments/envvar/tutorial002.py",
+          "docs_src/arguments/envvar/tutorial002_non_an.py",
+          "docs_src/arguments/envvar/tutorial003.py",
+          "docs_src/arguments/envvar/tutorial003_non_an.py",
+          "docs_src/arguments/help/tutorial001.py",
+          "docs_src/arguments/help/tutorial001_non_an.py",
+          "docs_src/arguments/help/tutorial002.py",
+          "docs_src/arguments/help/tutorial002_non_an.py",
+          "docs_src/arguments/help/tutorial003.py",
+          "docs_src/arguments/help/tutorial003_non_an.py",
+          "docs_src/arguments/help/tutorial004.py",
+          "docs_src/arguments/help/tutorial004_non_an.py",
+          "docs_src/arguments/help/tutorial005.py"
+        ],
+        "covering_tests": [
+          "tests/test_others.py",
+          "tests/test_terminal_control_characters.py"
+        ],
+        "max_cyclomatic": 10,
+        "avg_cyclomatic": 2.47,
+        "fragility_score": 696.5,
+        "risk_tier": "high"
+      },
+      {
+        "file": "typer/_click/core.py",
+        "language": "python",
+        "loc_code": 790,
+        "functions_count": 68,
+        "direct_dependants_count": 16,
+        "transitive_dependants_count": 498,
+        "outgoing_deps_count": 14,
+        "direct_importers": [
+          "typer/_click/__init__.py",
+          "typer/_click/decorators.py",
+          "typer/_click/exceptions.py",
+          "typer/_click/globals.py",
+          "typer/_click/parser.py",
+          "typer/_click/shell_completion.py"
+        ],
+        "direct_caller_files": [
+          "tests/test_core.py",
+          "typer/_click/decorators.py",
+          "typer/_click/exceptions.py",
+          "typer/_click/shell_completion.py",
+          "typer/_completion_shared.py",
+          "typer/_param_types.py",
+          "typer/cli.py",
+          "typer/completion.py",
+          "typer/core.py",
+          "typer/rich_utils.py",
+          "typer/testing.py"
+        ],
+        "transitive_dependants": [
+          "docs_src/app_dir/tutorial001.py",
+          "docs_src/arguments/default/tutorial001.py",
+          "docs_src/arguments/default/tutorial001_non_an.py",
+          "docs_src/arguments/default/tutorial002.py",
+          "docs_src/arguments/default/tutorial002_non_an.py",
+          "docs_src/arguments/envvar/tutorial001.py",
+          "docs_src/arguments/envvar/tutorial001_non_an.py",
+          "docs_src/arguments/envvar/tutorial002.py",
+          "docs_src/arguments/envvar/tutorial002_non_an.py",
+          "docs_src/arguments/envvar/tutorial003.py",
+          "docs_src/arguments/envvar/tutorial003_non_an.py",
+          "docs_src/arguments/help/tutorial001.py",
+          "docs_src/arguments/help/tutorial001_non_an.py",
+          "docs_src/arguments/help/tutorial002.py",
+          "docs_src/arguments/help/tutorial002_non_an.py",
+          "docs_src/arguments/help/tutorial003.py",
+          "docs_src/arguments/help/tutorial003_non_an.py",
+          "docs_src/arguments/help/tutorial004.py",
+          "docs_src/arguments/help/tutorial004_non_an.py",
+          "docs_src/arguments/help/tutorial005.py"
+        ],
+        "covering_tests": [
+          "tests/test_core.py"
+        ],
+        "max_cyclomatic": 28,
+        "avg_cyclomatic": 2.59,
+        "fragility_score": 684.5,
+        "risk_tier": "high"
+      },
+      {
+        "file": "typer/_coercion.py",
+        "language": "python",
+        "loc_code": 227,
+        "functions_count": 26,
+        "direct_dependants_count": 16,
+        "transitive_dependants_count": 498,
+        "outgoing_deps_count": 8,
+        "direct_importers": [
+          "typer/_click/decorators.py",
+          "typer/_click/termui.py",
+          "typer/core.py",
+          "typer/main.py"
+        ],
+        "direct_caller_files": [
+          "docs_src/app_dir/tutorial001.py",
+          "docs_src/launch/tutorial002.py",
+          "docs_src/multiple_values/arguments_with_multiple_values/tutorial001.py",
+          "docs_src/parameter_types/path/tutorial001.py",
+          "docs_src/parameter_types/path/tutorial001_non_an.py",
+          "tests/test_completion/test_completion.py",
+          "tests/test_completion/test_completion_install.py",
+          "typer/_click/decorators.py",
+          "typer/_click/termui.py",
+          "typer/_completion_shared.py",
+          "typer/_param_types.py",
+          "typer/cli.py"
+        ],
+        "transitive_dependants": [
+          "docs_src/app_dir/tutorial001.py",
+          "docs_src/arguments/default/tutorial001.py",
+          "docs_src/arguments/default/tutorial001_non_an.py",
+          "docs_src/arguments/default/tutorial002.py",
+          "docs_src/arguments/default/tutorial002_non_an.py",
+          "docs_src/arguments/envvar/tutorial001.py",
+          "docs_src/arguments/envvar/tutorial001_non_an.py",
+          "docs_src/arguments/envvar/tutorial002.py",
+          "docs_src/arguments/envvar/tutorial002_non_an.py",
+          "docs_src/arguments/envvar/tutorial003.py",
+          "docs_src/arguments/envvar/tutorial003_non_an.py",
+          "docs_src/arguments/help/tutorial001.py",
+          "docs_src/arguments/help/tutorial001_non_an.py",
+          "docs_src/arguments/help/tutorial002.py",
+          "docs_src/arguments/help/tutorial002_non_an.py",
+          "docs_src/arguments/help/tutorial003.py",
+          "docs_src/arguments/help/tutorial003_non_an.py",
+          "docs_src/arguments/help/tutorial004.py",
+          "docs_src/arguments/help/tutorial004_non_an.py",
+          "docs_src/arguments/help/tutorial005.py"
+        ],
+        "covering_tests": [
+          "tests/test_completion/test_completion.py",
+          "tests/test_completion/test_completion_install.py"
+        ],
+        "max_cyclomatic": 7,
+        "avg_cyclomatic": 2.15,
+        "fragility_score": 674.0,
+        "risk_tier": "high"
+      }
+    ],
+    "detected_libraries": [
+      {
+        "name": "typer",
+        "category": "cli",
+        "purpose": "Python CLI framework built on type hints",
+        "evidence": "manifest:pyproject.toml"
+      },
+      {
+        "name": "pyyaml",
+        "category": "config",
+        "purpose": "Python YAML parser",
+        "evidence": "manifest:pyproject.toml"
+      },
+      {
+        "name": "httpx",
+        "category": "http_client",
+        "purpose": "Python sync/async HTTP client",
+        "evidence": "manifest:pyproject.toml"
+      },
+      {
+        "name": "pytest",
+        "category": "testing",
+        "purpose": "Python unit/integration testing framework",
+        "evidence": "manifest:pyproject.toml"
+      },
+      {
+        "name": "unittest",
+        "category": "testing",
+        "purpose": "Python stdlib unit testing",
+        "evidence": "import:unittest"
+      },
+      {
+        "name": "pydantic",
+        "category": "validation",
+        "purpose": "Python runtime schema validation",
+        "evidence": "manifest:pyproject.toml"
+      },
+      {
+        "name": "fastapi",
+        "category": "web_framework",
+        "purpose": "Python async API framework with OpenAPI validation",
+        "evidence": "manifest:pyproject.toml"
+      }
+    ],
+    "example_questions": [
+      "Who calls invoke?",
+      "Where is command defined?",
+      "What tests cover testing?",
+      "Which functions are the most complex?",
+      "What does this project do?"
+    ],
+    "findings_audit": {
+      "total": 2151,
+      "by_severity": {
+        "info": 1291,
+        "major": 131,
+        "minor": 729
+      },
+      "by_category": {
+        "dependency": 385,
+        "duplication": 384,
+        "error_handling": 6,
+        "language_specific": 35,
+        "maintainability": 745,
+        "performance": 1,
+        "reliability": 2,
+        "structure": 137,
+        "testing": 456
+      },
+      "top_12_rules": [
+        [
+          "MNT-005",
+          555
+        ],
+        [
+          "TST-001",
+          440
+        ],
+        [
+          "DUP-002",
+          230
+        ],
+        [
+          "ERR-005",
+          167
+        ],
+        [
+          "DUP-001",
+          154
+        ],
+        [
+          "MNT-001",
+          135
+        ],
+        [
+          "DEP-003",
+          75
+        ],
+        [
+          "DEP-004",
+          70
+        ],
+        [
+          "DEP-006",
+          59
+        ],
+        [
+          "STR-004",
+          50
+        ],
+        [
+          "STR-002",
+          31
+        ],
+        [
+          "MNT-012",
+          30
+        ]
+      ],
+      "by_top_dir": [
+        [
+          "tests",
+          922
+        ],
+        [
+          "typer",
+          645
+        ],
+        [
+          "docs_src",
+          530
+        ],
+        [
+          "scripts",
+          37
+        ],
+        [
+          "docs",
+          17
+        ]
+      ],
+      "same_rule_file_line_collisions": 2,
+      "sample_critical": [],
+      "sample_docs_findings": [
+        {
+          "rule_id": "STR-002",
+          "sev": "major",
+          "file": "scripts/docs.py",
+          "line": 124,
+          "title": "High cyclomatic complexity"
+        },
+        {
+          "rule_id": "DEP-003",
+          "sev": "major",
+          "file": "docs/js/termynal.js",
+          "line": 214,
+          "title": "Central hub function with no static tests"
+        },
+        {
+          "rule_id": "STR-002",
+          "sev": "major",
+          "file": "scripts/deploy_docs_status.py",
+          "line": 26,
+          "title": "High cyclomatic complexity"
+        },
+        {
+          "rule_id": "DEP-003",
+          "sev": "major",
+          "file": "docs/js/custom.js",
+          "line": 41,
+          "title": "Central hub function with no static tests"
+        },
+        {
+          "rule_id": "STR-002",
+          "sev": "major",
+          "file": "docs/js/termynal.js",
+          "line": 30,
+          "title": "High cyclomatic complexity"
+        },
+        {
+          "rule_id": "DEP-003",
+          "sev": "major",
+          "file": "docs/js/termynal.js",
+          "line": 74,
+          "title": "Central hub function with no static tests"
+        },
+        {
+          "rule_id": "DEP-003",
+          "sev": "major",
+          "file": "scripts/docs.py",
+          "line": 137,
+          "title": "Central hub function with no static tests"
+        },
+        {
+          "rule_id": "ERR-002",
+          "sev": "major",
+          "file": "docs/js/custom.js",
+          "line": 158,
+          "title": "Swallowed exception (empty or pass-only handler)"
+        }
+      ]
+    }
+  },
+  "express": {
+    "files_seen": 216,
+    "files_parsed": 216,
+    "languages": {
+      "css": {
+        "files": 4,
+        "loc_code": 44,
+        "functions": 0,
+        "classes": 0,
+        "tiers": [
+          "0"
+        ]
+      },
+      "html": {
+        "files": 8,
+        "loc_code": 44,
+        "functions": 0,
+        "classes": 0,
+        "tiers": [
+          "0"
+        ]
+      },
+      "javascript": {
+        "files": 142,
+        "loc_code": 16249,
+        "functions": 129,
+        "classes": 0,
+        "tiers": [
+          "1"
+        ]
+      },
+      "json": {
+        "files": 1,
+        "loc_code": 99,
+        "functions": 0,
+        "classes": 0,
+        "tiers": [
+          "0"
+        ]
+      },
+      "markdown": {
+        "files": 4,
+        "loc_code": 3534,
+        "functions": 0,
+        "classes": 0,
+        "tiers": [
+          "0"
+        ]
+      },
+      "text": {
+        "files": 50,
+        "loc_code": 360,
+        "functions": 0,
+        "classes": 0,
+        "tiers": [
+          "0"
+        ]
+      },
+      "yaml": {
+        "files": 7,
+        "loc_code": 336,
+        "functions": 0,
+        "classes": 0,
+        "tiers": [
+          "0"
+        ]
+      }
+    },
+    "entry_points_count": 1,
+    "entry_points_top10": [
+      {
+        "node_id": "ad5837beec14d62a3edc9fac94a9be11",
+        "qualified_name": "lib/express.createApplication.app",
+        "file": "lib/express.js",
+        "line": 37
+      }
+    ],
+    "entry_points_in_docs_examples_scripts": 0,
+    "top_hubs_top5": [
+      {
+        "node_id": "971b4342a87a7175b20381f8b1fb8953",
+        "qualified_name": "lib/response.sendfile",
+        "pagerank": 0.067642,
+        "file": "lib/response.js",
+        "cyclomatic": 2
+      },
+      {
+        "node_id": "ad5837beec14d62a3edc9fac94a9be11",
+        "qualified_name": "lib/express.createApplication.app",
+        "pagerank": 0.049324,
+        "file": "lib/express.js",
+        "cyclomatic": 1
+      },
+      {
+        "node_id": "5b1a4e5c51a3801881daf732da25b57a",
+        "qualified_name": "lib/response.sendfile.onfinish",
+        "pagerank": 0.040894,
+        "file": "lib/response.js",
+        "cyclomatic": 5
+      },
+      {
+        "node_id": "4397bc3ade7902669158eb27b06b55a3",
+        "qualified_name": "examples/view-locals/index.count",
+        "pagerank": 0.037515,
+        "file": "examples/view-locals/index.js",
+        "cyclomatic": 1
+      },
+      {
+        "node_id": "4d1a4a9bd6e86d62b121fa1c3182cbde",
+        "qualified_name": "test/res.format.test",
+        "pagerank": 0.035308,
+        "file": "test/res.format.js",
+        "cyclomatic": 1
+      }
+    ],
+    "layers_summary": {
+      "presentation_api": 65,
+      "business_logic": 2,
+      "data_access": 2,
+      "utilities": 1,
+      "infrastructure_config": 7,
+      "tests": 114,
+      "other": 25
+    },
+    "layer_observations_count": 1,
+    "guided_path_total_steps": 25,
+    "guided_path_top10": [
+      {
+        "order": 1,
+        "node_id": "ad5837beec14d62a3edc9fac94a9be11",
+        "qualified_name": "lib/express.createApplication.app",
+        "name": "app",
+        "file": "lib/express.js",
+        "start_line": 37,
+        "end_line": 39,
+        "layer": "Docs & Scripts",
+        "is_entry_point": true,
+        "loc_code": 3,
+        "estimated_minutes": 0.5,
+        "checkpoints": [
+          "Signature: `app = function(req, res, next)`",
+          "Leaf/self-contained function (no resolved internal callees)."
+        ]
+      },
+      {
+        "order": 2,
+        "node_id": "4397bc3ade7902669158eb27b06b55a3",
+        "qualified_name": "examples/view-locals/index.count",
+        "name": "count",
+        "file": "examples/view-locals/index.js",
+        "start_line": 48,
+        "end_line": 54,
+        "layer": "Presentation & API",
+        "is_entry_point": false,
+        "loc_code": 7,
+        "estimated_minutes": 0.5,
+        "checkpoints": [
+          "Signature: `function count(req, res, next)`",
+          "Calls: `count`"
+        ]
+      },
+      {
+        "order": 3,
+        "node_id": "3e25b1109e4ca8ebeba974159a5ea7c6",
+        "qualified_name": "examples/view-locals/index.users2",
+        "name": "users2",
+        "file": "examples/view-locals/index.js",
+        "start_line": 94,
+        "end_line": 100,
+        "layer": "Presentation & API",
+        "is_entry_point": false,
+        "loc_code": 7,
+        "estimated_minutes": 0.5,
+        "checkpoints": [
+          "Signature: `function users2(req, res, next)`",
+          "Leaf/self-contained function (no resolved internal callees)."
+        ]
+      },
+      {
+        "order": 4,
+        "node_id": "eb420fa7587beb5bcad2d989d903ce58",
+        "qualified_name": "examples/view-locals/index.ferrets",
+        "name": "ferrets",
+        "file": "examples/view-locals/index.js",
+        "start_line": 17,
+        "end_line": 19,
+        "layer": "Presentation & API",
+        "is_entry_point": false,
+        "loc_code": 3,
+        "estimated_minutes": 0.5,
+        "checkpoints": [
+          "Signature: `function ferrets(user)`",
+          "Leaf/self-contained function (no resolved internal callees)."
+        ]
+      },
+      {
+        "order": 5,
+        "node_id": "f27802bb1b329bc69985489242d2aea0",
+        "qualified_name": "examples/search/index.initializeRedis",
+        "name": "initializeRedis",
+        "file": "examples/search/index.js",
+        "start_line": 29,
+        "end_line": 46,
+        "layer": "Presentation & API",
+        "is_entry_point": false,
+        "loc_code": 13,
+        "estimated_minutes": 0.7,
+        "checkpoints": [
+          "Summary: /**",
+          "Signature: `async function initializeRedis()`",
+          "Leaf/self-contained function (no resolved internal callees)."
+        ]
+      },
+      {
+        "order": 6,
+        "node_id": "d327b3d7404ec2f2263a9801c3d7b91f",
+        "qualified_name": "examples/auth/index.authenticate",
+        "name": "authenticate",
+        "file": "examples/auth/index.js",
+        "start_line": 60,
+        "end_line": 73,
+        "layer": "Presentation & API",
+        "is_entry_point": false,
+        "loc_code": 10,
+        "estimated_minutes": 0.5,
+        "checkpoints": [
+          "Signature: `function authenticate(name, pass, fn)`",
+          "Leaf/self-contained function (no resolved internal callees)."
+        ]
+      },
+      {
+        "order": 7,
+        "node_id": "c49c4aabf8113f4b624a367ae247a4ea",
+        "qualified_name": "examples/auth/index.restrict",
+        "name": "restrict",
+        "file": "examples/auth/index.js",
+        "start_line": 75,
+        "end_line": 82,
+        "layer": "Presentation & API",
+        "is_entry_point": false,
+        "loc_code": 8,
+        "estimated_minutes": 0.5,
+        "checkpoints": [
+          "Signature: `function restrict(req, res, next)`",
+          "Leaf/self-contained function (no resolved internal callees)."
+        ]
+      },
+      {
+        "order": 8,
+        "node_id": "51ee278ed53a139d8747491b3eca95a7",
+        "qualified_name": "examples/view-locals/index.count2",
+        "name": "count2",
+        "file": "examples/view-locals/index.js",
+        "start_line": 86,
+        "end_line": 92,
+        "layer": "Presentation & API",
+        "is_entry_point": false,
+        "loc_code": 7,
+        "estimated_minutes": 0.5,
+        "checkpoints": [
+          "Signature: `function count2(req, res, next)`",
+          "Calls: `count`"
+        ]
+      },
+      {
+        "order": 9,
+        "node_id": "37ccfcb893c3e9874c25377aa079c29e",
+        "qualified_name": "examples/view-locals/index.users",
+        "name": "users",
+        "file": "examples/view-locals/index.js",
+        "start_line": 56,
+        "end_line": 62,
+        "layer": "Presentation & API",
+        "is_entry_point": false,
+        "loc_code": 7,
+        "estimated_minutes": 0.5,
+        "checkpoints": [
+          "Signature: `function users(req, res, next)`",
+          "Leaf/self-contained function (no resolved internal callees)."
+        ]
+      },
+      {
+        "order": 10,
+        "node_id": "9b657ebcbff52ee103252fec180a0f07",
+        "qualified_name": "examples/content-negotiation/index.format",
+        "name": "format",
+        "file": "examples/content-negotiation/index.js",
+        "start_line": 33,
+        "end_line": 38,
+        "layer": "Presentation & API",
+        "is_entry_point": false,
+        "loc_code": 6,
+        "estimated_minutes": 0.5,
+        "checkpoints": [
+          "Signature: `function format(path)`",
+          "Calls: `format`"
+        ]
+      }
+    ],
+    "guided_path_in_docs_examples_scripts": 15,
+    "fragile_top10": [
+      {
+        "file": "index.js",
+        "language": "javascript",
+        "loc_code": 2,
+        "functions_count": 0,
+        "direct_dependants_count": 96,
+        "transitive_dependants_count": 126,
+        "outgoing_deps_count": 1,
+        "direct_importers": [
+          "examples/auth/index.js",
+          "examples/content-negotiation/index.js",
+          "examples/cookie-sessions/index.js",
+          "examples/cookies/index.js",
+          "examples/downloads/index.js",
+          "examples/ejs/index.js",
+          "examples/error-pages/index.js",
+          "examples/error/index.js",
+          "examples/hello-world/index.js",
+          "examples/markdown/index.js",
+          "examples/multi-router/controllers/api_v1.js",
+          "examples/multi-router/controllers/api_v2.js"
+        ],
+        "direct_caller_files": [],
+        "transitive_dependants": [
+          "examples/auth/index.js",
+          "examples/content-negotiation/index.js",
+          "examples/content-negotiation/users.js",
+          "examples/cookie-sessions/index.js",
+          "examples/cookies/index.js",
+          "examples/downloads/index.js",
+          "examples/ejs/index.js",
+          "examples/error-pages/index.js",
+          "examples/error/index.js",
+          "examples/hello-world/index.js",
+          "examples/markdown/index.js",
+          "examples/multi-router/controllers/api_v1.js",
+          "examples/multi-router/controllers/api_v2.js",
+          "examples/multi-router/index.js",
+          "examples/mvc/controllers/pet/index.js",
+          "examples/mvc/controllers/user/index.js",
+          "examples/mvc/index.js",
+          "examples/mvc/lib/boot.js",
+          "examples/online/index.js",
+          "examples/params/index.js"
+        ],
+        "covering_tests": [
+          "test/Router.js",
+          "test/app.engine.js",
+          "test/app.render.js",
+          "test/app.router.js",
+          "test/app.use.js",
+          "test/config.js",
+          "test/express.json.js",
+          "test/express.raw.js",
+          "test/express.static.js",
+          "test/express.text.js"
+        ],
+        "max_cyclomatic": 1,
+        "avg_cyclomatic": 1.0,
+        "fragility_score": 446.0,
+        "risk_tier": "high"
+      },
+      {
+        "file": "lib/express.js",
+        "language": "javascript",
+        "loc_code": 34,
+        "functions_count": 2,
+        "direct_dependants_count": 86,
+        "transitive_dependants_count": 126,
+        "outgoing_deps_count": 3,
+        "direct_importers": [
+          "examples/route-map/index.js",
+          "examples/route-middleware/index.js",
+          "index.js"
+        ],
+        "direct_caller_files": [],
+        "transitive_dependants": [
+          "examples/auth/index.js",
+          "examples/content-negotiation/index.js",
+          "examples/content-negotiation/users.js",
+          "examples/cookie-sessions/index.js",
+          "examples/cookies/index.js",
+          "examples/downloads/index.js",
+          "examples/ejs/index.js",
+          "examples/error-pages/index.js",
+          "examples/error/index.js",
+          "examples/hello-world/index.js",
+          "examples/markdown/index.js",
+          "examples/multi-router/controllers/api_v1.js",
+          "examples/multi-router/controllers/api_v2.js",
+          "examples/multi-router/index.js",
+          "examples/mvc/controllers/pet/index.js",
+          "examples/mvc/controllers/user/index.js",
+          "examples/mvc/index.js",
+          "examples/mvc/lib/boot.js",
+          "examples/online/index.js",
+          "examples/params/index.js"
+        ],
+        "covering_tests": [],
+        "max_cyclomatic": 1,
+        "avg_cyclomatic": 1.0,
+        "fragility_score": 418.5,
+        "risk_tier": "high"
+      },
+      {
+        "file": "lib/utils.js",
+        "language": "javascript",
+        "loc_code": 120,
+        "functions_count": 3,
+        "direct_dependants_count": 7,
+        "transitive_dependants_count": 121,
+        "outgoing_deps_count": 0,
+        "direct_importers": [
+          "lib/application.js",
+          "lib/response.js",
+          "test/Route.js",
+          "test/Router.js",
+          "test/app.router.js",
+          "test/res.send.js",
+          "test/utils.js"
+        ],
+        "direct_caller_files": [],
+        "transitive_dependants": [
+          "examples/auth/index.js",
+          "examples/content-negotiation/index.js",
+          "examples/cookie-sessions/index.js",
+          "examples/cookies/index.js",
+          "examples/downloads/index.js",
+          "examples/ejs/index.js",
+          "examples/error-pages/index.js",
+          "examples/error/index.js",
+          "examples/hello-world/index.js",
+          "examples/markdown/index.js",
+          "examples/multi-router/controllers/api_v1.js",
+          "examples/multi-router/controllers/api_v2.js",
+          "examples/multi-router/index.js",
+          "examples/mvc/index.js",
+          "examples/mvc/lib/boot.js",
+          "examples/online/index.js",
+          "examples/params/index.js",
+          "examples/resource/index.js",
+          "examples/route-map/index.js",
+          "examples/route-middleware/index.js"
+        ],
+        "covering_tests": [
+          "test/Router.js",
+          "test/app.router.js",
+          "test/support/utils.js"
+        ],
+        "max_cyclomatic": 7,
+        "avg_cyclomatic": 3.0,
+        "fragility_score": 175.75,
+        "risk_tier": "high"
+      },
+      {
+        "file": "lib/response.js",
+        "language": "javascript",
+        "loc_code": 479,
+        "functions_count": 9,
+        "direct_dependants_count": 1,
+        "transitive_dependants_count": 126,
+        "outgoing_deps_count": 3,
+        "direct_importers": [
+          "lib/express.js"
+        ],
+        "direct_caller_files": [],
+        "transitive_dependants": [
+          "examples/auth/index.js",
+          "examples/content-negotiation/index.js",
+          "examples/content-negotiation/users.js",
+          "examples/cookie-sessions/index.js",
+          "examples/cookies/index.js",
+          "examples/downloads/index.js",
+          "examples/ejs/index.js",
+          "examples/error-pages/index.js",
+          "examples/error/index.js",
+          "examples/hello-world/index.js",
+          "examples/markdown/index.js",
+          "examples/multi-router/controllers/api_v1.js",
+          "examples/multi-router/controllers/api_v2.js",
+          "examples/multi-router/index.js",
+          "examples/mvc/controllers/pet/index.js",
+          "examples/mvc/controllers/user/index.js",
+          "examples/mvc/index.js",
+          "examples/mvc/lib/boot.js",
+          "examples/online/index.js",
+          "examples/params/index.js"
+        ],
+        "covering_tests": [],
+        "max_cyclomatic": 5,
+        "avg_cyclomatic": 2.44,
+        "fragility_score": 165.5,
+        "risk_tier": "high"
+      },
+      {
+        "file": "examples/content-negotiation/index.js",
+        "language": "javascript",
+        "loc_code": 32,
+        "functions_count": 1,
+        "direct_dependants_count": 5,
+        "transitive_dependants_count": 118,
+        "outgoing_deps_count": 3,
+        "direct_importers": [
+          "test/acceptance/content-negotiation.js"
+        ],
+        "direct_caller_files": [
+          "examples/error-pages/index.js",
+          "lib/response.js",
+          "test/res.format.js"
+        ],
+        "transitive_dependants": [
+          "examples/auth/index.js",
+          "examples/cookie-sessions/index.js",
+          "examples/cookies/index.js",
+          "examples/downloads/index.js",
+          "examples/ejs/index.js",
+          "examples/error-pages/index.js",
+          "examples/error/index.js",
+          "examples/hello-world/index.js",
+          "examples/markdown/index.js",
+          "examples/multi-router/controllers/api_v1.js",
+          "examples/multi-router/controllers/api_v2.js",
+          "examples/multi-router/index.js",
+          "examples/mvc/index.js",
+          "examples/mvc/lib/boot.js",
+          "examples/online/index.js",
+          "examples/params/index.js",
+          "examples/resource/index.js",
+          "examples/route-map/index.js",
+          "examples/route-middleware/index.js",
+          "examples/route-separation/index.js"
+        ],
+        "covering_tests": [],
+        "max_cyclomatic": 1,
+        "avg_cyclomatic": 1.0,
+        "fragility_score": 165.5,
+        "risk_tier": "high"
+      },
+      {
+        "file": "lib/request.js",
+        "language": "javascript",
+        "loc_code": 154,
+        "functions_count": 1,
+        "direct_dependants_count": 1,
+        "transitive_dependants_count": 127,
+        "outgoing_deps_count": 0,
+        "direct_importers": [
+          "lib/express.js"
+        ],
+        "direct_caller_files": [],
+        "transitive_dependants": [
+          "examples/auth/index.js",
+          "examples/content-negotiation/index.js",
+          "examples/content-negotiation/users.js",
+          "examples/cookie-sessions/index.js",
+          "examples/cookies/index.js",
+          "examples/downloads/index.js",
+          "examples/ejs/index.js",
+          "examples/error-pages/index.js",
+          "examples/error/index.js",
+          "examples/hello-world/index.js",
+          "examples/markdown/index.js",
+          "examples/multi-router/controllers/api_v1.js",
+          "examples/multi-router/controllers/api_v2.js",
+          "examples/multi-router/index.js",
+          "examples/mvc/controllers/pet/index.js",
+          "examples/mvc/controllers/user/index.js",
+          "examples/mvc/index.js",
+          "examples/mvc/lib/boot.js",
+          "examples/online/index.js",
+          "examples/params/index.js"
+        ],
+        "covering_tests": [],
+        "max_cyclomatic": 1,
+        "avg_cyclomatic": 1.0,
+        "fragility_score": 164.75,
+        "risk_tier": "high"
+      },
+      {
+        "file": "lib/application.js",
+        "language": "javascript",
+        "loc_code": 262,
+        "functions_count": 2,
+        "direct_dependants_count": 1,
+        "transitive_dependants_count": 126,
+        "outgoing_deps_count": 3,
+        "direct_importers": [
+          "lib/express.js"
+        ],
+        "direct_caller_files": [],
+        "transitive_dependants": [
+          "examples/auth/index.js",
+          "examples/content-negotiation/index.js",
+          "examples/content-negotiation/users.js",
+          "examples/cookie-sessions/index.js",
+          "examples/cookies/index.js",
+          "examples/downloads/index.js",
+          "examples/ejs/index.js",
+          "examples/error-pages/index.js",
+          "examples/error/index.js",
+          "examples/hello-world/index.js",
+          "examples/markdown/index.js",
+          "examples/multi-router/controllers/api_v1.js",
+          "examples/multi-router/controllers/api_v2.js",
+          "examples/multi-router/index.js",
+          "examples/mvc/controllers/pet/index.js",
+          "examples/mvc/controllers/user/index.js",
+          "examples/mvc/index.js",
+          "examples/mvc/lib/boot.js",
+          "examples/online/index.js",
+          "examples/params/index.js"
+        ],
+        "covering_tests": [],
+        "max_cyclomatic": 2,
+        "avg_cyclomatic": 2.0,
+        "fragility_score": 164.0,
+        "risk_tier": "high"
+      },
+      {
+        "file": "lib/view.js",
+        "language": "javascript",
+        "loc_code": 90,
+        "functions_count": 2,
+        "direct_dependants_count": 2,
+        "transitive_dependants_count": 120,
+        "outgoing_deps_count": 0,
+        "direct_importers": [
+          "lib/application.js",
+          "test/view.js"
+        ],
+        "direct_caller_files": [
+          "lib/application.js",
+          "test/view.js"
+        ],
+        "transitive_dependants": [
+          "examples/auth/index.js",
+          "examples/content-negotiation/index.js",
+          "examples/cookie-sessions/index.js",
+          "examples/cookies/index.js",
+          "examples/downloads/index.js",
+          "examples/ejs/index.js",
+          "examples/error-pages/index.js",
+          "examples/error/index.js",
+          "examples/hello-world/index.js",
+          "examples/markdown/index.js",
+          "examples/multi-router/controllers/api_v1.js",
+          "examples/multi-router/controllers/api_v2.js",
+          "examples/multi-router/index.js",
+          "examples/mvc/index.js",
+          "examples/mvc/lib/boot.js",
+          "examples/online/index.js",
+          "examples/params/index.js",
+          "examples/resource/index.js",
+          "examples/route-map/index.js",
+          "examples/route-middleware/index.js"
+        ],
+        "covering_tests": [],
+        "max_cyclomatic": 8,
+        "avg_cyclomatic": 5.0,
+        "fragility_score": 162.5,
+        "risk_tier": "high"
+      },
+      {
+        "file": "examples/view-locals/index.js",
+        "language": "javascript",
+        "loc_code": 65,
+        "functions_count": 5,
+        "direct_dependants_count": 10,
+        "transitive_dependants_count": 98,
+        "outgoing_deps_count": 3,
+        "direct_importers": [],
+        "direct_caller_files": [],
+        "transitive_dependants": [
+          "examples/content-negotiation/index.js",
+          "examples/content-negotiation/users.js",
+          "examples/error-pages/index.js",
+          "examples/mvc/index.js",
+          "examples/mvc/lib/boot.js",
+          "examples/resource/index.js",
+          "examples/route-map/index.js",
+          "examples/route-middleware/index.js",
+          "examples/view-locals/user.js",
+          "examples/web-service/index.js",
+          "index.js",
+          "lib/express.js",
+          "lib/response.js",
+          "test/Route.js",
+          "test/Router.js",
+          "test/acceptance/auth.js",
+          "test/acceptance/content-negotiation.js",
+          "test/acceptance/cookie-sessions.js",
+          "test/acceptance/cookies.js",
+          "test/acceptance/downloads.js"
+        ],
+        "covering_tests": [],
+        "max_cyclomatic": 1,
+        "avg_cyclomatic": 1.0,
+        "fragility_score": 155.5,
+        "risk_tier": "high"
+      },
+      {
+        "file": "examples/content-negotiation/db.js",
+        "language": "javascript",
+        "loc_code": 6,
+        "functions_count": 0,
+        "direct_dependants_count": 2,
+        "transitive_dependants_count": 92,
+        "outgoing_deps_count": 0,
+        "direct_importers": [
+          "examples/content-negotiation/index.js",
+          "examples/content-negotiation/users.js"
+        ],
+        "direct_caller_files": [],
+        "transitive_dependants": [
+          "examples/content-negotiation/index.js",
+          "examples/content-negotiation/users.js",
+          "examples/error-pages/index.js",
+          "examples/mvc/index.js",
+          "examples/mvc/lib/boot.js",
+          "examples/resource/index.js",
+          "examples/route-map/index.js",
+          "examples/route-middleware/index.js",
+          "index.js",
+          "lib/express.js",
+          "lib/response.js",
+          "test/acceptance/auth.js",
+          "test/acceptance/content-negotiation.js",
+          "test/acceptance/cookie-sessions.js",
+          "test/acceptance/cookies.js",
+          "test/acceptance/downloads.js",
+          "test/acceptance/ejs.js",
+          "test/acceptance/error-pages.js",
+          "test/acceptance/error.js",
+          "test/acceptance/hello-world.js"
+        ],
+        "covering_tests": [],
+        "max_cyclomatic": 1,
+        "avg_cyclomatic": 1.0,
+        "fragility_score": 124.0,
+        "risk_tier": "high"
+      }
+    ],
+    "detected_libraries": [
+      {
+        "name": "redis",
+        "category": "cache",
+        "purpose": "In-memory cache, pub/sub, and key-value store client",
+        "evidence": "import:redis"
+      },
+      {
+        "name": "express",
+        "category": "web_framework",
+        "purpose": "Node.js HTTP router & middleware framework",
+        "evidence": "manifest:package.json"
+      }
+    ],
+    "example_questions": [
+      "Who calls render?",
+      "Where is defineGetter defined?",
+      "What tests cover index?",
+      "Which functions are the most complex?",
+      "What does this project do?"
+    ],
+    "findings_audit": {
+      "total": 2123,
+      "by_severity": {
+        "critical": 8,
+        "info": 2007,
+        "major": 4,
+        "minor": 104
+      },
+      "by_category": {
+        "dependency": 33,
+        "duplication": 33,
+        "error_handling": 44,
+        "language_specific": 1799,
+        "maintainability": 102,
+        "security": 8,
+        "structure": 8,
+        "testing": 96
+      },
+      "top_12_rules": [
+        [
+          "JS-001",
+          1786
+        ],
+        [
+          "TST-001",
+          81
+        ],
+        [
+          "MNT-014",
+          63
+        ],
+        [
+          "ERR-003",
+          44
+        ],
+        [
+          "DUP-002",
+          32
+        ],
+        [
+          "MNT-005",
+          31
+        ],
+        [
+          "DEP-006",
+          18
+        ],
+        [
+          "TST-003",
+          15
+        ],
+        [
+          "STR-006",
+          7
+        ],
+        [
+          "JS-003",
+          7
+        ],
+        [
+          "MNT-007",
+          7
+        ],
+        [
+          "ERR-005",
+          7
+        ]
+      ],
+      "by_top_dir": [
+        [
+          "test",
+          1609
+        ],
+        [
+          "examples",
+          274
+        ],
+        [
+          "lib",
+          240
+        ]
+      ],
+      "same_rule_file_line_collisions": 0,
+      "sample_critical": [
+        {
+          "rule_id": "SEC-003",
+          "file": "test/res.redirect.js",
+          "line": 115,
+          "title": "Dynamic code execution or unsafe deserialization"
+        },
+        {
+          "rule_id": "SEC-003",
+          "file": "test/res.redirect.js",
+          "line": 116,
+          "title": "Dynamic code execution or unsafe deserialization"
+        },
+        {
+          "rule_id": "SEC-001",
+          "file": "examples/auth/index.js",
+          "line": 25,
+          "title": "Hard-coded secret or credential indicator"
+        },
+        {
+          "rule_id": "SEC-001",
+          "file": "examples/auth/index.js",
+          "line": 50,
+          "title": "Hard-coded secret or credential indicator"
+        },
+        {
+          "rule_id": "SEC-001",
+          "file": "examples/cookie-sessions/index.js",
+          "line": 13,
+          "title": "Hard-coded secret or credential indicator"
+        },
+        {
+          "rule_id": "SEC-001",
+          "file": "examples/mvc/index.js",
+          "line": 43,
+          "title": "Hard-coded secret or credential indicator"
+        },
+        {
+          "rule_id": "SEC-001",
+          "file": "examples/session/index.js",
+          "line": 19,
+          "title": "Hard-coded secret or credential indicator"
+        },
+        {
+          "rule_id": "SEC-001",
+          "file": "examples/session/redis.js",
+          "line": 23,
+          "title": "Hard-coded secret or credential indicator"
+        }
+      ],
+      "sample_docs_findings": []
+    }
+  },
+  "gin": {
+    "files_seen": 130,
+    "files_parsed": 128,
+    "languages": {
+      "go": {
+        "files": 99,
+        "loc_code": 18346,
+        "functions": 1370,
+        "classes": 208,
+        "tiers": [
+          "1"
+        ]
+      },
+      "gomod": {
+        "files": 1,
+        "loc_code": 38,
+        "functions": 0,
+        "classes": 0,
+        "tiers": [
+          "0"
+        ]
+      },
+      "makefile": {
+        "files": 1,
+        "loc_code": 91,
+        "functions": 0,
+        "classes": 0,
+        "tiers": [
+          "0"
+        ]
+      },
+      "markdown": {
+        "files": 9,
+        "loc_code": 3236,
+        "functions": 0,
+        "classes": 0,
+        "tiers": [
+          "0"
+        ]
+      },
+      "text": {
+        "files": 9,
+        "loc_code": 86,
+        "functions": 0,
+        "classes": 0,
+        "tiers": [
+          "0"
+        ]
+      },
+      "yaml": {
+        "files": 11,
+        "loc_code": 406,
+        "functions": 0,
+        "classes": 0,
+        "tiers": [
+          "0"
+        ]
+      }
+    },
+    "entry_points_count": 0,
+    "entry_points_top10": [],
+    "entry_points_in_docs_examples_scripts": 0,
+    "top_hubs_top5": [
+      {
+        "node_id": "62dd6814cdad0fa26fc7f5e3ca23ec51",
+        "qualified_name": "gin.New",
+        "pagerank": 0.030053,
+        "file": "gin.go",
+        "cyclomatic": 1
+      },
+      {
+        "node_id": "56e0f9b9dbac34c1fc3aa8fdd2e6674c",
+        "qualified_name": "gin.CreateTestContext",
+        "pagerank": 0.027632,
+        "file": "test_helpers.go",
+        "cyclomatic": 1
+      },
+      {
+        "node_id": "03bd45609f79e0ee2a067cde1117025d",
+        "qualified_name": "gin.(Context).Set",
+        "pagerank": 0.025254,
+        "file": "context.go",
+        "cyclomatic": 2
+      },
+      {
+        "node_id": "87752e91deb85231159e9d54e2f25984",
+        "qualified_name": "binding.mappingByPtr",
+        "pagerank": 0.021774,
+        "file": "binding/form_mapping.go",
+        "cyclomatic": 1
+      },
+      {
+        "node_id": "5b75eb216baa008f8529402bb9408af4",
+        "qualified_name": "binding.requestWithBody",
+        "pagerank": 0.013579,
+        "file": "binding/binding_test.go",
+        "cyclomatic": 1
+      }
+    ],
+    "layers_summary": {
+      "presentation_api": 11,
+      "business_logic": 1,
+      "data_access": 1,
+      "utilities": 1,
+      "infrastructure_config": 7,
+      "tests": 48,
+      "other": 61
+    },
+    "layer_observations_count": 0,
+    "guided_path_total_steps": 25,
+    "guided_path_top10": [
+      {
+        "order": 1,
+        "node_id": "62dd6814cdad0fa26fc7f5e3ca23ec51",
+        "qualified_name": "gin.New",
+        "name": "New",
+        "file": "gin.go",
+        "start_line": 215,
+        "end_line": 247,
+        "layer": "Presentation & API",
+        "is_entry_point": false,
+        "loc_code": 33,
+        "estimated_minutes": 1.6,
+        "checkpoints": [
+          "Summary: // New returns a new blank Engine instance without any middleware attached.",
+          "Signature: `func New(opts ...OptionFunc) *Engine`",
+          "Calls: `With`, `allocateContext`, `debugPrintWARNINGNew`"
+        ]
+      },
+      {
+        "order": 2,
+        "node_id": "03bd45609f79e0ee2a067cde1117025d",
+        "qualified_name": "gin.(Context).Set",
+        "name": "Set",
+        "file": "context.go",
+        "start_line": 285,
+        "end_line": 293,
+        "layer": "Presentation & API",
+        "is_entry_point": false,
+        "loc_code": 8,
+        "estimated_minutes": 0.5,
+        "checkpoints": [
+          "Summary: /************************************/",
+          "Signature: `func (c *Context) Set(key any, value any)`",
+          "Leaf/self-contained function (no resolved internal callees)."
+        ]
+      },
+      {
+        "order": 3,
+        "node_id": "87752e91deb85231159e9d54e2f25984",
+        "qualified_name": "binding.mappingByPtr",
+        "name": "mappingByPtr",
+        "file": "binding/form_mapping.go",
+        "start_line": 79,
+        "end_line": 82,
+        "layer": "Presentation & API",
+        "is_entry_point": false,
+        "loc_code": 4,
+        "estimated_minutes": 0.5,
+        "checkpoints": [
+          "Signature: `func mappingByPtr(ptr any, setter setter, tag string) error`",
+          "Calls: `mapping`"
+        ]
+      },
+      {
+        "order": 4,
+        "node_id": "5ad0788a64fd7cacf26789e119ae49c2",
+        "qualified_name": "gin.SetMode",
+        "name": "SetMode",
+        "file": "mode.go",
+        "start_line": 58,
+        "end_line": 78,
+        "layer": "Presentation & API",
+        "is_entry_point": false,
+        "loc_code": 20,
+        "estimated_minutes": 1.0,
+        "checkpoints": [
+          "Summary: // SetMode sets gin mode according to input string.",
+          "Signature: `func SetMode(value string)`",
+          "Leaf/self-contained function (no resolved internal callees)."
+        ]
+      },
+      {
+        "order": 5,
+        "node_id": "462faefbe8ca31da5f3b3e1b0cc839d9",
+        "qualified_name": "binding.setByForm",
+        "name": "setByForm",
+        "file": "binding/form_mapping.go",
+        "start_line": 245,
+        "end_line": 321,
+        "layer": "Presentation & API",
+        "is_entry_point": false,
+        "loc_code": 64,
+        "estimated_minutes": 3.2,
+        "checkpoints": [
+          "Signature: `func setByForm(value reflect.Value, field reflect.StructField, form map[string][]string, tagValue string, opt setOptions) (isSet bool, err error)`",
+          "Calls: `setArray`, `setSlice`, `setWithProperType`, `trySetCustom`"
+        ]
+      },
+      {
+        "order": 6,
+        "node_id": "fa004bcb2160828d620a252ee28f1e8d",
+        "qualified_name": "binding.setWithProperType",
+        "name": "setWithProperType",
+        "file": "binding/form_mapping.go",
+        "start_line": 323,
+        "end_line": 388,
+        "layer": "Presentation & API",
+        "is_entry_point": false,
+        "loc_code": 62,
+        "estimated_minutes": 3.1,
+        "checkpoints": [
+          "Signature: `func setWithProperType(val string, value reflect.Value, field reflect.StructField, opt setOptions) error`",
+          "Calls: `Set`, `StringToBytes`, `setBoolField`, `setFloatField`"
+        ]
+      },
+      {
+        "order": 7,
+        "node_id": "f3b92dce5a21dd69338cbc9643803444",
+        "qualified_name": "gin.(Engine).handleHTTPRequest",
+        "name": "handleHTTPRequest",
+        "file": "gin.go",
+        "start_line": 719,
+        "end_line": 789,
+        "layer": "Presentation & API",
+        "is_entry_point": false,
+        "loc_code": 62,
+        "estimated_minutes": 3.1,
+        "checkpoints": [
+          "Signature: `func (engine *Engine) handleHTTPRequest(c *Context)`",
+          "Calls: `Next`, `Set`, `cleanPath`, `getValue`"
+        ]
+      },
+      {
+        "order": 8,
+        "node_id": "f62355c7fd53a67e3b44efa2a86cb2d5",
+        "qualified_name": "binding.mapping",
+        "name": "mapping",
+        "file": "binding/form_mapping.go",
+        "start_line": 84,
+        "end_line": 136,
+        "layer": "Presentation & API",
+        "is_entry_point": false,
+        "loc_code": 48,
+        "estimated_minutes": 2.4,
+        "checkpoints": [
+          "Signature: `func mapping(value reflect.Value, field reflect.StructField, setter setter, tag string) (bool, error)`",
+          "Calls: `Set`, `mapping`, `tryToSetValue`"
+        ]
+      },
+      {
+        "order": 9,
+        "node_id": "9a04d9564700fe3247d58a4f3bae0a1d",
+        "qualified_name": "binding.setTimeField",
+        "name": "setTimeField",
+        "file": "binding/form_mapping.go",
+        "start_line": 434,
+        "end_line": 488,
+        "layer": "Presentation & API",
+        "is_entry_point": false,
+        "loc_code": 47,
+        "estimated_minutes": 2.4,
+        "checkpoints": [
+          "Signature: `func setTimeField(val string, structField reflect.StructField, value reflect.Value) error`",
+          "Calls: `Set`"
+        ]
+      },
+      {
+        "order": 10,
+        "node_id": "2c3aed989a28761014dec82760f0ebfb",
+        "qualified_name": "gin.(Context).ClientIP",
+        "name": "ClientIP",
+        "file": "context.go",
+        "start_line": 997,
+        "end_line": 1046,
+        "layer": "Presentation & API",
+        "is_entry_point": false,
+        "loc_code": 38,
+        "estimated_minutes": 1.9,
+        "checkpoints": [
+          "Summary: // ClientIP implements one best effort algorithm to return the real client IP.",
+          "Signature: `func (c *Context) ClientIP() string`",
+          "Calls: `Context`, `RemoteIP`, `Value`, `isTrustedProxy`"
+        ]
+      }
+    ],
+    "guided_path_in_docs_examples_scripts": 0,
+    "fragile_top10": [
+      {
+        "file": "context.go",
+        "language": "go",
+        "loc_code": 952,
+        "functions_count": 148,
+        "direct_dependants_count": 30,
+        "transitive_dependants_count": 46,
+        "outgoing_deps_count": 7,
+        "direct_importers": [],
+        "direct_caller_files": [
+          "auth.go",
+          "auth_test.go",
+          "benchmarks_test.go",
+          "binding/binding_test.go",
+          "binding/form_mapping.go",
+          "binding/form_mapping_test.go",
+          "binding/multipart_form_mapping.go",
+          "binding/multipart_form_mapping_test.go",
+          "binding/query.go",
+          "context_file_test.go",
+          "context_test.go",
+          "debug_test.go"
+        ],
+        "transitive_dependants": [
+          "auth.go",
+          "auth_test.go",
+          "benchmarks_test.go",
+          "binding/binding_msgpack_test.go",
+          "binding/binding_test.go",
+          "binding/default_validator.go",
+          "binding/form.go",
+          "binding/form_mapping.go",
+          "binding/form_mapping_benchmark_test.go",
+          "binding/form_mapping_test.go",
+          "binding/header.go",
+          "binding/multipart_form_mapping.go",
+          "binding/multipart_form_mapping_test.go",
+          "binding/query.go",
+          "binding/uri.go",
+          "context_file_test.go",
+          "context_test.go",
+          "debug.go",
+          "debug_test.go",
+          "deprecated.go"
+        ],
+        "covering_tests": [
+          "auth_test.go",
+          "benchmarks_test.go",
+          "binding/binding_test.go",
+          "binding/form_mapping_test.go",
+          "binding/multipart_form_mapping_test.go",
+          "context_file_test.go",
+          "context_test.go",
+          "debug_test.go",
+          "ginS/gins_test.go",
+          "gin_integration_test.go"
+        ],
+        "max_cyclomatic": 14,
+        "avg_cyclomatic": 1.76,
+        "fragility_score": 154.5,
+        "risk_tier": "high"
+      },
+      {
+        "file": "gin.go",
+        "language": "go",
+        "loc_code": 587,
+        "functions_count": 45,
+        "direct_dependants_count": 16,
+        "transitive_dependants_count": 46,
+        "outgoing_deps_count": 11,
+        "direct_importers": [],
+        "direct_caller_files": [
+          "auth_test.go",
+          "benchmarks_test.go",
+          "binding/default_validator.go",
+          "context.go",
+          "context_test.go",
+          "ginS/gins.go",
+          "gin_integration_test.go",
+          "gin_test.go",
+          "githubapi_test.go",
+          "logger_test.go",
+          "middleware_test.go",
+          "recovery_test.go"
+        ],
+        "transitive_dependants": [
+          "auth.go",
+          "auth_test.go",
+          "benchmarks_test.go",
+          "binding/binding_msgpack_test.go",
+          "binding/binding_test.go",
+          "binding/default_validator.go",
+          "binding/form.go",
+          "binding/form_mapping.go",
+          "binding/form_mapping_benchmark_test.go",
+          "binding/form_mapping_test.go",
+          "binding/header.go",
+          "binding/multipart_form_mapping.go",
+          "binding/multipart_form_mapping_test.go",
+          "binding/query.go",
+          "binding/uri.go",
+          "context.go",
+          "context_file_test.go",
+          "context_test.go",
+          "debug.go",
+          "debug_test.go"
+        ],
+        "covering_tests": [
+          "auth_test.go",
+          "benchmarks_test.go",
+          "context_test.go",
+          "gin_integration_test.go",
+          "gin_test.go",
+          "githubapi_test.go",
+          "logger_test.go",
+          "middleware_test.go",
+          "recovery_test.go",
+          "routergroup_test.go"
+        ],
+        "max_cyclomatic": 21,
+        "avg_cyclomatic": 2.56,
+        "fragility_score": 116.0,
+        "risk_tier": "high"
+      },
+      {
+        "file": "internal/bytesconv/bytesconv.go",
+        "language": "go",
+        "loc_code": 10,
+        "functions_count": 2,
+        "direct_dependants_count": 9,
+        "transitive_dependants_count": 50,
+        "outgoing_deps_count": 0,
+        "direct_importers": [
+          "auth.go",
+          "binding/form_mapping.go",
+          "binding/plain.go",
+          "gin.go",
+          "recovery.go",
+          "render/json.go",
+          "render/text.go",
+          "tree.go"
+        ],
+        "direct_caller_files": [
+          "auth.go",
+          "binding/form_mapping.go",
+          "binding/plain.go",
+          "gin.go",
+          "internal/bytesconv/bytesconv_test.go",
+          "recovery.go",
+          "render/json.go",
+          "render/text.go",
+          "tree.go"
+        ],
+        "transitive_dependants": [
+          "auth.go",
+          "auth_test.go",
+          "benchmarks_test.go",
+          "binding/binding_msgpack_test.go",
+          "binding/binding_test.go",
+          "binding/default_validator.go",
+          "binding/form.go",
+          "binding/form_mapping.go",
+          "binding/form_mapping_benchmark_test.go",
+          "binding/form_mapping_test.go",
+          "binding/header.go",
+          "binding/multipart_form_mapping.go",
+          "binding/multipart_form_mapping_test.go",
+          "binding/plain.go",
+          "binding/query.go",
+          "binding/uri.go",
+          "context.go",
+          "context_file_test.go",
+          "context_test.go",
+          "debug.go"
+        ],
+        "covering_tests": [
+          "internal/bytesconv/bytesconv_test.go"
+        ],
+        "max_cyclomatic": 1,
+        "avg_cyclomatic": 1.0,
+        "fragility_score": 90.0,
+        "risk_tier": "high"
+      },
+      {
+        "file": "tree.go",
+        "language": "go",
+        "loc_code": 693,
+        "functions_count": 15,
+        "direct_dependants_count": 5,
+        "transitive_dependants_count": 46,
+        "outgoing_deps_count": 2,
+        "direct_importers": [],
+        "direct_caller_files": [
+          "context.go",
+          "gin.go",
+          "gin_test.go",
+          "routes_test.go",
+          "tree_test.go"
+        ],
+        "transitive_dependants": [
+          "auth.go",
+          "auth_test.go",
+          "benchmarks_test.go",
+          "binding/binding_msgpack_test.go",
+          "binding/binding_test.go",
+          "binding/default_validator.go",
+          "binding/form.go",
+          "binding/form_mapping.go",
+          "binding/form_mapping_benchmark_test.go",
+          "binding/form_mapping_test.go",
+          "binding/header.go",
+          "binding/multipart_form_mapping.go",
+          "binding/multipart_form_mapping_test.go",
+          "binding/query.go",
+          "binding/uri.go",
+          "context.go",
+          "context_file_test.go",
+          "context_test.go",
+          "debug.go",
+          "debug_test.go"
+        ],
+        "covering_tests": [
+          "gin_test.go",
+          "routes_test.go",
+          "tree_test.go"
+        ],
+        "max_cyclomatic": 61,
+        "avg_cyclomatic": 12.8,
+        "fragility_score": 87.5,
+        "risk_tier": "high"
+      },
+      {
+        "file": "utils.go",
+        "language": "go",
+        "loc_code": 149,
+        "functions_count": 15,
+        "direct_dependants_count": 7,
+        "transitive_dependants_count": 46,
+        "outgoing_deps_count": 2,
+        "direct_importers": [],
+        "direct_caller_files": [
+          "auth.go",
+          "context.go",
+          "debug.go",
+          "gin.go",
+          "routergroup.go",
+          "tree.go",
+          "utils_test.go"
+        ],
+        "transitive_dependants": [
+          "auth.go",
+          "auth_test.go",
+          "benchmarks_test.go",
+          "binding/binding_msgpack_test.go",
+          "binding/binding_test.go",
+          "binding/default_validator.go",
+          "binding/form.go",
+          "binding/form_mapping.go",
+          "binding/form_mapping_benchmark_test.go",
+          "binding/form_mapping_test.go",
+          "binding/header.go",
+          "binding/multipart_form_mapping.go",
+          "binding/multipart_form_mapping_test.go",
+          "binding/query.go",
+          "binding/uri.go",
+          "context.go",
+          "context_file_test.go",
+          "context_test.go",
+          "debug.go",
+          "debug_test.go"
+        ],
+        "covering_tests": [
+          "utils_test.go"
+        ],
+        "max_cyclomatic": 4,
+        "avg_cyclomatic": 2.6,
+        "fragility_score": 80.5,
+        "risk_tier": "high"
+      },
+      {
+        "file": "debug.go",
+        "language": "go",
+        "loc_code": 85,
+        "functions_count": 9,
+        "direct_dependants_count": 6,
+        "transitive_dependants_count": 46,
+        "outgoing_deps_count": 1,
+        "direct_importers": [],
+        "direct_caller_files": [
+          "context.go",
+          "debug_test.go",
+          "gin.go",
+          "recovery.go",
+          "response_writer.go",
+          "utils.go"
+        ],
+        "transitive_dependants": [
+          "auth.go",
+          "auth_test.go",
+          "benchmarks_test.go",
+          "binding/binding_msgpack_test.go",
+          "binding/binding_test.go",
+          "binding/default_validator.go",
+          "binding/form.go",
+          "binding/form_mapping.go",
+          "binding/form_mapping_benchmark_test.go",
+          "binding/form_mapping_test.go",
+          "binding/header.go",
+          "binding/multipart_form_mapping.go",
+          "binding/multipart_form_mapping_test.go",
+          "binding/query.go",
+          "binding/uri.go",
+          "context.go",
+          "context_file_test.go",
+          "context_test.go",
+          "debug_test.go",
+          "deprecated.go"
+        ],
+        "covering_tests": [
+          "debug_test.go"
+        ],
+        "max_cyclomatic": 4,
+        "avg_cyclomatic": 2.33,
+        "fragility_score": 77.5,
+        "risk_tier": "high"
+      },
+      {
+        "file": "path.go",
+        "language": "go",
+        "loc_code": 114,
+        "functions_count": 3,
+        "direct_dependants_count": 2,
+        "transitive_dependants_count": 46,
+        "outgoing_deps_count": 0,
+        "direct_importers": [],
+        "direct_caller_files": [
+          "gin.go",
+          "path_test.go"
+        ],
+        "transitive_dependants": [
+          "auth.go",
+          "auth_test.go",
+          "benchmarks_test.go",
+          "binding/binding_msgpack_test.go",
+          "binding/binding_test.go",
+          "binding/default_validator.go",
+          "binding/form.go",
+          "binding/form_mapping.go",
+          "binding/form_mapping_benchmark_test.go",
+          "binding/form_mapping_test.go",
+          "binding/header.go",
+          "binding/multipart_form_mapping.go",
+          "binding/multipart_form_mapping_test.go",
+          "binding/query.go",
+          "binding/uri.go",
+          "context.go",
+          "context_file_test.go",
+          "context_test.go",
+          "debug.go",
+          "debug_test.go"
+        ],
+        "covering_tests": [
+          "path_test.go"
+        ],
+        "max_cyclomatic": 27,
+        "avg_cyclomatic": 13.67,
+        "fragility_score": 77.0,
+        "risk_tier": "high"
+      },
+      {
+        "file": "errors.go",
+        "language": "go",
+        "loc_code": 123,
+        "functions_count": 13,
+        "direct_dependants_count": 4,
+        "transitive_dependants_count": 48,
+        "outgoing_deps_count": 0,
+        "direct_importers": [],
+        "direct_caller_files": [
+          "context.go",
+          "context_test.go",
+          "errors_test.go",
+          "logger.go"
+        ],
+        "transitive_dependants": [
+          "auth.go",
+          "auth_test.go",
+          "benchmarks_test.go",
+          "binding/binding_msgpack_test.go",
+          "binding/binding_test.go",
+          "binding/default_validator.go",
+          "binding/form.go",
+          "binding/form_mapping.go",
+          "binding/form_mapping_benchmark_test.go",
+          "binding/form_mapping_test.go",
+          "binding/header.go",
+          "binding/multipart_form_mapping.go",
+          "binding/multipart_form_mapping_test.go",
+          "binding/query.go",
+          "binding/uri.go",
+          "context.go",
+          "context_file_test.go",
+          "context_test.go",
+          "debug.go",
+          "debug_test.go"
+        ],
+        "covering_tests": [
+          "context_test.go",
+          "errors_test.go"
+        ],
+        "max_cyclomatic": 6,
+        "avg_cyclomatic": 2.38,
+        "fragility_score": 75.0,
+        "risk_tier": "high"
+      },
+      {
+        "file": "internal/fs/fs.go",
+        "language": "go",
+        "loc_code": 15,
+        "functions_count": 1,
+        "direct_dependants_count": 3,
+        "transitive_dependants_count": 47,
+        "outgoing_deps_count": 0,
+        "direct_importers": [
+          "gin.go",
+          "render/html.go"
+        ],
+        "direct_caller_files": [
+          "internal/fs/fs_test.go"
+        ],
+        "transitive_dependants": [
+          "auth.go",
+          "auth_test.go",
+          "benchmarks_test.go",
+          "binding/binding_msgpack_test.go",
+          "binding/binding_test.go",
+          "binding/default_validator.go",
+          "binding/form.go",
+          "binding/form_mapping.go",
+          "binding/form_mapping_benchmark_test.go",
+          "binding/form_mapping_test.go",
+          "binding/header.go",
+          "binding/multipart_form_mapping.go",
+          "binding/multipart_form_mapping_test.go",
+          "binding/query.go",
+          "binding/uri.go",
+          "context.go",
+          "context_file_test.go",
+          "context_test.go",
+          "debug.go",
+          "debug_test.go"
+        ],
+        "covering_tests": [
+          "fs_test.go",
+          "internal/fs/fs_test.go"
+        ],
+        "max_cyclomatic": 2,
+        "avg_cyclomatic": 2.0,
+        "fragility_score": 68.75,
+        "risk_tier": "high"
+      },
+      {
+        "file": "response_writer.go",
+        "language": "go",
+        "loc_code": 106,
+        "functions_count": 19,
+        "direct_dependants_count": 3,
+        "transitive_dependants_count": 46,
+        "outgoing_deps_count": 1,
+        "direct_importers": [],
+        "direct_caller_files": [
+          "context.go",
+          "response_writer_test.go"
+        ],
+        "transitive_dependants": [
+          "auth.go",
+          "auth_test.go",
+          "benchmarks_test.go",
+          "binding/binding_msgpack_test.go",
+          "binding/binding_test.go",
+          "binding/default_validator.go",
+          "binding/form.go",
+          "binding/form_mapping.go",
+          "binding/form_mapping_benchmark_test.go",
+          "binding/form_mapping_test.go",
+          "binding/header.go",
+          "binding/multipart_form_mapping.go",
+          "binding/multipart_form_mapping_test.go",
+          "binding/query.go",
+          "binding/uri.go",
+          "context.go",
+          "context_file_test.go",
+          "context_test.go",
+          "debug.go",
+          "debug_test.go"
+        ],
+        "covering_tests": [
+          "response_writer_test.go"
+        ],
+        "max_cyclomatic": 4,
+        "avg_cyclomatic": 1.53,
+        "fragility_score": 68.5,
+        "risk_tier": "high"
+      }
+    ],
+    "detected_libraries": [
+      {
+        "name": "yaml",
+        "category": "config",
+        "purpose": "YAML parser and emitter",
+        "evidence": "manifest:go.mod"
+      },
+      {
+        "name": "gin",
+        "category": "web_framework",
+        "purpose": "Go HTTP web router framework",
+        "evidence": "manifest:go.mod"
+      }
+    ],
+    "example_questions": [
+      "Who calls CreateTestContext?",
+      "Where is Set defined?",
+      "What tests cover New?",
+      "Which functions are the most complex?",
+      "What does this project do?"
+    ]
+  },
+  "repolens": {
+    "files_seen": 859,
+    "files_parsed": 742,
+    "languages": {
+      "c": {
+        "files": 7,
+        "loc_code": 84,
+        "functions": 16,
+        "classes": 1,
+        "tiers": [
+          "1"
+        ]
+      },
+      "cpp": {
+        "files": 7,
+        "loc_code": 119,
+        "functions": 21,
+        "classes": 6,
+        "tiers": [
+          "1"
+        ]
+      },
+      "css": {
+        "files": 3,
+        "loc_code": 4426,
+        "functions": 0,
+        "classes": 0,
+        "tiers": [
+          "0"
+        ]
+      },
+      "dockerfile": {
+        "files": 1,
+        "loc_code": 15,
+        "functions": 0,
+        "classes": 0,
+        "tiers": [
+          "0"
+        ]
+      },
+      "go": {
+        "files": 7,
+        "loc_code": 134,
+        "functions": 24,
+        "classes": 7,
+        "tiers": [
+          "1"
+        ]
+      },
+      "gomod": {
+        "files": 2,
+        "loc_code": 4,
+        "functions": 0,
+        "classes": 0,
+        "tiers": [
+          "0"
+        ]
+      },
+      "html": {
+        "files": 9,
+        "loc_code": 2688,
+        "functions": 0,
+        "classes": 0,
+        "tiers": [
+          "0"
+        ]
+      },
+      "java": {
+        "files": 6,
+        "loc_code": 79,
+        "functions": 15,
+        "classes": 6,
+        "tiers": [
+          "1"
+        ]
+      },
+      "javascript": {
+        "files": 12,
+        "loc_code": 6005,
+        "functions": 181,
+        "classes": 4,
+        "tiers": [
+          "1"
+        ]
+      },
+      "json": {
+        "files": 61,
+        "loc_code": 32751,
+        "functions": 0,
+        "classes": 0,
+        "tiers": [
+          "0"
+        ]
+      },
+      "makefile": {
+        "files": 1,
+        "loc_code": 29,
+        "functions": 0,
+        "classes": 0,
+        "tiers": [
+          "0"
+        ]
+      },
+      "markdown": {
+        "files": 161,
+        "loc_code": 15422,
+        "functions": 0,
+        "classes": 0,
+        "tiers": [
+          "0"
+        ]
+      },
+      "python": {
+        "files": 263,
+        "loc_code": 60091,
+        "functions": 1514,
+        "classes": 130,
+        "tiers": [
+          "1"
+        ]
+      },
+      "text": {
+        "files": 262,
+        "loc_code": 4198,
+        "functions": 0,
+        "classes": 0,
+        "tiers": [
+          "0"
+        ]
+      },
+      "toml": {
+        "files": 1,
+        "loc_code": 114,
+        "functions": 0,
+        "classes": 0,
+        "tiers": [
+          "0"
+        ]
+      },
+      "typescript": {
+        "files": 4,
+        "loc_code": 75,
+        "functions": 11,
+        "classes": 9,
+        "tiers": [
+          "1"
+        ]
+      },
+      "yaml": {
+        "files": 52,
+        "loc_code": 5274,
+        "functions": 0,
+        "classes": 0,
+        "tiers": [
+          "0"
+        ]
+      }
+    },
+    "entry_points_count": 15,
+    "entry_points_top10": [
+      {
+        "node_id": "b62772e37a07da67fad062d152b3478c",
+        "qualified_name": "corpus.fetch.main",
+        "file": "corpus/fetch.py",
+        "line": 137
+      },
+      {
+        "node_id": "23278cc7f0ee616f01301c86949f81ef",
+        "qualified_name": "docs.ieee_paper_final.scripts.compose_screenshots.main",
+        "file": "docs/ieee_paper_final/scripts/compose_screenshots.py",
+        "line": 46
+      },
+      {
+        "node_id": "77cb387245912904b7c04c70edbbef62",
+        "qualified_name": "docs.ieee_paper_final.scripts.make_arch_diagram.main",
+        "file": "docs/ieee_paper_final/scripts/make_arch_diagram.py",
+        "line": 39
+      },
+      {
+        "node_id": "8b0447a9acf36b33aa9deb080f7ae38f",
+        "qualified_name": "docs.ieee_paper_final.scripts.make_dev_experiments_chart.main",
+        "file": "docs/ieee_paper_final/scripts/make_dev_experiments_chart.py",
+        "line": 17
+      },
+      {
+        "node_id": "5c45e7044ec62cb65ca6231a17fa6d8d",
+        "qualified_name": "docs.ieee_paper_final.scripts.make_phase2_chart.main",
+        "file": "docs/ieee_paper_final/scripts/make_phase2_chart.py",
+        "line": 17
+      },
+      {
+        "node_id": "b7b7a29d888ebbbbf0b951de5524b159",
+        "qualified_name": "docs.ieee_paper_final.scripts.run_dev_experiments.main",
+        "file": "docs/ieee_paper_final/scripts/run_dev_experiments.py",
+        "line": 537
+      },
+      {
+        "node_id": "3e9b40a00f21a172525afa174c19c1c0",
+        "qualified_name": "docs.paper_source.assemble_and_audit.main",
+        "file": "docs/paper_source/assemble_and_audit.py",
+        "line": 79
+      },
+      {
+        "node_id": "b3df3cb57b38b2b82a76edd840d9156f",
+        "qualified_name": "docs.paper_source.calc.assemble_and_audit_master.main",
+        "file": "docs/paper_source/calc/assemble_and_audit_master.py",
+        "line": 155
+      },
+      {
+        "node_id": "e4732a8637f872f07576d5a86d7c1850",
+        "qualified_name": "docs.paper_source.calc.calc_capability_and_pareto.main",
+        "file": "docs/paper_source/calc/calc_capability_and_pareto.py",
+        "line": 123
+      },
+      {
+        "node_id": "fb5690cc55854c5d4976a07e597731e8",
+        "qualified_name": "docs.paper_source.calc.calc_corpus_table.main",
+        "file": "docs/paper_source/calc/calc_corpus_table.py",
+        "line": 25
+      }
+    ],
+    "entry_points_in_docs_examples_scripts": 14,
+    "top_hubs_top5": [
+      {
+        "node_id": "964d870cdf2056864382b33265456aca",
+        "qualified_name": "repolens.ingest.source_reader.SourceReader.read_text",
+        "pagerank": 0.019373,
+        "file": "src/repolens/ingest/source_reader.py",
+        "cyclomatic": 2
+      },
+      {
+        "node_id": "271232fa1b2b88cfb9ba575ccf922ce6",
+        "qualified_name": "repolens.pipeline.index_codebase",
+        "pagerank": 0.011024,
+        "file": "src/repolens/pipeline.py",
+        "cyclomatic": 27
+      },
+      {
+        "node_id": "5c1cd6a1b30aa399fc4f377c6079988d",
+        "qualified_name": "repolens.adapters.ts_utils.node_text",
+        "pagerank": 0.00768,
+        "file": "src/repolens/adapters/ts_utils.py",
+        "cyclomatic": 1
+      },
+      {
+        "node_id": "b2906fc557734ed3c1ea03f80f4026f3",
+        "qualified_name": "repolens.ask.answer.answer_question",
+        "pagerank": 0.006914,
+        "file": "src/repolens/ask/answer.py",
+        "cyclomatic": 390
+      },
+      {
+        "node_id": "d7f619cad54e8aa63458129b3b39720e",
+        "qualified_name": "src/repolens/ui/static/app.el",
+        "pagerank": 0.006642,
+        "file": "src/repolens/ui/static/app.js",
+        "cyclomatic": 1
+      }
+    ],
+    "layers_summary": {
+      "presentation_api": 71,
+      "data_access": 292,
+      "infrastructure_config": 7,
+      "tests": 55,
+      "other": 367
+    },
+    "layer_observations_count": 17,
+    "guided_path_total_steps": 25,
+    "guided_path_top10": [
+      {
+        "order": 1,
+        "node_id": "d7f619cad54e8aa63458129b3b39720e",
+        "qualified_name": "src/repolens/ui/static/app.el",
+        "name": "el",
+        "file": "src/repolens/ui/static/app.js",
+        "start_line": 78,
+        "end_line": 80,
+        "layer": "Presentation & API",
+        "is_entry_point": false,
+        "loc_code": 3,
+        "estimated_minutes": 0.5,
+        "checkpoints": [
+          "Signature: `function el(id)`",
+          "Leaf/self-contained function (no resolved internal callees)."
+        ]
+      },
+      {
+        "order": 2,
+        "node_id": "ce16ac2c87d36dad223458d370bd322c",
+        "qualified_name": "src/repolens/ui/static/app.make",
+        "name": "make",
+        "file": "src/repolens/ui/static/app.js",
+        "start_line": 88,
+        "end_line": 96,
+        "layer": "Presentation & API",
+        "is_entry_point": false,
+        "loc_code": 9,
+        "estimated_minutes": 0.5,
+        "checkpoints": [
+          "Signature: `function make(tag, opts)`",
+          "Leaf/self-contained function (no resolved internal callees)."
+        ]
+      },
+      {
+        "order": 3,
+        "node_id": "8e4180602ecede06565cc4576f6cd484",
+        "qualified_name": "src/repolens/ui/static/app.wireEvents",
+        "name": "wireEvents",
+        "file": "src/repolens/ui/static/app.js",
+        "start_line": 2703,
+        "end_line": 3160,
+        "layer": "Presentation & API",
+        "is_entry_point": false,
+        "loc_code": 438,
+        "estimated_minutes": 21.9,
+        "checkpoints": [
+          "Signature: `function wireEvents()`",
+          "Calls: `activateActivity`, `apiFetch`, `applyTheme`, `clearEl`"
+        ]
+      },
+      {
+        "order": 4,
+        "node_id": "4c3a7ba5cf4c49718255ec97b921e630",
+        "qualified_name": "repolens.ui.server._ServerState.get_view",
+        "name": "get_view",
+        "file": "src/repolens/ui/server.py",
+        "start_line": 284,
+        "end_line": 304,
+        "layer": "Presentation & API",
+        "is_entry_point": false,
+        "loc_code": 20,
+        "estimated_minutes": 1.0,
+        "checkpoints": [
+          "Signature: `def get_view( self, *, project_id: str | None = None, edge_view: str = \"native\", ) -> tuple[ProjectRecord, GraphIR, RetrievalIndex, FunctionGraphAdj]`",
+          "Calls: `__init__`, `get_project`, `get_view`, `resolve_project_id`"
+        ]
+      },
+      {
+        "order": 5,
+        "node_id": "94eb4c92a349f7c64e2632b7653dbe74",
+        "qualified_name": "repolens.ui.server.create_ui_app",
+        "name": "create_ui_app",
+        "file": "src/repolens/ui/server.py",
+        "start_line": 496,
+        "end_line": 2771,
+        "layer": "Presentation & API",
+        "is_entry_point": false,
+        "loc_code": 2087,
+        "estimated_minutes": 104.3,
+        "checkpoints": [
+          "Summary: Create the offline-first, security-hardened FastAPI UI application.",
+          "Signature: `def create_ui_app( db_path: Path | None = None, *, source_path: Path | None = None, out_dir: Path | None = None, background_index: bool = False, data_dir: Path | None = None, offline: bool | None = None, bound_host: str = \"127.0.0.1\", allow_remote: bool = False, remote_access_token: str | None = None, ranker_model_path: Path | None = None, github_client: GitHubClient | None = None, intake_rate_limit: int = 180, enable_history: bool = False, ollama_url: str | None = None, ollama_model: str | None = None, ) -> FastAPI`",
+          "Calls: `__init__`, `_build_legacy_startup_project`, `default_data_dir`, `delete`"
+        ]
+      },
+      {
+        "order": 6,
+        "node_id": "e6d339e6c33c0c45722e84e12934cb29",
+        "qualified_name": "repolens.learn.rules.engine.analyze_findings",
+        "name": "analyze_findings",
+        "file": "src/repolens/learn/rules/engine.py",
+        "start_line": 148,
+        "end_line": 819,
+        "layer": "Presentation & API",
+        "is_entry_point": false,
+        "loc_code": 629,
+        "estimated_minutes": 31.4,
+        "checkpoints": [
+          "Summary: Evaluate all declarative Improve rules deterministically against `graph`.",
+          "Signature: `def analyze_findings( graph: GraphIR, *, root_dir: Path | None = None, include_suppressed: bool = False, categories: set[str] | None = None, severities: set[str] | None = None, exclude_noise: bool = False, ) -> dict[str, Any]`",
+          "Calls: `_emit`, `_is_noise_file`, `_normalize_tokens`, `_parse_suppressions`"
+        ]
+      },
+      {
+        "order": 7,
+        "node_id": "7e6c9863453860b6f253498dbd38f795",
+        "qualified_name": "repolens.exp.cli.register_exp_commands",
+        "name": "register_exp_commands",
+        "file": "src/repolens/exp/cli.py",
+        "start_line": 28,
+        "end_line": 500,
+        "layer": "Presentation & API",
+        "is_entry_point": false,
+        "loc_code": 438,
+        "estimated_minutes": 21.9,
+        "checkpoints": [
+          "Summary: Attach `repolens exp ...` Phase 4 subcommands.",
+          "Signature: `def register_exp_commands(exp_app: typer.Typer) -> None`",
+          "Leaf/self-contained function (no resolved internal callees)."
+        ]
+      },
+      {
+        "order": 8,
+        "node_id": "54408518df818aa8027724ff60be6979",
+        "qualified_name": "repolens.retrieve.cli.register_retrieve_commands",
+        "name": "register_retrieve_commands",
+        "file": "src/repolens/retrieve/cli.py",
+        "start_line": 47,
+        "end_line": 476,
+        "layer": "Presentation & API",
+        "is_entry_point": false,
+        "loc_code": 413,
+        "estimated_minutes": 20.6,
+        "checkpoints": [
+          "Summary: Attach `repolens retrieve ...` subcommands.",
+          "Signature: `def register_retrieve_commands(retrieve_app: typer.Typer) -> None`",
+          "Leaf/self-contained function (no resolved internal callees)."
+        ]
+      },
+      {
+        "order": 9,
+        "node_id": "a0fcc44e903e718cd8f54ab6a7e41565",
+        "qualified_name": "repolens.eval.cli.register_eval_commands",
+        "name": "register_eval_commands",
+        "file": "src/repolens/eval/cli.py",
+        "start_line": 34,
+        "end_line": 437,
+        "layer": "Presentation & API",
+        "is_entry_point": false,
+        "loc_code": 386,
+        "estimated_minutes": 19.3,
+        "checkpoints": [
+          "Summary: Attach all Phase 2 evaluation and reporting subcommands to `eval_app`.",
+          "Signature: `def register_eval_commands(eval_app: typer.Typer) -> None`",
+          "Leaf/self-contained function (no resolved internal callees)."
+        ]
+      },
+      {
+        "order": 10,
+        "node_id": "abbc04f7b00c8e517c5e85f844607162",
+        "qualified_name": "repolens.learn.quiz.engine.generate_quiz_pool",
+        "name": "generate_quiz_pool",
+        "file": "src/repolens/learn/quiz/engine.py",
+        "start_line": 53,
+        "end_line": 390,
+        "layer": "Presentation & API",
+        "is_entry_point": false,
+        "loc_code": 312,
+        "estimated_minutes": 15.6,
+        "checkpoints": [
+          "Summary: Generate deterministic predict-then-reveal questions from `graph`.",
+          "Signature: `def generate_quiz_pool( graph: GraphIR, *, seed: int = 42, root_dir: Path | None = None, ) -> list[dict[str, Any]]`",
+          "Calls: `_add`, `classify_file_roles`, `detect_side_effects`, `detect_technology_profile`"
+        ]
+      }
+    ],
+    "guided_path_in_docs_examples_scripts": 0,
+    "fragile_top10": [
+      {
+        "file": "src/repolens/ingest/source_reader.py",
+        "language": "python",
+        "loc_code": 60,
+        "functions_count": 3,
+        "direct_dependants_count": 104,
+        "transitive_dependants_count": 195,
+        "outgoing_deps_count": 2,
+        "direct_importers": [
+          "src/repolens/evidence/builder.py",
+          "src/repolens/ingest/__init__.py",
+          "src/repolens/retrieve/universe.py"
+        ],
+        "direct_caller_files": [
+          "corpus/fetch.py",
+          "corpus/fetch_swebench.py",
+          "docs/ieee_paper_final/scripts/build_ieee_paper.py",
+          "docs/ieee_paper_final/scripts/make_dev_experiments_chart.py",
+          "docs/ieee_paper_final/scripts/make_phase2_chart.py",
+          "docs/ieee_paper_final/scripts/run_dev_experiments.py",
+          "docs/paper_source/_build/inspect_state.py",
+          "docs/paper_source/assemble_and_audit.py",
+          "docs/paper_source/calc/assemble_and_audit_master.py",
+          "docs/paper_source/calc/calc_capability_and_pareto.py",
+          "docs/paper_source/calc/calc_corpus_table.py",
+          "docs/paper_source/calc/calc_efficiency_and_scaling.py"
+        ],
+        "transitive_dependants": [
+          "corpus/fetch.py",
+          "corpus/fetch_swebench.py",
+          "docs/ieee_paper_final/scripts/build_ieee_paper.py",
+          "docs/ieee_paper_final/scripts/compose_screenshots.py",
+          "docs/ieee_paper_final/scripts/make_arch_diagram.py",
+          "docs/ieee_paper_final/scripts/make_dev_experiments_chart.py",
+          "docs/ieee_paper_final/scripts/make_phase2_chart.py",
+          "docs/ieee_paper_final/scripts/run_dev_experiments.py",
+          "docs/paper_source/_build/inspect_state.py",
+          "docs/paper_source/assemble_and_audit.py",
+          "docs/paper_source/calc/assemble_and_audit_master.py",
+          "docs/paper_source/calc/calc_capability_and_pareto.py",
+          "docs/paper_source/calc/calc_corpus_table.py",
+          "docs/paper_source/calc/calc_efficiency_and_scaling.py",
+          "docs/paper_source/calc/calc_exploratory_summary.py",
+          "docs/paper_source/calc/calc_product_inventory.py",
+          "docs/paper_source/calc/calc_symbols_and_complexity.py",
+          "docs/paper_source/calc/generate_product_appendices.py",
+          "docs/paper_source/calc/run_exploratory_dev.py",
+          "docs/paper_source/calc/verify_master_numbers.py"
+        ],
+        "covering_tests": [
+          "tests/browser/phase3_browser_probe.py",
+          "tests/integration/test_determinism.py",
+          "tests/integration/test_golden_adapters.py",
+          "tests/integration/test_multi_repo_and_cli.py",
+          "tests/integration/test_parallel_and_incremental.py",
+          "tests/integration/test_phase4_synthetic_e2e.py",
+          "tests/unit/test_audit.py",
+          "tests/unit/test_features.py",
+          "tests/unit/test_packaging.py",
+          "tests/unit/test_paper.py"
+        ],
+        "max_cyclomatic": 6,
+        "avg_cyclomatic": 3.33,
+        "fragility_score": 558.75,
+        "risk_tier": "high"
+      },
+      {
+        "file": "src/repolens/graph/enums.py",
+        "language": "python",
+        "loc_code": 103,
+        "functions_count": 0,
+        "direct_dependants_count": 69,
+        "transitive_dependants_count": 210,
+        "outgoing_deps_count": 0,
+        "direct_importers": [
+          "docs/ieee_paper_final/scripts/run_dev_experiments.py",
+          "docs/paper_source/calc/run_exploratory_dev.py",
+          "src/repolens/adapters/base.py",
+          "src/repolens/adapters/c_cpp_adapter.py",
+          "src/repolens/adapters/go_adapter.py",
+          "src/repolens/adapters/java_adapter.py",
+          "src/repolens/adapters/js_ts_adapter.py",
+          "src/repolens/adapters/python_adapter.py",
+          "src/repolens/adapters/registry.py",
+          "src/repolens/ask/answer.py",
+          "src/repolens/ask/explainer.py",
+          "src/repolens/ask/hybrid_rag.py"
+        ],
+        "direct_caller_files": [
+          "src/repolens/store/parse_cache.py",
+          "src/repolens/store/sqlite_store.py"
+        ],
+        "transitive_dependants": [
+          "corpus/fetch.py",
+          "corpus/fetch_swebench.py",
+          "docs/ieee_paper_final/scripts/build_ieee_paper.py",
+          "docs/ieee_paper_final/scripts/compose_screenshots.py",
+          "docs/ieee_paper_final/scripts/make_arch_diagram.py",
+          "docs/ieee_paper_final/scripts/make_dev_experiments_chart.py",
+          "docs/ieee_paper_final/scripts/make_phase2_chart.py",
+          "docs/ieee_paper_final/scripts/run_dev_experiments.py",
+          "docs/paper_source/_build/inspect_state.py",
+          "docs/paper_source/assemble_and_audit.py",
+          "docs/paper_source/calc/assemble_and_audit_master.py",
+          "docs/paper_source/calc/calc_capability_and_pareto.py",
+          "docs/paper_source/calc/calc_corpus_table.py",
+          "docs/paper_source/calc/calc_efficiency_and_scaling.py",
+          "docs/paper_source/calc/calc_exploratory_summary.py",
+          "docs/paper_source/calc/calc_product_inventory.py",
+          "docs/paper_source/calc/calc_symbols_and_complexity.py",
+          "docs/paper_source/calc/generate_product_appendices.py",
+          "docs/paper_source/calc/run_exploratory_dev.py",
+          "docs/paper_source/calc/verify_master_numbers.py"
+        ],
+        "covering_tests": [
+          "tests/integration/test_determinism.py",
+          "tests/integration/test_golden_adapters.py",
+          "tests/integration/test_resolver_goldens.py",
+          "tests/integration/test_robustness.py",
+          "tests/unit/test_comprehend.py",
+          "tests/unit/test_eval_tools.py",
+          "tests/unit/test_evidence.py",
+          "tests/unit/test_features.py",
+          "tests/unit/test_imports.py",
+          "tests/unit/test_ingest.py"
+        ],
+        "max_cyclomatic": 1,
+        "avg_cyclomatic": 1.0,
+        "fragility_score": 470.0,
+        "risk_tier": "high"
+      },
+      {
+        "file": "src/repolens/graph/ir.py",
+        "language": "python",
+        "loc_code": 140,
+        "functions_count": 0,
+        "direct_dependants_count": 64,
+        "transitive_dependants_count": 209,
+        "outgoing_deps_count": 1,
+        "direct_importers": [
+          "src/repolens/adapters/base.py",
+          "src/repolens/adapters/c_cpp_adapter.py",
+          "src/repolens/adapters/go_adapter.py",
+          "src/repolens/adapters/java_adapter.py",
+          "src/repolens/adapters/js_ts_adapter.py",
+          "src/repolens/adapters/python_adapter.py",
+          "src/repolens/ask/answer.py",
+          "src/repolens/ask/explainer.py",
+          "src/repolens/ask/hybrid_rag.py",
+          "src/repolens/comprehend/cards.py",
+          "src/repolens/comprehend/docs_studio.py",
+          "src/repolens/comprehend/source.py"
+        ],
+        "direct_caller_files": [
+          "src/repolens/adapters/c_cpp_adapter.py",
+          "src/repolens/adapters/go_adapter.py",
+          "src/repolens/adapters/java_adapter.py",
+          "src/repolens/adapters/js_ts_adapter.py",
+          "src/repolens/adapters/python_adapter.py",
+          "src/repolens/eval/tools/pycg_wrapper.py",
+          "src/repolens/graph/builder.py",
+          "src/repolens/ingest/discovery.py",
+          "src/repolens/ingest/snapshot.py",
+          "src/repolens/metrics/complexity.py",
+          "src/repolens/resolve/naive_provider.py",
+          "src/repolens/resolve/native_provider.py"
+        ],
+        "transitive_dependants": [
+          "corpus/fetch.py",
+          "corpus/fetch_swebench.py",
+          "docs/ieee_paper_final/scripts/build_ieee_paper.py",
+          "docs/ieee_paper_final/scripts/compose_screenshots.py",
+          "docs/ieee_paper_final/scripts/make_arch_diagram.py",
+          "docs/ieee_paper_final/scripts/make_dev_experiments_chart.py",
+          "docs/ieee_paper_final/scripts/make_phase2_chart.py",
+          "docs/ieee_paper_final/scripts/run_dev_experiments.py",
+          "docs/paper_source/_build/inspect_state.py",
+          "docs/paper_source/assemble_and_audit.py",
+          "docs/paper_source/calc/assemble_and_audit_master.py",
+          "docs/paper_source/calc/calc_capability_and_pareto.py",
+          "docs/paper_source/calc/calc_corpus_table.py",
+          "docs/paper_source/calc/calc_efficiency_and_scaling.py",
+          "docs/paper_source/calc/calc_exploratory_summary.py",
+          "docs/paper_source/calc/calc_product_inventory.py",
+          "docs/paper_source/calc/calc_symbols_and_complexity.py",
+          "docs/paper_source/calc/generate_product_appendices.py",
+          "docs/paper_source/calc/run_exploratory_dev.py",
+          "docs/paper_source/calc/verify_master_numbers.py"
+        ],
+        "covering_tests": [
+          "tests/integration/test_golden_adapters.py",
+          "tests/integration/test_resolver_goldens.py",
+          "tests/unit/test_eval_tools.py",
+          "tests/unit/test_evidence.py",
+          "tests/unit/test_features.py",
+          "tests/unit/test_ids.py",
+          "tests/unit/test_imports.py",
+          "tests/unit/test_phase3_source.py",
+          "tests/unit/test_store.py"
+        ],
+        "max_cyclomatic": 1,
+        "avg_cyclomatic": 1.0,
+        "fragility_score": 453.75,
+        "risk_tier": "high"
+      },
+      {
+        "file": "src/repolens/store/sqlite_store.py",
+        "language": "python",
+        "loc_code": 880,
+        "functions_count": 22,
+        "direct_dependants_count": 47,
+        "transitive_dependants_count": 143,
+        "outgoing_deps_count": 4,
+        "direct_importers": [
+          "docs/ieee_paper_final/scripts/run_dev_experiments.py",
+          "src/repolens/resolve/registry.py",
+          "src/repolens/store/__init__.py",
+          "src/repolens/store/degrade.py",
+          "src/repolens/store/queries.py",
+          "src/repolens/store/views.py",
+          "src/repolens/ui/jobs.py",
+          "src/repolens/ui/server.py",
+          "tests/browser/phase3_analysis_probe.py",
+          "tests/browser/phase3_large_probe.py",
+          "tests/unit/test_ask_explainer.py",
+          "tests/unit/test_ask_router.py"
+        ],
+        "direct_caller_files": [
+          "docs/ieee_paper_final/scripts/run_dev_experiments.py",
+          "docs/paper_source/calc/run_exploratory_dev.py",
+          "src/repolens/audit/sample.py",
+          "src/repolens/cli.py",
+          "src/repolens/comprehend/cli.py",
+          "src/repolens/eval/retrieval/runner.py",
+          "src/repolens/eval/runner.py",
+          "src/repolens/eval/sample_viewer.py",
+          "src/repolens/evidence/cli.py",
+          "src/repolens/evidence/stats.py",
+          "src/repolens/exp/swebench_e9.py",
+          "src/repolens/features/cli.py"
+        ],
+        "transitive_dependants": [
+          "corpus/fetch.py",
+          "corpus/fetch_swebench.py",
+          "docs/ieee_paper_final/scripts/build_ieee_paper.py",
+          "docs/ieee_paper_final/scripts/compose_screenshots.py",
+          "docs/ieee_paper_final/scripts/make_arch_diagram.py",
+          "docs/ieee_paper_final/scripts/make_dev_experiments_chart.py",
+          "docs/ieee_paper_final/scripts/make_phase2_chart.py",
+          "docs/ieee_paper_final/scripts/run_dev_experiments.py",
+          "docs/paper_source/_build/inspect_state.py",
+          "docs/paper_source/calc/assemble_and_audit_master.py",
+          "docs/paper_source/calc/calc_capability_and_pareto.py",
+          "docs/paper_source/calc/calc_exploratory_summary.py",
+          "docs/paper_source/calc/calc_product_inventory.py",
+          "docs/paper_source/calc/run_exploratory_dev.py",
+          "docs/paper_source/calc/verify_master_numbers.py",
+          "paper/scripts/capture_ui_artifacts.py",
+          "src/repolens/adapters/c_cpp_adapter.py",
+          "src/repolens/adapters/registry.py",
+          "src/repolens/ask/__init__.py",
+          "src/repolens/ask/answer.py"
+        ],
+        "covering_tests": [
+          "tests/integration/test_determinism.py",
+          "tests/integration/test_phase3_retrieval_e2e.py",
+          "tests/integration/test_resolver_goldens.py",
+          "tests/unit/test_ask_explainer.py",
+          "tests/unit/test_ask_router.py",
+          "tests/unit/test_comprehend.py",
+          "tests/unit/test_degrade.py",
+          "tests/unit/test_evidence.py",
+          "tests/unit/test_features.py",
+          "tests/unit/test_learn_improve_prepare.py"
+        ],
+        "max_cyclomatic": 18,
+        "avg_cyclomatic": 5.09,
+        "fragility_score": 328.75,
+        "risk_tier": "high"
+      },
+      {
+        "file": "src/repolens/config.py",
+        "language": "python",
+        "loc_code": 139,
+        "functions_count": 0,
+        "direct_dependants_count": 44,
+        "transitive_dependants_count": 146,
+        "outgoing_deps_count": 0,
+        "direct_importers": [
+          "docs/ieee_paper_final/scripts/run_dev_experiments.py",
+          "src/repolens/cli.py",
+          "src/repolens/eval/cli.py",
+          "src/repolens/eval/micro.py",
+          "src/repolens/eval/runner.py",
+          "src/repolens/eval/sample_viewer.py",
+          "src/repolens/eval/tools/common.py",
+          "src/repolens/exp/swebench_e9.py",
+          "src/repolens/ingest/discovery.py",
+          "src/repolens/ingest/ignore.py",
+          "src/repolens/pipeline.py",
+          "src/repolens/retrieve/cli.py"
+        ],
+        "direct_caller_files": [
+          "docs/ieee_paper_final/scripts/run_dev_experiments.py",
+          "src/repolens/cli.py",
+          "src/repolens/eval/cli.py",
+          "src/repolens/eval/micro.py",
+          "src/repolens/eval/runner.py",
+          "src/repolens/eval/sample_viewer.py",
+          "src/repolens/eval/tools/common.py",
+          "src/repolens/exp/swebench_e9.py",
+          "src/repolens/retrieve/cli.py",
+          "src/repolens/ui/jobs.py",
+          "src/repolens/ui/server.py",
+          "tests/browser/phase3_large_probe.py"
+        ],
+        "transitive_dependants": [
+          "corpus/fetch.py",
+          "corpus/fetch_swebench.py",
+          "docs/ieee_paper_final/scripts/build_ieee_paper.py",
+          "docs/ieee_paper_final/scripts/compose_screenshots.py",
+          "docs/ieee_paper_final/scripts/make_arch_diagram.py",
+          "docs/ieee_paper_final/scripts/make_dev_experiments_chart.py",
+          "docs/ieee_paper_final/scripts/make_phase2_chart.py",
+          "docs/ieee_paper_final/scripts/run_dev_experiments.py",
+          "docs/paper_source/_build/inspect_state.py",
+          "docs/paper_source/calc/assemble_and_audit_master.py",
+          "docs/paper_source/calc/calc_capability_and_pareto.py",
+          "docs/paper_source/calc/calc_exploratory_summary.py",
+          "docs/paper_source/calc/run_exploratory_dev.py",
+          "paper/scripts/capture_ui_artifacts.py",
+          "src/repolens/adapters/c_cpp_adapter.py",
+          "src/repolens/adapters/registry.py",
+          "src/repolens/ask/__init__.py",
+          "src/repolens/ask/answer.py",
+          "src/repolens/ask/explainer.py",
+          "src/repolens/ask/hybrid_rag.py"
+        ],
+        "covering_tests": [
+          "tests/integration/test_determinism.py",
+          "tests/integration/test_golden_adapters.py",
+          "tests/integration/test_multi_repo_and_cli.py",
+          "tests/integration/test_parallel_and_incremental.py",
+          "tests/integration/test_phase3_retrieval_e2e.py",
+          "tests/integration/test_resolver_goldens.py",
+          "tests/integration/test_robustness.py",
+          "tests/integration/test_ui_scale.py",
+          "tests/unit/test_ask_explainer.py",
+          "tests/unit/test_ask_router.py"
+        ],
+        "max_cyclomatic": 1,
+        "avg_cyclomatic": 1.0,
+        "fragility_score": 315.0,
+        "risk_tier": "high"
+      },
+      {
+        "file": "src/repolens/graph/ids.py",
+        "language": "python",
+        "loc_code": 145,
+        "functions_count": 9,
+        "direct_dependants_count": 15,
+        "transitive_dependants_count": 198,
+        "outgoing_deps_count": 2,
+        "direct_importers": [
+          "src/repolens/adapters/c_cpp_adapter.py",
+          "src/repolens/adapters/go_adapter.py",
+          "src/repolens/adapters/java_adapter.py",
+          "src/repolens/adapters/js_ts_adapter.py",
+          "src/repolens/adapters/python_adapter.py",
+          "src/repolens/graph/__init__.py",
+          "src/repolens/graph/builder.py",
+          "src/repolens/ingest/discovery.py",
+          "src/repolens/ingest/snapshot.py",
+          "src/repolens/ingest/source_reader.py",
+          "src/repolens/resolve/native_provider.py",
+          "src/repolens/resolve/registry.py"
+        ],
+        "direct_caller_files": [
+          "src/repolens/adapters/c_cpp_adapter.py",
+          "src/repolens/adapters/go_adapter.py",
+          "src/repolens/adapters/java_adapter.py",
+          "src/repolens/adapters/js_ts_adapter.py",
+          "src/repolens/adapters/python_adapter.py",
+          "src/repolens/graph/builder.py",
+          "src/repolens/ingest/discovery.py",
+          "src/repolens/ingest/snapshot.py",
+          "src/repolens/ingest/source_reader.py",
+          "src/repolens/resolve/native_provider.py",
+          "src/repolens/resolve/registry.py",
+          "src/repolens/retrieve/universe.py"
+        ],
+        "transitive_dependants": [
+          "corpus/fetch.py",
+          "corpus/fetch_swebench.py",
+          "docs/ieee_paper_final/scripts/build_ieee_paper.py",
+          "docs/ieee_paper_final/scripts/compose_screenshots.py",
+          "docs/ieee_paper_final/scripts/make_arch_diagram.py",
+          "docs/ieee_paper_final/scripts/make_dev_experiments_chart.py",
+          "docs/ieee_paper_final/scripts/make_phase2_chart.py",
+          "docs/ieee_paper_final/scripts/run_dev_experiments.py",
+          "docs/paper_source/_build/inspect_state.py",
+          "docs/paper_source/assemble_and_audit.py",
+          "docs/paper_source/calc/assemble_and_audit_master.py",
+          "docs/paper_source/calc/calc_capability_and_pareto.py",
+          "docs/paper_source/calc/calc_corpus_table.py",
+          "docs/paper_source/calc/calc_efficiency_and_scaling.py",
+          "docs/paper_source/calc/calc_exploratory_summary.py",
+          "docs/paper_source/calc/calc_product_inventory.py",
+          "docs/paper_source/calc/calc_symbols_and_complexity.py",
+          "docs/paper_source/calc/generate_product_appendices.py",
+          "docs/paper_source/calc/run_exploratory_dev.py",
+          "docs/paper_source/calc/verify_master_numbers.py"
+        ],
+        "covering_tests": [
+          "tests/unit/test_ids.py",
+          "tests/unit/test_store.py"
+        ],
+        "max_cyclomatic": 5,
+        "avg_cyclomatic": 2.11,
+        "fragility_score": 295.0,
+        "risk_tier": "high"
+      },
+      {
+        "file": "src/repolens/pipeline.py",
+        "language": "python",
+        "loc_code": 292,
+        "functions_count": 4,
+        "direct_dependants_count": 36,
+        "transitive_dependants_count": 138,
+        "outgoing_deps_count": 18,
+        "direct_importers": [
+          "docs/ieee_paper_final/scripts/run_dev_experiments.py",
+          "src/repolens/cli.py",
+          "src/repolens/eval/cli.py",
+          "src/repolens/eval/micro.py",
+          "src/repolens/eval/runner.py",
+          "src/repolens/eval/sample_viewer.py",
+          "src/repolens/exp/swebench_e9.py",
+          "src/repolens/retrieve/cli.py",
+          "src/repolens/ui/jobs.py",
+          "src/repolens/ui/server.py",
+          "tests/browser/phase3_large_probe.py",
+          "tests/integration/test_determinism.py"
+        ],
+        "direct_caller_files": [
+          "docs/ieee_paper_final/scripts/run_dev_experiments.py",
+          "src/repolens/cli.py",
+          "src/repolens/eval/cli.py",
+          "src/repolens/eval/micro.py",
+          "src/repolens/eval/runner.py",
+          "src/repolens/eval/sample_viewer.py",
+          "src/repolens/exp/swebench_e9.py",
+          "src/repolens/retrieve/cli.py",
+          "src/repolens/ui/jobs.py",
+          "src/repolens/ui/server.py",
+          "tests/browser/phase3_large_probe.py",
+          "tests/integration/test_determinism.py"
+        ],
+        "transitive_dependants": [
+          "corpus/fetch.py",
+          "corpus/fetch_swebench.py",
+          "docs/ieee_paper_final/scripts/build_ieee_paper.py",
+          "docs/ieee_paper_final/scripts/compose_screenshots.py",
+          "docs/ieee_paper_final/scripts/make_arch_diagram.py",
+          "docs/ieee_paper_final/scripts/make_dev_experiments_chart.py",
+          "docs/ieee_paper_final/scripts/make_phase2_chart.py",
+          "docs/ieee_paper_final/scripts/run_dev_experiments.py",
+          "docs/paper_source/_build/inspect_state.py",
+          "docs/paper_source/calc/assemble_and_audit_master.py",
+          "docs/paper_source/calc/calc_capability_and_pareto.py",
+          "docs/paper_source/calc/calc_exploratory_summary.py",
+          "docs/paper_source/calc/run_exploratory_dev.py",
+          "paper/scripts/capture_ui_artifacts.py",
+          "src/repolens/adapters/c_cpp_adapter.py",
+          "src/repolens/adapters/registry.py",
+          "src/repolens/ask/__init__.py",
+          "src/repolens/ask/answer.py",
+          "src/repolens/ask/explainer.py",
+          "src/repolens/ask/hybrid_rag.py"
+        ],
+        "covering_tests": [
+          "tests/integration/test_determinism.py",
+          "tests/integration/test_multi_repo_and_cli.py",
+          "tests/integration/test_parallel_and_incremental.py",
+          "tests/integration/test_phase3_retrieval_e2e.py",
+          "tests/integration/test_resolver_goldens.py",
+          "tests/integration/test_robustness.py",
+          "tests/integration/test_ui_scale.py",
+          "tests/unit/test_ask_explainer.py",
+          "tests/unit/test_ask_router.py",
+          "tests/unit/test_audit.py"
+        ],
+        "max_cyclomatic": 27,
+        "avg_cyclomatic": 12.5,
+        "fragility_score": 294.0,
+        "risk_tier": "high"
+      },
+      {
+        "file": "src/repolens/retrieve/bm25.py",
+        "language": "python",
+        "loc_code": 349,
+        "functions_count": 11,
+        "direct_dependants_count": 31,
+        "transitive_dependants_count": 127,
+        "outgoing_deps_count": 4,
+        "direct_importers": [
+          "docs/ieee_paper_final/scripts/run_dev_experiments.py",
+          "docs/paper_source/calc/run_exploratory_dev.py",
+          "src/repolens/ask/answer.py",
+          "src/repolens/ask/explainer.py",
+          "src/repolens/ask/hybrid_rag.py",
+          "src/repolens/audit/sample.py",
+          "src/repolens/eval/retrieval/runner.py",
+          "src/repolens/evidence/builder.py",
+          "src/repolens/evidence/cli.py",
+          "src/repolens/evidence/stats.py",
+          "src/repolens/exp/swebench_e9.py",
+          "src/repolens/features/cli.py"
+        ],
+        "direct_caller_files": [
+          "docs/ieee_paper_final/scripts/run_dev_experiments.py",
+          "docs/paper_source/calc/run_exploratory_dev.py",
+          "src/repolens/ask/answer.py",
+          "src/repolens/audit/sample.py",
+          "src/repolens/eval/retrieval/runner.py",
+          "src/repolens/evidence/cli.py",
+          "src/repolens/evidence/stats.py",
+          "src/repolens/exp/swebench_e9.py",
+          "src/repolens/features/cli.py",
+          "src/repolens/features/lexical.py",
+          "src/repolens/qa/benchmark.py",
+          "src/repolens/rank/cv.py"
+        ],
+        "transitive_dependants": [
+          "corpus/fetch.py",
+          "corpus/fetch_swebench.py",
+          "docs/ieee_paper_final/scripts/build_ieee_paper.py",
+          "docs/ieee_paper_final/scripts/compose_screenshots.py",
+          "docs/ieee_paper_final/scripts/make_arch_diagram.py",
+          "docs/ieee_paper_final/scripts/make_dev_experiments_chart.py",
+          "docs/ieee_paper_final/scripts/make_phase2_chart.py",
+          "docs/ieee_paper_final/scripts/run_dev_experiments.py",
+          "docs/paper_source/_build/inspect_state.py",
+          "docs/paper_source/calc/assemble_and_audit_master.py",
+          "docs/paper_source/calc/calc_capability_and_pareto.py",
+          "docs/paper_source/calc/calc_exploratory_summary.py",
+          "docs/paper_source/calc/calc_product_inventory.py",
+          "docs/paper_source/calc/run_exploratory_dev.py",
+          "docs/paper_source/calc/verify_master_numbers.py",
+          "paper/scripts/capture_ui_artifacts.py",
+          "src/repolens/adapters/c_cpp_adapter.py",
+          "src/repolens/adapters/registry.py",
+          "src/repolens/ask/__init__.py",
+          "src/repolens/ask/answer.py"
+        ],
+        "covering_tests": [
+          "tests/unit/test_ask_explainer.py",
+          "tests/unit/test_ask_router.py",
+          "tests/unit/test_evidence.py",
+          "tests/unit/test_features.py",
+          "tests/unit/test_rank.py",
+          "tests/unit/test_transformation_features.py"
+        ],
+        "max_cyclomatic": 24,
+        "avg_cyclomatic": 8.55,
+        "fragility_score": 263.75,
+        "risk_tier": "high"
+      },
+      {
+        "file": "src/repolens/retrieve/systems.py",
+        "language": "python",
+        "loc_code": 453,
+        "functions_count": 13,
+        "direct_dependants_count": 28,
+        "transitive_dependants_count": 128,
+        "outgoing_deps_count": 6,
+        "direct_importers": [
+          "docs/ieee_paper_final/scripts/run_dev_experiments.py",
+          "docs/paper_source/calc/run_exploratory_dev.py",
+          "src/repolens/ask/answer.py",
+          "src/repolens/ask/hybrid_rag.py",
+          "src/repolens/audit/sample.py",
+          "src/repolens/comprehend/cards.py",
+          "src/repolens/eval/retrieval/runner.py",
+          "src/repolens/evidence/cli.py",
+          "src/repolens/evidence/stats.py",
+          "src/repolens/exp/swebench_e9.py",
+          "src/repolens/features/cli.py",
+          "src/repolens/features/extractor.py"
+        ],
+        "direct_caller_files": [
+          "docs/ieee_paper_final/scripts/run_dev_experiments.py",
+          "docs/paper_source/calc/run_exploratory_dev.py",
+          "src/repolens/ask/answer.py",
+          "src/repolens/ask/hybrid_rag.py",
+          "src/repolens/audit/sample.py",
+          "src/repolens/comprehend/cards.py",
+          "src/repolens/eval/retrieval/runner.py",
+          "src/repolens/evidence/cli.py",
+          "src/repolens/evidence/stats.py",
+          "src/repolens/exp/swebench_e9.py",
+          "src/repolens/features/cli.py",
+          "src/repolens/features/extractor.py"
+        ],
+        "transitive_dependants": [
+          "corpus/fetch.py",
+          "corpus/fetch_swebench.py",
+          "docs/ieee_paper_final/scripts/build_ieee_paper.py",
+          "docs/ieee_paper_final/scripts/compose_screenshots.py",
+          "docs/ieee_paper_final/scripts/make_arch_diagram.py",
+          "docs/ieee_paper_final/scripts/make_dev_experiments_chart.py",
+          "docs/ieee_paper_final/scripts/make_phase2_chart.py",
+          "docs/ieee_paper_final/scripts/run_dev_experiments.py",
+          "docs/paper_source/_build/inspect_state.py",
+          "docs/paper_source/calc/assemble_and_audit_master.py",
+          "docs/paper_source/calc/calc_capability_and_pareto.py",
+          "docs/paper_source/calc/calc_exploratory_summary.py",
+          "docs/paper_source/calc/calc_product_inventory.py",
+          "docs/paper_source/calc/run_exploratory_dev.py",
+          "docs/paper_source/calc/verify_master_numbers.py",
+          "paper/scripts/capture_ui_artifacts.py",
+          "src/repolens/adapters/c_cpp_adapter.py",
+          "src/repolens/adapters/registry.py",
+          "src/repolens/ask/__init__.py",
+          "src/repolens/ask/answer.py"
+        ],
+        "covering_tests": [
+          "tests/integration/test_phase3_retrieval_e2e.py",
+          "tests/unit/test_ask_explainer.py",
+          "tests/unit/test_ask_router.py",
+          "tests/unit/test_rank.py",
+          "tests/unit/test_retrieve.py",
+          "tests/unit/test_transformation_features.py"
+        ],
+        "max_cyclomatic": 34,
+        "avg_cyclomatic": 8.38,
+        "fragility_score": 259.0,
+        "risk_tier": "high"
+      },
+      {
+        "file": "src/repolens/store/__init__.py",
+        "language": "python",
+        "loc_code": 4,
+        "functions_count": 0,
+        "direct_dependants_count": 34,
+        "transitive_dependants_count": 125,
+        "outgoing_deps_count": 2,
+        "direct_importers": [
+          "docs/paper_source/calc/run_exploratory_dev.py",
+          "src/repolens/audit/sample.py",
+          "src/repolens/cli.py",
+          "src/repolens/comprehend/cli.py",
+          "src/repolens/eval/retrieval/runner.py",
+          "src/repolens/eval/runner.py",
+          "src/repolens/eval/sample_viewer.py",
+          "src/repolens/evidence/cli.py",
+          "src/repolens/evidence/stats.py",
+          "src/repolens/exp/swebench_e9.py",
+          "src/repolens/features/cli.py",
+          "src/repolens/learn/cli.py"
+        ],
+        "direct_caller_files": [],
+        "transitive_dependants": [
+          "corpus/fetch.py",
+          "corpus/fetch_swebench.py",
+          "docs/ieee_paper_final/scripts/build_ieee_paper.py",
+          "docs/ieee_paper_final/scripts/compose_screenshots.py",
+          "docs/ieee_paper_final/scripts/make_arch_diagram.py",
+          "docs/ieee_paper_final/scripts/make_dev_experiments_chart.py",
+          "docs/ieee_paper_final/scripts/make_phase2_chart.py",
+          "docs/ieee_paper_final/scripts/run_dev_experiments.py",
+          "docs/paper_source/_build/inspect_state.py",
+          "docs/paper_source/calc/assemble_and_audit_master.py",
+          "docs/paper_source/calc/calc_capability_and_pareto.py",
+          "docs/paper_source/calc/calc_exploratory_summary.py",
+          "docs/paper_source/calc/run_exploratory_dev.py",
+          "paper/scripts/capture_ui_artifacts.py",
+          "src/repolens/adapters/c_cpp_adapter.py",
+          "src/repolens/adapters/registry.py",
+          "src/repolens/ask/__init__.py",
+          "src/repolens/ask/answer.py",
+          "src/repolens/ask/hybrid_rag.py",
+          "src/repolens/audit/__init__.py"
+        ],
+        "covering_tests": [
+          "tests/integration/test_determinism.py",
+          "tests/integration/test_phase3_retrieval_e2e.py",
+          "tests/integration/test_resolver_goldens.py",
+          "tests/unit/test_comprehend.py",
+          "tests/unit/test_degrade.py",
+          "tests/unit/test_evidence.py",
+          "tests/unit/test_features.py",
+          "tests/unit/test_learn_improve_prepare.py",
+          "tests/unit/test_learn_understand.py",
+          "tests/unit/test_migrations.py"
+        ],
+        "max_cyclomatic": 1,
+        "avg_cyclomatic": 1.0,
+        "fragility_score": 258.75,
+        "risk_tier": "high"
+      }
+    ],
+    "detected_libraries": [
+      {
+        "name": "argparse",
+        "category": "cli",
+        "purpose": "Python stdlib CLI parser",
+        "evidence": "import:argparse"
+      },
+      {
+        "name": "typer",
+        "category": "cli",
+        "purpose": "Python CLI framework built on type hints",
+        "evidence": "manifest:pyproject.toml"
+      },
+      {
+        "name": "pyyaml",
+        "category": "config",
+        "purpose": "Python YAML parser",
+        "evidence": "manifest:pyproject.toml"
+      },
+      {
+        "name": "yaml",
+        "category": "config",
+        "purpose": "YAML parser and emitter",
+        "evidence": "manifest:pyproject.toml"
+      },
+      {
+        "name": "sqlite3",
+        "category": "db_driver",
+        "purpose": "Embedded SQLite database engine",
+        "evidence": "import:sqlite3"
+      },
+      {
+        "name": "httpx",
+        "category": "http_client",
+        "purpose": "Python sync/async HTTP client",
+        "evidence": "manifest:pyproject.toml"
+      },
+      {
+        "name": "pytest",
+        "category": "testing",
+        "purpose": "Python unit/integration testing framework",
+        "evidence": "manifest:pyproject.toml"
+      },
+      {
+        "name": "fastapi",
+        "category": "web_framework",
+        "purpose": "Python async API framework with OpenAPI validation",
+        "evidence": "manifest:pyproject.toml"
+      },
+      {
+        "name": "starlette",
+        "category": "web_framework",
+        "purpose": "Python ASGI toolkit",
+        "evidence": "import:starlette.types"
+      },
+      {
+        "name": "uvicorn",
+        "category": "web_server",
+        "purpose": "ASGI web server",
+        "evidence": "manifest:pyproject.toml"
+      }
+    ],
+    "example_questions": [
+      "Who calls el?",
+      "Where is read_text defined?",
+      "What tests cover config?",
+      "Which functions are the most complex?",
+      "What does this project do?"
+    ]
+  }
+}

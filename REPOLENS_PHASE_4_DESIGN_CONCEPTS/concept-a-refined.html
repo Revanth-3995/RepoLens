@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RepoLens — Concept A: Refined 4+2 Studio Prototype</title>
+<style>
+:root {
+  --bg: #070b14;
+  --surface: #0d1424;
+  --surface-elevated: #121c31;
+  --surface-hover: #17233d;
+  --border: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.28);
+  --text: #e2e8f0;
+  --text-muted: #94a3b8;
+  --text-dim: #7c8ea6;
+  --accent: #4f46e5;
+  --accent-hover: #6366f1;
+  --accent-ink: #a5b4fc;
+  --accent-soft: rgba(99, 102, 241, 0.14);
+  --success: #34d399;
+  --warn: #fbbf24;
+  --danger: #f87171;
+  --code-bg: #0a101d;
+  --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+html[data-theme="light"] {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-elevated: #f1f5f9;
+  --surface-hover: #e2e8f0;
+  --border: rgba(15, 23, 42, 0.11);
+  --border-strong: rgba(15, 23, 42, 0.22);
+  --text: #0f172a;
+  --text-muted: #475569;
+  --text-dim: #5b6b82;
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-ink: #4338ca;
+  --accent-soft: rgba(79, 70, 229, 0.1);
+  --success: #059669;
+  --warn: #d97706;
+  --danger: #dc2626;
+  --code-bg: #f1f5f9;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; font-family: var(--font-sans); font-size: 14px; background: var(--bg); color: var(--text); }
+button, input, select { font: inherit; color: inherit; }
+.concept-banner {
+  background: var(--surface-elevated); border-bottom: 1px solid var(--border);
+  padding: 6px 14px; font-size: 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.concept-pill { background: var(--accent-soft); color: var(--accent-ink); padding: 2px 8px; border-radius: 999px; font-weight: 600; font-size: 11px; }
+.topbar {
+  height: 50px; background: var(--surface); border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; padding: 0 14px; gap: 12px;
+}
+.topbar-left, .topbar-right { display: flex; align-items: center; gap: 8px; }
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; letter-spacing: -0.01em; }
+.select-clean {
+  background: var(--surface-elevated); border: 1px solid var(--border); border-radius: 7px;
+  padding: 5px 10px; font-size: 13px; max-width: 220px;
+}
+.btn {
+  border: 1px solid var(--border); background: var(--surface-elevated); color: var(--text);
+  border-radius: 7px; padding: 5px 10px; font-size: 12.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+}
+.btn:hover { background: var(--surface-hover); }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-ghost { background: transparent; border-color: transparent; }
+.btn-ghost:hover { background: var(--surface-hover); border-color: var(--border); }
+.btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-ink); }
+.kbd { font-family: var(--font-mono); font-size: 11px; padding: 1px 5px; border-radius: 4px; border: 1px solid var(--border-strong); color: var(--text-muted); }
+
+.shell {
+  height: calc(100vh - 81px); display: grid;
+  grid-template-columns: 76px 248px minmax(0, 1fr) 390px;
+}
+.rail { grid-column: 1; }
+.pane-left { grid-column: 2; }
+.pane-center { grid-column: 3; }
+.pane-right { grid-column: 4; }
+.shell.hide-left { grid-template-columns: 76px minmax(0, 1fr) 390px; }
+.shell.hide-left .pane-center { grid-column: 2; }
+.shell.hide-left .pane-right { grid-column: 3; }
+.shell.hide-right { grid-template-columns: 76px 248px minmax(0, 1fr); }
+.shell.hide-left.hide-right { grid-template-columns: 76px minmax(0, 1fr); }
+.shell.hide-left.hide-right .pane-center { grid-column: 2; }
+.shell.hide-left .pane-left, .shell.hide-right .pane-right { display: none; }
+
+.rail {
+  background: var(--surface); border-right: 1px solid var(--border);
+  display: flex; flex-direction: column; padding: 10px 6px; gap: 4px;
+}
+.rail-grp { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); padding: 8px 6px 2px; }
+.rail-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px;
+  border-radius: 8px; border: 1px solid transparent; background: transparent; cursor: pointer; font-size: 11.5px; color: var(--text-muted);
+}
+.rail-btn:hover { background: var(--surface-hover); color: var(--text); }
+.rail-btn.active { background: var(--accent-soft); border-color: rgba(99, 102, 241, 0.35); color: var(--accent-ink); font-weight: 600; }
+.rail-spacer { flex: 1; }
+
+.pane-left, .pane-right {
+  background: var(--surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; overflow: hidden;
+}
+.pane-right { border-right: none; border-left: 1px solid var(--border); }
+.pane-head {
+  padding: 10px 12px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.pane-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+.tree-list { padding: 8px; overflow: auto; flex: 1; }
+.tree-item {
+  width: 100%; text-align: left; border: none; background: transparent; padding: 6px 8px; border-radius: 6px;
+  cursor: pointer; display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; color: var(--text-muted);
+}
+.tree-item:hover { background: var(--surface-hover); color: var(--text); }
+.tree-item.active { background: var(--accent-soft); color: var(--accent-ink); font-weight: 600; }
+
+.pane-center { overflow: auto; display: flex; flex-direction: column; }
+.ctx-bar {
+  padding: 8px 18px; border-bottom: 1px solid var(--border); background: var(--surface);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.crumbs { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-muted); }
+.crumbs strong { color: var(--text); }
+.sub-tabs { display: flex; gap: 4px; background: var(--surface-elevated); padding: 3px; border-radius: 8px; border: 1px solid var(--border); }
+.sub-tab { border: none; background: transparent; padding: 4px 10px; border-radius: 6px; font-size: 12.5px; cursor: pointer; color: var(--text-muted); }
+.sub-tab.active { background: var(--surface); color: var(--text); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.18); }
+
+.content { padding: 20px 24px; max-width: 980px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
+.card h2 { margin: 0 0 8px; font-size: 17px; letter-spacing: -0.01em; }
+.card h3 { margin: 0 0 8px; font-size: 14px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.muted { color: var(--text-muted); line-height: 1.55; }
+.metrics-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.metric-tile { background: var(--surface-elevated); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+.metric-val { font-size: 16px; font-weight: 700; word-break: break-word; }
+.metric-lbl { font-size: 12px; color: var(--text-muted); }
+.badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; border: 1px solid var(--border); background: var(--surface-elevated); }
+.badge-high { border-color: rgba(248,113,113,0.4); color: var(--danger); background: rgba(248,113,113,0.08); }
+.badge-ok { border-color: rgba(52,211,153,0.4); color: var(--success); background: rgba(52,211,153,0.08); }
+.link-btn { border: none; background: none; color: var(--accent-ink); cursor: pointer; padding: 0; font-family: var(--font-mono); font-size: 12.5px; text-decoration: underline; }
+.row-list { display: flex; flex-direction: column; gap: 8px; }
+.row-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px;
+  border: 1px solid var(--border); border-radius: 8px; background: var(--surface-elevated);
+}
+.ask-box { display: flex; gap: 8px; }
+.ask-input { flex: 1; background: var(--surface-elevated); border: 1px solid var(--border-strong); border-radius: 8px; padding: 9px 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1px solid var(--border); background: var(--surface-elevated); border-radius: 999px; padding: 4px 10px; font-size: 12px; cursor: pointer; }
+.chip:hover { border-color: var(--accent); color: var(--accent-ink); }
+.code-pre { margin: 0; padding: 12px; background: var(--code-bg); font-family: var(--font-mono); font-size: 12px; line-height: 1.55; overflow: auto; flex: 1; }
+.code-ln { display: block; padding: 0 6px; border-radius: 3px; }
+.code-ln.hl { background: rgba(99, 102, 241, 0.22); }
+.ln-num { color: var(--text-dim); display: inline-block; width: 32px; user-select: none; }
+
+.docs-2col { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 16px; }
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(2, 6, 23, 0.65); display: none; align-items: flex-start; justify-content: center; padding-top: 10vh; z-index: 90;
+}
+.modal-backdrop.open { display: flex; }
+.modal { width: min(560px, 92vw); background: var(--surface); border: 1px solid var(--border-strong); border-radius: 12px; overflow: hidden; box-shadow: 0 24px 48px rgba(0,0,0,0.4); }
+@media (max-width: 1120px) {
+  .shell { grid-template-columns: 68px minmax(0, 1fr); }
+  .pane-left, .pane-right { display: none; }
+  .metrics-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+</style>
+</head>
+<body>
+<div class="concept-banner">
+  <div><span class="concept-pill">CONCEPT A · REFINED 4+2 STUDIO</span> Preserves current 4+2 rail while fixing layout toggles, Docs 6-col bloat, Overview telemetry priority, and contrast.</div>
+  <div style="color: var(--text-muted)">Interactive Standalone Mockup (Zero Production Impact)</div>
+</div>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <div class="brand">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 22 19 2 19"/><line x1="12" y1="2" x2="12" y2="19"/></svg>
+      RepoLens
+    </div>
+    <select id="repo-select" class="select-clean" aria-label="Switch repository">
+      <option value="typer">typer (784 files · Python CLI)</option>
+      <option value="demo_repo">demo_repo (5 files · Multi-lang)</option>
+    </select>
+  </div>
+  <div class="topbar-right">
+    <button class="btn" id="btn-toggle-tree" aria-pressed="false" title="Toggle File Explorer">Files</button>
+    <button class="btn" id="btn-toggle-insp" aria-pressed="false" title="Toggle Source Inspector">Inspector</button>
+    <button class="btn" id="btn-palette">Quick Open <span class="kbd">Ctrl+K</span></button>
+    <button class="btn" id="btn-theme">Light Mode</button>
+  </div>
+</header>
+
+<div class="shell hide-left hide-right" id="shell">
+  <nav class="rail" aria-label="Workspace sections">
+    <div class="rail-grp">Core</div>
+    <button class="rail-btn active" data-view="overview">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      Overview
+    </button>
+    <button class="rail-btn" data-view="explore">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><polygon points="10 14 15 9 14 15 9 10"/></svg>
+      Explore
+    </button>
+    <button class="rail-btn" data-view="ask">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      Ask
+    </button>
+    <button class="rail-btn" data-view="analyze">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      Analyze
+    </button>
+    <div class="rail-grp">Ref</div>
+    <button class="rail-btn" data-view="docs">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      Docs
+    </button>
+    <button class="rail-btn" data-view="learn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      Learn
+    </button>
+    <div class="rail-spacer"></div>
+    <button class="rail-btn" data-view="settings">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4"/></svg>
+      Settings
+    </button>
+  </nav>
+
+  <aside class="pane-left" aria-label="File Explorer">
+    <div class="pane-head">
+      <span class="pane-title">Repository Files</span>
+      <button class="btn btn-ghost" id="btn-close-left" aria-label="Hide explorer">Hide</button>
+    </div>
+    <div class="tree-list" id="tree-list"></div>
+  </aside>
+
+  <main class="pane-center">
+    <div class="ctx-bar">
+      <div class="crumbs"><span id="crumb-repo">typer</span> / <strong id="crumb-view">Overview</strong></div>
+      <div class="sub-tabs" id="sub-tabs"></div>
+    </div>
+    <div class="content" id="main-content"></div>
+  </main>
+
+  <aside class="pane-right" aria-label="Source Inspector">
+    <div class="pane-head">
+      <span class="pane-title" id="insp-file">typer/cli.py</span>
+      <div style="display:flex;gap:4px">
+        <button class="btn btn-ghost" id="btn-insp-ask">Ask</button>
+        <button class="btn btn-ghost" id="btn-close-right" aria-label="Hide inspector">Hide</button>
+      </div>
+    </div>
+    <pre class="code-pre" id="insp-code"></pre>
+  </aside>
+</div>
+
+<div class="modal-backdrop" id="palette-backdrop" role="dialog" aria-modal="true" aria-label="Quick Open">
+  <div class="modal">
+    <div style="padding:12px;border-bottom:1px solid var(--border);display:flex;gap:8px;align-items:center">
+      <input id="palette-input" class="ask-input" placeholder="Filter files, symbols, or actions..." />
+      <button class="btn" id="btn-palette-close">Esc</button>
+    </div>
+    <div id="palette-results" style="padding:8px;max-height:300px;overflow:auto"></div>
+  </div>
+</div>
+
+<script>
+const REPOS = {
+  typer: {
+    name: "typer",
+    summary: "Python library for building CLI applications with standard Python type hints, layered cleanly atop Click.",
+    metrics: [["784", "Files (191 core)"], ["2,400", "Symbols"], ["pyproject.toml", "Manifest"], ["Production First", "Noise Filtered"]],
+    entries: [
+      { label: "typer.cli.main", file: "typer/cli.py", line: 316, role: "Console script declared in pyproject.toml" },
+      { label: "typer.main.Typer", file: "typer/main.py", line: 108, role: "Primary CLI application builder class" },
+      { label: "typer.core.TyperArgument", file: "typer/core.py", line: 390, role: "Core argument parameter adapter" }
+    ],
+    files: {
+      "typer/cli.py": [
+        "def callback(ctx: typer.Context, version: bool = False) -> None:",
+        "    \"\"\"Typer CLI wrapper for running user apps.\"\"\"",
+        "    if version: print_version(); raise typer.Exit()",
+        "",
+        "def main() -> Any:",
+        "    return app()  # [project.scripts] typer = 'typer.cli:main'"
+      ],
+      "typer/main.py": [
+        "class Typer:",
+        "    def __init__(self, *, name: Optional[str] = None, help: Optional[str] = None):",
+        "        self.registered_commands: List[CommandInfo] = []",
+        "    def command(self, name: Optional[str] = None):",
+        "        return self._register_command(name)"
+      ],
+      "typer/core.py": [
+        "class TyperArgument(_TyperParameter):",
+        "    def __init__(self, *, param_decls: Sequence[str], show_default: Any = True):",
+        "        super().__init__(param_decls=param_decls, show_default=show_default)"
+      ]
+    },
+    findings: [
+      { sev: "High", title: "typer/main.py: High fan-in CLI builder (cyclomatic hotspots in command registration)", file: "typer/main.py", line: 108 },
+      { sev: "Medium", title: "typer/_click/core.py: Vendored Click dispatch surface — verify upstream sync", file: "typer/core.py", line: 390 }
+    ]
+  },
+  demo_repo: {
+    name: "demo_repo",
+    summary: "Multi-language sample project pairing Python token auth & API service, Go route dispatch, and JS client formatting.",
+    metrics: [["5", "Files"], ["10", "Functions"], ["11.1%", "Test Coverage (Static)"], ["3", "Languages"]],
+    entries: [
+      { label: "python.service.handle_api_call", file: "python/service.py", line: 9, role: "Incoming API route handler" },
+      { label: "go.DispatchRoute", file: "go/router.go", line: 12, role: "Go path validation & dispatch" }
+    ],
+    files: {
+      "python/auth.py": [
+        "class TokenVerifier:",
+        "    def __init__(self, prefix: str = 'rl') -> None:",
+        "        self.prefix = prefix",
+        "    def verify(self, token: str) -> bool:",
+        "        head, body = token.split(':', 1)",
+        "        return head == self.prefix and len(body) >= 4",
+        "def authorize_request(token: str, action: str):",
+        "    verifier = TokenVerifier()",
+        "    ok = verifier.verify(token)"
+      ],
+      "python/service.py": [
+        "from auth import authorize_request",
+        "def handle_api_call(token: str, route: str) -> str:",
+        "    if not route: return 'missing_route'",
+        "    res = authorize_request(token, route)",
+        "    return f'allow:{res[\"sig\"]}' if res['authorized'] else 'deny'"
+      ],
+      "go/router.go": [
+        "func DispatchRoute(path string) string {",
+        "    if validateRoute(path) { return '200 OK' }",
+        "    return '404 Not Found'",
+        "}"
+      ]
+    },
+    findings: [
+      { sev: "Low", title: "python/auth.py: Hardcoded prefix default 'rl' in TokenVerifier", file: "python/auth.py", line: 12 }
+    ]
+  }
+};
+
+let state = { repo: "typer", view: "overview", sub: "default", leftOpen: false, rightOpen: false, file: "typer/cli.py", line: 316, askReply: null };
+
+function syncLayout() {
+  const sh = document.getElementById("shell");
+  sh.classList.toggle("hide-left", !state.leftOpen);
+  sh.classList.toggle("hide-right", !state.rightOpen);
+  document.getElementById("btn-toggle-tree").setAttribute("aria-pressed", String(state.leftOpen));
+  document.getElementById("btn-toggle-insp").setAttribute("aria-pressed", String(state.rightOpen));
+}
+
+function openFile(file, line) {
+  state.file = file; state.line = line || 1; state.rightOpen = true;
+  syncLayout(); renderInspector();
+}
+
+function renderTree() {
+  const r = REPOS[state.repo];
+  const el = document.getElementById("tree-list");
+  el.innerHTML = Object.keys(r.files).map(f =>
+    `<button class="tree-item ${f===state.file?'active':''}" onclick="openFile('${f}',1)"><span>${f}</span><span class="badge">${r.files[f].length}L</span></button>`
+  ).join("");
+}
+
+function renderInspector() {
+  const r = REPOS[state.repo];
+  const lines = r.files[state.file] || r.files[Object.keys(r.files)[0]];
+  document.getElementById("insp-file").textContent = state.file;
+  document.getElementById("insp-code").innerHTML = lines.map((txt, idx) =>
+    `<span class="code-ln ${idx===0?'hl':''}"><span class="ln-num">${idx+1}</span>${txt.replace(/</g,'&lt;')}</span>`
+  ).join("");
+}
+
+function renderView() {
+  const r = REPOS[state.repo];
+  document.getElementById("crumb-repo").textContent = r.name;
+  document.getElementById("crumb-view").textContent = state.view[0].toUpperCase() + state.view.slice(1);
+  const subTabs = document.getElementById("sub-tabs");
+  const main = document.getElementById("main-content");
+  subTabs.innerHTML = "";
+
+  if (state.view === "overview") {
+    main.innerHTML = `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+          <div>
+            <h2>What ${r.name} Does</h2>
+            <p class="muted" style="max-width:68ch;margin:0">${r.summary}</p>
+          </div>
+          <button class="btn btn-primary" onclick="switchView('ask')">Ask about ${r.name}</button>
+        </div>
+      </div>
+      <div class="metrics-row">
+        ${r.metrics.map(m => `<div class="metric-tile"><div class="metric-val">${m[0]}</div><div class="metric-lbl">${m[1]}</div></div>`).join("")}
+      </div>
+      <div class="card">
+        <h3>Manifest & Core Entry Points (Tutorials Filtered Out)</h3>
+        <div class="row-list">
+          ${r.entries.map(e => `<div class="row-item"><div><button class="link-btn" onclick="openFile('${e.file}',${e.line})">${e.label}</button><div class="muted" style="font-size:12px">${e.role}</div></div><span class="badge">${e.file}:${e.line}</span></div>`).join("")}
+        </div>
+      </div>
+      <details class="card">
+        <summary style="cursor:pointer;font-weight:600">Index Diagnostics & Parser Health (Collapsed by Default)</summary>
+        <p class="muted" style="margin:8px 0 0">clean_parse_rate = 100% on core package · deterministic mode active · 0 external calls.</p>
+      </details>`;
+  } else if (state.view === "explore") {
+    subTabs.innerHTML = `<button class="sub-tab ${state.sub!=='graph'?'active':''}" onclick="state.sub='arch';renderView()">Architecture</button><button class="sub-tab ${state.sub==='graph'?'active':''}" onclick="state.sub='graph';renderView()">Call Graph</button>`;
+    main.innerHTML = `
+      <div class="card">
+        <h2>${state.sub==='graph'?'1-Hop Ego Neighbourhood':'Subsystem Architecture Map'}</h2>
+        <p class="muted">Click any module node to inspect its source without leaving the canvas.</p>
+        <svg viewBox="0 0 760 220" width="100%" style="background:var(--code-bg);border:1px solid var(--border);border-radius:8px">
+          <rect x="30" y="65" width="190" height="72" rx="8" fill="var(--surface-elevated)" stroke="var(--accent)" stroke-width="1.5" style="cursor:pointer" onclick="openFile('${Object.keys(r.files)[0]}',1)"/>
+          <text x="125" y="96" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="600">${Object.keys(r.files)[0]}</text>
+          <text x="125" y="116" text-anchor="middle" fill="var(--text-muted)" font-size="11">Entry & CLI layer</text>
+          <line x1="220" y1="101" x2="290" y2="101" stroke="var(--accent-ink)" stroke-width="2"/>
+          <rect x="290" y="65" width="190" height="72" rx="8" fill="var(--surface-elevated)" stroke="var(--border-strong)" style="cursor:pointer" onclick="openFile('${Object.keys(r.files)[1]||Object.keys(r.files)[0]}',1)"/>
+          <text x="385" y="96" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="600">${Object.keys(r.files)[1]||Object.keys(r.files)[0]}</text>
+          <text x="385" y="116" text-anchor="middle" fill="var(--text-muted)" font-size="11">Core runtime</text>
+        </svg>
+      </div>`;
+  } else if (state.view === "ask") {
+    main.innerHTML = `
+      <div class="card">
+        <h2>Ask & Code Search</h2>
+        <div class="ask-box" style="margin-bottom:10px">
+          <input id="ask-q" class="ask-input" value="Who calls authorize_request?" placeholder="Ask a question or search symbols..." />
+          <button class="btn btn-primary" onclick="runAsk()">Ask</button>
+        </div>
+        <div class="chips">
+          <button class="chip" onclick="runAsk('Where is main defined?')">Where is main defined?</button>
+          <button class="chip" onclick="runAsk('What tests cover auth?')">What tests cover auth?</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Evidence-Backed Response</h3>
+        <p>${state.askReply || 'Direct match resolved deterministically with exact call-site citation:'}</p>
+        <div class="row-item">
+          <div><button class="link-btn" onclick="openFile('${Object.keys(r.files)[0]}',1)">${r.entries[0].label}</button> · <span class="muted">${r.entries[0].role}</span></div>
+          <span class="badge badge-ok">Verified</span>
+        </div>
+      </div>`;
+  } else if (state.view === "analyze") {
+    main.innerHTML = `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h2>Priority Risk Findings (${r.findings.length})</h2>
+          <span class="badge">Docs & Tutorials Excluded by Default</span>
+        </div>
+        <div class="row-list" style="margin-top:12px">
+          ${r.findings.map(f => `<div class="row-item"><div><span class="badge ${f.sev==='High'?'badge-high':''}" style="margin-right:8px">${f.sev}</span>${f.title}</div><button class="link-btn" onclick="openFile('${f.file}',${f.line})">${f.file}:${f.line}</button></div>`).join("")}
+        </div>
+      </div>`;
+  } else if (state.view === "docs") {
+    main.innerHTML = `
+      <div class="docs-2col">
+        <div class="card"><h3>Modules</h3>${Object.keys(r.files).map(f => `<div style="margin:6px 0"><button class="link-btn" onclick="openFile('${f}',1)">${f}</button></div>`).join("")}</div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <h2 style="margin:0">${r.name} Documentation</h2>
+            <button class="btn">Export MD</button>
+          </div>
+          <p class="muted" style="max-width:68ch">Collapsed from 6 columns in Phase 3 to a readable 2-column docs surface so documentation text maintains 65ch+ measure.</p>
+        </div>
+      </div>`;
+  } else if (state.view === "learn") {
+    main.innerHTML = `
+      <div class="card">
+        <h2>Guided Reading Path · ${r.name}</h2>
+        <p class="muted">Starts with production entry points before diving into helpers.</p>
+        <div class="row-list">
+          ${r.entries.map((e, i) => `<div class="row-item"><div><strong>Step ${i+1}:</strong> <button class="link-btn" onclick="openFile('${e.file}',${e.line})">${e.label}</button></div><button class="btn">Mark Read</button></div>`).join("")}
+        </div>
+      </div>`;
+  } else {
+    main.innerHTML = `<div class="card"><h2>Settings</h2><p class="muted">Workspace preferences, local model endpoint (offline by default), and storage diagnostics.</p></div>`;
+  }
+}
+
+function switchView(v) {
+  state.view = v;
+  document.querySelectorAll(".rail-btn").forEach(b => b.classList.toggle("active", b.dataset.view === v));
+  if (v === "explore" || v === "analyze") state.leftOpen = true;
+  if (v === "overview" || v === "settings") state.leftOpen = false;
+  syncLayout(); renderView();
+}
+
+function runAsk(q) {
+  const txt = q || document.getElementById("ask-q")?.value || "";
+  state.askReply = `Evaluated "${txt}" deterministically across ${REPOS[state.repo].name} AST and call graph.`;
+  renderView();
+}
+
+document.querySelectorAll(".rail-btn").forEach(b => b.addEventListener("click", () => switchView(b.dataset.view)));
+document.getElementById("btn-toggle-tree").addEventListener("click", () => { state.leftOpen = !state.leftOpen; syncLayout(); });
+document.getElementById("btn-toggle-insp").addEventListener("click", () => { state.rightOpen = !state.rightOpen; syncLayout(); });
+document.getElementById("btn-close-left").addEventListener("click", () => { state.leftOpen = false; syncLayout(); });
+document.getElementById("btn-close-right").addEventListener("click", () => { state.rightOpen = false; syncLayout(); });
+document.getElementById("btn-insp-ask").addEventListener("click", () => switchView("ask"));
+document.getElementById("repo-select").addEventListener("change", (e) => {
+  state.repo = e.target.value;
+  state.file = Object.keys(REPOS[state.repo].files)[0];
+  renderTree(); renderInspector(); renderView();
+});
+document.getElementById("btn-theme").addEventListener("click", (e) => {
+  const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", next);
+  e.target.textContent = next === "light" ? "Dark Mode" : "Light Mode";
+});
+function openPalette() {
+  document.getElementById("palette-backdrop").classList.add("open");
+  document.getElementById("palette-input").focus();
+  filterPalette("");
+}
+function filterPalette(q) {
+  const r = REPOS[state.repo];
+  const items = [...Object.keys(r.files).map(f => ({ t: f, fn: () => openFile(f, 1) })), ...r.entries.map(e => ({ t: e.label, fn: () => openFile(e.file, e.line) }))];
+  const filt = items.filter(i => i.t.toLowerCase().includes(q.toLowerCase()));
+  document.getElementById("palette-results").innerHTML = filt.map((i, idx) => `<button class="tree-item" data-idx="${idx}">${i.t}</button>`).join("");
+  document.querySelectorAll("#palette-results .tree-item").forEach((b, idx) => b.addEventListener("click", () => { filt[idx].fn(); closePalette(); }));
+}
+function closePalette() { document.getElementById("palette-backdrop").classList.remove("open"); }
+document.getElementById("btn-palette").addEventListener("click", openPalette);
+document.getElementById("btn-palette-close").addEventListener("click", closePalette);
+document.getElementById("palette-input").addEventListener("input", e => filterPalette(e.target.value));
+window.addEventListener("keydown", e => { if ((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==="k") { e.preventDefault(); openPalette(); } else if (e.key==="Escape") closePalette(); });
+
+renderTree(); renderInspector(); syncLayout(); renderView();
+</script>
+</body>
+</html>

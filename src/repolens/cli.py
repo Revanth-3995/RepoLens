@@ -28,6 +28,7 @@ from repolens.eval.corpus import check_heldout_leakage, load_manifest_roles
 from repolens.evidence.cli import register_evidence_commands
 from repolens.exp.cli import register_exp_commands
 from repolens.features.cli import register_features_commands
+from repolens.learn.cli import register_learn_commands
 from repolens.metrics.report import compare_bench_csvs, write_bench_csv
 from repolens.paper.cli import register_paper_commands
 from repolens.pipeline import index_codebase
@@ -82,6 +83,7 @@ register_audit_commands(audit_app)
 register_paper_commands(paper_app)
 register_release_commands(release_app)
 register_explain_command(app)
+register_learn_commands(app)
 register_ui_commands(app)
 register_eval_commands(eval_app)
 
@@ -574,6 +576,81 @@ def cmd_graph_shuffle(
         out_json=out_json,
     )
     typer.echo(json.dumps(res, indent=2, sort_keys=True))
+
+
+@app.command("impact")
+def cmd_impact(
+    db: Path = typer.Argument(..., help="Path to repolens.db or .repolens dir."),
+    target: str | None = typer.Option(
+        None, "--target", help="Optional file path or symbol for k-hop change impact analysis."
+    ),
+    git_diff: bool = typer.Option(
+        False, "--git-diff", help="Analyze uncommitted/working-tree code change impact."
+    ),
+    staged: bool = typer.Option(False, "--staged", help="Analyze staged git diff (--cached)."),
+    base_ref: str | None = typer.Option(
+        None, "--base-ref", help="Compare HEAD against git base ref."
+    ),
+    top: int = typer.Option(20, "--top", help="Top high-risk files to show."),
+    snapshot: str | None = typer.Option(None, "--snapshot", help="Optional snapshot ID."),
+) -> None:
+    """Inspect high-risk files, k-hop change impact dependents, and code change impact."""
+    from repolens.learn.impact import (
+        analyze_git_impact,
+        analyze_target_blast_radius,
+        compute_fragile_files,
+    )
+
+    db_file = db / "repolens.db" if db.is_dir() else db
+    with SQLiteStore(db_file) as store:
+        graph = store.load_graph(snapshot)
+
+    payload: dict[str, Any] = {"fragile": compute_fragile_files(graph, top_k=top)}
+    if target:
+        payload["target_blast_radius"] = analyze_target_blast_radius(graph, target=target)
+    if git_diff or staged or base_ref:
+        payload["git_impact"] = analyze_git_impact(graph, base_ref=base_ref, staged=staged)
+    typer.echo(json.dumps(payload, indent=2, sort_keys=True))
+
+
+@app.command("wiki")
+def cmd_wiki(
+    db: Path = typer.Argument(..., help="Path to repolens.db or .repolens dir."),
+    out: Path = typer.Option(Path(".repolens_wiki"), "--out", help="Output wiki directory."),
+    html: bool = typer.Option(
+        True, "--html/--no-html", help="Generate self-contained offline index.html viewer."
+    ),
+    techdocs: Path | None = typer.Option(
+        None, "--techdocs", help="Optional directory to export Backstage TechDocs mkdocs.yml + docs/."
+    ),
+    snapshot: str | None = typer.Option(None, "--snapshot", help="Optional snapshot ID."),
+) -> None:
+    """Generate deterministic multi-page Markdown wiki, offline HTML viewer, and TechDocs site."""
+    from repolens.comprehend.wiki import generate_repo_wiki
+
+    db_file = db / "repolens.db" if db.is_dir() else db
+    with SQLiteStore(db_file) as store:
+        graph = store.load_graph(snapshot)
+
+    res = generate_repo_wiki(
+        graph,
+        out_dir=out,
+        include_html=html,
+        techdocs_dir=techdocs,
+    )
+    typer.echo(
+        json.dumps(
+            {
+                "out_dir": str(res.out_dir),
+                "modules_count": res.modules_count,
+                "pages": res.pages,
+                "html_path": str(res.html_path) if res.html_path else None,
+                "techdocs_dir": str(res.techdocs_dir) if res.techdocs_dir else None,
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
 
 
 def _measure_startup_ms(repeats: int = 3) -> float:

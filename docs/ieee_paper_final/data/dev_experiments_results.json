@@ -1,0 +1,934 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-12-10T19:16:25Z",
+    "python": "3.13.3",
+    "os": "Windows-11-10.0.26300-SP0",
+    "scope": "16 eval_role=dev repositories strictly (zero test repos touched)",
+    "seed": 20260301
+  },
+  "exp1_retrieval": {
+    "by_regime": {
+      "ALL": {
+        "queries": 180,
+        "systems": {
+          "B0": {
+            "hit5": 0.0667,
+            "hit10": 0.1556,
+            "mrr10": 0.0467,
+            "mrr10_repo_ci95": [
+              0.0288,
+              0.061
+            ],
+            "ndcg10": 0.0714,
+            "ndcg10_repo_ci95": [
+              0.0514,
+              0.0892
+            ],
+            "median_lat_ms": 11.876,
+            "p95_lat_ms": 77.481
+          },
+          "B2": {
+            "hit5": 0.5333,
+            "hit10": 0.6222,
+            "mrr10": 0.3965,
+            "mrr10_repo_ci95": [
+              0.3674,
+              0.47
+            ],
+            "ndcg10": 0.4509,
+            "ndcg10_repo_ci95": [
+              0.4156,
+              0.5327
+            ],
+            "median_lat_ms": 1.819,
+            "p95_lat_ms": 17.407
+          },
+          "B3": {
+            "hit5": 0.5889,
+            "hit10": 0.6833,
+            "mrr10": 0.4095,
+            "mrr10_repo_ci95": [
+              0.3775,
+              0.4887
+            ],
+            "ndcg10": 0.4758,
+            "ndcg10_repo_ci95": [
+              0.4394,
+              0.5578
+            ],
+            "median_lat_ms": 2.489,
+            "p95_lat_ms": 17.423
+          },
+          "B4": {
+            "hit5": 0.5611,
+            "hit10": 0.6667,
+            "mrr10": 0.4207,
+            "mrr10_repo_ci95": [
+              0.3785,
+              0.4974
+            ],
+            "ndcg10": 0.4795,
+            "ndcg10_repo_ci95": [
+              0.4341,
+              0.5629
+            ],
+            "median_lat_ms": 39.02,
+            "p95_lat_ms": 257.103
+          },
+          "B4A": {
+            "hit5": 0.4944,
+            "hit10": 0.5556,
+            "mrr10": 0.3474,
+            "mrr10_repo_ci95": [
+              0.3075,
+              0.3901
+            ],
+            "ndcg10": 0.3979,
+            "ndcg10_repo_ci95": [
+              0.3527,
+              0.4551
+            ],
+            "median_lat_ms": 13.628,
+            "p95_lat_ms": 70.429
+          },
+          "HYBRID_RRF": {
+            "hit5": 0.35,
+            "hit10": 0.5222,
+            "mrr10": 0.2059,
+            "mrr10_repo_ci95": [
+              0.1718,
+              0.2613
+            ],
+            "ndcg10": 0.28,
+            "ndcg10_repo_ci95": [
+              0.241,
+              0.3484
+            ],
+            "median_lat_ms": 17.236,
+            "p95_lat_ms": 108.689
+          }
+        }
+      },
+      "Q_doc": {
+        "queries": 98,
+        "systems": {
+          "B0": {
+            "hit5": 0.0612,
+            "hit10": 0.1633,
+            "mrr10": 0.0461,
+            "mrr10_repo_ci95": [
+              0.0209,
+              0.0752
+            ],
+            "ndcg10": 0.0726,
+            "ndcg10_repo_ci95": [
+              0.0424,
+              0.1051
+            ],
+            "median_lat_ms": 12.948,
+            "p95_lat_ms": 84.535
+          },
+          "B2": {
+            "hit5": 0.8367,
+            "hit10": 0.9286,
+            "mrr10": 0.6613,
+            "mrr10_repo_ci95": [
+              0.5858,
+              0.714
+            ],
+            "ndcg10": 0.7265,
+            "ndcg10_repo_ci95": [
+              0.6444,
+              0.7774
+            ],
+            "median_lat_ms": 1.659,
+            "p95_lat_ms": 20.783
+          },
+          "B3": {
+            "hit5": 0.8469,
+            "hit10": 0.9184,
+            "mrr10": 0.6384,
+            "mrr10_repo_ci95": [
+              0.5588,
+              0.6965
+            ],
+            "ndcg10": 0.707,
+            "ndcg10_repo_ci95": [
+              0.6264,
+              0.7637
+            ],
+            "median_lat_ms": 2.277,
+            "p95_lat_ms": 30.444
+          },
+          "B4": {
+            "hit5": 0.8571,
+            "hit10": 0.9286,
+            "mrr10": 0.6784,
+            "mrr10_repo_ci95": [
+              0.5947,
+              0.7441
+            ],
+            "ndcg10": 0.7395,
+            "ndcg10_repo_ci95": [
+              0.651,
+              0.7987
+            ],
+            "median_lat_ms": 40.784,
+            "p95_lat_ms": 262.772
+          },
+          "B4A": {
+            "hit5": 0.7959,
+            "hit10": 0.8673,
+            "mrr10": 0.5944,
+            "mrr10_repo_ci95": [
+              0.5045,
+              0.6611
+            ],
+            "ndcg10": 0.6612,
+            "ndcg10_repo_ci95": [
+              0.5666,
+              0.7244
+            ],
+            "median_lat_ms": 13.628,
+            "p95_lat_ms": 77.411
+          },
+          "HYBRID_RRF": {
+            "hit5": 0.5306,
+            "hit10": 0.7245,
+            "mrr10": 0.3145,
+            "mrr10_repo_ci95": [
+              0.2422,
+              0.3767
+            ],
+            "ndcg10": 0.4115,
+            "ndcg10_repo_ci95": [
+              0.3394,
+              0.475
+            ],
+            "median_lat_ms": 18.837,
+            "p95_lat_ms": 140.812
+          }
+        }
+      },
+      "Q_hop": {
+        "queries": 82,
+        "systems": {
+          "B0": {
+            "hit5": 0.0732,
+            "hit10": 0.1463,
+            "mrr10": 0.0475,
+            "mrr10_repo_ci95": [
+              0.0279,
+              0.0893
+            ],
+            "ndcg10": 0.0698,
+            "ndcg10_repo_ci95": [
+              0.0458,
+              0.1665
+            ],
+            "median_lat_ms": 10.299,
+            "p95_lat_ms": 70.703
+          },
+          "B2": {
+            "hit5": 0.1707,
+            "hit10": 0.2561,
+            "mrr10": 0.08,
+            "mrr10_repo_ci95": [
+              0.0512,
+              0.1489
+            ],
+            "ndcg10": 0.1215,
+            "ndcg10_repo_ci95": [
+              0.0863,
+              0.2241
+            ],
+            "median_lat_ms": 2.105,
+            "p95_lat_ms": 6.592
+          },
+          "B3": {
+            "hit5": 0.2805,
+            "hit10": 0.4024,
+            "mrr10": 0.1359,
+            "mrr10_repo_ci95": [
+              0.1092,
+              0.3035
+            ],
+            "ndcg10": 0.1994,
+            "ndcg10_repo_ci95": [
+              0.166,
+              0.3782
+            ],
+            "median_lat_ms": 2.861,
+            "p95_lat_ms": 11.003
+          },
+          "B4": {
+            "hit5": 0.2073,
+            "hit10": 0.3537,
+            "mrr10": 0.1126,
+            "mrr10_repo_ci95": [
+              0.0842,
+              0.2125
+            ],
+            "ndcg10": 0.1689,
+            "ndcg10_repo_ci95": [
+              0.1289,
+              0.3056
+            ],
+            "median_lat_ms": 36.371,
+            "p95_lat_ms": 252.378
+          },
+          "B4A": {
+            "hit5": 0.1341,
+            "hit10": 0.1829,
+            "mrr10": 0.0522,
+            "mrr10_repo_ci95": [
+              0.0208,
+              0.0817
+            ],
+            "ndcg10": 0.0833,
+            "ndcg10_repo_ci95": [
+              0.0356,
+              0.1356
+            ],
+            "median_lat_ms": 15.574,
+            "p95_lat_ms": 56.23
+          },
+          "HYBRID_RRF": {
+            "hit5": 0.1341,
+            "hit10": 0.2805,
+            "mrr10": 0.0761,
+            "mrr10_repo_ci95": [
+              0.0502,
+              0.2334
+            ],
+            "ndcg10": 0.1228,
+            "ndcg10_repo_ci95": [
+              0.0898,
+              0.3006
+            ],
+            "median_lat_ms": 16.081,
+            "p95_lat_ms": 97.051
+          }
+        }
+      }
+    },
+    "per_repo_counts": [
+      {
+        "repo": "chi",
+        "language": "go",
+        "q_doc": 10,
+        "q_hop": 10
+      },
+      {
+        "repo": "click",
+        "language": "python",
+        "q_doc": 10,
+        "q_hop": 10
+      },
+      {
+        "repo": "date-fns",
+        "language": "typescript",
+        "q_doc": 0,
+        "q_hop": 0
+      },
+      {
+        "repo": "doctest",
+        "language": "cpp",
+        "q_doc": 10,
+        "q_hop": 10
+      },
+      {
+        "repo": "express",
+        "language": "javascript",
+        "q_doc": 0,
+        "q_hop": 0
+      },
+      {
+        "repo": "hono",
+        "language": "typescript",
+        "q_doc": 0,
+        "q_hop": 0
+      },
+      {
+        "repo": "jansson",
+        "language": "c",
+        "q_doc": 10,
+        "q_hop": 10
+      },
+      {
+        "repo": "llhttp",
+        "language": "c",
+        "q_doc": 10,
+        "q_hop": 1
+      },
+      {
+        "repo": "picocli",
+        "language": "java",
+        "q_doc": 8,
+        "q_hop": 2
+      },
+      {
+        "repo": "pytest-dev",
+        "language": "python",
+        "q_doc": 10,
+        "q_hop": 10
+      },
+      {
+        "repo": "retrofit",
+        "language": "java",
+        "q_doc": 10,
+        "q_hop": 9
+      },
+      {
+        "repo": "sinon",
+        "language": "javascript",
+        "q_doc": 0,
+        "q_hop": 0
+      },
+      {
+        "repo": "viper",
+        "language": "go",
+        "q_doc": 10,
+        "q_hop": 10
+      },
+      {
+        "repo": "yaml-cpp",
+        "language": "cpp",
+        "q_doc": 10,
+        "q_hop": 10
+      },
+      {
+        "repo": "yargs",
+        "language": "javascript",
+        "q_doc": 0,
+        "q_hop": 0
+      },
+      {
+        "repo": "zustand",
+        "language": "typescript",
+        "q_doc": 0,
+        "q_hop": 0
+      }
+    ],
+    "total_queries": 180
+  },
+  "exp2_fragility": {
+    "repos": [
+      {
+        "repo": "chi",
+        "language": "go",
+        "loc_code": 10968,
+        "non_test_files": 74,
+        "high_risk_files": 10,
+        "med_risk_files": 10,
+        "low_risk_files": 54,
+        "high_risk_untested": 0,
+        "max_fragility": 215.75,
+        "max_trans_dependants": 69,
+        "layers_active": 5,
+        "layer_edges": 1268,
+        "upward_violations": 5,
+        "traced_flows": 15,
+        "analysis_mean_ms": 35.274,
+        "analysis_std_ms": 6.475,
+        "deterministic": true,
+        "mean_blast_frac_k1": 0.0635,
+        "mean_blast_frac_k2": 0.1286,
+        "mean_blast_frac_k3": 0.1892,
+        "mean_blast_frac_k4": 0.2117
+      },
+      {
+        "repo": "click",
+        "language": "python",
+        "loc_code": 31003,
+        "non_test_files": 120,
+        "high_risk_files": 18,
+        "med_risk_files": 1,
+        "low_risk_files": 101,
+        "high_risk_untested": 3,
+        "max_fragility": 296.25,
+        "max_trans_dependants": 84,
+        "layers_active": 6,
+        "layer_edges": 2205,
+        "upward_violations": 0,
+        "traced_flows": 416,
+        "analysis_mean_ms": 83.466,
+        "analysis_std_ms": 8.837,
+        "deterministic": true,
+        "mean_blast_frac_k1": 0.1461,
+        "mean_blast_frac_k2": 0.5013,
+        "mean_blast_frac_k3": 0.625,
+        "mean_blast_frac_k4": 0.6461
+      },
+      {
+        "repo": "date-fns",
+        "language": "typescript",
+        "loc_code": 150446,
+        "non_test_files": 1000,
+        "high_risk_files": 723,
+        "med_risk_files": 254,
+        "low_risk_files": 23,
+        "high_risk_untested": 49,
+        "max_fragility": 3736.75,
+        "max_trans_dependants": 1676,
+        "layers_active": 6,
+        "layer_edges": 13286,
+        "upward_violations": 24,
+        "traced_flows": 1,
+        "analysis_mean_ms": 447.594,
+        "analysis_std_ms": 23.27,
+        "deterministic": true,
+        "mean_blast_frac_k1": 0.0022,
+        "mean_blast_frac_k2": 0.0062,
+        "mean_blast_frac_k3": 0.0682,
+        "mean_blast_frac_k4": 0.1001
+      },
+      {
+        "repo": "doctest",
+        "language": "cpp",
+        "loc_code": 38622,
+        "non_test_files": 355,
+        "high_risk_files": 52,
+        "med_risk_files": 22,
+        "low_risk_files": 281,
+        "high_risk_untested": 32,
+        "max_fragility": 346.0,
+        "max_trans_dependants": 168,
+        "layers_active": 7,
+        "layer_edges": 1376,
+        "upward_violations": 0,
+        "traced_flows": 5,
+        "analysis_mean_ms": 67.976,
+        "analysis_std_ms": 3.327,
+        "deterministic": true,
+        "mean_blast_frac_k1": 0.0168,
+        "mean_blast_frac_k2": 0.0979,
+        "mean_blast_frac_k3": 0.2021,
+        "mean_blast_frac_k4": 0.2434
+      },
+      {
+        "repo": "express",
+        "language": "javascript",
+        "loc_code": 20666,
+        "non_test_files": 102,
+        "high_risk_files": 11,
+        "med_risk_files": 24,
+        "low_risk_files": 67,
+        "high_risk_untested": 9,
+        "max_fragility": 446.0,
+        "max_trans_dependants": 127,
+        "layers_active": 7,
+        "layer_edges": 310,
+        "upward_violations": 1,
+        "traced_flows": 9,
+        "analysis_mean_ms": 43.427,
+        "analysis_std_ms": 2.491,
+        "deterministic": true,
+        "mean_blast_frac_k1": 0.0639,
+        "mean_blast_frac_k2": 0.1563,
+        "mean_blast_frac_k3": 0.2533,
+        "mean_blast_frac_k4": 0.3272
+      },
+      {
+        "repo": "hono",
+        "language": "typescript",
+        "loc_code": 84355,
+        "non_test_files": 394,
+        "high_risk_files": 126,
+        "med_risk_files": 87,
+        "low_risk_files": 181,
+        "high_risk_untested": 40,
+        "max_fragility": 843.25,
+        "max_trans_dependants": 350,
+        "layers_active": 7,
+        "layer_edges": 8087,
+        "upward_violations": 25,
+        "traced_flows": 80,
+        "analysis_mean_ms": 370.128,
+        "analysis_std_ms": 127.757,
+        "deterministic": true,
+        "mean_blast_frac_k1": 0.0152,
+        "mean_blast_frac_k2": 0.0613,
+        "mean_blast_frac_k3": 0.1162,
+        "mean_blast_frac_k4": 0.1686
+      },
+      {
+        "repo": "jansson",
+        "language": "c",
+        "loc_code": 19709,
+        "non_test_files": 66,
+        "high_risk_files": 15,
+        "med_risk_files": 3,
+        "low_risk_files": 48,
+        "high_risk_untested": 9,
+        "max_fragility": 168.5,
+        "max_trans_dependants": 43,
+        "layers_active": 4,
+        "layer_edges": 1917,
+        "upward_violations": 0,
+        "traced_flows": 3,
+        "analysis_mean_ms": 50.594,
+        "analysis_std_ms": 7.024,
+        "deterministic": true,
+        "mean_blast_frac_k1": 0.1222,
+        "mean_blast_frac_k2": 0.3201,
+        "mean_blast_frac_k3": 0.3561,
+        "mean_blast_frac_k4": 0.358
+      },
+      {
+        "repo": "llhttp",
+        "language": "c",
+        "loc_code": 13013,
+        "non_test_files": 43,
+        "high_risk_files": 5,
+        "med_risk_files": 3,
+        "low_risk_files": 35,
+        "high_risk_untested": 2,
+        "max_fragility": 25.0,
+        "max_trans_dependants": 8,
+        "layers_active": 5,
+        "layer_edges": 33,
+        "upward_violations": 0,
+        "traced_flows": 1,
+        "analysis_mean_ms": 10.232,
+        "analysis_std_ms": 1.663,
+        "deterministic": true,
+        "mean_blast_frac_k1": 0.0698,
+        "mean_blast_frac_k2": 0.1063,
+        "mean_blast_frac_k3": 0.1063,
+        "mean_blast_frac_k4": 0.1063
+      },
+      {
+        "repo": "picocli",
+        "language": "java",
+        "loc_code": 479622,
+        "non_test_files": 1000,
+        "high_risk_files": 36,
+        "med_risk_files": 12,
+        "low_risk_files": 952,
+        "high_risk_untested": 12,
+        "max_fragility": 572.0,
+        "max_trans_dependants": 212,
+        "layers_active": 5,
+        "layer_edges": 6341,
+        "upward_violations": 0,
+        "traced_flows": 5,
+        "analysis_mean_ms": 430.894,
+        "analysis_std_ms": 161.851,
+        "deterministic": true,
+        "mean_blast_frac_k1": 0.0052,
+        "mean_blast_frac_k2": 0.0164,
+        "mean_blast_frac_k3": 0.0394,
+        "mean_blast_frac_k4": 0.059
+      },
+      {
+        "repo": "pytest-dev",
+        "language": "python",
+        "loc_code": 7792,
+        "non_test_files": 76,
+        "high_risk_files": 15,
+        "med_risk_files": 0,
+        "low_risk_files": 61,
+        "high_risk_untested": 4,
+        "max_fragility": 85.25,
+        "max_trans_dependants": 24,
+        "layers_active": 4,
+        "layer_edges": 668,
+        "upward_violations": 0,
+        "traced_flows": 4,
+        "analysis_mean_ms": 23.34,
+        "analysis_std_ms": 1.33,
+        "deterministic": true,
+        "mean_blast_frac_k1": 0.0842,
+        "mean_blast_frac_k2": 0.2035,
+        "mean_blast_frac_k3": 0.2491,
+        "mean_blast_frac_k4": 0.2649
+      },
+      {
+        "repo": "retrofit",
+        "language": "java",
+        "loc_code": 139238,
+        "non_test_files": 965,
+        "high_risk_files": 62,
+        "med_risk_files": 21,
+        "low_risk_files": 882,
+        "high_risk_untested": 8,
+        "max_fragility": 736.0,
+        "max_trans_dependants": 235,
+        "layers_active": 7,
+        "layer_edges": 2883,
+        "upward_violations": 0,
+        "traced_flows": 5,
+        "analysis_mean_ms": 289.124,
+        "analysis_std_ms": 30.979,
+        "deterministic": true,
+        "mean_blast_frac_k1": 0.0099,
+        "mean_blast_frac_k2": 0.0396,
+        "mean_blast_frac_k3": 0.1031,
+        "mean_blast_frac_k4": 0.1276
+      },
+      {
+        "repo": "sinon",
+        "language": "javascript",
+        "loc_code": 38360,
+        "non_test_files": 346,
+        "high_risk_files": 38,
+        "med_risk_files": 4,
+        "low_risk_files": 304,
+        "high_risk_untested": 13,
+        "max_fragility": 506.25,
+        "max_trans_dependants": 218,
+        "layers_active": 6,
+        "layer_edges": 3395,
+        "upward_violations": 0,
+        "traced_flows": 0,
+        "analysis_mean_ms": 82.799,
+        "analysis_std_ms": 7.44,
+        "deterministic": true,
+        "mean_blast_frac_k1": 0.0341,
+        "mean_blast_frac_k2": 0.1856,
+        "mean_blast_frac_k3": 0.3168,
+        "mean_blast_frac_k4": 0.4032
+      },
+      {
+        "repo": "viper",
+        "language": "go",
+        "loc_code": 6603,
+        "non_test_files": 53,
+        "high_risk_files": 10,
+        "med_risk_files": 3,
+        "low_risk_files": 40,
+        "high_risk_untested": 2,
+        "max_fragility": 68.75,
+        "max_trans_dependants": 20,
+        "layers_active": 5,
+        "layer_edges": 233,
+        "upward_violations": 0,
+        "traced_flows": 0,
+        "analysis_mean_ms": 7.833,
+        "analysis_std_ms": 0.789,
+        "deterministic": true,
+        "mean_blast_frac_k1": 0.0479,
+        "mean_blast_frac_k2": 0.1655,
+        "mean_blast_frac_k3": 0.2554,
+        "mean_blast_frac_k4": 0.2729
+      },
+      {
+        "repo": "yaml-cpp",
+        "language": "cpp",
+        "loc_code": 104418,
+        "non_test_files": 132,
+        "high_risk_files": 50,
+        "med_risk_files": 24,
+        "low_risk_files": 58,
+        "high_risk_untested": 24,
+        "max_fragility": 282.5,
+        "max_trans_dependants": 178,
+        "layers_active": 6,
+        "layer_edges": 9633,
+        "upward_violations": 1,
+        "traced_flows": 5,
+        "analysis_mean_ms": 196.624,
+        "analysis_std_ms": 81.281,
+        "deterministic": true,
+        "mean_blast_frac_k1": 0.0444,
+        "mean_blast_frac_k2": 0.133,
+        "mean_blast_frac_k3": 0.2547,
+        "mean_blast_frac_k4": 0.3579
+      },
+      {
+        "repo": "yargs",
+        "language": "javascript",
+        "loc_code": 25808,
+        "non_test_files": 115,
+        "high_risk_files": 22,
+        "med_risk_files": 4,
+        "low_risk_files": 89,
+        "high_risk_untested": 15,
+        "max_fragility": 60.0,
+        "max_trans_dependants": 20,
+        "layers_active": 6,
+        "layer_edges": 947,
+        "upward_violations": 0,
+        "traced_flows": 0,
+        "analysis_mean_ms": 44.948,
+        "analysis_std_ms": 7.982,
+        "deterministic": true,
+        "mean_blast_frac_k1": 0.0301,
+        "mean_blast_frac_k2": 0.0642,
+        "mean_blast_frac_k3": 0.0696,
+        "mean_blast_frac_k4": 0.0696
+      },
+      {
+        "repo": "zustand",
+        "language": "typescript",
+        "loc_code": 11440,
+        "non_test_files": 85,
+        "high_risk_files": 3,
+        "med_risk_files": 21,
+        "low_risk_files": 61,
+        "high_risk_untested": 0,
+        "max_fragility": 102.75,
+        "max_trans_dependants": 25,
+        "layers_active": 6,
+        "layer_edges": 589,
+        "upward_violations": 0,
+        "traced_flows": 0,
+        "analysis_mean_ms": 19.292,
+        "analysis_std_ms": 3.005,
+        "deterministic": true,
+        "mean_blast_frac_k1": 0.0268,
+        "mean_blast_frac_k2": 0.0334,
+        "mean_blast_frac_k3": 0.0438,
+        "mean_blast_frac_k4": 0.0442
+      }
+    ],
+    "summary": {
+      "total_repos": 16,
+      "total_non_test_files": 4926,
+      "total_high_risk": 1196,
+      "total_high_risk_untested": 222,
+      "total_upward_violations": 56,
+      "total_traced_flows": 549,
+      "median_analysis_ms": 59.285,
+      "mean_blast_frac_by_hop": {
+        "1": 0.0489,
+        "2": 0.1387,
+        "3": 0.203,
+        "4": 0.235
+      },
+      "all_deterministic": true
+    }
+  },
+  "exp3_staleness": {
+    "mutations": [
+      {
+        "repo": "click",
+        "language": "python",
+        "total_wiki_pages": 23,
+        "gold_stale_pages": 17,
+        "pred_stale_pages": 17,
+        "tp": 17,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "added_probe_detected": true,
+        "diff_latency_ms": 102.67
+      },
+      {
+        "repo": "chi",
+        "language": "go",
+        "total_wiki_pages": 10,
+        "gold_stale_pages": 8,
+        "pred_stale_pages": 8,
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "added_probe_detected": true,
+        "diff_latency_ms": 80.825
+      },
+      {
+        "repo": "express",
+        "language": "javascript",
+        "total_wiki_pages": 26,
+        "gold_stale_pages": 20,
+        "pred_stale_pages": 20,
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "added_probe_detected": true,
+        "diff_latency_ms": 60.73
+      },
+      {
+        "repo": "hono",
+        "language": "typescript",
+        "total_wiki_pages": 97,
+        "gold_stale_pages": 89,
+        "pred_stale_pages": 90,
+        "tp": 89,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.9889,
+        "recall": 1.0,
+        "f1": 0.9944,
+        "added_probe_detected": true,
+        "diff_latency_ms": 305.651
+      },
+      {
+        "repo": "jansson",
+        "language": "c",
+        "total_wiki_pages": 19,
+        "gold_stale_pages": 6,
+        "pred_stale_pages": 6,
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "added_probe_detected": false,
+        "diff_latency_ms": 110.065
+      },
+      {
+        "repo": "doctest",
+        "language": "cpp",
+        "total_wiki_pages": 28,
+        "gold_stale_pages": 15,
+        "pred_stale_pages": 16,
+        "tp": 15,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.9375,
+        "recall": 1.0,
+        "f1": 0.9677,
+        "added_probe_detected": true,
+        "diff_latency_ms": 81.775
+      }
+    ],
+    "summary": {
+      "repos_tested": 6,
+      "mean_precision": 0.9877,
+      "mean_recall": 1.0,
+      "mean_f1": 0.9937,
+      "added_probes_detected": 5,
+      "median_diff_ms": 92.222
+    },
+    "repeatability_trials": [
+      {
+        "repo": "click",
+        "language": "python",
+        "trials": 5,
+        "unique_hashes": 1,
+        "mean_wall_ms": 9025.72,
+        "std_wall_ms": 2987.72,
+        "graph_hash": "e65ba9286e571aac"
+      },
+      {
+        "repo": "chi",
+        "language": "go",
+        "trials": 5,
+        "unique_hashes": 1,
+        "mean_wall_ms": 2869.66,
+        "std_wall_ms": 722.18,
+        "graph_hash": "4cae000e2d2aa89d"
+      },
+      {
+        "repo": "jansson",
+        "language": "c",
+        "trials": 5,
+        "unique_hashes": 1,
+        "mean_wall_ms": 4149.45,
+        "std_wall_ms": 1320.79,
+        "graph_hash": "89072e5117536e7d"
+      }
+    ]
+  }
+}

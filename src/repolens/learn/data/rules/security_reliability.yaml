@@ -1,0 +1,238 @@
+version: "1.0.0"
+status: draft-needs-review
+reviewed_by: []
+rules:
+  - id: SEC-001
+    title: "Hard-coded secret or credential indicator"
+    category: security
+    severity: critical
+    confidence: medium
+    redact_snippet: true
+    languages: [python, javascript, typescript, java, go, c, cpp]
+    detector: { kind: hardcoded_secret }
+    why_it_matters: "Hard-coded API keys, passwords, or private tokens in source risk exposure in git history (indicator to review)."
+    how_to_improve: "Load secrets from environment variables or a secret manager (`os.environ[...]`, `process.env`)."
+    interview_angle: "How should application secrets be injected and rotated across environments?"
+    false_positive_notes: "Test fixtures or example placeholder strings may resemble credentials."
+    concepts: [config-secrets, owasp-security]
+
+  - id: SEC-002
+    title: "SQL built via string formatting or concatenation"
+    category: security
+    severity: critical
+    confidence: medium
+    languages: [python, javascript, typescript, java, go]
+    detector: { kind: line_regex, pattern: "(?:execute|query|raw|prepareStatement)\\s*\\(\\s*(?:f[\"']|[\"'][^\"']*\\b(?:SELECT|INSERT|UPDATE|DELETE)\\b[^\"']*[\"']\\s*(?:\\+|%)|`[^`]*\\$\\{)" }
+    why_it_matters: "Interpolating variables directly into SQL strings can allow SQL injection (indicator to review)."
+    how_to_improve: "Use parameterized queries/placeholders (`cursor.execute('... WHERE id = ?', (uid,))`)."
+    interview_angle: "How do parameterized queries prevent SQL injection?"
+    false_positive_notes: "Static table-name constants concatenated cleanly may still match pattern."
+    concepts: [owasp-security, sql-basics]
+
+  - id: SEC-003
+    title: "Dynamic code execution or unsafe deserialization"
+    category: security
+    severity: critical
+    confidence: high
+    languages: [python, javascript, typescript, java]
+    detector: { kind: line_regex, pattern: "(?<![.\\w])(?:eval|exec)\\(|pickle\\.loads\\(|yaml\\.load\\(|new\\s+Function\\(|Runtime\\.getRuntime\\(\\)\\.exec\\(" }
+    why_it_matters: "Evaluating arbitrary strings or untrusted serialized payloads can execute attacker code (indicator to review)."
+    how_to_improve: "Use safe structured parsers (`json.loads`, `yaml.safe_load`, `JSON.parse`) or explicit dispatch tables."
+    interview_angle: "Why is `yaml.safe_load` or `json` preferred over `pickle.loads` for untrusted data?"
+    false_positive_notes: "`yaml.load(..., Loader=SafeLoader)` is safe if an explicit SafeLoader is passed."
+    concepts: [owasp-security]
+
+  - id: SEC-004
+    title: "Subprocess invocation with shell=True or os.system"
+    category: security
+    severity: major
+    confidence: high
+    languages: [python, javascript, typescript, c, cpp]
+    detector: { kind: line_regex, pattern: "(?:shell\\s*=\\s*True|\\bos\\.system\\(|\\bexecSync\\()" }
+    why_it_matters: "Invoking a shell with interpolated arguments enables command injection (indicator to review)."
+    how_to_improve: "Pass argument lists directly (`subprocess.run([...], shell=False)`)."
+    interview_angle: "Why is passing an argv list safer than `shell=True`?"
+    false_positive_notes: "Constant non-interpolated build commands carry lower risk."
+    concepts: [owasp-security]
+
+  - id: SEC-005
+    title: "Disabled TLS certificate verification"
+    category: security
+    severity: critical
+    confidence: high
+    languages: [python, javascript, typescript, go]
+    detector: { kind: line_regex, pattern: "(?:verify\\s*=\\s*False|rejectUnauthorized\\s*:\\s*false|InsecureSkipVerify\\s*:\\s*true)" }
+    why_it_matters: "Disabling TLS verification exposes HTTPS connections to man-in-the-middle attacks (indicator to review)."
+    how_to_improve: "Keep certificate verification enabled and configure a trusted CA bundle if needed."
+    interview_angle: "What does TLS certificate verification protect against?"
+    false_positive_notes: "Local self-signed dev test harnesses sometimes disable verification intentionally."
+    concepts: [owasp-security, http-rest]
+
+  - id: SEC-006
+    title: "Weak hash algorithm (MD5/SHA1) near auth/password"
+    category: security
+    severity: major
+    confidence: medium
+    languages: [python, javascript, typescript, java, go]
+    detector: { kind: line_regex, pattern: "(?i)(?:md5|sha1).*(?:pass|pwd|secret|token|auth)|(?:pass|pwd|secret|token|auth).*(?:md5|sha1)" }
+    why_it_matters: "Fast hashes like MD5/SHA-1 are vulnerable to brute-force/rainbow attacks for passwords (indicator to review)."
+    how_to_improve: "Use adaptive password hashing (`argon2`, `bcrypt`, `scrypt`)."
+    interview_angle: "Why are bcrypt/Argon2 preferred over SHA-256 or MD5 for passwords?"
+    false_positive_notes: "Non-security cache keys or checksums may match if named `token`."
+    concepts: [password-hashing, owasp-security]
+
+  - id: SEC-007
+    title: "Debug mode enabled in server runner"
+    category: security
+    severity: major
+    confidence: high
+    languages: [python, javascript, typescript]
+    detector: { kind: line_regex, pattern: "\\.run\\([^)]*\\bdebug\\s*=\\s*True" }
+    why_it_matters: "Running web frameworks with `debug=True` can expose interactive debuggers and stack traces (indicator to review)."
+    how_to_improve: "Read debug flag from environment config defaulting to `False`."
+    interview_angle: "Why must framework debug mode be disabled in production?"
+    false_positive_notes: "Local development-only `__main__` guards."
+    concepts: [config-secrets, owasp-security]
+
+  - id: SEC-008
+    title: "Wildcard CORS origin (`*`)"
+    category: security
+    severity: minor
+    confidence: medium
+    languages: [python, javascript, typescript, java, go]
+    detector: { kind: line_regex, pattern: "(?:Access-Control-Allow-Origin|allow_origins|allowedOrigins|origin)\\s*[:=]\\s*\\[?\\s*[\"']\\*[\"']" }
+    why_it_matters: "Wildcard CORS permits any origin to read responses unless credentials are strictly disabled (indicator to review)."
+    how_to_improve: "Restrict allowed origins to an explicit allowlist."
+    interview_angle: "How does CORS work and when is `*` unsafe?"
+    false_positive_notes: "Public unauthenticated read-only APIs intentionally allow `*`."
+    concepts: [owasp-security, http-rest]
+
+  - id: SEC-009
+    title: "Insecure non-cryptographic randomness for tokens"
+    category: security
+    severity: minor
+    confidence: medium
+    languages: [python, javascript, typescript, java, go]
+    detector: { kind: line_regex, pattern: "(?i)(?:token|secret|session|otp|nonce|key).*(?:random\\.random|random\\.randint|Math\\.random|new\\s+Random\\(|rand\\.Int)|(?:random\\.random|Math\\.random).*(?:token|secret|session)" }
+    why_it_matters: "PRNGs like `random.random` or `Math.random` are predictable for security tokens (indicator to review)."
+    how_to_improve: "Use CSPRNGs (`secrets.token_urlsafe`, `crypto.randomUUID`, `SecureRandom`)."
+    interview_angle: "What is the difference between a PRNG and a CSPRNG?"
+    false_positive_notes: "Variable names like `key` in non-security shuffling."
+    concepts: [owasp-security, auth-vs-authz]
+
+  - id: SEC-010
+    title: "Open redirect pattern"
+    category: security
+    severity: minor
+    confidence: low
+    languages: [python, javascript, typescript]
+    detector: { kind: line_regex, pattern: "\\b(?:redirect|res\\.redirect)\\(\\s*(?:request\\.(?:args|query|GET)|req\\.query)" }
+    why_it_matters: "Redirecting directly to user-supplied query URLs can enable phishing redirects (indicator to review)."
+    how_to_improve: "Validate redirect targets against relative paths or an allowlist of domains."
+    interview_angle: "How do you safely implement a `next=` post-login redirect?"
+    false_positive_notes: "Framework middleware may sanitize paths earlier."
+    concepts: [owasp-security]
+
+  - id: SEC-011
+    title: "Path join with request input near file access"
+    category: security
+    severity: major
+    confidence: low
+    languages: [python, javascript, typescript, go]
+    detector: { kind: line_regex, pattern: "(?:os\\.path\\.join|path\\.join|filepath\\.Join)\\([^)]*(?:request\\.|req\\.|filename|user_path)" }
+    why_it_matters: "Joining untrusted filenames without canonical containment checks risks `../` path traversal (indicator to review)."
+    how_to_improve: "Resolve canonical paths and assert containment inside the intended root directory."
+    interview_angle: "How do you prevent path traversal and symlink escapes when serving files?"
+    false_positive_notes: "Callers may validate `os.path.basename` or `relative_to` immediately after."
+    concepts: [owasp-security]
+
+  - id: REL-001
+    title: "Database or network call inside loop (N+1 candidate)"
+    category: reliability
+    severity: major
+    confidence: medium
+    languages: [python, javascript, typescript, java, go]
+    detector: { kind: call_in_loop, patterns: [".execute(", ".query(", "requests.", "fetch(", "axios.", "http.Get", ".findOne("] }
+    why_it_matters: "Issuing one DB/HTTP call per loop iteration degrades latency linearly with item count (N+1 pattern)."
+    how_to_improve: "Batch queries (`WHERE id IN (...)` / `JOIN`) or issue bounded concurrent requests."
+    interview_angle: "What is the N+1 query problem and how do you fix it?"
+    false_positive_notes: "Intentional pagination loops or retry loops are legitimate."
+    concepts: [n-plus-one, sql-basics, caching]
+
+  - id: REL-002
+    title: "Blocking I/O inside async function"
+    category: reliability
+    severity: major
+    confidence: medium
+    languages: [python, javascript, typescript]
+    detector: { kind: blocking_in_async }
+    why_it_matters: "Synchronous `time.sleep`, `requests.`, or `*Sync` calls inside `async` handlers block the event loop."
+    how_to_improve: "Use `await asyncio.sleep(...)`, `httpx.AsyncClient`, or async file/DB drivers."
+    interview_angle: "What happens when blocking I/O runs on a single-threaded async event loop?"
+    false_positive_notes: "Fast initialization inside startup hooks."
+    concepts: [concurrency-async]
+
+  - id: REL-003
+    title: "Missing timeout on HTTP client call"
+    category: reliability
+    severity: minor
+    confidence: medium
+    languages: [python, javascript, typescript, go]
+    detector: { kind: line_regex, pattern: "\\brequests\\.(?:get|post|put|delete)\\((?![^)]*timeout\\s*=)" }
+    why_it_matters: "HTTP calls without timeouts can hang worker threads indefinitely on slow upstream responses."
+    how_to_improve: "Always pass an explicit timeout (`requests.get(url, timeout=10)`)."
+    interview_angle: "Why are timeouts and retries critical in distributed service calls?"
+    false_positive_notes: "Wrapper sessions may inject default timeouts elsewhere."
+    concepts: [error-handling-retries, http-rest]
+
+  - id: REL-004
+    title: "Regex compiled repeatedly inside loop"
+    category: performance
+    severity: info
+    confidence: medium
+    languages: [python, javascript, typescript, go]
+    detector: { kind: call_in_loop, patterns: ["re.compile(", "re.match(", "re.search(", "regexp.Compile(", "new RegExp("] }
+    why_it_matters: "Compiling patterns per iteration adds CPU overhead in hot loops."
+    how_to_improve: "Pre-compile regular expressions once at module scope."
+    interview_angle: "When does pre-compiling regexes matter for throughput?"
+    false_positive_notes: "Python caches recent `re` patterns internally, though explicit compile is clearer."
+    concepts: [big-o-data-structures]
+
+  - id: REL-005
+    title: "In-process mutable dict/map cache or session store"
+    category: reliability
+    severity: minor
+    confidence: low
+    languages: [python, javascript, typescript, go]
+    detector: { kind: line_regex, pattern: "^[A-Za-z_][A-Za-z0-9_]*\\s*(?::[^=]+)?=\\s*(?:\\{\\}|new\\s+Map\\(|make\\(map)" }
+    why_it_matters: "Process-local global maps lose state on restart and are not shared across multiple workers/replicas."
+    how_to_improve: "Use external shared state (Redis/DB) if scaling horizontally across processes."
+    interview_angle: "What breaks when an app using in-memory sessions scales from 1 to 4 server instances?"
+    false_positive_notes: "Constant read-only lookup maps populated at startup."
+    concepts: [stateless-services, caching, horizontal-scaling]
+
+  - id: REL-006
+    title: "Missing pagination on collection query"
+    category: performance
+    severity: minor
+    confidence: low
+    languages: [python, javascript, typescript, java]
+    detector: { kind: line_regex, pattern: "(?:\\.fetchall\\(\\)|\\.find\\(\\{\\s*\\}\\)|SELECT\\s+\\*\\s+FROM\\s+\\w+\\s*(?:$|[\"';]))" }
+    why_it_matters: "Unbounded `fetchall()` or `SELECT *` without `LIMIT` can exhaust memory as tables grow."
+    how_to_improve: "Add `LIMIT`/`OFFSET` or keyset/cursor pagination."
+    interview_angle: "Compare offset pagination vs cursor pagination at large scale."
+    false_positive_notes: "Small lookup/config tables."
+    concepts: [pagination, sql-basics]
+
+  - id: REL-007
+    title: "Route handler uses request input without obvious validation helper"
+    category: security
+    severity: info
+    confidence: low
+    languages: [python, javascript, typescript]
+    detector: { kind: line_regex, pattern: "(?:request\\.json|req\\.body)\\[[\"'][^\"']+[\"']\\]" }
+    why_it_matters: "Direct indexing of unvalidated request payloads can raise KeyError/TypeError or bypass type constraints (indicator to review)."
+    how_to_improve: "Validate payloads via a schema library (Pydantic, Zod) or explicit field checks."
+    interview_angle: "Why validate external request payloads at the API boundary?"
+    false_positive_notes: "Middleware or schema decorators may validate upstream."
+    concepts: [owasp-security, http-rest]

@@ -1,0 +1,380 @@
+version: "1.0.0"
+status: draft-needs-review
+reviewed_by: []
+rules:
+  - id: MNT-001
+    title: "Missing docstring on public function"
+    category: maintainability
+    severity: info
+    confidence: high
+    languages: [python, javascript, typescript, java, go]
+    detector: { kind: missing_public_docstring }
+    why_it_matters: "Public functions without docstrings slow onboarding and hide contract expectations."
+    how_to_improve: "Add a concise 1-line summary docstring describing inputs, outputs, and edge cases."
+    interview_angle: "How do you decide which functions need docstrings vs self-documenting names?"
+    false_positive_notes: "Trivial one-line helpers or framework callbacks."
+    concepts: [solid-principles]
+
+  - id: MNT-002
+    title: "Mutable default argument in Python"
+    category: language_specific
+    severity: major
+    confidence: high
+    languages: [python]
+    detector: { kind: line_regex, pattern: "^\\s*(?:async\\s+)?def\\s+\\w+\\([^)]*=\\s*(?:\\[\\]|\\{\\}|set\\(\\))" }
+    why_it_matters: "Default `[]` or `{}` is shared across all calls to that function, causing subtle state leaks."
+    how_to_improve: "Use `None` as default and initialize inside the function (`if items is None: items = []`)."
+    interview_angle: "Why does `def f(x=[]):` mutate state across calls in Python?"
+    false_positive_notes: "None when matching empty list/dict/set default literals."
+    concepts: [solid-principles]
+
+  - id: MNT-003
+    title: "Equality comparison with None (`== None` / `!= None`)"
+    category: language_specific
+    severity: info
+    confidence: high
+    languages: [python]
+    detector: { kind: line_regex, pattern: "(?:==|!=)\\s*None\\b" }
+    why_it_matters: "PEP 8 recommends identity checks (`is None` / `is not None`) since `__eq__` can be overridden."
+    how_to_improve: "Replace `== None` with `is None` and `!= None` with `is not None`."
+    interview_angle: "Explain `==` vs `is` in Python."
+    false_positive_notes: "SQLAlchemy/pandas filter expressions intentionally overload `== None`."
+    concepts: [solid-principles]
+
+  - id: MNT-004
+    title: "TODO / FIXME comment left in code"
+    category: maintainability
+    severity: info
+    confidence: high
+    languages: [python, javascript, typescript, java, go, c, cpp]
+    detector: { kind: line_regex, pattern: "(?:#|//|/\\*)\\s*(?:TODO|FIXME|XXX|HACK)\\b" }
+    why_it_matters: "Unresolved TODO/FIXME markers indicate unfinished edge cases or deferred refactoring."
+    how_to_improve: "Resolve the note or link it to a tracked issue with clear context."
+    interview_angle: "How do you manage technical debt markers in a team repo?"
+    false_positive_notes: "Intentional future roadmap comments."
+    concepts: [git-workflows]
+
+  - id: MNT-005
+    title: "Print / console debugging left in non-CLI code"
+    category: maintainability
+    severity: info
+    confidence: medium
+    languages: [python, javascript, typescript, java]
+    detector: { kind: line_regex, pattern: "^\\s*(?:print\\(|console\\.log\\(|System\\.out\\.println\\()" }
+    why_it_matters: "Ad-hoc stdout prints lack log levels, timestamps, and structured filtering in services."
+    how_to_improve: "Use a structured logger (`logging`, `logger`, SLF4J) or remove debug prints."
+    interview_angle: "Why use structured logging instead of `print`/`console.log` in backend services?"
+    false_positive_notes: "CLI scripts legitimately print user output to stdout."
+    concepts: [observability]
+
+  - id: MNT-006
+    title: "Wildcard import (`import *`)"
+    category: maintainability
+    severity: minor
+    confidence: high
+    languages: [python, java]
+    detector: { kind: line_regex, pattern: "^\\s*(?:from\\s+\\S+\\s+import\\s+\\*|import\\s+[A-Za-z0-9_.]+\\.\\*;)" }
+    why_it_matters: "Wildcard imports pollute the namespace and obscure where symbols originate."
+    how_to_improve: "Import explicit symbol names."
+    interview_angle: "Why are wildcard imports discouraged in Python and Java?"
+    false_positive_notes: "Some DSLs or re-export shims use them intentionally."
+    concepts: [solid-principles]
+
+  - id: MNT-007
+    title: "Very long source line (> 120 chars)"
+    category: maintainability
+    severity: info
+    confidence: high
+    languages: [python, javascript, typescript, java, go, c, cpp]
+    detector: { kind: long_line, max_len: 120 }
+    why_it_matters: "Overlong lines hinder side-by-side diffs and code review."
+    how_to_improve: "Wrap expressions across lines or extract intermediate variables."
+    interview_angle: "How do formatters and line limits improve code review velocity?"
+    false_positive_notes: "Long URLs or SQL strings."
+    concepts: [git-workflows]
+
+  - id: MNT-008
+    title: "Global statement mutation"
+    category: maintainability
+    severity: minor
+    confidence: high
+    languages: [python]
+    detector: { kind: line_regex, pattern: "^\\s*global\\s+[A-Za-z_]" }
+    why_it_matters: "Mutating module globals inside functions creates hidden coupling and concurrency bugs."
+    how_to_improve: "Pass state explicitly or encapsulate it in a class/dependency."
+    interview_angle: "Why is mutable global state problematic for testing and concurrency?"
+    false_positive_notes: "Singleton module-level lazy caches guarded by locks."
+    concepts: [stateless-services, dependency-injection]
+
+  - id: MNT-009
+    title: "Boolean flag parameter"
+    category: maintainability
+    severity: info
+    confidence: medium
+    languages: [python, javascript, typescript, java, go, c, cpp]
+    detector: { kind: line_regex, pattern: "(?:def|function)\\s+\\w+\\([^)]*\\b(?:is_|should_|use_|enable_|allow_|force_)[a-z0-9_]*\\s*(?::\\s*bool)?\\s*=" }
+    why_it_matters: "Boolean flags often indicate a function is doing two distinct behaviours."
+    how_to_improve: "Split into two explicit functions or use an enum/strategy option."
+    interview_angle: "When is splitting a boolean-flag function better than keeping one?"
+    false_positive_notes: "CLI option flags cleanly map to booleans."
+    concepts: [design-patterns, solid-principles]
+
+  - id: MNT-010
+    title: "Deeply chained method calls (>= 4 calls)"
+    category: maintainability
+    severity: info
+    confidence: medium
+    languages: [python, javascript, typescript, java]
+    detector: { kind: line_regex, pattern: "\\.[A-Za-z_][A-Za-z0-9_]*\\([^)]*\\)\\.[A-Za-z_][A-Za-z0-9_]*\\([^)]*\\)\\.[A-Za-z_][A-Za-z0-9_]*\\([^)]*\\)\\." }
+    why_it_matters: "Long call chains can be hard to debug and violate the Law of Demeter."
+    how_to_improve: "Break long chains into named intermediate steps or builder helpers."
+    interview_angle: "When are fluent builder chains good vs violating Law of Demeter?"
+    false_positive_notes: "Fluent query builders (ORM/streams) are idiomatic."
+    concepts: [design-patterns]
+
+  - id: MNT-011
+    title: "Mixed snake_case and camelCase in same file"
+    category: maintainability
+    severity: info
+    confidence: low
+    languages: [python, javascript, typescript]
+    detector: { kind: mixed_naming_in_file }
+    why_it_matters: "Inconsistent naming conventions inside one file make APIs harder to predict."
+    how_to_improve: "Standardize on PEP 8 `snake_case` (Python) or `camelCase` (JS/TS)."
+    interview_angle: "Why do consistent naming conventions matter in team codebases?"
+    false_positive_notes: "External JSON wire keys or FFI bindings."
+    concepts: [git-workflows]
+
+  - id: MNT-012
+    title: "Shadowed Python builtin name"
+    category: language_specific
+    severity: minor
+    confidence: medium
+    languages: [python]
+    detector: { kind: line_regex, pattern: "^\\s*(?:def\\s+|)(?:list|dict|set|id|type|str|int|input|open|file|filter|map)\\s*(?:\\(|=)" }
+    why_it_matters: "Shadowing built-in names like `list`, `dict`, or `id` can cause confusing `TypeError`s later in the scope."
+    how_to_improve: "Rename the local variable (`item_id`, `rows_list`, `user_input`)."
+    interview_angle: "What happens if you assign `list = [1, 2]` and later call `list(...)`?"
+    false_positive_notes: "Method names on classes (`def open(self)`) are scoped to the class."
+    concepts: [solid-principles]
+
+  - id: MNT-013
+    title: "Commented-out code block"
+    category: maintainability
+    severity: info
+    confidence: low
+    languages: [python, javascript, typescript, java, go, c, cpp]
+    detector: { kind: commented_out_code, min_lines: 3 }
+    why_it_matters: "Commented-out code clutters reading; git history already preserves old implementations."
+    how_to_improve: "Delete dead commented code and rely on git history if ever needed."
+    interview_angle: "Why remove commented-out code before merging?"
+    false_positive_notes: "Docstring code examples."
+    concepts: [git-workflows]
+
+  - id: MNT-014
+    title: "Repeated magic number literal"
+    category: maintainability
+    severity: info
+    confidence: low
+    languages: [python, javascript, typescript, java, go, c, cpp]
+    detector: { kind: repeated_magic_number, min_count: 3 }
+    why_it_matters: "Repeating unexplained numeric literals (outside 0, 1, -1, 2) risks silent inconsistency if changed."
+    how_to_improve: "Promote repeated domain numbers to named constants."
+    interview_angle: "How do named constants improve maintainability?"
+    false_positive_notes: "HTTP status codes or array indices in tests."
+    concepts: [solid-principles]
+
+  - id: TST-001
+    title: "Test function with no assertion"
+    category: testing
+    severity: minor
+    confidence: medium
+    languages: [python, javascript, typescript, java, go]
+    detector: { kind: test_no_assertions }
+    why_it_matters: "A test without assertions only checks that code does not crash, missing output verification."
+    how_to_improve: "Add explicit `assert` / `expect` / `t.Fatal` checks on return values or side effects."
+    interview_angle: "What makes a unit test meaningful vs a smoke call?"
+    false_positive_notes: "Helper fixtures or tests verifying no exception is raised."
+    concepts: [testing-pyramid]
+
+  - id: TST-002
+    title: "Sleep inside test function"
+    category: testing
+    severity: info
+    confidence: high
+    languages: [python, javascript, typescript, java, go]
+    detector: { kind: line_regex, test_only: true, pattern: "(?:time\\.sleep|Thread\\.sleep|setTimeout\\(|time\\.Sleep)\\(" }
+    why_it_matters: "Fixed sleeps in tests slow CI and cause timing-dependent flakiness."
+    how_to_improve: "Use polling with short intervals, fake clocks, or event synchronization."
+    interview_angle: "How do you eliminate flaky `sleep()` calls in async/concurrent tests?"
+    false_positive_notes: "Timeout/TTL expiry unit tests with minimal delays."
+    concepts: [testing-pyramid, concurrency-async]
+
+  - id: TST-003
+    title: "Production module has no static test links"
+    category: testing
+    severity: info
+    confidence: medium
+    languages: [python, javascript, typescript, java, go, c, cpp]
+    detector: { kind: module_missing_tests }
+    why_it_matters: "This file has no static `TESTS` links; verify whether unit/integration tests cover it."
+    how_to_improve: "Add a dedicated test module exercising its public functions."
+    interview_angle: "How do you structure unit vs integration tests in the testing pyramid?"
+    false_positive_notes: "Static test links may miss CLI/E2E tests."
+    concepts: [testing-pyramid]
+
+  - id: JS-001
+    title: "Legacy `var` declaration in JavaScript/TypeScript"
+    category: language_specific
+    severity: info
+    confidence: high
+    languages: [javascript, typescript]
+    detector: { kind: line_regex, pattern: "^\\s*var\\s+[A-Za-z_$]" }
+    why_it_matters: "`var` is function-scoped and hoisted, often causing loop-closure bugs."
+    how_to_improve: "Use `const` by default or block-scoped `let` when reassigned."
+    interview_angle: "Explain `var` vs `let` vs `const` scoping in JavaScript."
+    false_positive_notes: "Legacy ES5 scripts."
+    concepts: [solid-principles]
+
+  - id: JS-002
+    title: "Loose equality (`==` / `!=`) in JS/TS"
+    category: language_specific
+    severity: minor
+    confidence: high
+    languages: [javascript, typescript]
+    detector: { kind: line_regex, pattern: "(?<![=!<>])(?:==|!=)(?!=)" }
+    why_it_matters: "`==` performs implicit type coercion (`'0' == 0`, `'' == false`) leading to subtle bugs."
+    how_to_improve: "Use strict equality `===` / `!==`."
+    interview_angle: "What is the difference between `==` and `===` in JavaScript?"
+    false_positive_notes: "Checking `x == null` intentionally matches both `null` and `undefined`."
+    concepts: [solid-principles]
+
+  - id: TS-001
+    title: "Explicit `any` type annotation overuse"
+    category: language_specific
+    severity: info
+    confidence: high
+    languages: [typescript]
+    detector: { kind: line_regex, pattern: ":\\s*any\\b|\\bas\\s+any\\b" }
+    why_it_matters: "`any` disables TypeScript type checking along its flow."
+    how_to_improve: "Use `unknown` with type narrowing or concrete interfaces."
+    interview_angle: "Compare `any` vs `unknown` in TypeScript."
+    false_positive_notes: "Interop shims with untyped JS libraries."
+    concepts: [solid-principles]
+
+  - id: JS-003
+    title: "Deep callback nesting (callback hell)"
+    category: language_specific
+    severity: minor
+    confidence: medium
+    languages: [javascript, typescript]
+    detector: { kind: line_regex, pattern: "\\)\\s*=>\\s*\\{[^\\n]*$" }
+    why_it_matters: "Deeply nested inline callbacks hurt readability and complicate error handling."
+    how_to_improve: "Refactor nested callbacks into `async`/`await` with `try`/`catch`."
+    interview_angle: "How do Promises and `async`/`await` improve callback-based code?"
+    false_positive_notes: "Single-level array `.map`/`.filter` callbacks."
+    concepts: [concurrency-async]
+
+  - id: JS-004
+    title: "Unhandled Promise `.then(...)` without `.catch`"
+    category: language_specific
+    severity: minor
+    confidence: low
+    languages: [javascript, typescript]
+    detector: { kind: line_regex, pattern: "\\.then\\([^;]+;\\s*$" }
+    why_it_matters: "A `.then()` chain lacking `.catch()` can trigger unhandled promise rejections."
+    how_to_improve: "Attach `.catch(...)` or use `await` inside `try`/`catch`."
+    interview_angle: "How do unhandled promise rejections behave in Node.js vs browsers?"
+    false_positive_notes: "Multi-line `.catch()` on a subsequent line."
+    concepts: [error-handling-retries, concurrency-async]
+
+  - id: JV-001
+    title: "Java string comparison with `==`"
+    category: language_specific
+    severity: major
+    confidence: medium
+    languages: [java]
+    detector: { kind: line_regex, pattern: "(?:==|!=)\\s*\"[^\"]*\"" }
+    why_it_matters: "Comparing Java `String` references with `==` checks identity instead of value equality."
+    how_to_improve: "Use `Objects.equals(a, b)` or `\"literal\".equals(val)`."
+    interview_angle: "Why does `==` behave differently from `.equals()` on Java Strings?"
+    false_positive_notes: "Enum comparisons do not match quoted string literals."
+    concepts: [solid-principles]
+
+  - id: JV-002
+    title: "Java public mutable field"
+    category: language_specific
+    severity: minor
+    confidence: high
+    languages: [java]
+    detector: { kind: line_regex, pattern: "^\\s*public\\s+(?!static\\s+final\\b|class\\b|interface\\b|enum\\b|record\\b|abstract\\b)[A-Za-z_<>\\[\\]]+\\s+[a-z][A-Za-z0-9_]*\\s*(?:=|;)" }
+    why_it_matters: "Public non-final fields break encapsulation and allow uncontrolled mutation."
+    how_to_improve: "Make fields `private` (or `final`) and expose controlled accessors."
+    interview_angle: "Why does encapsulation prefer private fields over public mutable ones?"
+    false_positive_notes: "Simple DTOs or C-style struct-like data classes."
+    concepts: [solid-principles]
+
+  - id: GO-001
+    title: "Explicitly ignored Go error (`_ = ...`)"
+    category: language_specific
+    severity: minor
+    confidence: medium
+    languages: [go]
+    detector: { kind: line_regex, pattern: "^\\s*(?:[A-Za-z_][A-Za-z0-9_]*\\s*,\\s*)?_\\s*[:=].*\\(" }
+    why_it_matters: "Discarding Go return values with `_` silently drops errors."
+    how_to_improve: "Check `if err != nil` and return or log with context."
+    interview_angle: "How does Go's explicit error return model differ from exceptions?"
+    false_positive_notes: "Best-effort `defer _ = f.Close()` or `fmt.Fprintf`."
+    concepts: [error-handling-retries]
+
+  - id: GO-002
+    title: "`defer` inside loop in Go"
+    category: language_specific
+    severity: major
+    confidence: medium
+    languages: [go]
+    detector: { kind: call_in_loop, patterns: ["defer "] }
+    why_it_matters: "`defer` executes when the enclosing function returns, not at loop-iteration end, leaking resources across iterations."
+    how_to_improve: "Extract the loop body into a helper function so `defer` runs per iteration."
+    interview_angle: "Why can `defer` inside a Go `for` loop exhaust file descriptors?"
+    false_positive_notes: "Single-iteration break loops."
+    concepts: [error-handling-retries]
+
+  - id: C-001
+    title: "Unsafe bounded-less C string function (`strcpy`/`gets`/`sprintf`)"
+    category: language_specific
+    severity: critical
+    confidence: high
+    languages: [c, cpp]
+    detector: { kind: line_regex, pattern: "\\b(?:gets|strcpy|strcat|sprintf|vsprintf)\\s*\\(" }
+    why_it_matters: "Unbounded buffer writes in `strcpy`/`gets`/`sprintf` risk buffer overflows."
+    how_to_improve: "Use bounded alternatives (`snprintf`, `strncpy`, `strlcpy`, or `std::string`)."
+    interview_angle: "Why are `gets`/`strcpy`/`sprintf` unsafe in C?"
+    false_positive_notes: "Compile-time constant short literals with guaranteed buffer sizes."
+    concepts: [owasp-security]
+
+  - id: C-002
+    title: "Raw `malloc`/`calloc` without immediate NULL check"
+    category: language_specific
+    severity: minor
+    confidence: low
+    languages: [c]
+    detector: { kind: line_regex, pattern: "=\\s*(?:malloc|calloc|realloc)\\s*\\(" }
+    why_it_matters: "Allocation can return `NULL` under memory pressure; dereferencing un-checked pointers crashes."
+    how_to_improve: "Check `if (ptr == NULL)` and clean up before returning an error."
+    interview_angle: "How do you handle allocation failure cleanly in C?"
+    false_positive_notes: "Caller may check `NULL` on the very next statement."
+    concepts: [error-handling-retries]
+
+  - id: CPP-001
+    title: "Raw owning `new` / `delete` in C++"
+    category: language_specific
+    severity: info
+    confidence: medium
+    languages: [cpp]
+    detector: { kind: line_regex, pattern: "\\b(?:new\\s+[A-Za-z_]|delete\\s*(?:\\[\\])?\\s+[A-Za-z_])" }
+    why_it_matters: "Manual `new`/`delete` risks memory leaks on early returns or thrown exceptions."
+    how_to_improve: "Prefer RAII smart pointers (`std::make_unique`, `std::make_shared`) or value semantics."
+    interview_angle: "Explain RAII and `std::unique_ptr` vs raw `new`/`delete`."
+    false_positive_notes: "Custom arena allocators or placement new."
+    concepts: [solid-principles]

@@ -1,0 +1,536 @@
+{
+  "method": "Development evidence proxies; semantic review required. ASGI uses TestClient, not browser.",
+  "rubric_version": 2,
+  "index_info": {
+    "demo_repo": {
+      "files": 5,
+      "nodes": 26,
+      "edges": 41,
+      "index_ms": 439.25
+    },
+    "repolens": {
+      "files": 434,
+      "nodes": 2804,
+      "edges": 33203,
+      "index_ms": 30335.94
+    }
+  },
+  "aggregate": {
+    "original_direct": {
+      "count": 4,
+      "proxy_pass": 1,
+      "errors": 0,
+      "checks": {
+        "citation_lines_open": {
+          "pass": 4,
+          "total": 4
+        },
+        "evidence_term": {
+          "pass": 1,
+          "total": 1
+        },
+        "intent": {
+          "pass": 2,
+          "total": 2
+        },
+        "source_anchor_exists": {
+          "pass": 4,
+          "total": 4
+        },
+        "summary_facts": {
+          "pass": 1,
+          "total": 4
+        }
+      },
+      "latency_ms": {
+        "median": 209.17,
+        "p95": 929.13
+      },
+      "failed_ids": [
+        "Q44",
+        "Q45",
+        "Q46"
+      ]
+    },
+    "original_asgi": {
+      "count": 4,
+      "proxy_pass": 1,
+      "errors": 0,
+      "checks": {
+        "citation_lines_open": {
+          "pass": 4,
+          "total": 4
+        },
+        "evidence_term": {
+          "pass": 1,
+          "total": 1
+        },
+        "intent": {
+          "pass": 2,
+          "total": 2
+        },
+        "source_anchor_exists": {
+          "pass": 4,
+          "total": 4
+        },
+        "summary_facts": {
+          "pass": 1,
+          "total": 4
+        }
+      },
+      "latency_ms": {
+        "median": 627.62,
+        "p95": 12357.99
+      },
+      "failed_ids": [
+        "Q44",
+        "Q45",
+        "Q46"
+      ]
+    },
+    "additional_direct": {
+      "count": 0,
+      "proxy_pass": 0,
+      "errors": 0,
+      "checks": {},
+      "latency_ms": {
+        "median": 0,
+        "p95": 0.0
+      },
+      "failed_ids": []
+    },
+    "additional_asgi": {
+      "count": 0,
+      "proxy_pass": 0,
+      "errors": 0,
+      "checks": {},
+      "latency_ms": {
+        "median": 0,
+        "p95": 0.0
+      },
+      "failed_ids": []
+    }
+  },
+  "records": [
+    {
+      "id": "Q06",
+      "set": "original",
+      "repo": "demo_repo",
+      "question": "What tests cover authorize_request?",
+      "original_ground_truth": "python.service.test_authorize_request_demo via handle_api_call (or indirect)",
+      "source": "python/service.py",
+      "fragment": "test_authorize_request_demo",
+      "intent": "TESTS",
+      "term": "test_authorize_request_demo",
+      "direct": {
+        "checks": {
+          "source_anchor_exists": true,
+          "intent": true,
+          "evidence_term": true,
+          "citation_lines_open": true,
+          "summary_facts": true
+        },
+        "proxy_pass": true,
+        "citations": [
+          {
+            "file": "python/auth.py",
+            "line": 28,
+            "opens": true
+          }
+        ],
+        "intent": "TESTS",
+        "selected_symbol": "python.auth.authorize_request",
+        "disambiguation": false,
+        "summary": "1 static test link(s) reference `python.auth.authorize_request` (static links only, not runtime coverage). `test_authorize_request_demo` (python/service.py:19) — Verify valid and invalid demo tokens cleanly. Verifies `assert handle_api_call('rl:1234', 'health') != 'deny'`, `assert handle_api_call('bad', 'health') == 'deny'`. Indirect call paths include python.service.test_authorize_request_demo → python.service.handle_api_call → python.auth.authorize_request.",
+        "latency_ms": 102.85
+      },
+      "asgi": {
+        "checks": {
+          "source_anchor_exists": true,
+          "intent": true,
+          "evidence_term": true,
+          "citation_lines_open": true,
+          "summary_facts": true
+        },
+        "proxy_pass": true,
+        "citations": [
+          {
+            "file": "python/auth.py",
+            "line": 28,
+            "opens": true
+          }
+        ],
+        "intent": "TESTS",
+        "selected_symbol": "python.auth.authorize_request",
+        "disambiguation": false,
+        "summary": "1 static test link(s) reference `python.auth.authorize_request` (static links only, not runtime coverage). `test_authorize_request_demo` (python/service.py:19) — Verify valid and invalid demo tokens cleanly. Verifies `assert handle_api_call('rl:1234', 'health') != 'deny'`, `assert handle_api_call('bad', 'health') == 'deny'`. Indirect call paths include python.service.test_authorize_request_demo → python.service.handle_api_call → python.auth.authorize_request.",
+        "latency_ms": 116.53
+      }
+    },
+    {
+      "id": "Q44",
+      "set": "original",
+      "repo": "repolens",
+      "question": "What breaks if I modify src/repolens/graph/ir.py?",
+      "original_ground_truth": "High impact across adapters, resolvers, store, ask, comprehend, learn",
+      "source": "src/repolens/graph/ir.py",
+      "fragment": "",
+      "intent": "",
+      "term": "",
+      "direct": {
+        "checks": {
+          "source_anchor_exists": true,
+          "citation_lines_open": true,
+          "summary_facts": false
+        },
+        "proxy_pass": false,
+        "citations": [
+          {
+            "file": "src/repolens/graph/ir.py",
+            "line": 1,
+            "opens": true
+          }
+        ],
+        "intent": "IMPACT",
+        "selected_symbol": null,
+        "disambiguation": false,
+        "summary": "Static impact for `src/repolens/graph/ir.py` within 3 dependency hops. Direct dependants: `src/repolens/adapters/base.py`, `src/repolens/adapters/c_cpp_adapter.py`, `src/repolens/adapters/go_adapter.py`, `src/repolens/adapters/java_adapter.py`, `src/repolens/adapters/js_ts_adapter.py`, `src/repolens/adapters/python_adapter.py`. 190 other file(s) are reachable through reverse dependencies. Changes may affect these dependants; runtime effects require verification.",
+        "latency_ms": 64.98
+      },
+      "asgi": {
+        "checks": {
+          "source_anchor_exists": true,
+          "citation_lines_open": true,
+          "summary_facts": false
+        },
+        "proxy_pass": false,
+        "citations": [
+          {
+            "file": "src/repolens/graph/ir.py",
+            "line": 1,
+            "opens": true
+          }
+        ],
+        "intent": "IMPACT",
+        "selected_symbol": null,
+        "disambiguation": false,
+        "summary": "Static impact for `src/repolens/graph/ir.py` within 3 dependency hops. Direct dependants: `src/repolens/adapters/base.py`, `src/repolens/adapters/c_cpp_adapter.py`, `src/repolens/adapters/go_adapter.py`, `src/repolens/adapters/java_adapter.py`, `src/repolens/adapters/js_ts_adapter.py`, `src/repolens/adapters/python_adapter.py`. 190 other file(s) are reachable through reverse dependencies. Changes may affect these dependants; runtime effects require verification.",
+        "latency_ms": 12357.99
+      }
+    },
+    {
+      "id": "Q45",
+      "set": "original",
+      "repo": "repolens",
+      "question": "How does hybrid search rank results?",
+      "original_ground_truth": "Retrieval systems B0/B2/B3/B4/B7 BM25 + graph + RRF / ranker",
+      "source": "src/repolens/retrieve/bm25.py",
+      "fragment": "class RetrievalIndex",
+      "intent": "",
+      "term": "",
+      "direct": {
+        "checks": {
+          "source_anchor_exists": true,
+          "citation_lines_open": true,
+          "summary_facts": false
+        },
+        "proxy_pass": false,
+        "citations": [
+          {
+            "file": "src/repolens/ask/hybrid_rag.py",
+            "line": 110,
+            "opens": true
+          },
+          {
+            "file": "src/repolens/ask/hybrid_rag.py",
+            "line": 139,
+            "opens": true
+          },
+          {
+            "file": "src/repolens/ask/hybrid_rag.py",
+            "line": 140,
+            "opens": true
+          },
+          {
+            "file": "src/repolens/ask/hybrid_rag.py",
+            "line": 141,
+            "opens": true
+          },
+          {
+            "file": "src/repolens/ask/hybrid_rag.py",
+            "line": 142,
+            "opens": true
+          },
+          {
+            "file": "src/repolens/ask/hybrid_rag.py",
+            "line": 147,
+            "opens": true
+          },
+          {
+            "file": "src/repolens/ask/hybrid_rag.py",
+            "line": 154,
+            "opens": true
+          },
+          {
+            "file": "src/repolens/ask/hybrid_rag.py",
+            "line": 155,
+            "opens": true
+          },
+          {
+            "file": "src/repolens/ask/hybrid_rag.py",
+            "line": 157,
+            "opens": true
+          },
+          {
+            "file": "src/repolens/ask/hybrid_rag.py",
+            "line": 158,
+            "opens": true
+          },
+          {
+            "file": "src/repolens/ask/hybrid_rag.py",
+            "line": 160,
+            "opens": true
+          },
+          {
+            "file": "src/repolens/ask/hybrid_rag.py",
+            "line": 162,
+            "opens": true
+          },
+          {
+            "file": "src/repolens/ask/hybrid_rag.py",
+            "line": 164,
+            "opens": true
+          }
+        ],
+        "intent": "EXPLAIN",
+        "selected_symbol": "repolens.ask.hybrid_rag.hybrid_search",
+        "disambiguation": false,
+        "summary": "Ranking operations in `repolens.ask.hybrid_rag.hybrid_search` are visible in these source lines. `src/repolens/ask/hybrid_rag.py:139`: `b0_map = {h.doc_id: (h.rank, h.score) for h in b0_hits}`. `src/repolens/ask/hybrid_rag.py:140`: `b2_map = {h.doc_id: (h.rank, h.score) for h in b2_hits}`. `src/repolens/ask/hybrid_rag.py:141`: `b3_map = {h.doc_id: (h.rank, h.score) for h in b3_hits}`. `src/repolens/ask/hybrid_rag.py:142`: `b4_map = {h.doc_id: (h.rank, h.score) for h in b4_hits}`. `src/repolens/ask/hybrid_rag.py:147`: `b5_map = {h.doc_id: (h.rank, h.score) for h in b5_hits}`. `src/repolens/ask/hybrid_rag.py:154`: `ranked_candidates: list[tuple[str, float]] = []`. `src/repolens/ask/hybrid_rag.py:155`: `if sys_req in (\"hybrid\", \"rrf\", \"auto\"):`. `src/repolens/ask/hybrid_rag.py:157`: `rrf_scores: dict[str, float] = defaultdict(float)`.",
+        "latency_ms": 315.48
+      },
+      "asgi": {
+        "checks": {
+          "source_anchor_exists": true,
+          "citation_lines_open": true,
+          "summary_facts": false
+        },
+        "proxy_pass": false,
+        "citations": [
+          {
+            "file": "src/repolens/ask/hybrid_rag.py",
+            "line": 110,
+            "opens": true
+          },
+          {
+            "file": "src/repolens/ask/hybrid_rag.py",
+            "line": 139,
+            "opens": true
+          },
+          {
+            "file": "src/repolens/ask/hybrid_rag.py",
+            "line": 140,
+            "opens": true
+          },
+          {
+            "file": "src/repolens/ask/hybrid_rag.py",
+            "line": 141,
+            "opens": true
+          },
+          {
+            "file": "src/repolens/ask/hybrid_rag.py",
+            "line": 142,
+            "opens": true
+          },
+          {
+            "file": "src/repolens/ask/hybrid_rag.py",
+            "line": 147,
+            "opens": true
+          },
+          {
+            "file": "src/repolens/ask/hybrid_rag.py",
+            "line": 154,
+            "opens": true
+          },
+          {
+            "file": "src/repolens/ask/hybrid_rag.py",
+            "line": 155,
+            "opens": true
+          },
+          {
+            "file": "src/repolens/ask/hybrid_rag.py",
+            "line": 157,
+            "opens": true
+          },
+          {
+            "file": "src/repolens/ask/hybrid_rag.py",
+            "line": 158,
+            "opens": true
+          },
+          {
+            "file": "src/repolens/ask/hybrid_rag.py",
+            "line": 160,
+            "opens": true
+          },
+          {
+            "file": "src/repolens/ask/hybrid_rag.py",
+            "line": 162,
+            "opens": true
+          },
+          {
+            "file": "src/repolens/ask/hybrid_rag.py",
+            "line": 164,
+            "opens": true
+          }
+        ],
+        "intent": "EXPLAIN",
+        "selected_symbol": "repolens.ask.hybrid_rag.hybrid_search",
+        "disambiguation": false,
+        "summary": "Ranking operations in `repolens.ask.hybrid_rag.hybrid_search` are visible in these source lines. `src/repolens/ask/hybrid_rag.py:139`: `b0_map = {h.doc_id: (h.rank, h.score) for h in b0_hits}`. `src/repolens/ask/hybrid_rag.py:140`: `b2_map = {h.doc_id: (h.rank, h.score) for h in b2_hits}`. `src/repolens/ask/hybrid_rag.py:141`: `b3_map = {h.doc_id: (h.rank, h.score) for h in b3_hits}`. `src/repolens/ask/hybrid_rag.py:142`: `b4_map = {h.doc_id: (h.rank, h.score) for h in b4_hits}`. `src/repolens/ask/hybrid_rag.py:147`: `b5_map = {h.doc_id: (h.rank, h.score) for h in b5_hits}`. `src/repolens/ask/hybrid_rag.py:154`: `ranked_candidates: list[tuple[str, float]] = []`. `src/repolens/ask/hybrid_rag.py:155`: `if sys_req in (\"hybrid\", \"rrf\", \"auto\"):`. `src/repolens/ask/hybrid_rag.py:157`: `rrf_scores: dict[str, float] = defaultdict(float)`.",
+        "latency_ms": 371.69
+      }
+    },
+    {
+      "id": "Q46",
+      "set": "original",
+      "repo": "repolens",
+      "question": "Explain the architecture of RepoLens",
+      "original_ground_truth": "ingest -> adapters -> graph -> resolve -> retrieve -> ask/comprehend/learn -> ui/cli",
+      "source": "src/repolens/pipeline.py",
+      "fragment": "def index_codebase",
+      "intent": "OVERVIEW",
+      "term": "",
+      "direct": {
+        "checks": {
+          "source_anchor_exists": true,
+          "intent": true,
+          "citation_lines_open": true,
+          "summary_facts": false
+        },
+        "proxy_pass": false,
+        "citations": [
+          {
+            "file": ".gitignore",
+            "line": 1,
+            "opens": true
+          },
+          {
+            "file": "README.md",
+            "line": 1,
+            "opens": true
+          },
+          {
+            "file": "src/repolens/adapters/base.py",
+            "line": 10,
+            "opens": true
+          },
+          {
+            "file": "src/repolens/adapters/c_cpp_adapter.py",
+            "line": 10,
+            "opens": true
+          },
+          {
+            "file": "src/repolens/comprehend/cli.py",
+            "line": 95,
+            "opens": true
+          },
+          {
+            "file": "src/repolens/eval/cli.py",
+            "line": 13,
+            "opens": true
+          },
+          {
+            "file": "src/repolens/exp/cli.py",
+            "line": 103,
+            "opens": true
+          },
+          {
+            "file": "src/repolens/features/cli.py",
+            "line": 17,
+            "opens": true
+          },
+          {
+            "file": "src/repolens/learn/architecture.py",
+            "line": 12,
+            "opens": true
+          },
+          {
+            "file": "src/repolens/resolve/base.py",
+            "line": 9,
+            "opens": true
+          }
+        ],
+        "intent": "OVERVIEW",
+        "selected_symbol": null,
+        "disambiguation": false,
+        "summary": "`Repolens` has these core source areas: `src/repolens/ui` (13 files, 391 functions); `src/repolens/learn` (22 files, 165 functions); `src/repolens/eval` (24 files, 108 functions); `src/repolens/resolve` (9 files, 79 functions); `src/repolens/adapters` (9 files, 67 functions). Resolved cross-directory dependencies include `src/repolens/adapters` → `src/repolens/graph` (`src/repolens/adapters/base.py:10` → `src/repolens/graph/enums.py`); `src/repolens/learn` → `src/repolens/graph` (`src/repolens/learn/architecture.py:12` → `src/repolens/graph/enums.py`); `src/repolens/exp` → `src/repolens/rank` (`src/repolens/exp/cli.py:103` → `src/repolens/rank/cv.py`); `src/repolens/resolve` → `src/repolens/graph` (`src/repolens/resolve/base.py:9` → `src/repolens/graph/ir.py`); `src/repolens/comprehend` → `src/repolens/learn` (`src/repolens/comprehend/cli.py:95` → `src/repolens/learn/explain_file.py`); `src/repolens/eval` → `src/repolens` (`src/repolens/eval/cli.py:13` → `src/repolens/config.py`). ",
+        "latency_ms": 929.13
+      },
+      "asgi": {
+        "checks": {
+          "source_anchor_exists": true,
+          "intent": true,
+          "citation_lines_open": true,
+          "summary_facts": false
+        },
+        "proxy_pass": false,
+        "citations": [
+          {
+            "file": ".gitignore",
+            "line": 1,
+            "opens": true
+          },
+          {
+            "file": "README.md",
+            "line": 1,
+            "opens": true
+          },
+          {
+            "file": "src/repolens/adapters/base.py",
+            "line": 10,
+            "opens": true
+          },
+          {
+            "file": "src/repolens/adapters/c_cpp_adapter.py",
+            "line": 10,
+            "opens": true
+          },
+          {
+            "file": "src/repolens/comprehend/cli.py",
+            "line": 95,
+            "opens": true
+          },
+          {
+            "file": "src/repolens/eval/cli.py",
+            "line": 13,
+            "opens": true
+          },
+          {
+            "file": "src/repolens/exp/cli.py",
+            "line": 103,
+            "opens": true
+          },
+          {
+            "file": "src/repolens/features/cli.py",
+            "line": 17,
+            "opens": true
+          },
+          {
+            "file": "src/repolens/learn/architecture.py",
+            "line": 12,
+            "opens": true
+          },
+          {
+            "file": "src/repolens/resolve/base.py",
+            "line": 9,
+            "opens": true
+          }
+        ],
+        "intent": "OVERVIEW",
+        "selected_symbol": null,
+        "disambiguation": false,
+        "summary": "`Repolens` has these core source areas: `src/repolens/ui` (13 files, 391 functions); `src/repolens/learn` (22 files, 165 functions); `src/repolens/eval` (24 files, 108 functions); `src/repolens/resolve` (9 files, 79 functions); `src/repolens/adapters` (9 files, 67 functions). Resolved cross-directory dependencies include `src/repolens/adapters` → `src/repolens/graph` (`src/repolens/adapters/base.py:10` → `src/repolens/graph/enums.py`); `src/repolens/learn` → `src/repolens/graph` (`src/repolens/learn/architecture.py:12` → `src/repolens/graph/enums.py`); `src/repolens/exp` → `src/repolens/rank` (`src/repolens/exp/cli.py:103` → `src/repolens/rank/cv.py`); `src/repolens/resolve` → `src/repolens/graph` (`src/repolens/resolve/base.py:9` → `src/repolens/graph/ir.py`); `src/repolens/comprehend` → `src/repolens/learn` (`src/repolens/comprehend/cli.py:95` → `src/repolens/learn/explain_file.py`); `src/repolens/eval` → `src/repolens` (`src/repolens/eval/cli.py:13` → `src/repolens/config.py`). ",
+        "latency_ms": 883.56
+      }
+    }
+  ]
+}

@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RepoLens — Concept B (Recommended): Task-Adaptive Repository Intelligence</title>
+<style>
+:root {
+  --bg: #080c16;
+  --bg-subtle: #0c1220;
+  --surface: #0f172a;
+  --surface-2: #152038;
+  --surface-hover: #1b2946;
+  --border: rgba(148, 163, 184, 0.14);
+  --border-hi: rgba(148, 163, 184, 0.28);
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --text-dim: #798aa3;
+  --accent: #4f46e5;
+  --accent-hover: #6366f1;
+  --accent-ink: #a5b4fc;
+  --accent-soft: rgba(99, 102, 241, 0.14);
+  --teal: #2dd4bf;
+  --ok: #34d399;
+  --warn: #fbbf24;
+  --danger: #f87171;
+  --code-bg: #090e1a;
+  --shadow-lg: 0 22px 54px rgba(2, 6, 23, 0.55);
+  --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+html[data-theme="light"] {
+  --bg: #f8fafc;
+  --bg-subtle: #f1f5f9;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --surface-hover: #e2e8f0;
+  --border: rgba(15, 23, 42, 0.1);
+  --border-hi: rgba(15, 23, 42, 0.22);
+  --text: #0f172a;
+  --text-muted: #475569;
+  --text-dim: #64748b;
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-ink: #4338ca;
+  --accent-soft: rgba(79, 70, 229, 0.1);
+  --teal: #0d9488;
+  --ok: #059669;
+  --warn: #d97706;
+  --danger: #dc2626;
+  --code-bg: #f1f5f9;
+  --shadow-lg: 0 22px 48px rgba(15, 23, 42, 0.14);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: 14px; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent-hover); outline-offset: 2px; }
+
+.proto-ribbon {
+  background: var(--surface-2); border-bottom: 1px solid var(--border); padding: 6px 16px;
+  display: flex; align-items: center; justify-content: space-between; font-size: 12px; gap: 10px; flex-wrap: wrap;
+}
+.proto-badge { background: var(--accent-soft); color: var(--accent-ink); padding: 2px 9px; border-radius: 999px; font-weight: 700; font-size: 11px; }
+
+/* Minimal Focused Topbar (height 52px) */
+.topbar {
+  height: 52px; background: var(--surface); border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; padding: 0 16px; gap: 12px;
+}
+.top-l { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; letter-spacing: -0.015em; white-space: nowrap; }
+.repo-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 8px;
+  border: 1px solid var(--border-hi); background: var(--surface-2); font-size: 13px; max-width: 240px; cursor: pointer;
+}
+.nav-pills { display: flex; align-items: center; gap: 2px; margin-left: 8px; }
+.nav-pill {
+  border: none; background: transparent; padding: 6px 11px; border-radius: 7px; font-size: 13px; font-weight: 500;
+  color: var(--text-muted); cursor: pointer; transition: background 0.12s;
+}
+.nav-pill:hover { background: var(--surface-hover); color: var(--text); }
+.nav-pill.active { background: var(--accent-soft); color: var(--accent-ink); font-weight: 600; }
+.nav-divider { width: 1px; height: 18px; background: var(--border); margin: 0 6px; }
+
+.top-c { flex: 0 1 360px; }
+.omnibox-btn {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border-hi); background: var(--bg-subtle);
+  color: var(--text-muted); cursor: pointer; font-size: 12.5px; text-align: left;
+}
+.omnibox-btn:hover { border-color: var(--accent-hover); color: var(--text); }
+.kbd { font-family: var(--font-mono); font-size: 11px; padding: 1px 6px; border-radius: 4px; border: 1px solid var(--border-hi); color: var(--text-dim); }
+
+.top-r { display: flex; align-items: center; gap: 6px; }
+.btn {
+  border: 1px solid var(--border-hi); background: var(--surface-2); color: var(--text);
+  border-radius: 8px; padding: 6px 11px; font-size: 12.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+}
+.btn:hover { background: var(--surface-hover); }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-ghost { border-color: transparent; background: transparent; color: var(--text-muted); }
+.btn-ghost:hover { background: var(--surface-hover); color: var(--text); }
+.btn-sm { padding: 4px 9px; font-size: 12px; border-radius: 6px; }
+
+/* Main Task-Adaptive Stage */
+.stage { height: calc(100vh - 84px); overflow: auto; position: relative; }
+.container-narrow { max-width: 960px; margin: 0 auto; padding: 26px 24px 48px; display: flex; flex-direction: column; gap: 18px; }
+.container-wide { max-width: 1280px; margin: 0 auto; padding: 20px 24px 40px; }
+
+/* Cards & Hierarchy */
+.hero-summary {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px 24px;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+.repo-title { margin: 0; font-size: 22px; letter-spacing: -0.02em; }
+.prose-lead { margin: 6px 0 0; color: var(--text-muted); line-height: 1.6; max-width: 68ch; font-size: 14.5px; }
+.tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.badge {
+  display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px;
+  font-size: 12px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-muted);
+}
+.badge-accent { background: var(--accent-soft); border-color: rgba(99,102,241,0.35); color: var(--accent-ink); }
+.badge-high { background: rgba(248,113,113,0.1); border-color: rgba(248,113,113,0.35); color: var(--danger); }
+.badge-ok { background: rgba(52,211,153,0.1); border-color: rgba(52,211,153,0.35); color: var(--ok); }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+.panel-title { margin: 0 0 10px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim); font-weight: 700; }
+.list-stack { display: flex; flex-direction: column; gap: 8px; }
+.list-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px;
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 9px;
+}
+.link-cite {
+  border: none; background: var(--accent-soft); color: var(--accent-ink); font-family: var(--font-mono);
+  font-size: 12px; padding: 2px 7px; border-radius: 5px; cursor: pointer;
+}
+.link-cite:hover { filter: brightness(1.15); }
+.chip-btn {
+  border: 1px solid var(--border-hi); background: var(--surface-2); border-radius: 999px;
+  padding: 5px 12px; font-size: 12.5px; cursor: pointer; color: var(--text);
+}
+.chip-btn:hover { border-color: var(--accent-hover); color: var(--accent-ink); }
+
+/* Explore 2-Col Clean */
+.explore-shell { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 16px; min-height: calc(100vh - 130px); }
+.tree-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.segmented { display: inline-flex; padding: 3px; border-radius: 8px; background: var(--bg-subtle); border: 1px solid var(--border); gap: 2px; }
+.seg-btn { border: none; background: transparent; padding: 4px 10px; border-radius: 6px; font-size: 12px; color: var(--text-muted); cursor: pointer; }
+.seg-btn.active { background: var(--surface); color: var(--text); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.2); }
+.tree-btn {
+  width: 100%; border: none; background: transparent; text-align: left; padding: 6px 8px; border-radius: 6px;
+  cursor: pointer; font-size: 12.5px; color: var(--text-muted); display: flex; justify-content: space-between;
+}
+.tree-btn:hover { background: var(--surface-hover); color: var(--text); }
+.tree-btn.active { background: var(--accent-soft); color: var(--accent-ink); font-weight: 600; }
+
+/* Ask Centered Thread + Optional Collapsible History */
+.ask-shell { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 18px; }
+.ask-shell.no-hist { grid-template-columns: minmax(0, 1fr); max-width: 820px; margin: 0 auto; }
+.ask-shell.no-hist .ask-hist { display: none; }
+.ask-hist { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px; height: fit-content; }
+.ask-composer {
+  background: var(--surface); border: 1px solid var(--border-hi); border-radius: 12px; padding: 12px 14px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.ask-row { display: flex; gap: 8px; align-items: center; }
+.ask-field { flex: 1; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px; }
+.answer-block { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; line-height: 1.6; }
+
+/* Docs 2-3 Col Clean Reader */
+.docs-shell { display: grid; grid-template-columns: 220px minmax(0, 72ch) 180px; gap: 22px; justify-content: center; }
+.docs-prose { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px 28px; line-height: 1.68; }
+.docs-toc { position: sticky; top: 18px; height: fit-content; border-left: 1px solid var(--border); padding-left: 12px; font-size: 12.5px; color: var(--text-muted); }
+
+/* Floating Side Peek Drawer (Notion / Datadog / Railway pattern - Zero Center Squeeze!) */
+.drawer-scrim { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.35); opacity: 0; pointer-events: none; transition: opacity 0.16s; z-index: 60; }
+.drawer-scrim.open { opacity: 1; pointer-events: auto; }
+.side-peek {
+  position: fixed; top: 52px; right: 0; bottom: 0; width: min(500px, 92vw); background: var(--surface);
+  border-left: 1px solid var(--border-hi); box-shadow: var(--shadow-lg); z-index: 70;
+  transform: translateX(100%); transition: transform 0.18s ease; display: flex; flex-direction: column;
+}
+.side-peek.open { transform: translateX(0); }
+.peek-head { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.peek-meta { padding: 10px 16px; border-bottom: 1px solid var(--border); background: var(--bg-subtle); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.code-view { flex: 1; overflow: auto; margin: 0; padding: 12px; background: var(--code-bg); font-family: var(--font-mono); font-size: 12.5px; line-height: 1.6; }
+.cln { display: flex; gap: 12px; padding: 1px 8px; border-radius: 4px; }
+.cln.hl { background: rgba(99, 102, 241, 0.22); }
+.clnum { color: var(--text-dim); width: 28px; text-align: right; user-select: none; }
+
+/* Modals: Command Palette & Repository Intake */
+.modal-bg {
+  position: fixed; inset: 0; background: rgba(2, 6, 23, 0.62); display: none; align-items: flex-start; justify-content: center;
+  padding-top: 9vh; z-index: 90;
+}
+.modal-bg.open { display: flex; }
+.modal-card { width: min(600px, 94vw); background: var(--surface); border: 1px solid var(--border-hi); border-radius: 13px; box-shadow: var(--shadow-lg); overflow: hidden; }
+.dropzone {
+  border: 1.5px dashed var(--border-hi); border-radius: 10px; padding: 20px; text-align: center;
+  background: var(--bg-subtle); cursor: pointer;
+}
+.dropzone:hover { border-color: var(--accent-hover); }
+
+@media (max-width: 1060px) {
+  .docs-shell { grid-template-columns: 200px minmax(0, 1fr); }
+  .docs-toc { display: none; }
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 820px) {
+  .topbar { flex-wrap: wrap; height: auto; padding: 8px 12px; gap: 8px; }
+  .top-l { flex-wrap: wrap; flex: 1 1 auto; }
+  .repo-pill { max-width: 150px; font-size: 12px; }
+  .top-c { display: none; }
+  .nav-pills { order: 10; flex: 1 1 100%; margin-left: 0; overflow-x: auto; padding-top: 6px; border-top: 1px solid var(--border); }
+  .nav-pill { white-space: nowrap; flex-shrink: 0; }
+  .top-r { margin-left: auto; }
+  .stage { height: calc(100vh - 132px); }
+  .explore-shell, .ask-shell, .docs-shell, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="proto-ribbon">
+  <div><span class="proto-badge">CONCEPT B · RECOMMENDED</span> Task-adaptive workspaces, unified Search+Ask omnibox, Side Peek Inspector (zero prose squeeze), noise-filtered intelligence.</div>
+  <div style="display:flex;gap:8px;align-items:center">
+    <button class="btn btn-sm" id="btn-open-intake">+ Open Repo / Intake</button>
+    <button class="btn btn-sm" id="btn-open-inspector">Peek Source</button>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="top-l">
+    <div class="brand">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 22 19 2 19"/><line x1="12" y1="2" x2="12" y2="19"/></svg>
+      RepoLens
+    </div>
+    <select id="repo-select" class="repo-pill" aria-label="Active repository">
+      <option value="typer">typer · Python CLI</option>
+      <option value="demo_repo">demo_repo · Multi-lang</option>
+    </select>
+    <nav class="nav-pills" aria-label="Workspace navigation">
+      <button class="nav-pill active" data-tab="overview">Overview</button>
+      <button class="nav-pill" data-tab="explore">Explore</button>
+      <button class="nav-pill" data-tab="ask">Ask</button>
+      <button class="nav-pill" data-tab="analyze">Analyze</button>
+      <span class="nav-divider" aria-hidden="true"></span>
+      <button class="nav-pill" data-tab="docs">Docs</button>
+      <button class="nav-pill" data-tab="learn">Learn</button>
+    </nav>
+  </div>
+
+  <div class="top-c">
+    <button class="omnibox-btn" id="btn-omnibox">
+      <span>Search files, symbols or press Tab to Ask...</span>
+      <span class="kbd">Ctrl+K</span>
+    </button>
+  </div>
+
+  <div class="top-r">
+    <button class="btn btn-ghost btn-sm" id="btn-theme" aria-label="Toggle color theme">Light</button>
+    <button class="btn btn-ghost btn-sm" id="btn-settings" aria-label="Settings">Settings</button>
+  </div>
+</header>
+
+<main class="stage" id="stage"></main>
+
+<!-- Non-Squeezing Floating Side Peek Source Inspector -->
+<div class="drawer-scrim" id="drawer-scrim"></div>
+<aside class="side-peek" id="side-peek" aria-label="Source Inspector Drawer">
+  <div class="peek-head">
+    <div style="min-width:0">
+      <div style="font-weight:700;font-family:var(--font-mono);font-size:13px" id="peek-path">typer/cli.py</div>
+      <div style="font-size:11.5px;color:var(--text-muted)" id="peek-sub">Core Console Script · Click any line to copy deep link</div>
+    </div>
+    <div style="display:flex;gap:6px">
+      <button class="btn btn-sm" id="btn-peek-ask">Ask AI</button>
+      <button class="btn btn-sm" id="btn-peek-impact">Impact</button>
+      <button class="btn btn-sm btn-ghost" id="btn-peek-close" aria-label="Close inspector">Close</button>
+    </div>
+  </div>
+  <div class="peek-meta" id="peek-meta"></div>
+  <pre class="code-view" id="peek-code"></pre>
+</aside>
+
+<!-- Unified Command & Search/Ask Escalation Palette (Raycast / Algolia / JetBrains pattern) -->
+<div class="modal-bg" id="omni-modal" role="dialog" aria-modal="true" aria-label="Search or Ask">
+  <div class="modal-card">
+    <div style="padding:12px 14px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;gap:8px;align-items:center">
+        <input id="omni-input" class="ask-field" placeholder="Type filename, symbol, or question (Tab -> Ask AI)..." />
+        <button class="btn btn-sm" id="btn-omni-ask">Tab → Ask</button>
+      </div>
+      <div class="segmented" role="tablist">
+        <button class="seg-btn active" data-scope="all">All</button>
+        <button class="seg-btn" data-scope="files">Files</button>
+        <button class="seg-btn" data-scope="symbols">Symbols</button>
+        <button class="seg-btn" data-scope="actions">Actions</button>
+      </div>
+    </div>
+    <div id="omni-results" style="padding:8px 10px;max-height:320px;overflow:auto"></div>
+  </div>
+</div>
+
+<!-- Simplified Repository Intake Modal -->
+<div class="modal-bg" id="intake-modal" role="dialog" aria-modal="true" aria-label="Open Repository">
+  <div class="modal-card" style="padding:18px 20px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <h2 style="margin:0;font-size:17px">Open a Repository</h2>
+      <button class="btn btn-sm btn-ghost" id="btn-intake-close">Close</button>
+    </div>
+    <div class="segmented" style="margin-bottom:12px">
+      <button class="seg-btn active" data-in="folder">Local Folder</button>
+      <button class="seg-btn" data-in="zip">Upload ZIP</button>
+      <button class="seg-btn" data-in="github">GitHub URL</button>
+    </div>
+    <div id="intake-body">
+      <div class="dropzone" tabindex="0" onclick="alert('Demo prototype: triggers folder/ZIP chooser and indexes with smart defaults (no manual pre-scan jargon).')">
+        <div style="font-weight:600;margin-bottom:4px">Drop a repository folder or ZIP here</div>
+        <div style="font-size:12px;color:var(--text-muted)">RepoLens automatically excludes build artifacts, detects manifests, and prioritizes core code.</div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <input class="ask-field" value="C:\Projects\my-service" aria-label="Local folder path" />
+        <button class="btn btn-primary" onclick="closeModal('intake-modal')">Index & Open</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DATA = {
+  typer: {
+    name: "typer",
+    tagline: "Python library for building CLI applications cleanly using standard Python type hints on top of Click.",
+    badges: ["Python 3.8+", "CLI Framework", "pyproject.toml verified", "Offline Ready"],
+    stats: { files: "784 indexed (191 core)", symbols: "2,400 funcs", tests: "396 test files", parse: "100% core AST parsed" },
+    entries: [
+      { sym: "typer.cli.main", file: "typer/cli.py", line: 316, why: "Declared console_scripts entry point in pyproject.toml:52" },
+      { sym: "typer.main.Typer", file: "typer/main.py", line: 108, why: "Core application class organizing commands & callbacks" },
+      { sym: "typer.core.TyperArgument", file: "typer/core.py", line: 390, why: "Primary Click Argument adapter with rich help markup" }
+    ],
+    subsystems: [
+      { name: "CLI & App Builder", files: "typer/cli.py, typer/main.py", desc: "Type-hint inspection, parameter extraction, and Click command tree construction." },
+      { name: "Click Core Adapters", files: "typer/core.py, typer/_click/*", desc: "Markup formatting, option/argument overrides, and exception hook." },
+      { name: "Completion & Rich Output", files: "typer/completion.py, typer/rich_utils.py", desc: "Shell autocomplete generation and styled terminal tracebacks." }
+    ],
+    starters: ["How does typer.cli.main dispatch commands?", "What breaks if I modify TyperArgument?", "Which core functions have highest complexity?"],
+    priorityRisks: [
+      { sev: "High", rule: "High Blast Radius", file: "typer/main.py", line: 108, summary: "Class Typer is referenced by 28 core symbols and 312 tutorial/test files; 12 internal helpers lack direct unit assertions." },
+      { sev: "Medium", rule: "High Cyclomatic Complexity", file: "typer/main.py", line: 705, summary: "Command wrapper generation exceeds CCN 15 across nested parameter coercion branches." }
+    ],
+    allFindingCount: "2,151 raw (530 docs_src + 922 tests excluded in Priority view)",
+    files: {
+      "typer/cli.py": {
+        role: "CLI Entrypoint",
+        callers: "pyproject.toml [project.scripts]",
+        tests: "tests/test_cli.py",
+        lines: [
+          "def callback(ctx: typer.Context, version: bool = False) -> None:",
+          "    if version:",
+          "        print_version()",
+          "        raise typer.Exit()",
+          "def main() -> Any:",
+          "    return app()"
+        ],
+        hl: 5
+      },
+      "typer/main.py": {
+        role: "Core App Builder",
+        callers: "28 core functions",
+        tests: "19 core test suites",
+        lines: [
+          "class Typer:",
+          "    \"\"\"Main application builder combining Click groups with type annotations.\"\"\"",
+          "    def __init__(self, *, name: Optional[str] = None, help: Optional[str] = None):",
+          "        self.registered_commands: List[CommandInfo] = []",
+          "    def command(self, name: Optional[str] = None):",
+          "        return self._register_command(name)"
+        ],
+        hl: 1
+      },
+      "typer/core.py": {
+        role: "Click Runtime Adapter",
+        callers: "typer/main.py, typer/params.py",
+        tests: "tests/test_compat.py",
+        lines: [
+          "class TyperArgument(_TyperParameter):",
+          "    def get_error_hint(self, ctx: click.Context) -> str:",
+          "        return super().get_error_hint(ctx)"
+        ],
+        hl: 1
+      },
+      "typer/utils.py": {
+        role: "Type & Signature Inspection",
+        callers: "typer/main.py:get_command",
+        tests: "tests/test_type_hints.py",
+        lines: [
+          "def get_params_from_function(func: Callable[..., Any]) -> Dict[str, ParamMeta]:",
+          "    signature = inspect.signature(func)",
+          "    return _extract_annotations(signature)"
+        ],
+        hl: 1
+      }
+    }
+  },
+  demo_repo: {
+    name: "demo_repo",
+    tagline: "Compact multi-language repository combining Python authentication/handlers, Go route validation, and JS client request formatting.",
+    badges: ["Python", "Go", "JavaScript", "Bundled Sample"],
+    stats: { files: "5 indexed", symbols: "10 funcs", tests: "1 test (11.1%)", parse: "100% AST parsed" },
+    entries: [
+      { sym: "python.service.handle_api_call", file: "python/service.py", line: 9, why: "Primary request entry calling authorize_request" },
+      { sym: "python.auth.authorize_request", file: "python/auth.py", line: 28, why: "Highest PageRank hub (0.192)" },
+      { sym: "go.DispatchRoute", file: "go/router.go", line: 12, why: "Go HTTP route dispatch helper" }
+    ],
+    subsystems: [
+      { name: "Python Auth & API", files: "python/auth.py, python/service.py", desc: "TokenVerifier prefix validation, SHA-256 payload digest, and API call gating." },
+      { name: "Go Router", files: "go/router.go", desc: "Path validation and status dispatch." },
+      { name: "JS Client", files: "js/client.js", desc: "Endpoint construction and request formatting." }
+    ],
+    starters: ["Who calls authorize_request?", "How does handle_api_call work?", "Where is TokenVerifier defined?"],
+    priorityRisks: [
+      { sev: "Medium", rule: "Untested Auth Path", file: "python/auth.py", line: 15, summary: "TokenVerifier.verify has partial branch coverage across malformed ':' tokens." }
+    ],
+    allFindingCount: "3 low/info findings across 5 files",
+    files: {
+      "python/auth.py": {
+        role: "Authentication Core",
+        callers: "python/service.py:13",
+        tests: "python/service.py:19",
+        lines: [
+          "class TokenVerifier:",
+          "    def __init__(self, prefix: str = 'rl') -> None:",
+          "        self.prefix = prefix",
+          "    def verify(self, token: str) -> bool:",
+          "        head, body = token.split(':', 1)",
+          "        return head == self.prefix and len(body) >= 4",
+          "def authorize_request(token: str, action: str):",
+          "    verifier = TokenVerifier()",
+          "    return {'authorized': verifier.verify(token)}"
+        ],
+        hl: 7
+      },
+      "python/service.py": {
+        role: "Service Entrypoint",
+        callers: "Entrypoint",
+        tests: "test_authorize_request_demo",
+        lines: [
+          "from auth import authorize_request",
+          "def handle_api_call(token: str, route: str) -> str:",
+          "    if not route: return 'missing_route'",
+          "    res = authorize_request(token, route)",
+          "    return f'allow:{res[\"sig\"]}' if res['authorized'] else 'deny'"
+        ],
+        hl: 2
+      }
+    }
+  }
+};
+
+let S = {
+  repo: "typer",
+  tab: "overview",
+  exploreMode: "arch",
+  treeScope: "core",
+  egoDepth: 1,
+  activeFile: "typer/cli.py",
+  askHistOpen: false,
+  askMode: "qa",
+  askAnswer: null,
+  analyzeScope: "priority",
+  omniScope: "all",
+  learnStep: 0
+};
+
+function openPeek(file, line) {
+  const r = DATA[S.repo];
+  const f = r.files[file] || r.files[Object.keys(r.files)[0]];
+  S.activeFile = file;
+  document.getElementById("peek-path").textContent = `${file}${line?`:${line}`:''}`;
+  document.getElementById("peek-sub").textContent = `${f.role} · Context preserved in Side Peek`;
+  document.getElementById("peek-meta").innerHTML = `
+    <span class="badge badge-accent">${f.role}</span>
+    <span class="badge">Callers: ${f.callers}</span>
+    <span class="badge badge-ok">Tests: ${f.tests}</span>`;
+  document.getElementById("peek-code").innerHTML = f.lines.map((txt, idx) =>
+    `<span class="cln ${(idx+1)===(line||f.hl)?'hl':''}"><span class="clnum">${idx+1}</span><span>${txt.replace(/</g,'&lt;')}</span></span>`
+  ).join("");
+  document.getElementById("drawer-scrim").classList.add("open");
+  document.getElementById("side-peek").classList.add("open");
+}
+
+function closePeek() {
+  document.getElementById("drawer-scrim").classList.remove("open");
+  document.getElementById("side-peek").classList.remove("open");
+}
+
+function switchTab(tab) {
+  S.tab = tab;
+  document.querySelectorAll(".nav-pill").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  render();
+}
+
+function render() {
+  const r = DATA[S.repo];
+  const stage = document.getElementById("stage");
+
+  if (S.tab === "overview") {
+    stage.innerHTML = `
+      <div class="container-narrow">
+        <section class="hero-summary">
+          <div class="hero-top">
+            <div>
+              <h1 class="repo-title">${r.name}</h1>
+              <p class="prose-lead">${r.tagline}</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-primary" onclick="switchTab('ask')">Ask about ${r.name}</button>
+              <button class="btn" onclick="switchTab('explore')">Explore Map</button>
+            </div>
+          </div>
+          <div class="tag-row">${r.badges.map(b => `<span class="badge">${b}</span>`).join("")}</div>
+        </section>
+
+        <div class="grid-2">
+          <section class="panel">
+            <h2 class="panel-title">Where Execution Starts (Verified)</h2>
+            <div class="list-stack">
+              ${r.entries.map(e => `
+                <div class="list-row">
+                  <div>
+                    <div style="font-weight:600">${e.sym}</div>
+                    <div style="font-size:12px;color:var(--text-muted)">${e.why}</div>
+                  </div>
+                  <button class="link-cite" onclick="openPeek('${e.file}',${e.line})">${e.file}:${e.line}</button>
+                </div>`).join("")}
+            </div>
+          </section>
+
+          <section class="panel">
+            <h2 class="panel-title">Major Subsystems</h2>
+            <div class="list-stack">
+              ${r.subsystems.map(s => `
+                <div class="list-row" style="align-items:flex-start;flex-direction:column;gap:4px">
+                  <div style="font-weight:600">${s.name} <span style="font-weight:400;color:var(--text-dim);font-size:12px">· ${s.files}</span></div>
+                  <div style="font-size:12.5px;color:var(--text-muted)">${s.desc}</div>
+                </div>`).join("")}
+            </div>
+          </section>
+        </div>
+
+        <section class="panel">
+          <h2 class="panel-title">Suggested Starting Questions</h2>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            ${r.starters.map(q => `<button class="chip-btn" onclick="askPreset('${q.replace(/'/g,"&#39;")}')">${q}</button>`).join("")}
+          </div>
+        </section>
+
+        <details class="panel">
+          <summary style="cursor:pointer;font-weight:600;color:var(--text-muted)">Index Telemetry & Parser Diagnostics (${r.stats.files} · ${r.stats.parse})</summary>
+          <div class="grid-3" style="margin-top:12px">
+            <div class="list-row"><span>Files</span><strong>${r.stats.files}</strong></div>
+            <div class="list-row"><span>Symbols</span><strong>${r.stats.symbols}</strong></div>
+            <div class="list-row"><span>Test Files</span><strong>${r.stats.tests}</strong></div>
+          </div>
+        </details>
+      </div>`;
+  } else if (S.tab === "explore") {
+    const fkeys = Object.keys(r.files);
+    stage.innerHTML = `
+      <div class="container-wide">
+        <div class="explore-shell">
+          <aside class="tree-panel">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <strong style="font-size:13px">Files</strong>
+              <span class="badge">${fkeys.length} core</span>
+            </div>
+            <div class="segmented" style="width:100%;justify-content:space-between">
+              <button class="seg-btn ${S.treeScope==='core'?'active':''}" onclick="S.treeScope='core';render()">Core</button>
+              <button class="seg-btn ${S.treeScope==='tests'?'active':''}" onclick="S.treeScope='tests';render()">Tests</button>
+              <button class="seg-btn ${S.treeScope==='docs'?'active':''}" onclick="S.treeScope='docs';render()">Docs</button>
+            </div>
+            <div class="list-stack" style="gap:3px">
+              ${fkeys.map(f => `<button class="tree-btn ${S.activeFile===f?'active':''}" onclick="openPeek('${f}',1)"><span>${f}</span><span>→</span></button>`).join("")}
+            </div>
+          </aside>
+
+          <section class="panel" style="display:flex;flex-direction:column;gap:14px">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+              <div class="segmented">
+                <button class="seg-btn ${S.exploreMode==='arch'?'active':''}" onclick="S.exploreMode='arch';render()">Subsystem Map</button>
+                <button class="seg-btn ${S.exploreMode==='ego'?'active':''}" onclick="S.exploreMode='ego';render()">Ego Neighbourhood (${S.egoDepth}-hop)</button>
+              </div>
+              <div style="display:flex;gap:6px;align-items:center">
+                ${S.exploreMode==='ego'?`<button class="btn btn-sm" onclick="S.egoDepth=S.egoDepth===1?2:1;render()">Depth: ${S.egoDepth} hop</button>`:""}
+                <button class="btn btn-sm" onclick="openPeek('${S.activeFile}',1)">Inspect ${S.activeFile}</button>
+              </div>
+            </div>
+
+            <svg viewBox="0 0 820 340" width="100%" style="background:var(--code-bg);border:1px solid var(--border);border-radius:10px;min-height:320px">
+              <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-ink)"/></marker></defs>
+              <g style="cursor:pointer" onclick="openPeek('${fkeys[0]}',1)">
+                <rect x="60" y="120" width="210" height="84" rx="10" fill="var(--surface-2)" stroke="var(--accent-hover)" stroke-width="2"/>
+                <text x="165" y="154" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="700">${fkeys[0]}</text>
+                <text x="165" y="176" text-anchor="middle" fill="var(--text-muted)" font-size="12">Entrypoint · Click to Peek</text>
+              </g>
+              <line x1="270" y1="162" x2="345" y2="162" stroke="var(--accent-ink)" stroke-width="2" marker-end="url(#arr)"/>
+              <g style="cursor:pointer" onclick="openPeek('${fkeys[1]||fkeys[0]}',1)">
+                <rect x="350" y="120" width="210" height="84" rx="10" fill="var(--surface-2)" stroke="var(--border-hi)" stroke-width="1.5"/>
+                <text x="455" y="154" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="700">${fkeys[1]||fkeys[0]}</text>
+                <text x="455" y="176" text-anchor="middle" fill="var(--text-muted)" font-size="12">${S.exploreMode==='ego'?'1-hop Callee':'Core Subsystem'}</text>
+              </g>
+              ${(S.exploreMode==='arch'||S.egoDepth===2)?`
+              <line x1="560" y1="162" x2="625" y2="162" stroke="var(--teal)" stroke-width="2" marker-end="url(#arr)"/>
+              <g style="cursor:pointer" onclick="openPeek('${fkeys[2]||fkeys[0]}',1)">
+                <rect x="630" y="120" width="150" height="84" rx="10" fill="var(--surface-2)" stroke="var(--teal)" stroke-width="1.5"/>
+                <text x="705" y="154" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">${fkeys[2]||fkeys[0]}</text>
+                <text x="705" y="176" text-anchor="middle" fill="var(--text-muted)" font-size="11.5">2nd Hop / Utils</text>
+              </g>`:""}
+            </svg>
+            <div style="font-size:12.5px;color:var(--text-muted)">Notice how clicking any node opens Source Inspector as a non-squeezing Side Peek overlay instead of permanently crushing the canvas.</div>
+          </section>
+        </div>
+      </div>`;
+  } else if (S.tab === "ask") {
+    const e0 = r.entries[0];
+    stage.innerHTML = `
+      <div class="container-wide">
+        <div class="ask-shell ${S.askHistOpen?'':'no-hist'}">
+          <aside class="ask-hist">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <strong style="font-size:12.5px">Threads</strong>
+              <button class="btn btn-sm btn-ghost" onclick="S.askHistOpen=false;render()">Hide</button>
+            </div>
+            <button class="tree-btn active">${r.starters[0].slice(0,22)}...</button>
+            <button class="tree-btn">${r.starters[1].slice(0,22)}...</button>
+          </aside>
+
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+              <div style="display:flex;gap:8px;align-items:center">
+                <button class="btn btn-sm" onclick="S.askHistOpen=!S.askHistOpen;render()">${S.askHistOpen?'Hide':'Show'} History</button>
+                <div class="segmented">
+                  <button class="seg-btn ${S.askMode==='qa'?'active':''}" onclick="S.askMode='qa';render()">Ask Answer</button>
+                  <button class="seg-btn ${S.askMode==='search'?'active':''}" onclick="S.askMode='search';render()">Exact Code Matches</button>
+                </div>
+              </div>
+              <button class="btn btn-sm">Export MD ▾</button>
+            </div>
+
+            <div class="ask-composer">
+              <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+                <span class="badge badge-accent">Scope: @${S.repo} (Whole Repo) ×</span>
+                <span style="font-size:12px;color:var(--text-dim)">Tip: type @file to narrow scope</span>
+              </div>
+              <div class="ask-row">
+                <input id="ask-input" class="ask-field" value="${S.askAnswer?S.askAnswer.q:r.starters[0]}" placeholder="Ask how code works, trace callers, or search symbols..." />
+                <button class="btn btn-primary" onclick="submitAsk()">Ask</button>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px">
+                ${r.starters.map(s => `<button class="chip-btn" onclick="askPreset('${s.replace(/'/g,"&#39;")}')">${s}</button>`).join("")}
+              </div>
+            </div>
+
+            <article class="answer-block">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                <span class="badge badge-ok">Deterministic AST + Call Graph · Grounded</span>
+                <button class="link-cite" onclick="openPeek('${e0.file}',${e0.line})">[1] ${e0.file}:${e0.line}</button>
+              </div>
+              <p style="margin:0 0 10px"><strong>Direct Answer:</strong> <code>${e0.sym}</code> is defined at <button class="link-cite" onclick="openPeek('${e0.file}',${e0.line})">${e0.file}:${e0.line}</button> and serves as ${e0.why}.</p>
+              <p style="margin:0;color:var(--text-muted)">When you click a citation, the source opens in Side Peek at full readability without shrinking this conversation.</p>
+              <details style="margin-top:12px;border-top:1px solid var(--border);padding-top:10px">
+                <summary style="cursor:pointer;font-size:12.5px;color:var(--text-muted)">Show ambiguity & underlying evidence paths</summary>
+                <p style="font-size:12.5px;color:var(--text-muted);margin:8px 0 0">Ambiguity guard: exact production symbol matches outrank docs/tutorials; weak substring matches prompt clarification rather than guessing silently.</p>
+              </details>
+            </article>
+          </div>
+        </div>
+      </div>`;
+  } else if (S.tab === "analyze") {
+    stage.innerHTML = `
+      <div class="container-narrow">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+          <div>
+            <h1 style="margin:0;font-size:19px">Risk & Change Impact</h1>
+            <div style="font-size:13px;color:var(--text-muted)">Focused triage first — noise from docs and test fixtures excluded by default.</div>
+          </div>
+          <div class="segmented">
+            <button class="seg-btn ${S.analyzeScope==='priority'?'active':''}" onclick="S.analyzeScope='priority';render()">Priority (${r.priorityRisks.length})</button>
+            <button class="seg-btn ${S.analyzeScope==='all'?'active':''}" onclick="S.analyzeScope='all';render()">All Findings</button>
+          </div>
+        </div>
+
+        <section class="panel">
+          <h2 class="panel-title">${S.analyzeScope==='priority'?'Priority Production Risks':'All Grouped Findings ('+r.allFindingCount+')'}</h2>
+          <div class="list-stack">
+            ${r.priorityRisks.map(f => `
+              <div class="list-row" style="align-items:flex-start">
+                <div>
+                  <div style="display:flex;gap:8px;align-items:center;margin-bottom:4px">
+                    <span class="badge ${f.sev==='High'?'badge-high':''}">${f.sev}</span>
+                    <strong>${f.rule}</strong>
+                  </div>
+                  <div style="font-size:13px;color:var(--text-muted)">${f.summary}</div>
+                </div>
+                <button class="link-cite" onclick="openPeek('${f.file}',${f.line})">Inspect</button>
+              </div>`).join("")}
+            ${S.analyzeScope==='all'?`<div class="list-row"><span>${r.allFindingCount} — grouped by rule category cleanly without dumping 2,151 flat rows.</span><span class="badge">Collapsed</span></div>`:""}
+          </div>
+        </section>
+      </div>`;
+  } else if (S.tab === "docs") {
+    const fkeys = Object.keys(r.files);
+    stage.innerHTML = `
+      <div class="container-wide">
+        <div class="docs-shell">
+          <aside class="panel" style="height:fit-content">
+            <h2 class="panel-title">Documentation</h2>
+            <div class="list-stack" style="gap:3px">
+              <button class="tree-btn active">System Overview</button>
+              ${fkeys.map(f => `<button class="tree-btn" onclick="openPeek('${f}',1)">${f}</button>`).join("")}
+            </div>
+          </aside>
+
+          <article class="docs-prose">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap">
+              <h1 style="margin:0;font-size:21px">${r.name} — Architecture Guide</h1>
+              <div style="display:flex;gap:6px">
+                <button class="btn btn-sm" onclick="switchTab('ask')">Ask about Docs</button>
+                <button class="btn btn-sm">Export MD</button>
+              </div>
+            </div>
+            <p style="color:var(--text-muted)">Clean 2-to-3 column reader (Mintlify / DeepWiki style): global file explorer stays hidden so prose gets full 72ch width.</p>
+            <h2 id="sec-entry" style="font-size:16px;margin-top:20px">1. Verified Entry Points</h2>
+            <p>${r.entries[0].sym} (<button class="link-cite" onclick="openPeek('${r.entries[0].file}',${r.entries[0].line})">${r.entries[0].file}:${r.entries[0].line}</button>) coordinates initialization.</p>
+          </article>
+
+          <aside class="docs-toc">
+            <div style="font-weight:700;margin-bottom:8px;color:var(--text)">On This Page</div>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <a href="#sec-entry" style="color:inherit;text-decoration:none">1. Verified Entry Points</a>
+              <a href="#sec-entry" style="color:inherit;text-decoration:none">2. Subsystems</a>
+            </div>
+          </aside>
+        </div>
+      </div>`;
+  } else if (S.tab === "learn") {
+    stage.innerHTML = `
+      <div class="container-narrow">
+        <div class="hero-summary">
+          <div class="hero-top">
+            <div>
+              <h1 style="margin:0;font-size:19px">Guided Learning Path · ${r.name}</h1>
+              <p class="prose-lead">Starts with real production architecture before helper functions. Maintenance tools (Export/Reset JSON) live cleanly in the overflow menu.</p>
+            </div>
+            <div style="display:flex;gap:8px">
+              <button class="btn btn-primary" onclick="S.learnStep=(S.learnStep+1)%${r.entries.length};render()">Continue Step ${S.learnStep+1}/${r.entries.length}</button>
+              <button class="btn" title="Export, Import, or Reset progress">Progress ▾</button>
+            </div>
+          </div>
+        </div>
+        <section class="panel">
+          <h2 class="panel-title">Recommended Sequence</h2>
+          <div class="list-stack">
+            ${r.entries.map((e, i) => `
+              <div class="list-row">
+                <div><strong>Step ${i+1}: ${e.sym}</strong><div style="font-size:12px;color:var(--text-muted)">${e.why}</div></div>
+                <button class="btn btn-sm ${i===S.learnStep?'btn-primary':''}" onclick="openPeek('${e.file}',${e.line})">${i===S.learnStep?'Study Now':'Peek'}</button>
+              </div>`).join("")}
+          </div>
+        </section>
+      </div>`;
+  }
+}
+
+function askPreset(q) {
+  S.askAnswer = { q };
+  switchTab("ask");
+}
+function submitAsk() {
+  const v = document.getElementById("ask-input")?.value?.trim();
+  if (v) { S.askAnswer = { q: v }; render(); }
+}
+
+function openModal(id) { document.getElementById(id).classList.add("open"); }
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+function renderOmni(q = "") {
+  const r = DATA[S.repo];
+  const all = [
+    ...Object.keys(r.files).map(f => ({ kind: "files", title: f, sub: r.files[f].role, fn: () => openPeek(f, 1) })),
+    ...r.entries.map(e => ({ kind: "symbols", title: e.sym, sub: `${e.file}:${e.line}`, fn: () => openPeek(e.file, e.line) })),
+    { kind: "actions", title: "Analyze Priority Risks", sub: "Switch to Analyze view", fn: () => switchTab("analyze") },
+    { kind: "actions", title: "Open Documentation Reader", sub: "Switch to Docs view", fn: () => switchTab("docs") }
+  ];
+  const items = all.filter(x => (S.omniScope === "all" || x.kind === S.omniScope) && (x.title + x.sub).toLowerCase().includes(q.toLowerCase()));
+  document.getElementById("omni-results").innerHTML =
+    (q.trim() ? `<button class="tree-btn active" onclick="askPreset('${q.replace(/'/g,"&#39;")}');closeModal('omni-modal')"><span>Ask RepoLens AI: "<strong>${q.replace(/</g,'&lt;')}</strong>"</span><span class="kbd">Tab</span></button>` : "") +
+    items.map((x, idx) => `<button class="tree-btn" data-oidx="${idx}"><span>${x.title}</span><span style="color:var(--text-dim);font-size:11.5px">${x.sub}</span></button>`).join("");
+  document.querySelectorAll("[data-oidx]").forEach(btn => btn.addEventListener("click", () => {
+    items[Number(btn.dataset.oidx)].fn();
+    closeModal("omni-modal");
+  }));
+}
+
+document.querySelectorAll(".nav-pill").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+document.getElementById("repo-select").addEventListener("change", e => {
+  S.repo = e.target.value;
+  S.activeFile = Object.keys(DATA[S.repo].files)[0];
+  S.askAnswer = null;
+  render();
+});
+document.getElementById("btn-theme").addEventListener("click", e => {
+  const nxt = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", nxt);
+  e.target.textContent = nxt === "light" ? "Dark" : "Light";
+});
+document.getElementById("btn-open-inspector").addEventListener("click", () => openPeek(S.activeFile, 1));
+document.getElementById("btn-peek-close").addEventListener("click", closePeek);
+document.getElementById("drawer-scrim").addEventListener("click", closePeek);
+document.getElementById("btn-peek-ask").addEventListener("click", () => { closePeek(); askPreset(`How does ${S.activeFile} work?`); });
+document.getElementById("btn-peek-impact").addEventListener("click", () => { closePeek(); switchTab("analyze"); });
+document.getElementById("btn-omnibox").addEventListener("click", () => { openModal("omni-modal"); document.getElementById("omni-input").focus(); renderOmni(""); });
+document.getElementById("btn-open-intake").addEventListener("click", () => openModal("intake-modal"));
+document.getElementById("btn-intake-close").addEventListener("click", () => closeModal("intake-modal"));
+document.getElementById("btn-omni-ask").addEventListener("click", () => {
+  const q = document.getElementById("omni-input").value.trim() || DATA[S.repo].starters[0];
+  closeModal("omni-modal");
+  askPreset(q);
+});
+document.getElementById("omni-input").addEventListener("input", e => renderOmni(e.target.value));
+document.getElementById("omni-input").addEventListener("keydown", e => {
+  if (e.key === "Tab") { e.preventDefault(); document.getElementById("btn-omni-ask").click(); }
+});
+document.querySelectorAll("[data-scope]").forEach(b => b.addEventListener("click", () => {
+  S.omniScope = b.dataset.scope;
+  document.querySelectorAll("[data-scope]").forEach(x => x.classList.toggle("active", x === b));
+  renderOmni(document.getElementById("omni-input").value);
+}));
+window.addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+    e.preventDefault(); openModal("omni-modal"); document.getElementById("omni-input").focus(); renderOmni("");
+  } else if (e.key === "Escape") {
+    closePeek(); closeModal("omni-modal"); closeModal("intake-modal");
+  }
+});
+
+render();
+</script>
+</body>
+</html>

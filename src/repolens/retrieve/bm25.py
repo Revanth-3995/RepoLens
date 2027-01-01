@@ -29,6 +29,16 @@ DEFAULT_FIELD_WEIGHTS: dict[str, float] = {
 }
 
 
+def _win_long_path(p: Path) -> Path:
+    if os.name == "nt":
+        s = str(p.resolve())
+        if len(s) >= 240 and not s.startswith("\\\\?\\"):
+            if s.startswith("\\\\"):
+                return Path("\\\\?\\UNC\\" + s[2:])
+            return Path("\\\\?\\" + s)
+    return p
+
+
 @dataclass(slots=True)
 class RetrievalIndex:
     """In-memory inverted index over RetrievalDocs with atomic disk cache persistence."""
@@ -151,9 +161,10 @@ class RetrievalIndex:
         return cache_dir / f"{self.graph_hash}-{self.tokenizer_hash}.idx.pkl.gz"
 
     def save_cache(self, cache_dir: Path) -> Path:
+        cache_dir = _win_long_path(cache_dir)
         cache_dir.mkdir(parents=True, exist_ok=True)
-        target = self.cache_file_path(cache_dir)
-        tmp = target.with_name(f".{target.name}.{os.getpid()}.tmp")
+        target = _win_long_path(self.cache_file_path(cache_dir))
+        tmp = _win_long_path(target.with_name(f".{target.name}.{os.getpid()}.tmp"))
         with gzip.open(tmp, "wb") as fh:
             pickle.dump(self, fh, protocol=pickle.HIGHEST_PROTOCOL)
         tmp.replace(target)
@@ -170,7 +181,7 @@ class RetrievalIndex:
         """Load cached RetrievalIndex matching (graph_hash, tokenizer_hash) or build + save it."""
         tok_hash = get_tokenizer_hash()
         if cache_dir is not None and not rebuild:
-            cpath = cache_dir / f"{graph.snapshot.graph_hash}-{tok_hash}.idx.pkl.gz"
+            cpath = _win_long_path(cache_dir / f"{graph.snapshot.graph_hash}-{tok_hash}.idx.pkl.gz")
             if cpath.is_file():
                 try:
                     with gzip.open(cpath, "rb") as fh:

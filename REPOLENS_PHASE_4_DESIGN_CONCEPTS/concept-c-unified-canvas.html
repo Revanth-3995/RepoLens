@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RepoLens — Concept C: Live Code + Copilot Workbench Prototype</title>
+<style>
+:root {
+  --bg: #080b12;
+  --pane: #0d121d;
+  --pane-2: #121928;
+  --hover: #192236;
+  --border: rgba(148, 163, 184, 0.14);
+  --border-hi: rgba(148, 163, 184, 0.28);
+  --text: #e6edf7;
+  --muted: #93a3b8;
+  --dim: #6f8096;
+  --accent: #38bdf8;
+  --accent-bg: rgba(56, 189, 248, 0.12);
+  --indigo: #818cf8;
+  --warn: #fbbf24;
+  --danger: #f87171;
+  --ok: #34d399;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+}
+html[data-theme="light"] {
+  --bg: #f1f5f9;
+  --pane: #ffffff;
+  --pane-2: #f8fafc;
+  --hover: #e2e8f0;
+  --border: rgba(15, 23, 42, 0.12);
+  --border-hi: rgba(15, 23, 42, 0.24);
+  --text: #0f172a;
+  --muted: #475569;
+  --dim: #64748b;
+  --accent: #0284c7;
+  --accent-bg: rgba(2, 132, 199, 0.1);
+  --indigo: #4f46e5;
+  --warn: #b45309;
+  --danger: #dc2626;
+  --ok: #059669;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 13.5px; }
+button, input { font: inherit; color: inherit; }
+.concept-strip {
+  padding: 6px 14px; font-size: 12px; background: var(--pane-2); border-bottom: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.tag { padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--accent-bg); color: var(--accent); }
+.bar {
+  height: 44px; background: var(--pane); border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; padding: 0 12px; gap: 10px;
+}
+.omni-pill {
+  flex: 0 1 420px; display: flex; align-items: center; justify-content: space-between;
+  background: var(--pane-2); border: 1px solid var(--border-hi); border-radius: 7px; padding: 5px 10px; color: var(--muted); cursor: pointer;
+}
+.workbench {
+  height: calc(100vh - 74px);
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr) 390px;
+}
+.rail-col, .copilot-col {
+  background: var(--pane); border-right: 1px solid var(--border); display: flex; flex-direction: column; overflow: hidden;
+}
+.copilot-col { border-right: none; border-left: 1px solid var(--border); }
+.col-tabs { display: flex; border-bottom: 1px solid var(--border); background: var(--pane-2); }
+.col-tab {
+  flex: 1; border: none; background: transparent; padding: 8px 6px; font-size: 12px; font-weight: 600;
+  color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent;
+}
+.col-tab.active { color: var(--text); border-bottom-color: var(--accent); background: var(--pane); }
+.scroll { overflow: auto; flex: 1; padding: 10px; }
+.nav-row {
+  width: 100%; border: none; background: transparent; text-align: left; padding: 6px 8px; border-radius: 6px;
+  cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: var(--muted);
+}
+.nav-row:hover { background: var(--hover); color: var(--text); }
+.nav-row.active { background: var(--accent-bg); color: var(--accent); font-weight: 600; }
+
+.buffer-col { display: flex; flex-direction: column; overflow: hidden; background: var(--bg); }
+.buffer-tabs {
+  display: flex; align-items: center; background: var(--pane-2); border-bottom: 1px solid var(--border); overflow-x: auto;
+}
+.buf-tab {
+  padding: 9px 14px; border: none; border-right: 1px solid var(--border); background: transparent; cursor: pointer;
+  font-size: 12.5px; color: var(--muted); white-space: nowrap; display: flex; align-items: center; gap: 6px;
+}
+.buf-tab.active { background: var(--pane); color: var(--text); font-weight: 600; }
+.buffer-body { flex: 1; overflow: auto; padding: 18px 22px; }
+.lens-bar {
+  display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 12px; margin-bottom: 12px; border-radius: 8px;
+  background: var(--pane); border: 1px solid var(--border); align-items: center; justify-content: space-between;
+}
+.lens-pill { font-size: 11.5px; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--border); background: var(--pane-2); color: var(--muted); cursor: pointer; }
+.lens-pill:hover { border-color: var(--accent); color: var(--accent); }
+.code-card {
+  background: var(--pane); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; font-family: var(--mono); font-size: 12.5px;
+}
+.code-row { display: flex; gap: 14px; padding: 2px 14px; line-height: 1.6; }
+.code-row.lens-line { background: rgba(56, 189, 248, 0.08); }
+.code-ln { color: var(--dim); width: 32px; text-align: right; user-select: none; }
+.inline-tag { font-family: var(--sans); font-size: 11px; color: var(--accent); margin-left: auto; cursor: pointer; }
+.chat-msg { background: var(--pane-2); border: 1px solid var(--border); border-radius: 9px; padding: 10px 12px; margin-bottom: 10px; line-height: 1.5; }
+.cite { border: none; background: none; padding: 0; color: var(--accent); font-family: var(--mono); font-size: 11.5px; cursor: pointer; text-decoration: underline; }
+.chat-dock { padding: 10px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; }
+.chat-in { width: 100%; background: var(--pane-2); border: 1px solid var(--border-hi); border-radius: 8px; padding: 8px 10px; }
+.btn { border: 1px solid var(--border-hi); background: var(--pane-2); border-radius: 6px; padding: 5px 10px; cursor: pointer; font-size: 12px; }
+.btn-accent { background: var(--indigo); border-color: var(--indigo); color: #fff; font-weight: 600; }
+@media (max-width: 1120px) {
+  .workbench { grid-template-columns: 1fr; }
+  .rail-col, .copilot-col { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="concept-strip">
+  <div><span class="tag">CONCEPT C · SPATIAL CODE + COPILOT WORKBENCH</span> IDE-grade split canvas: code buffers with inline call-lens annotations + persistent right Ask/Context co-pilot.</div>
+  <div style="color:var(--muted)">Experimental Alternative Concept</div>
+</div>
+
+<header class="bar">
+  <div style="display:flex;align-items:center;gap:10px;font-weight:700">RepoLens <span style="color:var(--muted);font-weight:500">/ typer (core)</span></div>
+  <button class="omni-pill" id="btn-jump"><span>Jump to symbol or Ask AI...</span><span style="font-family:var(--mono);font-size:11px">Ctrl+K</span></button>
+  <button class="btn" id="btn-theme">Light Mode</button>
+</header>
+
+<div class="workbench">
+  <aside class="rail-col">
+    <div class="col-tabs">
+      <button class="col-tab active" data-left="files">Files</button>
+      <button class="col-tab" data-left="risks">Risks</button>
+      <button class="col-tab" data-left="graph">Ego Map</button>
+    </div>
+    <div class="scroll" id="left-pane"></div>
+  </aside>
+
+  <main class="buffer-col">
+    <div class="buffer-tabs" id="buf-tabs">
+      <button class="buf-tab active" data-buf="cli">typer/cli.py</button>
+      <button class="buf-tab" data-buf="main">typer/main.py</button>
+      <button class="buf-tab" data-buf="canvas">Architecture Map</button>
+    </div>
+    <div class="buffer-body" id="buf-body"></div>
+  </main>
+
+  <aside class="copilot-col">
+    <div class="col-tabs">
+      <button class="col-tab active" data-right="ask">Ask Thread</button>
+      <button class="col-tab" data-right="impact">Blast Radius</button>
+    </div>
+    <div class="scroll" id="right-pane"></div>
+    <div class="chat-dock">
+      <div style="font-size:11px;color:var(--muted)">Context pinned: <strong id="ctx-pin">typer/cli.py</strong></div>
+      <div style="display:flex;gap:6px">
+        <input class="chat-in" id="chat-in" placeholder="Ask about active buffer or whole repo..." />
+        <button class="btn btn-accent" id="btn-send">Send</button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<script>
+const FILES = {
+  cli: {
+    path: "typer/cli.py",
+    callers: "pyproject.toml [project.scripts]",
+    tests: "4 tests",
+    lines: [
+      { n: 310, code: "def _run_app(app: Typer) -> Any:", tag: "" },
+      { n: 316, code: "def main() -> Any:", tag: "Entry Point · 1 callee" },
+      { n: 317, code: "    return app()", tag: "-> typer.main.Typer.__call__" }
+    ]
+  },
+  main: {
+    path: "typer/main.py",
+    callers: "28 direct callers",
+    tests: "19 tests",
+    lines: [
+      { n: 108, code: "class Typer:", tag: "Core Class · PageRank #2" },
+      { n: 132, code: "    def command(self, name: str | None = None):", tag: "14 callers across docs & tests" },
+      { n: 133, code: "        return self._register_command(name)", tag: "" }
+    ]
+  }
+};
+
+let st = { left: "files", buf: "cli", right: "ask", msgs: [
+  { who: "assistant", text: "Pinned to <strong>typer/cli.py</strong>. Verified CLI console entry point in pyproject.toml:52.", cite: "cli" }
+] };
+
+function openBuf(b) {
+  st.buf = b;
+  document.querySelectorAll(".buf-tab").forEach(x => x.classList.toggle("active", x.dataset.buf === b));
+  document.getElementById("ctx-pin").textContent = b === "canvas" ? "Subsystem Map" : (FILES[b]?.path || b);
+  renderBuffer(); renderLeft();
+}
+
+function renderLeft() {
+  const el = document.getElementById("left-pane");
+  if (st.left === "files") {
+    el.innerHTML = `<div style="font-size:11px;color:var(--dim);padding:4px 8px">CORE PACKAGE (Noise Filtered)</div>` +
+      Object.keys(FILES).map(k => `<button class="nav-row ${st.buf===k?'active':''}" onclick="openBuf('${k}')"><span>${FILES[k].path}</span><span>${FILES[k].tests}</span></button>`).join("") +
+      `<button class="nav-row ${st.buf==='canvas'?'active':''}" onclick="openBuf('canvas')"><span>Subsystem Map</span><span>SVG</span></button>`;
+  } else if (st.left === "risks") {
+    el.innerHTML = `<div class="chat-msg"><span style="color:var(--danger);font-weight:700">High Fan-In</span><br/>typer/main.py has 28 direct callers. <button class="cite" onclick="openBuf('main')">Inspect</button></div>`;
+  } else {
+    el.innerHTML = `<div class="chat-msg"><strong>1-Hop Ego Graph</strong><br/>typer/cli.py → typer/main.py → typer/core.py</div>`;
+  }
+}
+
+function renderBuffer() {
+  const el = document.getElementById("buf-body");
+  if (st.buf === "canvas") {
+    el.innerHTML = `
+      <div class="lens-bar"><strong>Interactive Subsystem Canvas</strong><span style="color:var(--muted)">Click any node to jump directly to source buffer</span></div>
+      <svg viewBox="0 0 700 260" width="100%" style="background:var(--pane);border:1px solid var(--border);border-radius:10px">
+        <rect x="40" y="90" width="175" height="68" rx="8" fill="var(--pane-2)" stroke="var(--accent)" stroke-width="1.5" style="cursor:pointer" onclick="openBuf('cli')"/>
+        <text x="127" y="122" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="600">typer/cli.py</text>
+        <text x="127" y="140" text-anchor="middle" fill="var(--muted)" font-size="11">CLI Runner</text>
+        <line x1="215" y1="124" x2="295" y2="124" stroke="var(--accent)" stroke-width="2"/>
+        <rect x="295" y="90" width="175" height="68" rx="8" fill="var(--pane-2)" stroke="var(--border-hi)" style="cursor:pointer" onclick="openBuf('main')"/>
+        <text x="382" y="122" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="600">typer/main.py</text>
+        <text x="382" y="140" text-anchor="middle" fill="var(--muted)" font-size="11">App Builder</text>
+      </svg>`;
+    return;
+  }
+  const f = FILES[st.buf];
+  el.innerHTML = `
+    <div class="lens-bar">
+      <div><strong>${f.path}</strong></div>
+      <div style="display:flex;gap:6px">
+        <span class="lens-pill" onclick="st.right='impact';renderRight()">Callers: ${f.callers}</span>
+        <span class="lens-pill">${f.tests}</span>
+        <span class="lens-pill" onclick="askAbout('Explain ${f.path}')">Ask Copilot</span>
+      </div>
+    </div>
+    <div class="code-card">
+      ${f.lines.map(l => `<div class="code-row ${l.tag?'lens-line':''}"><span class="code-ln">${l.n}</span><span>${l.code}</span>${l.tag?`<span class="inline-tag" onclick="askAbout('Trace ${f.path}:${l.n}')">${l.tag}</span>`:""}</div>`).join("")}
+    </div>`;
+}
+
+function renderRight() {
+  const el = document.getElementById("right-pane");
+  if (st.right === "impact") {
+    el.innerHTML = `<div class="chat-msg"><strong>Blast Radius (${st.buf})</strong><br/>Modifying <code>typer/main.py</code> affects 19 core modules and 4 test suites (tutorials excluded).</div>`;
+    return;
+  }
+  el.innerHTML = st.msgs.map(m => `<div class="chat-msg"><div style="font-size:11px;color:var(--dim);margin-bottom:4px">${m.who.toUpperCase()}</div>${m.text}${m.cite?` <button class="cite" onclick="openBuf('${m.cite}')">[Open Source]</button>`:""}</div>`).join("");
+}
+
+function askAbout(txt) {
+  st.right = "ask";
+  st.msgs.push({ who: "user", text: txt });
+  st.msgs.push({ who: "assistant", text: `Deterministic trace for <code>${txt}</code>: grounded in AST + resolved native call edges.`, cite: st.buf === "canvas" ? "main" : st.buf });
+  renderRight();
+}
+
+document.querySelectorAll("[data-left]").forEach(b => b.addEventListener("click", () => {
+  st.left = b.dataset.left;
+  document.querySelectorAll("[data-left]").forEach(x => x.classList.toggle("active", x === b));
+  renderLeft();
+}));
+document.querySelectorAll("[data-right]").forEach(b => b.addEventListener("click", () => {
+  st.right = b.dataset.right;
+  document.querySelectorAll("[data-right]").forEach(x => x.classList.toggle("active", x === b));
+  renderRight();
+}));
+document.querySelectorAll(".buf-tab").forEach(b => b.addEventListener("click", () => openBuf(b.dataset.buf)));
+document.getElementById("btn-send").addEventListener("click", () => {
+  const v = document.getElementById("chat-in").value.trim();
+  if (v) { askAbout(v); document.getElementById("chat-in").value = ""; }
+});
+document.getElementById("btn-theme").addEventListener("click", e => {
+  const nxt = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", nxt);
+  e.target.textContent = nxt === "light" ? "Dark Mode" : "Light Mode";
+});
+renderLeft(); renderBuffer(); renderRight();
+</script>
+</body>
+</html>
